@@ -11,7 +11,7 @@ import view.Selection;
 
 /**
  * Used by the main controller to get information about the map status and to
- * give model commands
+ * give model commands.
  */
 public interface ModelController {
 

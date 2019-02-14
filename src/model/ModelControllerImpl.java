@@ -3,12 +3,14 @@ package model;
 import util.*;
 import view.Selection;
 
+import java.awt.geom.IllegalPathStateException;
 import java.util.*;
 
 import javax.swing.plaf.basic.BasicPanelUI;
 import javax.swing.plaf.basic.BasicTabbedPaneUI;
 
 import controller.GameRules;
+import javafx.scene.control.Slider;
 import javafx.util.Pair;
 import model.objects.BasicPg;
 import model.objects.BasicTerrain;
@@ -19,16 +21,22 @@ import model.objects.Pg;
 import model.objects.Terrain;
 import model.player.Player;
 
+/**
+ * the model of the game MVC.
+ */
 public class ModelControllerImpl implements ModelController {
 
     private Optional<List<Player>> players;
     private Optional<GameRules> rules;
-    private final int mapSize = 15;// to be retrieved from rules
+    private final int mapSize = 15; // to be retrieved from rules
 
     private final Map<Coordinates, Cell> map;
     private Optional<Pair<Coordinates, GameObject>> actualSelection;
     private GameObjectFactory gameObjectFactory = new GameObjectFactoryImpl();
 
+    /**
+     * the Game constructor.
+     */
     public ModelControllerImpl() {
         this.map = new HashMap<>();
         this.actualSelection = Optional.empty();
@@ -55,64 +63,57 @@ public class ModelControllerImpl implements ModelController {
     }
 
     @Override
-    public void setPlayers(List<Player> gamePlayers) {
+    public void setPlayers(final List<Player> gamePlayers) {
         // TODO Auto-generated method stub
     }
 
     @Override
-    public void setRules(GameRules gameRules) {
+    public void setRules(final GameRules gameRules) {
         // TODO Auto-generated method stub
     }
 
     @Override
-    public void selectCell(Coordinates cords) { // TODO da rendere più leggibile
-        Cell cell = this.map.get(cords);
-        Optional<Pg> pg = cell.getPg();
-        if (!this.actualSelection.isPresent() || (!this.actualSelection.get().getKey().equals(cords)
-                && this.actualSelection.get().getValue() instanceof Terrain)) {
-            if (pg.isPresent()) {
-                this.actualSelection = Optional.of(new Pair<>(cords, pg.get()));
-            } else {
-                this.actualSelection = Optional.of(new Pair<>(cords, cell.getTerrain()));
-            }
+    public void selectCell(final Coordinates cords) {
+        Optional<Pg> newPg = map.get(cords).getPg();
+        Terrain newTerrain = map.get(cords).getTerrain();
+        Optional<Selection> newSelection = getSelection(cords);
+        if (!newSelection.isPresent()) {
+            setActualSelection(cords, newPg.isPresent() ? newPg.get() : newTerrain);
         } else {
-            if (cords.equals(this.actualSelection.get().getKey())) { // fare metodo get action che ritorna enum move,
-                // atack, selectPG, selectTerrain, unselect
-                if (this.actualSelection.get().getValue().equals(pg.get())) {
-                    this.actualSelection = Optional.of(new Pair<>(cords, cell.getTerrain()));
-                } else {
-                    this.actualSelection = Optional.empty();
-                }
-            } else {
-                Coordinates selectionCords = this.actualSelection.get().getKey();
-                Pg selectionPg = (Pg) this.actualSelection.get().getValue();
+            Coordinates actualCords = this.actualSelection.get().getKey();
+            switch (newSelection.get()) {
+            case PG:
+                setActualSelection(actualCords, this.map.get(cords).getTerrain());
+                break;
+            case TERRAIN:
                 this.actualSelection = Optional.empty();
-                int distance = computeDistance(selectionCords, cords);
-                // attack move nothing
-                if (selectionPg.isInMovementRange(distance)) {
-                    if (pg.isPresent() && selectionPg.isInAttackRange(distance)) {
-                        fight(new Pair<>(selectionCords, selectionPg), new Pair<>(cords, (Pg) pg.get()));
-                    } else {
-                        movePg(selectionCords, cords);
-                    }
-                    this.actualSelection = Optional.empty();
-                } else {
-                    if (pg.isPresent()) {
-                        this.actualSelection = Optional.of(new Pair<>(cords, pg.get()));
-                    } else {
-                        this.actualSelection = Optional.of(new Pair<>(cords, cell.getTerrain()));
-                    }
-                }
+                break;
+            case MOVEMENT:
+                movePg(actualCords, cords);
+                this.actualSelection = Optional.empty();
+                break;
+            case ATTACK:
+                fight(new Pair<>(actualCords, (Pg) this.actualSelection.get().getValue()),
+                        new Pair<>(cords, newPg.get()));
+                this.actualSelection = Optional.empty();
+                break;
+
+            default:
+                throw new IllegalStateException();
             }
         }
     }
 
-    // TODO
-    private int computeDistance(Coordinates c1, Coordinates c2) {
+    private void setActualSelection(final Coordinates cords, final GameObject gameObject) {
+        this.actualSelection = Optional.of(new Pair<>(cords, gameObject));
+    }
+
+    // TODO set this kind of utility methods as static in coordinates
+    private int computeDistance(final Coordinates c1, final Coordinates c2) {
         return (int) Math.sqrt(Math.pow(c1.getX() - c2.getX(), 2) + Math.pow(c1.getY() - c2.getY(), 2));
     }
 
-    private void movePg(Coordinates from, Coordinates to) {
+    private void movePg(final Coordinates from, final Coordinates to) {
         if (!this.map.get(from).getPg().isPresent() || this.map.get(to).getPg().isPresent()) {
             throw new IllegalArgumentException();
         }
@@ -120,8 +121,9 @@ public class ModelControllerImpl implements ModelController {
         this.map.get(from).removePg();
     }
 
-    // TODO iniseme a move da mettere in classe separata, per combattimento
-    private void fight(Pair<Coordinates, Pg> attacker, Pair<Coordinates, Pg> defender) {
+    // TODO iniseme a move da mettere in classe separata, per combattimento e
+    // gestione azione personaggi
+    private void fight(final Pair<Coordinates, Pg> attacker, final Pair<Coordinates, Pg> defender) {
         Pg defenderPg = defender.getValue();
         Pg attackerPg = attacker.getValue();
         defenderPg.takeDamage(attackerPg.getAttack());
@@ -138,7 +140,7 @@ public class ModelControllerImpl implements ModelController {
         }
     }
 
-    private void removePg(Coordinates cords) {
+    private void removePg(final Coordinates cords) {
         if (!this.map.get(cords).getPg().isPresent()) {
             throw new IllegalArgumentException();
         }
@@ -146,19 +148,18 @@ public class ModelControllerImpl implements ModelController {
     }
 
     @Override
-    public Optional<GameObject> getPg(Coordinates cords) {
+    public Optional<GameObject> getPg(final Coordinates cords) {
         return this.map.get(cords).getPg().isPresent() ? Optional.of((GameObject) this.map.get(cords).getPg().get())
                 : Optional.empty();
     }
 
     @Override
-    public GameObject getTerrain(Coordinates cords) {
+    public GameObject getTerrain(final Coordinates cords) {
         return this.map.get(cords).getTerrain();
     }
 
-    // TODO
     @Override
-    public Optional<Selection> getSelection(Coordinates cords) {
+    public Optional<Selection> getSelection(final Coordinates cords) {
         if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
             if (this.actualSelection.isPresent()) {
                 if (isAttackCase(cords)) {
@@ -178,8 +179,7 @@ public class ModelControllerImpl implements ModelController {
         return this.mapSize;
     }
 
-    // TODO following method can be fused, create a class for handing fights
-    private boolean isAttackCase(Coordinates cords) {
+    private boolean isAttackCase(final Coordinates cords) {
         if (this.actualSelection.isPresent() && this.actualSelection.get().getValue() instanceof Pg
                 && this.map.get(cords).getPg().isPresent()) {
             Pg selectedPg = (Pg) actualSelection.get().getValue();
@@ -188,7 +188,7 @@ public class ModelControllerImpl implements ModelController {
         return false;
     }
 
-    private boolean isMovementCase(Coordinates cords) {
+    private boolean isMovementCase(final Coordinates cords) {
         if (this.actualSelection.isPresent() && this.actualSelection.get().getValue() instanceof Pg
                 && !this.map.get(cords).getPg().isPresent()) {
             Pg selectedPg = (Pg) actualSelection.get().getValue();

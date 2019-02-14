@@ -1,6 +1,14 @@
 package view.objects;
 
-//TODO do something generic to group the common parts of sprite and pg, factory and id ecc
+/**
+ * generates objects for the view.
+ */
 public interface FXObjectFactory {
-	FXObject objectFromId(ViewObject.Id id);
+
+    /**
+     * 
+     * @param id object's id
+     * @return the object associated with the id
+     */
+    FXObject objectFromId(ViewObject.Id id);
 }

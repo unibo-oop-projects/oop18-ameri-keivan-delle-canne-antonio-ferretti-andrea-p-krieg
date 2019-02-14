@@ -33,6 +33,10 @@ final class ModelToViewConverter {
         return new ViewObject.Id(from.getClass().getSimpleName().toLowerCase() + System.getProperty("file.separator") + from.toString().toLowerCase() + "_selection");
     }
 
+    /**
+     * @param camelCase CamelCase
+     * @return camel_case
+     */
     static String getSpacedFromCamelCase(final String camelCase) {
         String[] str = camelCase.split("(?<=\\p{Lower}\\p{Upper})");
         str[1] = str[0].charAt((str[0].length() - 1)) + str[1];

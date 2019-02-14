@@ -8,19 +8,26 @@ import model.ModelControllerImpl;
 import view.ViewControllerImpl;
 import view.objects.FXObjectFactoryImpl;
 
+/**
+ *the application starts here.
+ */
 public class Main extends Application {
 
-	@Override
-	public void start(Stage primaryStage) throws Exception {
+    @Override
+    public void start(final Stage primaryStage) throws Exception {
 
-		MainController main = new MainControllerImpl(new ViewControllerImpl(primaryStage, new FXObjectFactoryImpl()),
-				new ModelControllerImpl());
-		main.startApplication();
+        MainController main = new MainControllerImpl(new ViewControllerImpl(primaryStage, new FXObjectFactoryImpl()),
+                new ModelControllerImpl());
+        main.startGame();
+    }
 
-	}
-
-	public static void main(String[] args) {
-		launch(args);
-	}
+    /**
+     * the main method.
+     * 
+     * @param args not used
+     */
+    public static void main(final String[] args) {
+        launch(args);
+    }
 
 }

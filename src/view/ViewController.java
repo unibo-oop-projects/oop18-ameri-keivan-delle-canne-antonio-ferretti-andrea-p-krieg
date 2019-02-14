@@ -14,14 +14,16 @@ import util.Coordinates;
  * input.
  */
 public interface ViewController {
+
     /**
      * draws the in game view (the map and the side menu).
      * 
      * @param map a map from position to id of the sprite to draw
      */
-    // have to add the side menu parameter, si occupa di scala tra side menu e grid,
-    // la scala interna dei componenti è inserita nei descrittori passati
-    void drawGameView(Map<Coordinates, Case> map);
+    void drawGameMap(Map<Coordinates, Case> map);
+
+    // TODO
+    // void drawSideMenu(SideMenu menu);
 
     /**
      * used to set the main controller.
