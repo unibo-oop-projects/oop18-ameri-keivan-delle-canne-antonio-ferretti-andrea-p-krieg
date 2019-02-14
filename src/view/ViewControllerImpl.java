@@ -85,6 +85,7 @@ public class ViewControllerImpl implements ViewController {
 					ImageView border = new ImageView();
 					border.setImage(this.fXObjectFactory.objectFromId(map.get(cords).getBorder().get()).getImage());
 					setBorderElementDimensions(border);
+					border.setMouseTransparent(true);
 					cell.getChildren().add(border);
 				}
 
@@ -116,7 +117,7 @@ public class ViewControllerImpl implements ViewController {
 	private Node getSideMenuNode() { // in classe a parte
 		StackPane box = new StackPane();
 		ImageView pane = new ImageView();
-		pane.setImage(this.fXObjectFactory.objectFromId(new ViewObject.Id("empty_case")).getImage());
+		pane.setImage(this.fXObjectFactory.objectFromId(new ViewObject.Id("selection/pg_selection")).getImage());
 		pane.setFitHeight(BOTTOM_SIZE * 15);
 		pane.setFitWidth(BOTTOM_SIZE * 4);
 		box.getChildren().add(pane);

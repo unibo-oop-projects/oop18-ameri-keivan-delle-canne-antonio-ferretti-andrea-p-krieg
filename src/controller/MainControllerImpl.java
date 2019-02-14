@@ -62,7 +62,7 @@ public class MainControllerImpl implements MainController {
 		updateInGameView();
 	}
 	
-	private Case getCase(Coordinates cords) {
+	private Case getCase(final Coordinates cords) {
 		Optional<GameObject> pg = this.model.getPg(cords);
 		GameObject terrain = this.model.getTerrain(cords);
 		Optional<Selection> selection = this.model.getSelection(cords);

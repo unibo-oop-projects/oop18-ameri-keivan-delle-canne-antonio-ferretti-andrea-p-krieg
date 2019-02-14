@@ -9,7 +9,7 @@ import util.GenericId;
  *Se no utilizzi, togliere e mettere solo ID
  */
 public interface ViewObject {
-	public class Id extends GenericId<String>{
+	public static class Id extends GenericId<String>{
 		
 		public Id(String id) {
 			super(id);

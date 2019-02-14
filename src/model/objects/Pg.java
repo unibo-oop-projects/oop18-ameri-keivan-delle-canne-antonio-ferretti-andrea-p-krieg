@@ -2,6 +2,9 @@ package model.objects;
 
 import util.Coordinates;
 
+/**
+ * the starting point for every pg 
+ */
 public interface Pg extends GameObject {
 	
 	boolean isInAttackRange(int distance);

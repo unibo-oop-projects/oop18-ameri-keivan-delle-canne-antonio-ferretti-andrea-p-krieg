@@ -1,5 +1,5 @@
 package view;
 
 public enum Selection {
-	PG, TERRAIN;
+	PG, TERRAIN, MOVEMENT, ATTACK;
 }
