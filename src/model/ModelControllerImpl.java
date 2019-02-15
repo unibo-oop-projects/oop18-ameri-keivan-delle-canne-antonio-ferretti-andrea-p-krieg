@@ -38,7 +38,7 @@ public class ModelControllerImpl implements ModelController {
      * the Game constructor.
      */
     public ModelControllerImpl() {
-        int maxPg = 5;
+        int maxPg = 200;
         int actual = 0;
         this.map = new HashMap<>();
         this.actualSelection = Optional.empty();
@@ -65,6 +65,10 @@ public class ModelControllerImpl implements ModelController {
 
     }
 
+    public void nextTurn() {
+        //TODO resetAllUnits(); so that they can act again
+    }
+
     @Override
     public void setPlayers(final List<Player> gamePlayers) {
         // TODO Auto-generated method stub
@@ -75,8 +79,10 @@ public class ModelControllerImpl implements ModelController {
         // TODO Auto-generated method stub
     }
 
+    // TODO modify movements and attack so that thei reselect in function of where
+    // they landed, after movement check attack
     @Override
-    public void selectCell(final Coordinates cords) {//TODO modify movements and attack so that thei reselect in function of where they landed
+    public void selectCell(final Coordinates cords) {
         Optional<Pg> newPg = map.get(cords).getPg();
         Terrain newTerrain = map.get(cords).getTerrain();
         Optional<Selection> newSelection = getSelection(cords);
@@ -92,18 +98,76 @@ public class ModelControllerImpl implements ModelController {
                 this.actualSelection = Optional.empty();
                 break;
             case MOVEMENT:
-                movePg(actualCords, cords);
-                this.actualSelection = Optional.empty();
+                move(cords);
                 break;
             case ATTACK:
-                fight(new Pair<>(actualCords, (Pg) this.actualSelection.get().getValue()),
-                        new Pair<>(cords, newPg.get()));
-                this.actualSelection = Optional.empty();
+                attack(cords);
                 break;
 
             default:
                 throw new IllegalStateException();
             }
+        }
+    }
+
+    // the selected pg moves to coordinates "to"
+    private void move(final Coordinates to) {
+        if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Pg)) {
+            throw new IllegalStateException();
+        }
+        Pg selectedPg = (Pg) this.actualSelection.get().getValue();
+        Coordinates selectedCords = this.actualSelection.get().getKey();
+        if (this.map.get(to).getPg().isPresent()) {
+            throw new IllegalArgumentException();
+        }
+        selectedPg.move();
+        replacePgOnMap(selectedCords, to);
+        updatePgSelection(to, selectedPg);
+    }
+
+    // the selected pg attacks the pg on the coordinates defender.
+    // attacker and defender fight, if the defender die, if the attacker moves on
+    // kill it moves to the defender's position
+    private void attack(final Coordinates defenderCords) {
+        if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Pg)) {
+            throw new IllegalStateException();
+        }
+        if (!this.map.get(defenderCords).getPg().isPresent()) {
+            throw new IllegalArgumentException();
+        }
+        Pg attackerPg = (Pg) this.actualSelection.get().getValue();
+        Coordinates attackerCords = this.actualSelection.get().getKey();
+        Pg defenderPg = this.map.get(defenderCords).getPg().get();
+        attackerPg.attack();
+        defenderPg.takeDamage(attackerPg.getAttack());
+        if (defenderPg.isDead()) {
+            removePg(defenderCords);
+            if (attackerPg.moveOnKill()) {
+                replacePgOnMap(attackerCords, defenderCords);
+                updatePgSelection(defenderCords, attackerPg);
+            } else {
+                updatePgSelection(attackerCords, attackerPg);
+            }
+        } else {
+            attackerPg.takeDamage(defenderPg.getAttack());
+            if (attackerPg.isDead()) {
+                removePg(attackerCords);
+                this.actualSelection = Optional.empty();
+            }
+            updatePgSelection(attackerCords, attackerPg);
+        }
+    }
+
+    // updates the selction of the pg after performing an action with it, if can
+    // move update cords, else reset
+    private void updatePgSelection(final Coordinates cords, final Pg pg) {
+        if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Pg)) {
+            throw new IllegalStateException();
+        }
+        if (!pg.canAct()) {
+            this.actualSelection = Optional.empty();
+        } else {
+            setActualSelection(cords, pg);
         }
     }
 
@@ -116,7 +180,8 @@ public class ModelControllerImpl implements ModelController {
         return (int) Math.sqrt(Math.pow(c1.getX() - c2.getX(), 2) + Math.pow(c1.getY() - c2.getY(), 2));
     }
 
-    private void movePg(final Coordinates from, final Coordinates to) {
+    // pg placed on from will be replaced in to "from" to "to"
+    private void replacePgOnMap(final Coordinates from, final Coordinates to) {
         if (!this.map.get(from).getPg().isPresent() || this.map.get(to).getPg().isPresent()) {
             throw new IllegalArgumentException();
         }
@@ -124,25 +189,7 @@ public class ModelControllerImpl implements ModelController {
         this.map.get(from).removePg();
     }
 
-    // TODO iniseme a move da mettere in classe separata, per combattimento e
-    // gestione azione personaggi
-    private void fight(final Pair<Coordinates, Pg> attacker, final Pair<Coordinates, Pg> defender) {
-        Pg defenderPg = defender.getValue();
-        Pg attackerPg = attacker.getValue();
-        defenderPg.takeDamage(attackerPg.getAttack());
-        if (defenderPg.isDead()) {
-            removePg(defender.getKey());
-            if (attackerPg.moveOnKill()) {
-                movePg(attacker.getKey(), defender.getKey());
-            }
-        } else {
-            attackerPg.takeDamage(defenderPg.getAttack());
-            if (attackerPg.isDead()) {
-                removePg(attacker.getKey());
-            }
-        }
-    }
-
+    //removes the pg on the cell in position cords
     private void removePg(final Coordinates cords) {
         if (!this.map.get(cords).getPg().isPresent()) {
             throw new IllegalArgumentException();
@@ -186,7 +233,7 @@ public class ModelControllerImpl implements ModelController {
         if (this.actualSelection.isPresent() && this.actualSelection.get().getValue() instanceof Pg
                 && this.map.get(cords).getPg().isPresent()) {
             Pg selectedPg = (Pg) actualSelection.get().getValue();
-            return selectedPg.isInAttackRange(computeDistance(cords, actualSelection.get().getKey()));
+            return selectedPg.canAttack(computeDistance(cords, actualSelection.get().getKey()));
         }
         return false;
     }
@@ -195,7 +242,7 @@ public class ModelControllerImpl implements ModelController {
         if (this.actualSelection.isPresent() && this.actualSelection.get().getValue() instanceof Pg
                 && !this.map.get(cords).getPg().isPresent()) {
             Pg selectedPg = (Pg) actualSelection.get().getValue();
-            return selectedPg.isInMovementRange(computeDistance(cords, actualSelection.get().getKey()));
+            return selectedPg.canMove(computeDistance(cords, actualSelection.get().getKey()));
         }
         return false;
     }

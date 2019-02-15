@@ -17,36 +17,51 @@ public interface ModelController {
 
     /**
      * starts a new game, build(), to polace in the controller, now initialisez the
-     * map, in the future it will happen in the constructor
+     * map, in the future it will happen in the constructor.
      */
-    public void startGame();
-
-    /**
-     * if not called default
-     */
-    public void setPlayers(List<Player> gamePlayers);
+    void startGame();
 
     /**
      * if not called default.
+     * 
+     * @param gamePlayers
      */
-    public void setRules(GameRules gameRules);
+    void setPlayers(List<Player> gamePlayers);
+
+    /**
+     * if not called default.
+     * 
+     * @param gameRules
+     */
+    void setRules(GameRules gameRules);
 
     /**
      * tells the model a cell has been selected and to arragne itself in funciton of
-     * it
+     * it.
+     * 
+     * @param cords
      */
     void selectCell(Coordinates cords);
 
     /**
      * used by the controller to draw the view.
+     * 
+     * @param cords
      */
-    Optional<GameObject> getPg(Coordinates cords);
+    Optional<GameObject> getPg(Coordinates cords);//Pg
 
-    public GameObject getTerrain(Coordinates cords);
+    GameObject getTerrain(Coordinates cords);//Terrain
 
-    public Optional<Selection> getSelection(Coordinates cords);// top layer(pg), bottom layer, none
+    /**
+     * 
+     * @param cords
+     * @return the selction of the case
+     */
+    Optional<Selection> getSelection(Coordinates cords);
 
     public int getMapSize();
-    
+
     public Optional<GameObject> getActualSelection();
+
+    public void nextTurn();
 }

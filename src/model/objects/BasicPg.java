@@ -8,17 +8,17 @@ public final class BasicPg extends AbstractPg {
     }
 
     @Override
-    public boolean isInAttackRange(int distance) {
-        return isInMovementRange(distance);
+    public boolean canAttack(final int distance) {
+        return canMove(distance);
     }
 
     @Override
-    public boolean isInMovementRange(int distance) {
+    public boolean canMove(final int distance) {
         return distance == 1;
     }
 
     @Override
-    public void takeDamage(int damage) {
+    public void takeDamage(final int damage) {
         // TODO Auto-generated method stub
     }
 
@@ -37,6 +37,29 @@ public final class BasicPg extends AbstractPg {
     @Override
     public boolean moveOnKill() {
         // TODO Auto-generated method stub
+        return true;
+    }
+
+    @Override
+    public void move() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void attack() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void reset() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public boolean canAct() {
         return true;
     }
 

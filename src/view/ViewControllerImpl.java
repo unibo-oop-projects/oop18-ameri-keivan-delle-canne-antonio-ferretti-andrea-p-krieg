@@ -1,10 +1,13 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import controller.MainController;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
@@ -14,10 +17,11 @@ import javafx.stage.Stage;
 import util.Coordinates;
 import util.CoordinatesImpl;
 import view.objects.FXObjectFactory;
+import view.objects.FXObjectFactoryWithCash;
 import view.objects.ViewObject;
 
 /**
- *the view of the game MVC.
+ * the view of the game MVC.
  */
 public class ViewControllerImpl implements ViewController {
     private static final int TOP_SIZE = 40; // to change if resizable
@@ -26,16 +30,22 @@ public class ViewControllerImpl implements ViewController {
 
     private MainController main;
     private final Stage stage;
-    private final FXObjectFactory fXObjectFactory;
+    private final FXObjectFactoryWithCash fXObjectFactory;
     private boolean mainSet;
     private BorderPane mainLayout;
 
+    private Map<Coordinates, Case> map;
+    private GameMap gameMap;
+    private Parent playerMenu;
+    private Parent selectionMenu;
+
     /**
      * 
-     * @param stage the stage to set scenes on
-     * @param fXObjectFactory generator of objects to put on the view from viewObject's id
+     * @param stage           the stage to set scenes on
+     * @param fXObjectFactory generator of objects to put on the view from
+     *                        viewObject's id
      */
-    public ViewControllerImpl(final Stage stage, final FXObjectFactory fXObjectFactory) {
+    public ViewControllerImpl(final Stage stage, final FXObjectFactoryWithCash fXObjectFactory) {
         this.stage = stage;
         this.fXObjectFactory = fXObjectFactory;
     }
@@ -51,19 +61,15 @@ public class ViewControllerImpl implements ViewController {
 
     // forse creare un oggetto Game View i cui getters sono i due metodi privati
     // usati che gettano: il side menu e la grid, builder
-    //TODO ottimizzare performance(bottleneck)
+    // TODO ottimizzare performance(bottleneck)
     @Override
     public void selectGameMap(final Map<Coordinates, Case> map) {
-        final BorderPane root = new BorderPane();
-        Scene scene = new Scene(root);
-        root.setCenter(getMapNode(map));
-        root.setLeft(getSideMenuNode());
-        this.stage.setScene(scene);
-        this.stage.show();
+        this.map = map;
+
     }
 
-    //TODO refactor
-    private Node getMapNode(final Map<Coordinates, Case> map) { // in classe a parte
+    // TODO refactor
+    private Parent getMap() { // in classe a parte
         int size = (int) Math.sqrt(map.size());
         GridPane grid = new GridPane();
 
@@ -102,6 +108,7 @@ public class ViewControllerImpl implements ViewController {
                 grid.add(cell, x, y);
             }
         }
+        this.fXObjectFactory.clearCash();
         return grid;
     }
 
@@ -124,7 +131,7 @@ public class ViewControllerImpl implements ViewController {
     }
 
     // in fact takes in input the side menu structure
-    private Node getSideMenuNode() { // in classe a parte
+    private Parent getSideMenu() { // in classe a parte
         StackPane box = new StackPane();
         ImageView pane = new ImageView();
         pane.setImage(this.fXObjectFactory.objectFromId(new ViewObject.Id("selection/pg_selection")).getImage());
@@ -137,19 +144,23 @@ public class ViewControllerImpl implements ViewController {
     @Override
     public void setSelectionMenu() {
         // TODO Auto-generated method stub
-        
+
     }
 
     @Override
     public void setPlayerMenu() {
         // TODO Auto-generated method stub
-        
+
     }
 
     @Override
     public void draw() {
-        // TODO Auto-generated method stub
-        
+        final BorderPane root = new BorderPane();
+        Scene scene = new Scene(root);
+        root.setCenter(getMap());
+        root.setLeft(getSideMenu());
+        this.stage.setScene(scene);
+        this.stage.show();
     }
 
 }
