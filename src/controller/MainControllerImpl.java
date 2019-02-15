@@ -57,7 +57,7 @@ public class MainControllerImpl implements MainController {
     private void updateInGameView() {
         // add the side panel drawing
         Map<Coordinates, Case> grid = generateMapViewFromModel();
-        this.view.drawGameMap(grid);
+        this.view.selectGameMap(grid);
     }
 
     //TODO optimize performance (bottleneck)

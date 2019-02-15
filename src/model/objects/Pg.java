@@ -4,7 +4,7 @@ import util.Coordinates;
 
 /**
  * the starting point for every pg 
- */
+ *///TODO keivan
 public interface Pg extends GameObject {
 	
 	boolean isInAttackRange(int distance);

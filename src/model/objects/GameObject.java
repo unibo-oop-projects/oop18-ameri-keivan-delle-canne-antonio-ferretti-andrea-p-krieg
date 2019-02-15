@@ -1,5 +1,8 @@
 package model.objects;
 
+import java.util.Optional;
+
+import model.player.Player;
 import util.GenericId;
 
 /**
@@ -11,15 +14,19 @@ public interface GameObject {
     /**
      * Identifier for a game object.
      */
-    public static class Id extends GenericId<String> {
+    static class Id extends GenericId<String> {
 
-        public Id(final String id) {
+        Id(final String id) {
             super(id);
         }
     }
+
+    //Optional<Player> getPlayerOwner();//TODO ferro
+
+    //void setPlayerOwner();
     /**
      * @return the id
      */
-    public Id getId();
+    Id getId();
 
 }

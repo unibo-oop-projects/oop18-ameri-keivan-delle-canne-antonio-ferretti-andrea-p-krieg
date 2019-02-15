@@ -2,10 +2,7 @@ package view.objects;
 
 import java.net.URL;
 
-import javafx.scene.Node;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import view.objects.ViewObject.Id;
 
 /**
  * 

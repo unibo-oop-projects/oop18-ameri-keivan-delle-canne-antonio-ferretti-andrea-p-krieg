@@ -38,6 +38,8 @@ public class ModelControllerImpl implements ModelController {
      * the Game constructor.
      */
     public ModelControllerImpl() {
+        int maxPg = 5;
+        int actual = 0;
         this.map = new HashMap<>();
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
@@ -48,9 +50,10 @@ public class ModelControllerImpl implements ModelController {
                 Terrain terrain = new BasicTerrain();
                 Coordinates cords = new CoordinatesImpl(i, j);
                 Cell cell = new CellImpl(terrain);
-                if (rand.nextBoolean()) {
+                if (rand.nextBoolean() && actual < maxPg) {
                     Pg pg = new BasicPg();
                     cell.setPg(pg);
+                    actual++;
                 }
                 this.map.put(cords, cell);
             }
@@ -73,7 +76,7 @@ public class ModelControllerImpl implements ModelController {
     }
 
     @Override
-    public void selectCell(final Coordinates cords) {
+    public void selectCell(final Coordinates cords) {//TODO modify movements and attack so that thei reselect in function of where they landed
         Optional<Pg> newPg = map.get(cords).getPg();
         Terrain newTerrain = map.get(cords).getTerrain();
         Optional<Selection> newSelection = getSelection(cords);
@@ -195,6 +198,11 @@ public class ModelControllerImpl implements ModelController {
             return selectedPg.isInMovementRange(computeDistance(cords, actualSelection.get().getKey()));
         }
         return false;
+    }
+
+    @Override
+    public Optional<GameObject> getActualSelection() {
+        return this.actualSelection.isPresent() ? Optional.of(this.actualSelection.get().getValue()) : Optional.empty();
     }
 
 }

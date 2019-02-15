@@ -3,9 +3,6 @@ package view;
 import java.util.Map;
 
 import controller.MainController;
-import javafx.fxml.FXML;
-import javafx.scene.control.Cell;
-import javafx.scene.layout.GridPane;
 import util.Coordinates;
 
 /**
@@ -20,10 +17,23 @@ public interface ViewController {
      * 
      * @param map a map from position to id of the sprite to draw
      */
-    void drawGameMap(Map<Coordinates, Case> map);
+    void selectGameMap(Map<Coordinates, Case> map);
 
-    // TODO
-    // void drawSideMenu(SideMenu menu);
+    /**
+     * 
+     */
+    void setSelectionMenu();
+
+    /**
+     * 
+     */
+    void setPlayerMenu();
+
+    /**
+     * when everything is ready draws the view.
+     */
+    //redraws only the modified parts
+    void draw();
 
     /**
      * used to set the main controller.

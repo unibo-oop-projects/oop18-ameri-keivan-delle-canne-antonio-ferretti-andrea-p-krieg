@@ -27,7 +27,7 @@ public interface ModelController {
     public void setPlayers(List<Player> gamePlayers);
 
     /**
-     * if not called default
+     * if not called default.
      */
     public void setRules(GameRules gameRules);
 
@@ -35,16 +35,18 @@ public interface ModelController {
      * tells the model a cell has been selected and to arragne itself in funciton of
      * it
      */
-    public void selectCell(Coordinates cords);
+    void selectCell(Coordinates cords);
 
     /**
-     * used by the controller to draw the view
+     * used by the controller to draw the view.
      */
-    public Optional<GameObject> getPg(Coordinates cords);
+    Optional<GameObject> getPg(Coordinates cords);
 
     public GameObject getTerrain(Coordinates cords);
 
     public Optional<Selection> getSelection(Coordinates cords);// top layer(pg), bottom layer, none
 
     public int getMapSize();
+    
+    public Optional<GameObject> getActualSelection();
 }

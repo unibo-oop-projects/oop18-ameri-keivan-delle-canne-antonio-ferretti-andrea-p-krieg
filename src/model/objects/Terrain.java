@@ -1,5 +1,7 @@
 package model.objects;
 
-public interface Terrain extends GameObject {
 
+//TODO ferro
+public interface Terrain extends GameObject {
+    
 }

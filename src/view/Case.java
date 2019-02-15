@@ -5,7 +5,7 @@ import java.util.Optional;
 import view.objects.ViewObject;
 
 /**
- *modificare attuale implementazione usando stack, meglio pattern decorator o builder 
+ *modificare attuale implementazione usando stack, meglio pattern decorator o builder.
  */
 public interface Case {
 

@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.BorderLayout;
 import java.util.Map;
 
 import controller.MainController;
@@ -27,6 +28,7 @@ public class ViewControllerImpl implements ViewController {
     private final Stage stage;
     private final FXObjectFactory fXObjectFactory;
     private boolean mainSet;
+    private BorderPane mainLayout;
 
     /**
      * 
@@ -48,8 +50,10 @@ public class ViewControllerImpl implements ViewController {
     }
 
     // forse creare un oggetto Game View i cui getters sono i due metodi privati
-    // usati che gettano: il side menu e la grid
-    public void drawGameMap(final Map<Coordinates, Case> map) {
+    // usati che gettano: il side menu e la grid, builder
+    //TODO ottimizzare performance(bottleneck)
+    @Override
+    public void selectGameMap(final Map<Coordinates, Case> map) {
         final BorderPane root = new BorderPane();
         Scene scene = new Scene(root);
         root.setCenter(getMapNode(map));
@@ -58,6 +62,7 @@ public class ViewControllerImpl implements ViewController {
         this.stage.show();
     }
 
+    //TODO refactor
     private Node getMapNode(final Map<Coordinates, Case> map) { // in classe a parte
         int size = (int) Math.sqrt(map.size());
         GridPane grid = new GridPane();
@@ -127,6 +132,24 @@ public class ViewControllerImpl implements ViewController {
         pane.setFitWidth(BOTTOM_SIZE * 4);
         box.getChildren().add(pane);
         return box;
+    }
+
+    @Override
+    public void setSelectionMenu() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void setPlayerMenu() {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void draw() {
+        // TODO Auto-generated method stub
+        
     }
 
 }

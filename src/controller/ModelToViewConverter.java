@@ -32,6 +32,8 @@ final class ModelToViewConverter {
     static ViewObject.Id modelSelectionToViewId(final Selection from) {
         return new ViewObject.Id(from.getClass().getSimpleName().toLowerCase() + System.getProperty("file.separator") + from.toString().toLowerCase() + "_selection");
     }
+    
+    //static String modelObjectToDescription(GameObject);
 
     /**
      * @param camelCase CamelCase
