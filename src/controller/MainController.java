@@ -2,6 +2,7 @@ package controller;
 
 import java.util.List;
 
+import model.GameRules;
 import model.player.Player;
 import util.Coordinates;
 

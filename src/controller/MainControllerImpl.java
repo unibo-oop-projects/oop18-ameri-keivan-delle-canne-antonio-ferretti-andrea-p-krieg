@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import model.GameRules;
 import model.ModelController;
 import model.objects.GameObject;
 import model.player.Player;

@@ -11,7 +11,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import util.Coordinates;
 import util.CoordinatesImpl;
-import view.objects.ImageFactoryWithCash;
+import view.objects.ImageFactory;
 
 /**
  * the view of the game MVC.
@@ -23,7 +23,7 @@ public class ViewControllerImpl implements ViewController {
 
     private MainController main;
     private final Stage stage;
-    private final ImageFactoryWithCash imageFactory;
+    private final ImageFactory imageFactory;
     private boolean mainSet;
     private BorderPane mainLayout;
 
@@ -38,7 +38,7 @@ public class ViewControllerImpl implements ViewController {
      * @param fXObjectFactory generator of objects to put on the view from
      *                        viewObject's id
      */
-    public ViewControllerImpl(final Stage stage, final ImageFactoryWithCash imageFactory) {
+    public ViewControllerImpl(final Stage stage, final ImageFactory imageFactory) {
         this.stage = stage;
         this.imageFactory = imageFactory;
     }
@@ -101,7 +101,6 @@ public class ViewControllerImpl implements ViewController {
                 grid.add(cell, x, y);
             }
         }
-        this.imageFactory.clearCash();
         return grid;
     }
 

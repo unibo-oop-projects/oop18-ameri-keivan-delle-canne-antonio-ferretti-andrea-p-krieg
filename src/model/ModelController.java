@@ -3,7 +3,6 @@ package model;
 import java.util.List;
 import java.util.Optional;
 
-import controller.GameRules;
 import model.objects.GameObject;
 import model.player.Player;
 import util.Coordinates;

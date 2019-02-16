@@ -1,7 +1,5 @@
 package model.objects;
 
-import util.Coordinates;
-
 // TODO keivan
 /**
  * the starting point for every pg.

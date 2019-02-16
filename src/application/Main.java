@@ -6,7 +6,7 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 import model.ModelControllerImpl;
 import view.ViewControllerImpl;
-import view.objects.ImageFactoryWithCashImpl;
+import view.objects.ImageFactoryWithCash;
 
 /**
  *the application starts here.
@@ -16,7 +16,7 @@ public class Main extends Application {
     @Override
     public void start(final Stage primaryStage) throws Exception {
 
-        MainController main = new MainControllerImpl(new ViewControllerImpl(primaryStage, new ImageFactoryWithCashImpl()),
+        MainController main = new MainControllerImpl(new ViewControllerImpl(primaryStage, new ImageFactoryWithCash()),
                 new ModelControllerImpl());
         main.startGame();
     }

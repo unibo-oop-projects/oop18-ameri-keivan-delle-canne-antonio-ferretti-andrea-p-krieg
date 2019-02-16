@@ -3,36 +3,27 @@ package model;
 import util.*;
 import view.Selection;
 
-import java.awt.geom.IllegalPathStateException;
 import java.util.*;
 
-import javax.swing.plaf.basic.BasicPanelUI;
-import javax.swing.plaf.basic.BasicTabbedPaneUI;
-
-import controller.GameRules;
-import javafx.scene.control.Slider;
 import javafx.util.Pair;
 import model.objects.BasicPg;
 import model.objects.BasicTerrain;
 import model.objects.GameObject;
-import model.objects.GameObjectFactory;
-import model.objects.GameObjectFactoryImpl;
 import model.objects.Pg;
 import model.objects.Terrain;
 import model.player.Player;
+
+import static util.Coordinates.distance;
 
 /**
  * the model of the game MVC.
  */
 public class ModelControllerImpl implements ModelController {
 
-    private Optional<List<Player>> players;
-    private Optional<GameRules> rules;
     private final int mapSize = 15; // to be retrieved from rules
 
     private final Map<Coordinates, Cell> map;
     private Optional<Pair<Coordinates, GameObject>> actualSelection;
-    private GameObjectFactory gameObjectFactory = new GameObjectFactoryImpl();
 
     /**
      * the Game constructor.
@@ -66,7 +57,7 @@ public class ModelControllerImpl implements ModelController {
     }
 
     public void nextTurn() {
-        //TODO resetAllUnits(); so that they can act again
+        // TODO resetAllUnits(); so that they can act again
     }
 
     @Override
@@ -175,11 +166,6 @@ public class ModelControllerImpl implements ModelController {
         this.actualSelection = Optional.of(new Pair<>(cords, gameObject));
     }
 
-    // TODO set this kind of utility methods as static in coordinates
-    private int computeDistance(final Coordinates c1, final Coordinates c2) {
-        return (int) Math.sqrt(Math.pow(c1.getX() - c2.getX(), 2) + Math.pow(c1.getY() - c2.getY(), 2));
-    }
-
     // pg placed on from will be replaced in to "from" to "to"
     private void replacePgOnMap(final Coordinates from, final Coordinates to) {
         if (!this.map.get(from).getPg().isPresent() || this.map.get(to).getPg().isPresent()) {
@@ -189,7 +175,7 @@ public class ModelControllerImpl implements ModelController {
         this.map.get(from).removePg();
     }
 
-    //removes the pg on the cell in position cords
+    // removes the pg on the cell in position cords
     private void removePg(final Coordinates cords) {
         if (!this.map.get(cords).getPg().isPresent()) {
             throw new IllegalArgumentException();
@@ -233,7 +219,7 @@ public class ModelControllerImpl implements ModelController {
         if (this.actualSelection.isPresent() && this.actualSelection.get().getValue() instanceof Pg
                 && this.map.get(cords).getPg().isPresent()) {
             Pg selectedPg = (Pg) actualSelection.get().getValue();
-            return selectedPg.canAttack(computeDistance(cords, actualSelection.get().getKey()));
+            return selectedPg.canAttack(distance(cords, actualSelection.get().getKey()));
         }
         return false;
     }
@@ -242,7 +228,7 @@ public class ModelControllerImpl implements ModelController {
         if (this.actualSelection.isPresent() && this.actualSelection.get().getValue() instanceof Pg
                 && !this.map.get(cords).getPg().isPresent()) {
             Pg selectedPg = (Pg) actualSelection.get().getValue();
-            return selectedPg.canMove(computeDistance(cords, actualSelection.get().getKey()));
+            return selectedPg.canMove(distance(cords, actualSelection.get().getKey()));
         }
         return false;
     }

@@ -3,6 +3,7 @@ package controller;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import javafx.util.Pair;
 import model.objects.GameObject;
 import model.objects.Pg;
 import model.objects.Terrain;
@@ -44,7 +45,7 @@ final class ModelToViewConverter {
         result.append(from.toString().toLowerCase());
         result.append("_selection");
         result.append(SPRITES_EXTENSION);
-        return  result.toString();      
+        return result.toString();
     }
 
     private static String modelTerrainToPath(final Terrain terrain) {
@@ -80,6 +81,6 @@ final class ModelToViewConverter {
      * @return camel_case
      */
     static String getSpacedFromCamelCase(final String camelCase) {
-        return Stream.of(camelCase.split("(?=\\p{Upper}\\p{Lower})")).collect(Collectors.joining("_")).toLowerCase();
+        return Stream.of(camelCase.split("(?=\\p{Upper})")).collect(Collectors.joining("_")).toLowerCase();
     }
 }
