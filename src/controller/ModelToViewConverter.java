@@ -44,7 +44,7 @@ final class ModelToViewConverter {
         result.append(from.toString().toLowerCase());
         result.append("_selection");
         result.append(SPRITES_EXTENSION);
-        return  result.toString();
+        return  result.toString();      
     }
 
     private static String modelTerrainToPath(final Terrain terrain) {
