@@ -1,6 +1,8 @@
 package model.objects;
 
-import model.objects.GameObject.Id;
+import java.util.Optional;
+
+import model.player.Player;
 
 public final class BasicPg extends AbstractPg {
 

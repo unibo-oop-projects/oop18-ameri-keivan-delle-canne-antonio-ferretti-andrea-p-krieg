@@ -2,17 +2,8 @@ package model.objects;
 
 import java.util.Optional;
 
-import model.objects.GameObject.Id;
+import model.player.Player;
 
-public class AbstractTerrain extends AbstractGameObject implements Terrain {
-    @Override
-    public Id getId() {
-        return new Id("Terrain," + super.getId().get());
-    }
+public abstract class AbstractTerrain extends AbstractGameObject implements Terrain {
 
-    @Override
-    public Optional<Integer> getResourceQuantity() {
-        // TODO Auto-generated method stub
-        return null;
-    }
 }

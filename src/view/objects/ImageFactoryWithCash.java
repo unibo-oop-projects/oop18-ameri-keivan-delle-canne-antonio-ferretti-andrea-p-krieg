@@ -5,7 +5,7 @@ package view.objects;
  * from memory lots of times, here once a file is loaded it's cached until
  * clearCash() isn't called.
  */
-public interface FXObjectFactoryWithCash extends FXObjectFactory {
+public interface ImageFactoryWithCash extends ImageFactory {
     /**
      * clears the cash of the factory.
      */

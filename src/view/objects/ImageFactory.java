@@ -5,13 +5,13 @@ import javafx.scene.image.Image;
 /**
  * generates objects for the view.
  */
-public interface FXObjectFactory {
+public interface ImageFactory {
 
     /**
      * 
-     * @param id object's id
+     * @param path the path relative to the sprite folder
      * @return the object associated with the id
      */
-    FXObject objectFromId(ViewObject.Id id);
+    Image getImageFromRelativePath(String path);
 
 }

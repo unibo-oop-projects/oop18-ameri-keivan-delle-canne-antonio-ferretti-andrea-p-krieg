@@ -61,7 +61,8 @@ public class MainControllerImpl implements MainController {
         this.view.draw();
     }
 
-    //TODO optimize performance (bottleneck)
+    // TODO minimize creation of objects if possible(pattern flyweight), create
+    // cases from factory and set equal method, same technique as images, same thing for coordinates, create a coordinates factory with cash
     private Map<Coordinates, Case> generateMapViewFromModel() {
         Map<Coordinates, Case> grid = new HashMap<>();
         int mapSize = this.model.getMapSize();
@@ -74,13 +75,14 @@ public class MainControllerImpl implements MainController {
         return grid;
     }
 
+    //don't use this, use a factory
     private Case getCase(final Coordinates cords) {
         Optional<GameObject> pg = this.model.getPg(cords);
         GameObject terrain = this.model.getTerrain(cords);
         Optional<Selection> selection = this.model.getSelection(cords);
-        CaseBuilder builder = new CaseBuilderImpl(modelIdToViewId(terrain.getId()));
+        CaseBuilder builder = new CaseBuilderImpl(modelIdToViewId(terrain));
         if (pg.isPresent()) {
-            builder.setTopLayer(modelIdToViewId(pg.get().getId()));
+            builder.setTopLayer(modelIdToViewId(pg.get()));
         }
         if (selection.isPresent()) {
             builder.setBorder(modelSelectionToViewId(selection.get()));

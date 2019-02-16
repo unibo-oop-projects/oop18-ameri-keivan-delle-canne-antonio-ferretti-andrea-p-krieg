@@ -1,23 +1,26 @@
 package view;
 
-import view.objects.ViewObject;
-import view.objects.ViewObject.Id;
-
+/**
+ *a case of the map description.
+ */
 public interface CaseBuilder {
-	
-	/**
-	 * builds the case
-	 */
-	Case build();
-	
-	/**
-	 * can only be called once
-	 */
-	void setTopLayer(ViewObject.Id id);
-	
-	/**
-	 * can only be called once
-	 */
-	void setBorder(ViewObject.Id id);
-	
+
+    /**
+     * builds the case.
+     * @return the case
+     */
+    Case build();
+
+    /**
+     * can only be called once.
+     * @param path
+     */
+    void setTopLayer(String path);
+
+    /**
+     * can only be called once.
+     * @param path
+     */
+    void setBorder(String path);
+
 }

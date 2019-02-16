@@ -1,12 +1,7 @@
 package view;
 
-import java.awt.BorderLayout;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
-
 import controller.MainController;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
@@ -16,9 +11,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import util.Coordinates;
 import util.CoordinatesImpl;
-import view.objects.FXObjectFactory;
-import view.objects.FXObjectFactoryWithCash;
-import view.objects.ViewObject;
+import view.objects.ImageFactoryWithCash;
 
 /**
  * the view of the game MVC.
@@ -30,7 +23,7 @@ public class ViewControllerImpl implements ViewController {
 
     private MainController main;
     private final Stage stage;
-    private final FXObjectFactoryWithCash fXObjectFactory;
+    private final ImageFactoryWithCash imageFactory;
     private boolean mainSet;
     private BorderPane mainLayout;
 
@@ -45,9 +38,9 @@ public class ViewControllerImpl implements ViewController {
      * @param fXObjectFactory generator of objects to put on the view from
      *                        viewObject's id
      */
-    public ViewControllerImpl(final Stage stage, final FXObjectFactoryWithCash fXObjectFactory) {
+    public ViewControllerImpl(final Stage stage, final ImageFactoryWithCash imageFactory) {
         this.stage = stage;
-        this.fXObjectFactory = fXObjectFactory;
+        this.imageFactory = imageFactory;
     }
 
     @Override
@@ -81,7 +74,7 @@ public class ViewControllerImpl implements ViewController {
                 StackPane cell = new StackPane();
 
                 ImageView bottom = new ImageView();
-                bottom.setImage(this.fXObjectFactory.objectFromId(map.get(cords).getBottomLayer()).getImage());
+                bottom.setImage(this.imageFactory.getImageFromRelativePath(map.get(cords).getBottomLayer()));
                 setBottomElementDimensions(bottom);
                 bottom.setOnMouseClicked(e -> {
                     main.cellHit(cords);
@@ -91,7 +84,7 @@ public class ViewControllerImpl implements ViewController {
 
                 if (map.get(cords).getTopLayer().isPresent()) {
                     ImageView top = new ImageView();
-                    top.setImage(this.fXObjectFactory.objectFromId(map.get(cords).getTopLayer().get()).getImage());
+                    top.setImage(this.imageFactory.getImageFromRelativePath(map.get(cords).getTopLayer().get()));
                     setTopElementDimensions(top);
                     top.setMouseTransparent(true);
                     cell.getChildren().add(top);
@@ -99,7 +92,7 @@ public class ViewControllerImpl implements ViewController {
 
                 if (map.get(cords).getBorder().isPresent()) {
                     ImageView border = new ImageView();
-                    border.setImage(this.fXObjectFactory.objectFromId(map.get(cords).getBorder().get()).getImage());
+                    border.setImage(this.imageFactory.getImageFromRelativePath(map.get(cords).getBorder().get()));
                     setBorderElementDimensions(border);
                     border.setMouseTransparent(true);
                     cell.getChildren().add(border);
@@ -108,7 +101,7 @@ public class ViewControllerImpl implements ViewController {
                 grid.add(cell, x, y);
             }
         }
-        this.fXObjectFactory.clearCash();
+        this.imageFactory.clearCash();
         return grid;
     }
 
@@ -134,7 +127,7 @@ public class ViewControllerImpl implements ViewController {
     private Parent getSideMenu() { // in classe a parte
         StackPane box = new StackPane();
         ImageView pane = new ImageView();
-        pane.setImage(this.fXObjectFactory.objectFromId(new ViewObject.Id("selection/pg_selection")).getImage());
+        pane.setImage(this.imageFactory.getImageFromRelativePath("sprites/selection/pg_selection.png"));
         pane.setFitHeight(BOTTOM_SIZE * 15);
         pane.setFitWidth(BOTTOM_SIZE * 4);
         box.getChildren().add(pane);
