@@ -1,7 +1,5 @@
 package view.objects;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import com.google.common.cache.CacheBuilder;
@@ -11,7 +9,6 @@ import com.google.common.cache.LoadingCache;
 import javafx.scene.image.Image;
 
 /**
- * 
  * a factory that generates sprites form a Sprite file path relative to the
  * directory containing the sprites.
  */

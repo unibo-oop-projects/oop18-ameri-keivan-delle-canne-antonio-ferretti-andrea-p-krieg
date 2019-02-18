@@ -1,9 +1,6 @@
 package model;
 
-import util.*;
 import view.Selection;
-
-import java.util.*;
 
 import javafx.util.Pair;
 import model.objects.BasicPg;
@@ -12,8 +9,16 @@ import model.objects.GameObject;
 import model.objects.Pg;
 import model.objects.Terrain;
 import model.player.Player;
+import util.Coordinates;
+import util.CoordinatesImpl;
 
 import static util.Coordinates.distance;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
 
 /**
  * the model of the game MVC.
@@ -101,6 +106,7 @@ public class ModelControllerImpl implements ModelController {
         }
     }
 
+    // TODO modificare per veicoli e attivazione terreno
     // the selected pg moves to coordinates "to"
     private void move(final Coordinates to) {
         if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Pg)) {
@@ -133,7 +139,7 @@ public class ModelControllerImpl implements ModelController {
         defenderPg.takeDamage(attackerPg.getAttack());
         if (defenderPg.isDead()) {
             removePg(defenderCords);
-            if (attackerPg.moveOnKill()) {
+            if (attackerPg.moveOnKill()) {//&& destinationCase.getTerrain.canStep(attackerPg)
                 replacePgOnMap(attackerCords, defenderCords);
                 updatePgSelection(defenderCords, attackerPg);
             } else {
@@ -215,6 +221,7 @@ public class ModelControllerImpl implements ModelController {
         return this.mapSize;
     }
 
+    // TODO da modificare
     private boolean isAttackCase(final Coordinates cords) {
         if (this.actualSelection.isPresent() && this.actualSelection.get().getValue() instanceof Pg
                 && this.map.get(cords).getPg().isPresent()) {
@@ -224,12 +231,18 @@ public class ModelControllerImpl implements ModelController {
         return false;
     }
 
+    // TODO da modificare
     private boolean isMovementCase(final Coordinates cords) {
         if (this.actualSelection.isPresent() && this.actualSelection.get().getValue() instanceof Pg
                 && !this.map.get(cords).getPg().isPresent()) {
             Pg selectedPg = (Pg) actualSelection.get().getValue();
             return selectedPg.canMove(distance(cords, actualSelection.get().getKey()));
         }
+        return false;
+    }
+
+    //TODO se una di quelle a distanza 1 è movement case
+    private boolean isTransitonCase(final Coordinates cords) {
         return false;
     }
 

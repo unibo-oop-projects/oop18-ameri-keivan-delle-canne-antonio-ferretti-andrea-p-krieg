@@ -5,12 +5,14 @@ import java.util.Optional;
 import model.player.Player;
 
 /**
- * descrive un oggetto del model.
+ * descrbes an objeject on the game map.
  */
 public interface GameObject {
 
-    Optional<Player> getPlayerOwner();
+    Optional<Player> getOwner();
 
-    void setPlayerOwner(Player player);
+    void setOwner(Player player);
+
+    void removeOwner();
 
 }

@@ -12,4 +12,5 @@ public enum Selection {
     MOVEMENT,
     /** if the case is selected the actually selected pg attack the pg on it. */
     ATTACK; 
+    //TODO TRANSITION
 }

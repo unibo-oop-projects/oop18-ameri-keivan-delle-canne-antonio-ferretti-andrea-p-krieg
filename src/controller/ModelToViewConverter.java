@@ -30,12 +30,21 @@ final class ModelToViewConverter {
     private ModelToViewConverter() {
     }
 
-    static String modelIdToViewId(final GameObject from) {
-        if (from instanceof Terrain) {
-            return modelTerrainToPath((Terrain) from);
-        } else {
-            return modelUnitToPath((Pg) from);
+    static String modelObjectToViewId(final GameObject from) {
+        StringBuilder result = new StringBuilder(SPRITES_PATH);
+        if (from.getOwner().isPresent()) {
+            result.append(getSpacedFromCamelCase(from.getOwner().get().getTribe().getClass().getSimpleName()));
+            result.append(System.getProperty("file.separator"));
         }
+        if (from instanceof Terrain) {
+            result.append(getSpacedFromCamelCase(Terrain.class.getSimpleName()));
+        } else {
+            result.append(getSpacedFromCamelCase(Pg.class.getSimpleName()));
+        }
+        result.append(System.getProperty("file.separator"));
+        result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
+        result.append(SPRITES_EXTENSION);
+        return result.toString();
     }
 
     static String modelSelectionToViewId(final Selection from) {
@@ -44,32 +53,6 @@ final class ModelToViewConverter {
         result.append(System.getProperty("file.separator"));
         result.append(from.toString().toLowerCase());
         result.append("_selection");
-        result.append(SPRITES_EXTENSION);
-        return result.toString();
-    }
-
-    private static String modelTerrainToPath(final Terrain terrain) {
-        StringBuilder result = new StringBuilder(SPRITES_PATH);
-        if (terrain.getPlayerOwner().isPresent()) {
-            result.append(getSpacedFromCamelCase(terrain.getPlayerOwner().get().getTribe().getClass().getSimpleName()));
-            result.append(System.getProperty("file.separator"));
-        }
-        result.append(getSpacedFromCamelCase(Terrain.class.getSimpleName().toString()));
-        result.append(System.getProperty("file.separator"));
-        result.append(getSpacedFromCamelCase(terrain.getClass().getSimpleName()));
-        result.append(SPRITES_EXTENSION);
-        return result.toString();
-    }
-
-    private static String modelUnitToPath(final Pg pg) {
-        StringBuilder result = new StringBuilder(SPRITES_PATH);
-        if (pg.getPlayerOwner().isPresent()) {
-            result.append(getSpacedFromCamelCase(pg.getPlayerOwner().get().getTribe().getClass().getSimpleName()));
-            result.append(System.getProperty("file.separator"));
-        }
-        result.append(getSpacedFromCamelCase(Pg.class.getSimpleName().toString()));
-        result.append(System.getProperty("file.separator"));
-        result.append(getSpacedFromCamelCase(pg.getClass().getSimpleName()));
         result.append(SPRITES_EXTENSION);
         return result.toString();
     }

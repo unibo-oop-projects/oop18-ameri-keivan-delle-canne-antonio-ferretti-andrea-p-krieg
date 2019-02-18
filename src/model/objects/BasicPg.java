@@ -1,5 +1,6 @@
 package model.objects;
 
+import java.util.List;
 import java.util.Optional;
 
 import model.player.Player;
@@ -10,13 +11,13 @@ public final class BasicPg extends AbstractPg {
     }
 
     @Override
-    public boolean canAttack(final int distance) {
-        return canMove(distance);
+    public boolean canAttack() {
+        return canMove();
     }
 
     @Override
-    public boolean canMove(final int distance) {
-        return distance == 1;
+    public boolean canMove() {
+        return true;
     }
 
     @Override
@@ -63,6 +64,42 @@ public final class BasicPg extends AbstractPg {
     @Override
     public boolean canAct() {
         return true;
+    }
+
+    @Override
+    public int getHp() {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
+    @Override
+    public List<Ability> getAbilities() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public void addAbility(Ability ability) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void removeAbility(Ability ability) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public int getAttackRange() {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
+    @Override
+    public int getMovementRange() {
+        // TODO Auto-generated method stub
+        return 0;
     }
 
 }

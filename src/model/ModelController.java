@@ -8,6 +8,7 @@ import model.player.Player;
 import util.Coordinates;
 import view.Selection;
 
+//TODO to modify
 /**
  * Used by the main controller to get information about the map status and to
  * give model commands.
@@ -47,9 +48,9 @@ public interface ModelController {
      * 
      * @param cords
      */
-    Optional<GameObject> getPg(Coordinates cords);//Pg
+    Optional<GameObject> getPg(Coordinates cords);// Pg
 
-    GameObject getTerrain(Coordinates cords);//Terrain
+    GameObject getTerrain(Coordinates cords);// Terrain
 
     /**
      * 

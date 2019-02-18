@@ -8,17 +8,22 @@ import model.player.Player;
  * implements the way the object id is retrieved.
  */
 public abstract class AbstractGameObject implements GameObject {
-    
-    Optional<Player> playerOwner = Optional.empty();
+
+    Optional<Player> owner = Optional.empty();
 
     @Override
-    public Optional<Player> getPlayerOwner() {
-        return this.playerOwner;
+    public Optional<Player> getOwner() {
+        return this.owner;
     }
-    
+
     @Override
-    public void setPlayerOwner(Player player) {
-        this.playerOwner = Optional.of(player);
+    public void setOwner(Player player) {
+        this.owner = Optional.of(player);
+    }
+
+    @Override
+    public void removeOwner() {
+        this.owner = Optional.empty();
     }
 
 }

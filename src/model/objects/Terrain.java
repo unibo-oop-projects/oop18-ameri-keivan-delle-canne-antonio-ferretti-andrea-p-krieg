@@ -1,16 +1,17 @@
 package model.objects;
 
-import java.util.Optional;
-
 //TODO ferro
 /**
- *can be a basic terrain, a city, a resource, if it's a resource and exhausts it bocomes a basic terrain.
- *each terrain produces a different resource.
+ * A terrain can have on it a structure or nothing. Each terrain has a specific
+ * structure that can be built on it. In some terrains structures can't be
+ * built, in this case the terrain doesn't have an associated structure
  */
 public interface Terrain extends GameObject {
+
     /**
-     * 
-     * @return the quantity of the resource produced if produced
+     * @return whether the associated structure is on the terrain
+     * @param pg the pg that tries to step on the terrain
      */
-    Optional<Integer> getResourceQuantity();
+    boolean canStep(Pg pg);
+
 }

@@ -18,7 +18,7 @@ import view.CaseBuilderImpl;
 import view.Selection;
 import view.ViewController;
 
-import static controller.ModelToViewConverter.modelIdToViewId;
+import static controller.ModelToViewConverter.modelObjectToViewId;
 import static controller.ModelToViewConverter.modelSelectionToViewId;
 
 /**
@@ -81,9 +81,9 @@ public class MainControllerImpl implements MainController {
         Optional<GameObject> pg = this.model.getPg(cords);
         GameObject terrain = this.model.getTerrain(cords);
         Optional<Selection> selection = this.model.getSelection(cords);
-        CaseBuilder builder = new CaseBuilderImpl(modelIdToViewId(terrain));
+        CaseBuilder builder = new CaseBuilderImpl(modelObjectToViewId(terrain));
         if (pg.isPresent()) {
-            builder.setTopLayer(modelIdToViewId(pg.get()));
+            builder.setTopLayer(modelObjectToViewId(pg.get()));
         }
         if (selection.isPresent()) {
             builder.setBorder(modelSelectionToViewId(selection.get()));
