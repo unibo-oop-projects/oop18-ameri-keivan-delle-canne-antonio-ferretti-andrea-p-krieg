@@ -2,6 +2,7 @@ package model.objects;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 // TODO keivan
 /**
@@ -53,7 +54,7 @@ public interface Pg extends GameObject {
 
     boolean moveOnKill();
 
-    List<Ability> getAbilities();
+    Set<Ability> getAbilities();
 
     void addAbility(Ability ability);
 

@@ -2,9 +2,9 @@ package model.objects;
 
 /**
  * 
- *stuff to build on terrains.
+ * stuff to build on terrains.
  */
-public interface Structure {
+public interface Structure extends GameObject {
 
     /**
      * @param terrain the terrain on wich to build the structure

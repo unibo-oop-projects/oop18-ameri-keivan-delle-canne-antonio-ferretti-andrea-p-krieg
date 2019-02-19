@@ -8,7 +8,8 @@ import model.objects.Structure;
 import model.objects.Terrain;
 
 /**
- *the case of the map game map.
+ * the case of the map game map. da mettere privato in GameMap o package
+ * protected
  */
 public interface Case extends GameObject {
     /**
@@ -46,13 +47,14 @@ public interface Case extends GameObject {
     void removeStructure();
 
     /**
-     * does stuff when a pg steps on the case.
+     * when stepping on a case, the pg conquers any structure on it if present.
      * 
      * @param pg the pg that steps on the case
      * 
      * @throws IllegalArgumentException if the Pg can't step on the case
      * 
-     * @throws IllegalStateException if the case is already occupied by another Pg
+     * @throws IllegalStateException    if the case is already occupied by another
+     *                                  Pg
      */
     void onStep(Pg pg);
 
@@ -61,6 +63,13 @@ public interface Case extends GameObject {
      * @param pg to set on the case
      * @throws IllegalStateException if the case is already occupied by another Pg
      */
-    public void setPg(Pg pg);
+    void setPg(Pg pg);
+
+    /**
+     * removes the pg from the case in position cords.
+     * 
+     * @throws IllegalStateException if there is no Pg in the case
+     */
+    void removePg();
 
 }

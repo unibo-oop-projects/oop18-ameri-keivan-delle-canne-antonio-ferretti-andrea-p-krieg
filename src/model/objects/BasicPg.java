@@ -1,7 +1,9 @@
 package model.objects;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import model.player.Player;
 
@@ -73,9 +75,8 @@ public final class BasicPg extends AbstractPg {
     }
 
     @Override
-    public List<Ability> getAbilities() {
-        // TODO Auto-generated method stub
-        return null;
+    public Set<Ability> getAbilities() {
+        return new HashSet<>();
     }
 
     @Override
@@ -92,14 +93,12 @@ public final class BasicPg extends AbstractPg {
 
     @Override
     public int getAttackRange() {
-        // TODO Auto-generated method stub
-        return 0;
+        return getMovementRange();
     }
 
     @Override
     public int getMovementRange() {
-        // TODO Auto-generated method stub
-        return 0;
+        return 1;
     }
 
 }

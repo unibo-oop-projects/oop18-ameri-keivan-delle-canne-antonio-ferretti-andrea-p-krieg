@@ -1,17 +1,17 @@
 package model.objects;
 
-//TODO ferro
+import java.util.Set;
+
 /**
- * A terrain can have on it a structure or nothing. Each terrain has a specific
- * structure that can be built on it. In some terrains structures can't be
- * built, in this case the terrain doesn't have an associated structure
+ * A terrain can have on it a structure or nothing. 
+ * In some terrains structures can't be built.
  */
 public interface Terrain extends GameObject {
 
     /**
-     * @return whether the associated structure is on the terrain
-     * @param pg the pg that tries to step on the terrain
+     * 
+     * @return the abilities required to step on this terrain
      */
-    boolean canStep(Pg pg);
+    Set<Ability> getRequiredAbilities();
 
 }
