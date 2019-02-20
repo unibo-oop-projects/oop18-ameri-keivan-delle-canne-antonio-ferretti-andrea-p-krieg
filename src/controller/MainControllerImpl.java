@@ -30,8 +30,8 @@ public class MainControllerImpl implements MainController {
     private final ModelController model;
 
     /**
-     * @param view  to be attatched
-     * @param model view to be attatched
+     * @param view The view to be attached
+     * @param model The model to be attached
      */
     public MainControllerImpl(final ViewController view, final ModelController model) {
         this.model = model;

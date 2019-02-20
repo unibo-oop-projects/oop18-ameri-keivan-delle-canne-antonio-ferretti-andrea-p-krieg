@@ -2,6 +2,7 @@ package model.objects;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import model.player.Player;
 
@@ -89,7 +90,7 @@ public class Test {
             }
             
             @Override
-            public List<Ability> getAbilities() {
+            public Set<Ability> getAbilities() {
                 // TODO Auto-generated method stub
                 return null;
             }

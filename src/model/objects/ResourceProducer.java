@@ -1,7 +1,10 @@
 package model.objects;
 
-import model.Resource;
+import model.resources.Resource;
 
+/**
+ * Models every Structure that can produce a specific Resource.
+ */
 public interface ResourceProducer extends Structure {
     /**
      * @return the quantity produced
@@ -12,5 +15,10 @@ public interface ResourceProducer extends Structure {
      * @return the resource produced
      */
     Resource getResource();
+    
+    /**
+     * @return whether the structure has finished to produce
+     */
+    boolean isOver();
 
 }

@@ -3,21 +3,23 @@ package controller;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javafx.util.Pair;
 import model.objects.GameObject;
 import model.objects.Pg;
 import model.objects.Terrain;
 import view.Selection;
 
 /**
- * this class is package protected.
+ * This class is package protected.
  * 
- * the images tobe drawn in the view are retrieved from model object id's in the
- * following way: the model object are identified by and id with the following
+ * The images to be drawn in the view are retrieved from model object ID's in the
+ * following way: the model objects are identified by an ID with the following
  * form: (Terrain/Pg),(specific Pg/Terrain class name); the selection type is
- * idientified by its enum name and by the enum toString; resources to draw are
- * contained in the sprites folder wich contains: -a pg folder -a terrain folder
- * -a selection folder in each of them there are images nambed after the class
+ * identified by its enum name and by the enum toString; resources to draw are
+ * contained in the sprites folder which contains: 
+ *  -a pg folder;
+ *  -a terrain folder;
+ *  -a selection folder. 
+ * In each of them there are images named after the class
  * they represent whit the following form: ClassName -> class_name
  */
 final class ModelToViewConverter {

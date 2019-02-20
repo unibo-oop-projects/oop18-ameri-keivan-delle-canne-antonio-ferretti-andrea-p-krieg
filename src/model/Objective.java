@@ -5,17 +5,26 @@ import java.util.Map;
 import model.player.Player;
 import util.Coordinates;
 
+/**
+ * Models the objectives of the game, that are the way for the players to win.
+ */
 public interface Objective {
-    
+    /**
+     * 
+     * @return the description of the objective
+     */
     String getDescription();
 
     /**
-     * at the end of each turn a player cn win if he has completed his objective,
-     * this function watches the map and the player status to check if he won.
+     * At the end of each turn a player can win if he has completed his objective.
+     * This function watches the map and the player status to check if he won.
      * 
      * @param actualGameMap the actual state of the game map
-     * @param player        the player to check victory
+     * 
+     * @param player        the player to check if he completed his objective
+     * 
      * @return whether the player won the game
+     * 
      */
     boolean isCompleted(Map<Coordinates, Case> actualGameMap, Player player);
 }

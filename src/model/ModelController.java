@@ -11,12 +11,12 @@ import view.Selection;
 //TODO to modify
 /**
  * Used by the main controller to get information about the map status and to
- * give model commands.
+ * give commands to the model.
  */
 public interface ModelController {
 
     /**
-     * starts a new game, build(), to polace in the controller, now initialisez the
+     * starts a new game, build(), to place in the controller, now initializes the
      * map, in the future it will happen in the constructor.
      */
     void startGame();

@@ -6,23 +6,23 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 import model.ModelControllerImpl;
 import view.ViewControllerImpl;
-import view.objects.ImageFactoryWithCash;
+import view.objects.ImageFactoryWithCache;
 
 /**
- *the application starts here.
+ *Class that starts the application.
  */
 public class Main extends Application {
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
 
-        MainController main = new MainControllerImpl(new ViewControllerImpl(primaryStage, new ImageFactoryWithCash()),
+        MainController main = new MainControllerImpl(new ViewControllerImpl(primaryStage, new ImageFactoryWithCache()),
                 new ModelControllerImpl());
         main.startGame();
     }
 
     /**
-     * the main method.
+     * The main method.
      * 
      * @param args not used
      */

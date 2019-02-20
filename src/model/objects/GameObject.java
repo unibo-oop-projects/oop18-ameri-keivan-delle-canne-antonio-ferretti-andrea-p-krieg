@@ -5,7 +5,7 @@ import java.util.Optional;
 import model.player.Player;
 
 /**
- * descrbes an objeject on the game map.
+ * Describes an object on the game map.
  */
 public interface GameObject {
 

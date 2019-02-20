@@ -12,7 +12,7 @@ import javafx.scene.image.Image;
  * a factory that generates sprites form a Sprite file path relative to the
  * directory containing the sprites.
  */
-public class ImageFactoryWithCash implements ImageFactory {
+public class ImageFactoryWithCache implements ImageFactory {
 
     private final LoadingCache<String, Image> cache = CacheBuilder.newBuilder().expireAfterWrite(2, TimeUnit.MINUTES)
             .build(new CacheLoader<String, Image>() {

@@ -1,9 +1,19 @@
 package model;
 
+/**
+ * 
+ *
+ */
 public interface GameRules {
-
+    /**
+     * 
+     * @return the selected size of the map for this game
+     */
     int getMapSize();
-
+    /**
+     * 
+     * @return the selected number of players for this game
+     */
     int numberOfPlayers();
 
     /**

@@ -1,13 +1,14 @@
 package model;
 
-import java.security.acl.Owner;
 import java.util.Optional;
 
 import model.objects.AbstractGameObject;
 import model.objects.Pg;
 import model.objects.Structure;
 import model.objects.Terrain;
-
+/**
+ * 
+ */
 public class CaseImpl extends AbstractGameObject implements Case {
 
     private final Terrain terrain;

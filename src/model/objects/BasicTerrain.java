@@ -9,4 +9,9 @@ public class BasicTerrain extends AbstractTerrain {
     public Set<Ability> getRequiredAbilities() {
         return new HashSet<>();
     }
+
+    @Override
+    public boolean containsStructure() {
+        return false;
+    }
 }

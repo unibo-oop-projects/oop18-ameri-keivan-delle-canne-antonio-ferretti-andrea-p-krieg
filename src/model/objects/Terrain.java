@@ -13,5 +13,10 @@ public interface Terrain extends GameObject {
      * @return the abilities required to step on this terrain
      */
     Set<Ability> getRequiredAbilities();
+    /**
+     * 
+     * @return whether the selected terrain has a structure
+     */
+    boolean containsStructure();
 
 }

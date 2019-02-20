@@ -25,6 +25,7 @@ import java.util.Random;
  */
 public class ModelControllerImpl implements ModelController {
 
+    private static final int MAXPG = 200;
     private final int mapSize = 15; // to be retrieved from rules, won't exist
 
     private Optional<Pair<Coordinates, GameObject>> actualSelection;
@@ -34,7 +35,7 @@ public class ModelControllerImpl implements ModelController {
      * the Game constructor.
      */
     public ModelControllerImpl() {
-        int maxPg = 200;
+        int maxPg = MAXPG;
         int actual = 0;
         this.map = new BasicGameMap(mapSize);
         this.actualSelection = Optional.empty();
@@ -138,7 +139,7 @@ public class ModelControllerImpl implements ModelController {
         defenderPg.takeDamage(attackerPg.getAttack());
         if (defenderPg.isDead()) {
             removePg(defenderCords);
-            if (attackerPg.moveOnKill()) {// && destinationCase.getTerrain.canStep(attackerPg)
+            if (attackerPg.moveOnKill()) { // && destinationCase.getTerrain.canStep(attackerPg)
                 replacePgOnMap(attackerCords, defenderCords);
                 updatePgSelection(defenderCords, attackerPg);
             } else {
@@ -154,7 +155,7 @@ public class ModelControllerImpl implements ModelController {
         }
     }
 
-    // updates the selction of the pg after performing an action with it, if can
+    // updates the selection of the pg after performing an action with it, if can
     // move update cords, else reset
     private void updatePgSelection(final Coordinates cords, final Pg pg) {
         if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Pg)) {

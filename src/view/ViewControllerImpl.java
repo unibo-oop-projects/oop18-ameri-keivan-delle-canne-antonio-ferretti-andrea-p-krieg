@@ -35,7 +35,7 @@ public class ViewControllerImpl implements ViewController {
     /**
      * 
      * @param stage           the stage to set scenes on
-     * @param fXObjectFactory generator of objects to put on the view from
+     * @param imageFactory generator of objects to put on the view from
      *                        viewObject's id
      */
     public ViewControllerImpl(final Stage stage, final ImageFactory imageFactory) {
