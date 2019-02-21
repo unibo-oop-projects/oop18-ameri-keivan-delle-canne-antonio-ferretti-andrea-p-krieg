@@ -1,18 +1,17 @@
 package model;
 
 import java.util.Optional;
-
 import model.objects.AbstractGameObject;
-import model.objects.Pg;
+import model.objects.ResourceProducer;
 import model.objects.Structure;
 import model.objects.Terrain;
-/**
- * 
- */
+import model.objects.VehicleProducer;
+import model.objects.unit.Unit;
+
 public class CaseImpl extends AbstractGameObject implements Case {
 
     private final Terrain terrain;
-    private Optional<Pg> pg = Optional.empty();
+    private Optional<Unit> unit = Optional.empty();
     private Optional<Structure> structure = Optional.empty();
 
     public CaseImpl(Terrain terrain) {
@@ -20,14 +19,13 @@ public class CaseImpl extends AbstractGameObject implements Case {
     }
 
     @Override
-    public Optional<Pg> getPg() {
-        return this.pg;
+    public Optional<Unit> getUnit() {
+        return this.unit;
     }
 
     @Override
-    public boolean canStep(final Pg pg) {
-        return !this.pg.isPresent() && pg.getAbilities().containsAll(this.terrain.getRequiredAbilities()) ? true
-                : false;
+    public boolean canStep(final Unit pg) {
+        return !this.unit.isPresent() ? true : false;
     }
 
     @Override
@@ -56,27 +54,39 @@ public class CaseImpl extends AbstractGameObject implements Case {
         this.structure = Optional.empty();
     }
 
-    @Override
-    public void onStep(final Pg pg) {
-        if (this.structure.isPresent() && !this.structure.get().getOwner().isPresent()) {
-            this.structure.get().setOwner(pg.getOwner().get());
-        }
-    }
-
-    @Override
-    public void setPg(final Pg pg) {
-        if (this.pg.isPresent()) {
+    // stuff to do when a unit is set on the case
+    private void onStep(final Unit unit) {
+        if (!this.unit.isPresent()) {
             throw new IllegalStateException();
         }
-        if (!canStep(pg)) {
+        if (!this.unit.get().equals(unit)) {
             throw new IllegalArgumentException();
         }
-        this.pg = Optional.of(pg);
+        if (this.structure.isPresent()) {
+            if (this.structure.get() instanceof ResourceProducer && !this.structure.get().getOwner().isPresent()) {
+                this.structure.get().setOwner(unit.getOwner().get());
+            }
+            if (this.structure.get() instanceof VehicleProducer) {
+                this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
+            }
+        }
     }
 
     @Override
-    public void removePg() {
-        this.pg = Optional.empty();
+    public void setUnit(final Unit unit) {
+        if (this.unit.isPresent()) {
+            throw new IllegalStateException();
+        }
+        if (!canStep(unit)) {
+            throw new IllegalArgumentException();
+        }
+        this.unit = Optional.of(unit);
+        onStep(unit);
+    }
+
+    @Override
+    public void removeUnit() {
+        this.unit = Optional.empty();
     }
 
 }

@@ -1,5 +1,7 @@
 package model.objects;
 
+import model.objects.unit.Unit;
+
 public interface VehicleFactory {
     /**
      * 
@@ -7,5 +9,5 @@ public interface VehicleFactory {
      * @return the vehicle containing the pg
      * @throws IllegalArgumentException if pg is a Vehicle
      */
-    Vehicle vehicleFromPg(Pg pg);
+    Vehicle vehicleFromPg(Unit pg);
 }

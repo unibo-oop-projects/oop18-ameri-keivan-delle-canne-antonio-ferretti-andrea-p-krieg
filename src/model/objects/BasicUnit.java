@@ -7,14 +7,14 @@ import java.util.Set;
 
 import model.player.Player;
 
-public final class BasicPg extends AbstractPg {
+public final class BasicUnit extends AbstractUnit {
 
-    public BasicPg() {
+    public BasicUnit() {
     }
 
     @Override
     public boolean canAttack() {
-        return canMove();
+        return true;
     }
 
     @Override
@@ -61,11 +61,6 @@ public final class BasicPg extends AbstractPg {
     public void reset() {
         // TODO Auto-generated method stub
         
-    }
-
-    @Override
-    public boolean canAct() {
-        return true;
     }
 
     @Override
