@@ -1,14 +1,14 @@
-package model.objects;
+package model.objects.unit;
 
-import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 
-// TODO keivan
+import model.objects.Ability;
+import model.objects.GameObject;
+
 /**
- * the starting point for every pg.
+ * the starting point for every unit.
  */
-public interface Pg extends GameObject {
+public interface Unit extends GameObject {
 
     /**
      * a unit can attack multiple times, after a unit has moved it can attack.

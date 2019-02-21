@@ -3,9 +3,9 @@ package model;
 import java.util.Optional;
 
 import model.objects.GameObject;
-import model.objects.Pg;
 import model.objects.Structure;
 import model.objects.Terrain;
+import model.objects.unit.Unit;
 
 /**
  * the case of the map game map. da mettere privato in GameMap o package
@@ -14,15 +14,15 @@ import model.objects.Terrain;
 public interface Case extends GameObject {
     /**
      * 
-     * @return the Pg on the case if present
+     * @return the Unit on the case if present
      */
-    Optional<Pg> getPg();
+    Optional<Unit> getUnit();
 
     /**
-     * @param pg the pg that tries to step on the case
-     * @return wheter the passed pg can step on the case
+     * @param unit the unit that tries to step on the case
+     * @return wheter the passed unit can step on the case
      */
-    boolean canStep(Pg pg);
+    boolean canStep(Unit unit);
 
     /**
      * @return the terrain of the case
@@ -48,23 +48,24 @@ public interface Case extends GameObject {
 
 
     /**
-     * when stepping on a case, the pg conquers any structure on it if present and
+     * when stepping on a case, the unit conquers any structure on it if present and
      * mounts on a vehicle if a vehicle factory is present.
      * 
-     * @param pg the pg that steps on the case
+     * @param unit the unit that steps on the case
      * 
-     * @throws IllegalArgumentException if the Pg can't step on the case
+     * @throws IllegalArgumentException if the Unit can't step on the case
      * 
      * @throws IllegalStateException    if the case is already occupied by another
-     *                                  Pg
+     *                                  Unit
      */
-    void setPg(Pg pg);
+    void setUnit(Unit unit);
+
 
     /**
-     * removes the pg from the case in position cords.
+     * removes the unit from the case in position cords.
      * 
-     * @throws IllegalStateException if there is no Pg in the case
+     * @throws IllegalStateException if there is no Unit in the case
      */
-    void removePg();
+    void removeUnit();
 
 }

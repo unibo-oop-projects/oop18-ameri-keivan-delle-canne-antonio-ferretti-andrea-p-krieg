@@ -1,22 +1,22 @@
 package model;
 
-import java.util.List;
 import java.util.Optional;
 
 import model.objects.GameObject;
-import model.objects.Pg;
 import model.objects.Structure;
 import model.objects.Terrain;
-import model.player.Player;
+import model.objects.unit.Unit;
 import util.Coordinates;
 import view.Selection;
 
 /**
  * Used by the main controller to get information about the map status and to
- * give model commands.
+ * give model commands. questa classe è quella della mappa, il nome per ora è
+ * questo perche è l'unica cosa che comunica con il controller, però quando
+ * facciamo il model controller vero e proprio(quello che unisce player, turni,
+ * regole la roba che è qui dentro si sposta in un altra classe.
  */
 public interface ModelController {
-
 
     /**
      * tells the model a cell has been selected and to arragne itself in funciton of
@@ -31,15 +31,15 @@ public interface ModelController {
      * 
      * @param cords
      */
-    Optional<Pg> getPg(Coordinates cords);
-    
+    Optional<Unit> getUnit(Coordinates cords);
+
     Optional<Structure> getStructure(Coordinates cords);
 
     Terrain getTerrain(Coordinates cords);
 
     /**
      * @param cords
-     * @return the selction of the case
+     * @return the selection of the case
      */
     Optional<Selection> getSelection(Coordinates cords);
 

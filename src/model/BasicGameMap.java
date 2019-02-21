@@ -4,11 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-import model.objects.BasicPg;
+import model.objects.BasicUnit;
 import model.objects.BasicTerrain;
-import model.objects.Pg;
 import model.objects.Structure;
 import model.objects.Terrain;
+import model.objects.unit.Unit;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
@@ -55,13 +55,13 @@ public class BasicGameMap implements GameMap {
     }
 
     @Override
-    public Optional<Pg> getPg(Coordinates cords) {
-        return this.map.get(cords).getPg();
+    public Optional<Unit> getUnit(Coordinates cords) {
+        return this.map.get(cords).getUnit();
     }
 
     @Override
-    public boolean canStep(Coordinates cords, Pg pg) {
-        return this.map.get(cords).canStep(pg);
+    public boolean canStep(Coordinates cords, Unit unit) {
+        return this.map.get(cords).canStep(unit);
     }
 
     @Override
@@ -85,13 +85,13 @@ public class BasicGameMap implements GameMap {
     }
 
     @Override
-    public void setPg(Coordinates cords, Pg pg) {
-        this.map.get(cords).setPg(pg);
+    public void setUnit(final Coordinates cords, final Unit unit) {
+        this.map.get(cords).setUnit(unit);
     }
 
     @Override
-    public void removePg(Coordinates cords) {
-        this.map.get(cords).removePg();
+    public void removeUnit(final Coordinates cords) {
+        this.map.get(cords).removeUnit();
     }
 
 }

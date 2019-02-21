@@ -3,9 +3,8 @@ package controller;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javafx.util.Pair;
 import model.objects.GameObject;
-import model.objects.Pg;
+import model.objects.unit.Unit;
 import model.objects.Terrain;
 import view.Selection;
 
@@ -39,7 +38,7 @@ final class ModelToViewConverter {
         if (from instanceof Terrain) {
             result.append(getSpacedFromCamelCase(Terrain.class.getSimpleName()));
         } else {
-            result.append(getSpacedFromCamelCase(Pg.class.getSimpleName()));
+            result.append(getSpacedFromCamelCase(Unit.class.getSimpleName()));
         }
         result.append(System.getProperty("file.separator"));
         result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));

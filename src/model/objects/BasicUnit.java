@@ -7,9 +7,9 @@ import java.util.Set;
 
 import model.player.Player;
 
-public final class BasicPg extends AbstractPg {
+public final class BasicUnit extends AbstractUnit {
 
-    public BasicPg() {
+    public BasicUnit() {
     }
 
     @Override
