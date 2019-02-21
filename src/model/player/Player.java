@@ -34,13 +34,9 @@ public interface Player {
     // scan the map and find the resource producers with Player as owner and gets
     // quantity and Resource
     /**
-     * @param resource the resource to be added
-     * 
-     * @param quantity the quantity of the resource to be added
-     * 
-     * @throws IllegalArgumentException if quantity is negative
+     * Automatically adds the resource for each producer owned.
      */
-    void addResource(Resource resource, int quantity);
+    void addResource();
 
     /**
      * @param resource the resource to be decreased

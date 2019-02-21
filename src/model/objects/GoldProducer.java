@@ -45,7 +45,11 @@ public class GoldProducer implements ResourceProducer {
     }
     
     private int produce() {
-        return STANDARD_VALUE - (this.lifeTime++ * DECADING_ON_TIME);
+        if(this.owner.isPresent()) {
+            return STANDARD_VALUE - (this.lifeTime++ * DECADING_ON_TIME);
+        } else {
+            throw new IllegalStateException("Can't produce without an owner!");
+        }
     }
 
     @Override

@@ -19,7 +19,7 @@ public interface TurnManager {
     /**
      * Initiate a new turn for the next player.
      */
-    void nextTrun();
+    void nextTurn();
 
     /**
      * 

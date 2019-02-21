@@ -41,6 +41,7 @@ public class PlayerImpl implements Player {
         this.objective = objective;
         this.producersOwned = new LinkedList<>();
         this.resources = new HashMap<>();
+        // TODO Get the initial value from the current GameMode selected
         this.resources.put(new Gold(), 0);
         this.resources.put(new Wood(), 0);
         this.resources.put(new Population(), 0);
@@ -68,8 +69,10 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public void addResource(final Resource resource, final int quantity) {
-        // TODO for every ResourceProducer possessed by the player add the relative quantity
+    public void addResource() {
+        for (ResourceProducer rp : this.producersOwned) {
+            this.resources.put(rp.getResource(), this.resources.get(rp.getResource()) + rp.getQuantity());
+        }
     }
 
     @Override

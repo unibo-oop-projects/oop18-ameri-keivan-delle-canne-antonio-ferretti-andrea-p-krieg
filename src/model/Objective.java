@@ -17,7 +17,7 @@ public interface Objective {
 
     /**
      * At the end of each turn a player can win if he has completed his objective.
-     * This function watches the map and the player status to check if he won.
+     * This method watches the map and the player status to check if he won.
      * 
      * @param actualGameMap the actual state of the game map
      * 

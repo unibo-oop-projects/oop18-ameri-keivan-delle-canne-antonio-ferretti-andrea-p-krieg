@@ -26,10 +26,12 @@ import java.util.Random;
 public class ModelControllerImpl implements ModelController {
 
     private static final int MAXPG = 200;
-    private final int mapSize = 15; // to be retrieved from rules, won't exist
 
     private Optional<Pair<Coordinates, GameObject>> actualSelection;
     private final GameMap map;
+    private final GameRules rules;
+    private final TurnManager turnManager;
+    private final List<Player> players;
 
     /**
      * the Game constructor.
@@ -37,11 +39,14 @@ public class ModelControllerImpl implements ModelController {
     public ModelControllerImpl() {
         int maxPg = MAXPG;
         int actual = 0;
-        this.map = new BasicGameMap(mapSize);
+        this.rules = new LastAliveGameMode();
+        //this.players =    TODO will be retrieved from the selection menu
+        //this.turnManager = new TurnManagerImpl(this.players);
+        this.map = new BasicGameMap(this.rules.getMapSize());
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
         // this part --------
-        int mapSize = this.mapSize;
+        int mapSize = this.rules.getMapSize();
         Random rand = new Random();
         for (int i = 0; i < mapSize; i++) {
             for (int j = 0; j < mapSize; j++) {
@@ -62,7 +67,7 @@ public class ModelControllerImpl implements ModelController {
     }
 
     public void nextTurn() {
-        // TODO resetAllUnits(); so that they can act again
+        this.turnManager.nextTurn();
     }
 
     @Override
@@ -75,7 +80,7 @@ public class ModelControllerImpl implements ModelController {
         // TODO Auto-generated method stub
     }
 
-    // TODO modify movements and attack so that thei reselect in function of where
+    // TODO modify movements and attack so that they reselect in function of where
     // they landed, after movement check attack
     @Override
     public void selectCell(final Coordinates cords) {
@@ -218,7 +223,7 @@ public class ModelControllerImpl implements ModelController {
 
     @Override
     public int getMapSize() {
-        return this.mapSize;
+        return this.rules.getMapSize();
     }
 
     // TODO da modificare

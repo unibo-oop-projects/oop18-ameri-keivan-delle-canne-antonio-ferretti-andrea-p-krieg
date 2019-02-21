@@ -28,8 +28,16 @@ final class ModelToViewConverter {
     // extension
     private static final String SPRITES_PATH = "sprites" + System.getProperty("file.separator");
     private static final String SPRITES_EXTENSION = ".png";
+    private static final String MENU_PATH = "menu";
 
     private ModelToViewConverter() {
+    }
+    
+    static String modelMenuToViewId(final String name) {
+        StringBuilder result = new StringBuilder(MENU_PATH);
+        result.append(name.toLowerCase());
+        result.append(SPRITES_EXTENSION);
+        return result.toString();
     }
 
     static String modelObjectToViewId(final GameObject from) {
