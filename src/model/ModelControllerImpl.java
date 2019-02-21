@@ -22,7 +22,7 @@ import java.util.Random;
 import static util.Coordinates.sum;
 
 /**
- * actually it's the map part of the model.u
+ * actually it's the map part of the model.
  */
 public class ModelControllerImpl implements ModelController {
 
@@ -61,6 +61,7 @@ public class ModelControllerImpl implements ModelController {
 
     @Override
     public void selectCell(final Coordinates cords) {
+
         Optional<Unit> newUnit = this.map.getUnit(cords);
         Terrain newTerrain = this.map.getTerrain(cords);
         Optional<Selection> newSelection = getSelection(cords); // the one that also appears in the view
