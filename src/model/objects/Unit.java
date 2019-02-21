@@ -8,7 +8,7 @@ import java.util.Set;
 /**
  * the starting point for every pg.
  */
-public interface Pg extends GameObject {
+public interface Unit extends GameObject {
 
     /**
      * a unit can attack multiple times, after a unit has moved it can attack.

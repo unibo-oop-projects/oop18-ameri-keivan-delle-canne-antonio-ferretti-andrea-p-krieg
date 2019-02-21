@@ -125,12 +125,12 @@ public class Test {
             }
             
             @Override
-            public Pg getRidingPg() {
+            public Unit getRidingPg() {
                 // TODO Auto-generated method stub
                 return null;
             }
         };
-        System.out.println(v.getClass().isAssignableFrom(Pg.class));
+        System.out.println(v.getClass().isAssignableFrom(Unit.class));
     }
 
 }

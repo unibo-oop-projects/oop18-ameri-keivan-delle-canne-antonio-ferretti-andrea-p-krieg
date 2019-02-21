@@ -16,7 +16,7 @@ import view.Selection;
 public interface ModelController {
 
     /**
-     * starts a new game, build(), to polace in the controller, now initialisez the
+     * starts a new game, build(), to place in the controller, now initialisez the
      * map, in the future it will happen in the constructor.
      */
     void startGame();
@@ -48,14 +48,14 @@ public interface ModelController {
      * 
      * @param cords
      */
-    Optional<GameObject> getPg(Coordinates cords);// Pg
+    Optional<GameObject> getUnit(Coordinates cords);// Unit
 
     GameObject getTerrain(Coordinates cords);// Terrain
 
     /**
      * 
      * @param cords
-     * @return the selction of the case
+     * @return the selection of the case
      */
     Optional<Selection> getSelection(Coordinates cords);
 

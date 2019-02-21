@@ -6,12 +6,12 @@ package model.objects;
  * A Pg can only be on one vehicle at a time, vehicles can't ride vehicles.
  * A vehicle can only contain one Pg.
  */
-public interface Vehicle extends Pg {
+public interface Vehicle extends Unit {
 
     /**
      * 
      * @return the pg on the vehicle
      */
-    Pg getRidingPg();
+    Unit getRidingPg();
 
 }
