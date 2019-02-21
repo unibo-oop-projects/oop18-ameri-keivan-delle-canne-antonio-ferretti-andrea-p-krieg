@@ -22,7 +22,7 @@ import java.util.Random;
 import static util.Coordinates.sum;
 
 /**
- * actually it's the map part of the model.
+ * actually it's the map part of the model.u
  */
 public class ModelControllerImpl implements ModelController {
 
@@ -168,7 +168,7 @@ public class ModelControllerImpl implements ModelController {
         if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Unit)) {
             throw new IllegalStateException();
         }
-        if (!unit.canAct()) {
+        if (!(unit.canAttack() || unit.canMove())) {
             this.actualSelection = Optional.empty();
         } else {
             setActualSelection(cords, this.map.getUnit(cords).get());

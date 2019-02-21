@@ -14,7 +14,7 @@ public final class BasicUnit extends AbstractUnit {
 
     @Override
     public boolean canAttack() {
-        return canMove();
+        return true;
     }
 
     @Override
@@ -61,11 +61,6 @@ public final class BasicUnit extends AbstractUnit {
     public void reset() {
         // TODO Auto-generated method stub
         
-    }
-
-    @Override
-    public boolean canAct() {
-        return true;
     }
 
     @Override
