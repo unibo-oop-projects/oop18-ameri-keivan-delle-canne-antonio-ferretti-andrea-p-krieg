@@ -7,32 +7,33 @@ import model.player.Player;
 import util.Coordinates;
 
 /**
- * Syncs the ViewController and the ModelCOntroller and gives them orders.
+ * Synchronizes the ViewController and the ModelCOntroller and gives them orders.
  */
 public interface MainController {
 
     /**
-     * starts the application only function that needs to be called from the main.
-     * method.
+     * Starts the application.
      */
-    public void startGame();
+    void startGame();
 
     /**
-     * sets the game players, if not set default.
+     * Sets the game rules based on the ones selected.
      * 
      * @param gameRules the rules
      */
-    public void setRules(GameRules gameRules);
+    void setRules(GameRules gameRules);
 
     /**
-     * sets the game rules, if not set default.
+     * Sets the game players based on the selection of the user.
      * 
-     * @param gamePlayers
+     * @param gamePlayers The players concurring in the game
      */
-    public void setPlayers(List<Player> gamePlayers);
+    void setPlayers(List<Player> gamePlayers);
 
     /**
-     * called when the user hits a cell.
+     * Handle the hit on a cell done by the User.
+     * 
+     * @param cords The cords in which the user hit
      */
-    public void cellHit(Coordinates cords);
+    void cellHit(Coordinates cords);
 }

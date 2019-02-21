@@ -9,6 +9,7 @@ import model.objects.BasicUnit;
 import model.objects.GameObject;
 import model.objects.Terrain;
 import model.objects.unit.Unit;
+import model.player.Player;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
@@ -26,13 +27,17 @@ import static util.Coordinates.sum;
  */
 public class ModelControllerImpl implements ModelController {
 
-    private final int mapSize = 15; // to be retrieved from rules, won't exist
+    private static final int MAXPG = 200;
 
     // da fae che unit scende da veicolo dove si può muovere, se unit che era in veicolo
     // si muove scende, rifare move con grafo, rifattorizzare metodi sotto per no
     // ripetizioni
     private Optional<Pair<Coordinates, GameObject>> actualSelection;
     private final GameMap map;
+    private final GameRules rules;
+    private final int mapSize = 15;
+    //private final TurnManager turnManager;
+    //private final List<Player> players;
 
     /**
      * the Game constructor.
@@ -40,11 +45,15 @@ public class ModelControllerImpl implements ModelController {
     public ModelControllerImpl() {
         int maxUnit = 200;
         int actual = 0;
-        this.map = new BasicGameMap(mapSize);
+        this.rules = new LastAliveGameMode();
+        //this.players =    TODO will be retrieved from the selection menu
+        //this.turnManager = new TurnManagerImpl(this.players);
+        //this.map = new BasicGameMap(this.rules.getMapSize());
+        this.map = new BasicGameMap(this.mapSize);
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
         // this part --------
-        int mapSize = this.mapSize;
+        //int mapSize = this.rules.getMapSize();
         Random rand = new Random();
         for (int i = 0; i < mapSize; i++) {
             for (int j = 0; j < mapSize; j++) {
@@ -222,6 +231,7 @@ public class ModelControllerImpl implements ModelController {
 
     @Override
     public int getMapSize() {
+        //return this.rules.getMapSize();
         return this.mapSize;
     }
 
@@ -236,7 +246,7 @@ public class ModelControllerImpl implements ModelController {
     }
 
     private boolean validCoordinates(final Coordinates cords) {
-        return cords.getX() >= 0 && cords.getY() >= 0 && cords.getX() < this.mapSize && cords.getY() < this.mapSize;
+        return cords.getX() >= 0 && cords.getY() >= 0 && cords.getX() < this.getMapSize() && cords.getY() < this.getMapSize();
     }
 
     // da fare con grafo

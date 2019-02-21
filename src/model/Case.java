@@ -8,8 +8,7 @@ import model.objects.Terrain;
 import model.objects.unit.Unit;
 
 /**
- * the case of the map game map. da mettere privato in GameMap o package
- * protected
+ * This interface models each case of the game map.
  */
 public interface Case extends GameObject {
     /**
@@ -30,19 +29,19 @@ public interface Case extends GameObject {
     Terrain getTerrain();
 
     /**
-     * builds the passed structure on the terrain.
+     * Builds the selected structure on the terrain.
      * 
-     * @param structure the structure to build
+     * @param structure the structure to be built
      */
     void setStructure(Structure structure);
 
     /**
-     * @return the structure associated with this terrain if any
+     * @return the structure associated with this terrain if present
      */
     Optional<Structure> getStructure();
 
     /**
-     * removes the structure specific for the terrain.
+     * Removes the structure associated with the terrain.
      */
     void removeStructure();
 
@@ -59,7 +58,6 @@ public interface Case extends GameObject {
      *                                  Unit
      */
     void setUnit(Unit unit);
-
 
     /**
      * removes the unit from the case in position cords.

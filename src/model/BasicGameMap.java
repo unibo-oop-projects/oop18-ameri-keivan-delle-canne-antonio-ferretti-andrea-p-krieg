@@ -12,10 +12,10 @@ import model.objects.unit.Unit;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
-//da fare con factory, default game map, casual game map, default game map, from terrains var args, questa è default game map
+//Da fare con factory, default game map, casual game map, default game map, from terrains var args, questa è default game map
+//Fare classe astratta con template method per generazione mappa.
 /**
- * a game map with only one type of terrain. fare classe astratta con template
- * method per generazione mappa.
+ * A game map with only one type of terrain.
  */
 public class BasicGameMap implements GameMap {
 
@@ -55,6 +55,7 @@ public class BasicGameMap implements GameMap {
     }
 
     @Override
+
     public Optional<Unit> getUnit(Coordinates cords) {
         return this.map.get(cords).getUnit();
     }
@@ -65,26 +66,27 @@ public class BasicGameMap implements GameMap {
     }
 
     @Override
-    public Terrain getTerrain(Coordinates cords) {
+    public Terrain getTerrain(final Coordinates cords) {
         return this.map.get(cords).getTerrain();
     }
 
     @Override
-    public void setStructure(Coordinates cords, Structure structure) {
+    public void setStructure(final Coordinates cords, final Structure structure) {
         this.map.get(cords).setStructure(structure);
     }
 
     @Override
-    public Optional<Structure> getStructure(Coordinates cords) {
+    public Optional<Structure> getStructure(final Coordinates cords) {
         return this.map.get(cords).getStructure();
     }
 
     @Override
-    public void removeStructure(Coordinates cords) {
+    public void removeStructure(final Coordinates cords) {
         this.map.get(cords).removeStructure();
     }
 
     @Override
+
     public void setUnit(final Coordinates cords, final Unit unit) {
         this.map.get(cords).setUnit(unit);
     }
