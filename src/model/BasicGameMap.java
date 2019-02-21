@@ -85,11 +85,6 @@ public class BasicGameMap implements GameMap {
     }
 
     @Override
-    public void onStep(Coordinates cords, Pg pg) {
-        this.map.get(cords).onStep(pg);
-    }
-
-    @Override
     public void setPg(Coordinates cords, Pg pg) {
         this.map.get(cords).setPg(pg);
     }

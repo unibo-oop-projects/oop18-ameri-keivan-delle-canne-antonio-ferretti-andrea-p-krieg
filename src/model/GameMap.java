@@ -60,19 +60,13 @@ public interface GameMap {
     /**
      * when stepping on a case, the pg conquers any structure on it if present.
      * 
-     * @param pg the pg that steps on the case
+     * @param pg to set on the case
+     * 
      * 
      * @throws IllegalArgumentException if the Pg can't step on the case
      * 
      * @throws IllegalStateException    if the case is already occupied by another
      *                                  Pg
-     */
-    void onStep(Coordinates cords, Pg pg);
-
-    /**
-     * 
-     * @param pg to set on the case
-     * @throws IllegalStateException if the case is already occupied by another Pg
      */
     void setPg(Coordinates cords, Pg pg);
 

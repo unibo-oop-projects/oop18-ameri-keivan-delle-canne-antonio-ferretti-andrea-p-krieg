@@ -5,7 +5,8 @@ import java.util.Optional;
 import model.player.Player;
 
 /**
- * descrbes an objeject on the game map.
+ * describes an objeject on the game map.
+ * create class ownable game object, since terrain doesn't have owner.
  */
 public interface GameObject {
 

@@ -9,6 +9,8 @@ import java.util.Optional;
 import model.GameRules;
 import model.ModelController;
 import model.objects.GameObject;
+import model.objects.Pg;
+import model.objects.Terrain;
 import model.player.Player;
 import util.Coordinates;
 import util.CoordinatesImpl;
@@ -41,18 +43,15 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void startGame() {
-        model.startGame();
         updateInGameView();
     }
 
     @Override
     public void setRules(final GameRules gameRules) {
-        model.setRules(gameRules);
     }
 
     @Override
     public void setPlayers(final List<Player> gamePlayers) {
-        model.setPlayers(gamePlayers);
     }
 
     private void updateInGameView() {
@@ -78,8 +77,8 @@ public class MainControllerImpl implements MainController {
 
     //don't use this, use a factory
     private Case getCase(final Coordinates cords) {
-        Optional<GameObject> pg = this.model.getPg(cords);
-        GameObject terrain = this.model.getTerrain(cords);
+        Optional<Pg> pg = this.model.getPg(cords);
+        Terrain terrain = this.model.getTerrain(cords);
         Optional<Selection> selection = this.model.getSelection(cords);
         CaseBuilder builder = new CaseBuilderImpl(modelObjectToViewId(terrain));
         if (pg.isPresent()) {

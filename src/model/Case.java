@@ -46,8 +46,10 @@ public interface Case extends GameObject {
      */
     void removeStructure();
 
+
     /**
-     * when stepping on a case, the pg conquers any structure on it if present.
+     * when stepping on a case, the pg conquers any structure on it if present and
+     * mounts on a vehicle if a vehicle factory is present.
      * 
      * @param pg the pg that steps on the case
      * 
@@ -55,13 +57,6 @@ public interface Case extends GameObject {
      * 
      * @throws IllegalStateException    if the case is already occupied by another
      *                                  Pg
-     */
-    void onStep(Pg pg);
-
-    /**
-     * 
-     * @param pg to set on the case
-     * @throws IllegalStateException if the case is already occupied by another Pg
      */
     void setPg(Pg pg);
 

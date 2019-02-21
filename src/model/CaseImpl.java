@@ -5,8 +5,11 @@ import java.util.Optional;
 
 import model.objects.AbstractGameObject;
 import model.objects.Pg;
+import model.objects.ResourceProducer;
 import model.objects.Structure;
 import model.objects.Terrain;
+import model.objects.Vehicle;
+import model.objects.VehicleProducer;
 
 public class CaseImpl extends AbstractGameObject implements Case {
 
@@ -55,10 +58,21 @@ public class CaseImpl extends AbstractGameObject implements Case {
         this.structure = Optional.empty();
     }
 
-    @Override
-    public void onStep(final Pg pg) {
-        if (this.structure.isPresent() && !this.structure.get().getOwner().isPresent()) {
-            this.structure.get().setOwner(pg.getOwner().get());
+    //stuff to do when a pg is set on the case
+   private void onStep(final Pg pg) {
+        if (!this.pg.isPresent()) {
+            throw new IllegalStateException();
+        }
+        if (!this.pg.get().equals(pg)) {
+            throw new IllegalArgumentException();
+        }
+        if (this.structure.isPresent()) {
+            if (this.structure.get() instanceof ResourceProducer && !this.structure.get().getOwner().isPresent()) {
+                this.structure.get().setOwner(pg.getOwner().get());
+            }
+            if (this.structure.get() instanceof VehicleProducer) {
+                this.pg = Optional.of(((VehicleProducer) this.structure.get()).getVeicle(pg));
+            }
         }
     }
 
@@ -71,6 +85,7 @@ public class CaseImpl extends AbstractGameObject implements Case {
             throw new IllegalArgumentException();
         }
         this.pg = Optional.of(pg);
+        onStep(pg);
     }
 
     @Override
