@@ -1,24 +1,15 @@
-package model;
+package model.map;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-import model.objects.BasicUnit;
-import model.objects.BasicTerrain;
+import model.Case;
 import model.objects.Structure;
 import model.objects.Terrain;
 import model.objects.unit.Unit;
 import util.Coordinates;
-import util.CoordinatesImpl;
 
-//Da fare con factory, default game map, casual game map, default game map, from terrains var args, questa è default game map
-//Fare classe astratta con template method per generazione mappa.
-/**
- * A game map with only one type of terrain.
- */
-public class BasicGameMap implements GameMap {
-
+public abstract class AbstractGameMap implements GameMap {
     private final Map<Coordinates, Case> map;
     private final int size;
 
@@ -27,27 +18,16 @@ public class BasicGameMap implements GameMap {
      * 
      * @param size the size of the map will be size*size
      */
-    public BasicGameMap(final int size) {
+    public AbstractGameMap(final int size) {
         this.size = size;
         this.map = generateGameMap();
     }
 
-    // in futuro template method, abstract, fare map generator
-    private Map<Coordinates, Case> generateGameMap() {
-        final Map<Coordinates, Case> result = new HashMap<>();
-        final CaseFactory caseFactory = new CaseFactoryImpl();
-        for (int i = 0; i < this.size; i++) {
-            for (int j = 0; j < this.size; j++) {
-                result.put(new CoordinatesImpl(i, j), caseFactory.getEmptyCase(getNextTerrain()));
-            }
-        }
-        return result;
-    }
-
-    // in futuro template method, abstract
-    private Terrain getNextTerrain() {
-        return new BasicTerrain();
-    }
+    /**
+     * 
+     * @return generates the game map
+     */
+    protected abstract Map<Coordinates, Case> generateGameMap();
 
     @Override
     public int getMapSize() {
@@ -95,5 +75,4 @@ public class BasicGameMap implements GameMap {
     public void removeUnit(final Coordinates cords) {
         this.map.get(cords).removeUnit();
     }
-
 }
