@@ -8,6 +8,7 @@ import java.util.Optional;
 
 import model.GameRules;
 import model.ModelController;
+import model.Selection;
 import model.objects.unit.Unit;
 import model.objects.Terrain;
 import model.player.Player;
@@ -16,7 +17,6 @@ import util.CoordinatesImpl;
 import view.Case;
 import view.CaseBuilder;
 import view.CaseBuilderImpl;
-import view.Selection;
 import view.ViewController;
 
 import static controller.ModelToViewConverter.modelObjectToViewId;

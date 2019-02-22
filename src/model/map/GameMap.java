@@ -12,15 +12,9 @@ import util.Coordinates;
 //nodi raggiungibili sono movimento effettivo
 /**
  * 
-<<<<<<< HEAD
  * The game map. It's composed of cases each having a terrain as a base.
  * On cases can be built structures, which can also be destroyed. Cases can
- * contain pg, that can move on them.
-=======
- * The game map. It's composed of cases, each of wich have a terrain as a base.
- * On cases can be built structures, wich can also be destroyed. Cases can
- * contain unit, tha can move on them.
->>>>>>> 82fbf3c9f66dab54a92ee21fe38b6d4051d24040
+ * contain unit, that can move on them.
  *
  */
 public interface GameMap {
@@ -38,7 +32,7 @@ public interface GameMap {
     Optional<Unit> getUnit(Coordinates cords);
 
     /**
-     * @param cords the cords of the case in which the pg wants to step
+     * @param cords the cords of the case in which the unit wants to step
      * @param unit the unit that tries to step on the case
      * @return whether the passed unit can step on the case
      */
@@ -89,9 +83,9 @@ public interface GameMap {
 
      /** removes the unit from the case in position cords.
      * 
-     * @param cords
+     * @param cords the cords of the case in which to remove the unit
      * @throws IllegalStateException if there is no Unit in the case
      */
-    public void removeUnit(Coordinates cords);
+    void removeUnit(Coordinates cords);
 
 }

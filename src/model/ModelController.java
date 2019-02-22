@@ -7,7 +7,6 @@ import model.objects.Structure;
 import model.objects.Terrain;
 import model.objects.unit.Unit;
 import util.Coordinates;
-import view.Selection;
 
 /**
  * Used by the main controller to get information about the map status and to

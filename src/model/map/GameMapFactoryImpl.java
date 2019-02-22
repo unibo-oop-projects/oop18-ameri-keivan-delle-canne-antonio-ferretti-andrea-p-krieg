@@ -19,8 +19,8 @@ import util.CoordinatesImpl;
 public class GameMapFactoryImpl implements GameMapFactory {
 
     @Override
-    public GameMap getBasicGameMap(final int size) {
-        return new AbstractGameMap(size) {
+    public GameMapWithCommands getBasicGameMap(final int size) {
+        return new AbstractGameMapWithCommands(size) {
 
             @Override
             protected Map<Coordinates, Case> generateGameMap() {

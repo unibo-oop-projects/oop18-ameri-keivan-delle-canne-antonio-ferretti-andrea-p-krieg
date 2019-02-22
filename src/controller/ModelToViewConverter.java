@@ -3,10 +3,10 @@ package controller;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import model.Selection;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
 import model.objects.Terrain;
-import view.Selection;
 
 /**
  * This class is package protected.

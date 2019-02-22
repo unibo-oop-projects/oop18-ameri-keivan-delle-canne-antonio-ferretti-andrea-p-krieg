@@ -10,7 +10,7 @@ import model.objects.unit.Unit;
 import util.Coordinates;
 
 public abstract class AbstractGameMap implements GameMap {
-    private final Map<Coordinates, Case> map;
+    protected final Map<Coordinates, Case> map;
     private final int size;
 
     /**
