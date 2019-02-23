@@ -64,12 +64,13 @@ public class ModelControllerImpl implements ModelController {
     @Override
     public void selectCell(final Coordinates cords) {
 
-        Optional<Selection> newSelection = getSelection(cords); // the one that also appears in the view
+        Optional<Selection> newSelection = getCaseSelection(cords); // the one that also appears in the view
         if (!newSelection.isPresent()) {
             selectNext(cords);
         } else {
             switch (newSelection.get()) {
-            case PG:
+            case UNIT:
+            case STRUCTURE:
             case TERRAIN:
                 selectNext(cords);
                 break;
@@ -151,7 +152,7 @@ public class ModelControllerImpl implements ModelController {
     }
 
     @Override
-    public Optional<Selection> getSelection(final Coordinates cords) {
+    public Optional<Selection> getCaseSelection(final Coordinates cords) {
         if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
             if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit)) {
                 if (this.map.getUnitValidAttacks(this.actualSelection.get().getKey()).contains(cords)) {
@@ -163,7 +164,7 @@ public class ModelControllerImpl implements ModelController {
             return Optional.empty();
         } else {
             return Optional
-                    .of(this.actualSelection.get().getValue() instanceof Unit ? Selection.PG : Selection.TERRAIN);
+                    .of(this.actualSelection.get().getValue() instanceof Unit ? Selection.UNIT : (this.actualSelection.get().getValue() instanceof Structure ? Selection.STRUCTURE : Selection.TERRAIN));
         }
     }
 

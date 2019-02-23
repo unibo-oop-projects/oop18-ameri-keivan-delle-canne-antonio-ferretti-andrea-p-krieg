@@ -11,16 +11,14 @@ import model.objects.Terrain;
 /**
  * This class is package protected.
  * 
- * The images to be drawn in the view are retrieved from model object ID's in the
- * following way: the model objects are identified by an ID with the following
- * form: (Terrain/Pg),(specific Pg/Terrain class name); the selection type is
- * identified by its enum name and by the enum toString; resources to draw are
- * contained in the sprites folder which contains: 
- *  -a pg folder;
- *  -a terrain folder;
- *  -a selection folder. 
- * In each of them there are images named after the class
- * they represent whit the following form: ClassName -> class_name
+ * The images to be drawn in the view are retrieved from model object ID's in
+ * the following way: the model objects are identified by an ID with the
+ * following form: (Terrain/Pg),(specific Pg/Terrain class name); the selection
+ * type is identified by its enum name and by the enum toString; resources to
+ * draw are contained in the sprites folder which contains: -a pg folder; -a
+ * terrain folder; -a selection folder. In each of them there are images named
+ * after the class they represent whit the following form: ClassName ->
+ * class_name
  */
 final class ModelToViewConverter {
 
@@ -32,7 +30,7 @@ final class ModelToViewConverter {
 
     private ModelToViewConverter() {
     }
-    
+
     static String modelMenuToViewId(final String name) {
         StringBuilder result = new StringBuilder(MENU_PATH);
         result.append(name.toLowerCase());
@@ -59,7 +57,7 @@ final class ModelToViewConverter {
 
     static String modelSelectionToViewId(final Selection from) {
         StringBuilder result = new StringBuilder(SPRITES_PATH);
-        result.append(from.getClass().getSimpleName().toLowerCase());
+        result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
         result.append(System.getProperty("file.separator"));
         result.append(from.toString().toLowerCase());
         result.append("_selection");

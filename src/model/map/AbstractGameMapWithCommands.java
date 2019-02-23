@@ -18,7 +18,7 @@ import static util.Coordinates.getCoordinatesRange;
 import static util.Algorithms.breadthFirstSearch;
 
 /**
- *
+ *TODO, units that step on vehicle producer become vehicles if not already on a vehicle, to put on setPg.
  */
 public abstract class AbstractGameMapWithCommands extends AbstractGameMap implements GameMapWithCommands {
 

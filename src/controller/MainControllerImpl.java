@@ -79,7 +79,7 @@ public class MainControllerImpl implements MainController {
     private Case getCase(final Coordinates cords) {
         Optional<Unit> pg = this.model.getUnit(cords);
         Terrain terrain = this.model.getTerrain(cords);
-        Optional<Selection> selection = this.model.getSelection(cords);
+        Optional<Selection> selection = this.model.getCaseSelection(cords);
         CaseBuilder builder = new CaseBuilderImpl(modelObjectToViewId(terrain));
         if (pg.isPresent()) {
             builder.setTopLayer(modelObjectToViewId(pg.get()));

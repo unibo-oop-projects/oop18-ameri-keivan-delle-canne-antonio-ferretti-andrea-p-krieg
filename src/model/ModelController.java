@@ -40,10 +40,14 @@ public interface ModelController {
      * @param cords
      * @return the selection of the case
      */
-    Optional<Selection> getSelection(Coordinates cords);
+    Optional<Selection> getCaseSelection(Coordinates cords);
 
-    public int getMapSize();
+    int getMapSize();
 
-    public Optional<GameObject> getActualSelection();
+    /**
+     * 
+     * @return the actually selected entity if any
+     */
+    Optional<GameObject> getActualSelection();
 
 }
