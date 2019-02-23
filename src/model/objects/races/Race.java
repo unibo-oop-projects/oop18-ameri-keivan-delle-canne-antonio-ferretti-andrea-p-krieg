@@ -1,19 +1,16 @@
 package model.objects.races;
 
-import model.objects.unit.Unit;
+import model.objects.unit.UnitType;
 
 /**
  * interfaccia delle razze. ogni razza ha un nome e può:
  * - creare le proprie particolari unità
  * - ha dei propri boost delle risorse in base a quanto è potenziato lo skill tree ( VERRA' IMPLEMENTATO QUANDO AVREMO LE RISORSE )
- * 
- * 
- * @author ameri
  *
  */
 
 public interface Race {
-
+	
 	/**
 	 * get the race's name.
 	 * 
@@ -30,12 +27,46 @@ public interface Race {
 	//Player getPlayer();
 	
 	/**
-	 * crea un unità di un dato livello. bisogna tenere conto che i livelli si sbloccano dallo skill tree.
-	 * 
-	 * @param level con livello si intende il livello di sblocco nello skill tree. ogni razza ha unità con caratteristiche uniche
-	 * 
-	 * @return ritorna l'unità
+	 * ritorna il boost della forza in base alla razza.
+	 * @param unitType tipo di unità.
+	 * @return il boost.
 	 */
-	Unit createUnit(int level);	
+	int getStrBoost(UnitType unitType);
+	
+	/**
+	 * ritorna il boost della vita in base alla razza.
+	 * @param unitType tipo di unità.
+	 * @return il boost.
+	 */
+	int getHpBoost(UnitType unitType);
+	
+	/**
+	 * ritorna il boost della movement range in base alla razza.
+	 * @param unitType tipo di unità.
+	 * @return il boost.
+	 */
+	int getMovRangeBoost(UnitType unitType);
+	
+	/**
+	 * ritorna il boost dell'attack range in base alla razza.
+	 * @param unitType tipo di unità.
+	 * @return il boost.
+	 */
+	int getAttRangeBoost(UnitType unitType);
+	
+	/**
+	 * ritorna il boost dei movimenti possibili a turno in base alla razza.
+	 * @param unitType tipo di unità.
+	 * @return il boost.
+	 */
+	int getPossibleMovBoost(UnitType unitType);
+	
+	/**
+	 * ritorna il boost dei possibili attacchi a turno in base alla razza.
+	 * @param unitType tipo di unità.
+	 * @return il boost.
+	 */
+	int getPossibleAttBoost(UnitType unitType);
+	
 	
 }

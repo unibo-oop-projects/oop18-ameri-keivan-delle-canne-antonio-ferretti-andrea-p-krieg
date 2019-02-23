@@ -5,9 +5,9 @@ import view.Selection;
 import javafx.util.Pair;
 import model.objects.Structure;
 import model.objects.Vehicle;
-import model.objects.BasicUnit;
 import model.objects.GameObject;
 import model.objects.Terrain;
+import model.objects.unit.SoldierUnit;
 import model.objects.unit.Unit;
 import util.Coordinates;
 import util.CoordinatesImpl;
@@ -50,7 +50,7 @@ public class ModelControllerImpl implements ModelController {
             for (int j = 0; j < mapSize; j++) {
                 Coordinates cords = new CoordinatesImpl(i, j);
                 if (rand.nextBoolean() && actual < maxUnit) {
-                    Unit unit = new BasicUnit();
+                    Unit unit = new SoldierUnit("SOLDIER", 10, 10, 1, 1, true);
                     this.map.setUnit(cords, unit);
                     actual++;
                 }

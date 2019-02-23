@@ -1,8 +1,10 @@
 package model.objects.unit;
 
 import java.util.Optional;
+import java.util.Set;
 
-import model.objects.UnitToRedo;
+import model.objects.Ability;
+import model.objects.unit.Unit;
 import model.player.Player;
 
 /**
@@ -11,7 +13,7 @@ import model.player.Player;
  * @author ameri
  *
  */
-public class SoldierUnit implements UnitToRedo {
+public class SoldierUnit implements Unit {
 
 
 	private Optional<Player> owner;
@@ -146,6 +148,42 @@ public class SoldierUnit implements UnitToRedo {
 		} else {
 			this.life -= opponentsStrength;
 		}
+	}
+
+	@Override
+	public void move() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void attack() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void reset() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public Set<Ability> getAbilities() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void addAbility(Ability ability) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void removeAbility(Ability ability) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

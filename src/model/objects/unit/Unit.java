@@ -5,36 +5,82 @@ import java.util.Set;
 import model.objects.Ability;
 import model.objects.GameObject;
 
-/**
- * the starting point for every unit.
- */
-public interface Unit extends GameObject {
+//TODO adapt to the original unit, methods in there are needed
+public interface Unit extends GameObject{
 
-    /**
-     * a unit can attack multiple times, after a unit has moved it can attack.
-     * 
-     * @return whether the unit can attack
-     */
-    boolean canAttack();
+	/**
+	 *
+	 * @return unit's name.
+	 */
+	 String getName();
+	
+	 /**VEDERE SE TORNA UTILE!!!!!!!
+	  * 
+	 * set unit's strength.
+	 * 
+	 * @param strength is the amount of damage that the unit inflicts.
+	 */
+	//void setStrength(int strength);
 
-    /**
-     * a unit can only move once, after a unit has attacked it can't move.
-     * 
-     * @return whether the unit can move
-     */
-    boolean canMove();
+	/**
+	 * 
+	 * @return unit's strength.
+	 */
+	int getStrength();
 
-    /**
-     * 
-     * @return the attack range of the unit
-     */
-    int getAttackRange();
+	/**
+	 * set unit's life.
+	 * 
+	 * @param life is the unit's life.
+	 */
+	void setLife(int life);
 
-    /**
-     * 
-     * @return the movement range of the unit
-     */
-    int getMovementRange();
+	/**
+	 * get unit's life.
+	 * 
+	 * @return unit's life.
+	 */
+	int getLife();
+	
+	/**
+	 * get initial life's value.
+	 * 
+	 * @return initialLife.
+	 */
+	int getInitialLife();
+	
+	/**
+	 * if life is equal to 0, the unit is dead.
+	 * 
+	 * @return true if it is dead
+	 */
+	boolean isDead();
+
+	/**
+	 * get unit's attack range.
+	 * 
+	 * @return unit's attack range.
+	 */
+	int getAttackRange();
+
+	/**
+	 * get unit's movement range.
+	 * 
+	 * @return unit's movement range.
+	 */
+	int getMovementRange();
+
+	void setMovement(boolean isMoved);
+
+	boolean isMoved();
+
+	void setAttack(boolean hasAttacked);
+
+	boolean hasAttacked();
+
+	boolean moveOnKill();
+	
+	void takeDamage(int opponentsStrength);
 
     /**
      * tell the unit it has moved and to reorganize it's internal state
@@ -55,38 +101,13 @@ public interface Unit extends GameObject {
      */
     void reset();
 
-    void takeDamage(int damage);
-    
-    boolean isDead();
-    
-    boolean moveOnKill();
-
-    /**
-     * 
-     * @return the attack status of the unit
-     */
-    int getAttack();
-
-    /**
-     * 
-     * @return the actual hp of the unit
-     */
-    int getHp();
-
     /**
      * 
      * @return the ability set of the unit
      */
     Set<Ability> getAbilities();
-    // none of the previous method can be removed because all needed, only others
-    // can be added
-
-    // the following are used for example in power ups, maybe add ability and remove
-    // ability can be removed if abilities in units are permanent
 
     void addAbility(Ability ability);
 
     void removeAbility(Ability ability);
-
-
 }
