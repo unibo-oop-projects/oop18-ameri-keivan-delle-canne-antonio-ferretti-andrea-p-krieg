@@ -35,7 +35,7 @@ public class ViewControllerImpl implements ViewController {
     /**
      * 
      * @param stage           the stage to set scenes on
-     * @param fXObjectFactory generator of objects to put on the view from
+     * @param imageFactory generator of objects to put on the view from
      *                        viewObject's id
      */
     public ViewControllerImpl(final Stage stage, final ImageFactory imageFactory) {
@@ -126,7 +126,7 @@ public class ViewControllerImpl implements ViewController {
     private Parent getSideMenu() { // in classe a parte
         StackPane box = new StackPane();
         ImageView pane = new ImageView();
-        pane.setImage(this.imageFactory.getImageFromRelativePath("sprites/selection/pg_selection.png"));
+        pane.setImage(this.imageFactory.getImageFromRelativePath("sprites/selection/unit_selection.png"));
         pane.setFitHeight(BOTTOM_SIZE * 15);
         pane.setFitWidth(BOTTOM_SIZE * 4);
         box.getChildren().add(pane);

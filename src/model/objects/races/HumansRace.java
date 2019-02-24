@@ -26,7 +26,6 @@ public class HumansRace implements Race {
 	private static final int LOW_DISTANCE_POSSIBLE_ATT = 1;
 	private static final int MID_DISTANCE_STR = 3;
 	private final String name;
-	private final Player player;
 	private final Map<UnitType, List<Optional<Integer>>> boostMap;
 
 	/**
@@ -35,12 +34,9 @@ public class HumansRace implements Race {
 	 * La mappa dei boost associa ad ogni tipo di unità dei caratteristici boost
 	 * della razza. L'ordine dei boost nella lista è: (StrBoost, HpBoost,
 	 * MovRangeBoost, AttRangeBoost, PossibleMov, PossibleAtt)
-	 * 
-	 * @param player who choose this race.
 	 */
-	public HumansRace(final Player player) {
+	public HumansRace() {
 		this.name = "Humans";
-		this.player = player;
 		this.boostMap = new HashMap<>();
 		this.boostMap.put(UnitType.lowDistanceBasic, Arrays.asList(Optional.empty(), Optional.of(LOW_DISTANCE_BASIC_HP),
 				Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));

@@ -1,19 +1,33 @@
 package model.player;
 
 import model.Objective;
-import model.Resource;
+import model.objects.races.Race;
+import model.resources.Resource;
 
+/**
+ * This interface models a Player for the current game.
+ */
 public interface Player {
-
+    /**
+     * 
+     * @return the name of the player
+     */
     String getName();
-
+    /**
+     * 
+     * @return the unique identifier of the player
+     */
     int getId();
-
-    Tribe getTribe();
+    /**
+     * 
+     * @return the tribe of the player
+     */
+    Race getRace();
 
     /**
      * 
-     * @param resource the resource to get
+     * @param resource the resource to which know the quantity
+     * 
      * @return the owned quantity of the passed resource
      */
     int getResource(Resource resource);
@@ -21,18 +35,22 @@ public interface Player {
     // scan the map and find the resource producers with Player as owner and gets
     // quantity and Resource
     /**
-     * @param resource the resource to add
-     * @param quantity the quantity to add
-     * @throws IllegalArgumentException if quantity in negative
+     * Automatically adds the resource for each producer owned.
      */
-    void addResource(Resource resource, int quantity);
+    void addResource();
 
     /**
-     * @param resource the resource to add
-     * @param quantity the quantity to add
-     * @throws IllegalArgumentException if quantity in negative
+     * @param resource the resource to be decreased
+     * 
+     * @param quantity the quantity to be decreased
+     * 
+     * @throws IllegalArgumentException if the remaining quantity is negative
      */
     void decreaseResource(Resource resource, int quantity);
-    
+
+    /**
+     * 
+     * @return the objective of the player
+     */
     Objective getObjective();
 }

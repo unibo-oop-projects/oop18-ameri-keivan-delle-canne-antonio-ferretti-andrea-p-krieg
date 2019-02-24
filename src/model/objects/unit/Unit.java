@@ -5,82 +5,71 @@ import java.util.Set;
 import model.objects.Ability;
 import model.objects.GameObject;
 
-//TODO adapt to the original unit, methods in there are needed
-public interface Unit extends GameObject{
+/**
+ * unit's interface.
+ */
+public interface Unit extends GameObject {
 
-	/**
-	 *
-	 * @return unit's name.
-	 */
-	 String getName();
-	
-	 /**VEDERE SE TORNA UTILE!!!!!!!
-	  * 
-	 * set unit's strength.
-	 * 
-	 * @param strength is the amount of damage that the unit inflicts.
-	 */
-	//void setStrength(int strength);
+    /**
+     * @return unit's name.
+     */
+    String getName();
 
-	/**
-	 * 
-	 * @return unit's strength.
-	 */
-	int getStrength();
+    /**
+     * VEDERE SE TORNA UTILE!!!!!!!
+     * 
+     * set unit's strength.
+     * 
+     * @param strength is the amount of damage that the unit inflicts. void
+     *                 setStrength(int strength);
+     */
 
-	/**
-	 * set unit's life.
-	 * 
-	 * @param life is the unit's life.
-	 */
-	void setLife(int life);
+    /**
+     * @return unit's strength.
+     */
+    int getStrength();
 
-	/**
-	 * get unit's life.
-	 * 
-	 * @return unit's life.
-	 */
-	int getLife();
-	
-	/**
-	 * get initial life's value.
-	 * 
-	 * @return initialLife.
-	 */
-	int getInitialLife();
-	
-	/**
-	 * if life is equal to 0, the unit is dead.
-	 * 
-	 * @return true if it is dead
-	 */
-	boolean isDead();
+    /**
+     * set unit's life.
+     * 
+     * @param hp is the unit's life.
+     */
+    void setHp(int hp);
 
-	/**
-	 * get unit's attack range.
-	 * 
-	 * @return unit's attack range.
-	 */
-	int getAttackRange();
+    /**
+     * get unit's life.
+     * 
+     * @return unit's life.
+     */
+    int getHp();
 
-	/**
-	 * get unit's movement range.
-	 * 
-	 * @return unit's movement range.
-	 */
-	int getMovementRange();
+    /**
+     * get initial life's value.
+     * 
+     * @return initialLife.
+     */
+    int getInitialHp();
 
-	void setMovement(boolean isMoved);
+    /**
+     * if hp is equal to 0, the unit is dead.
+     * 
+     * @return true if it is dead
+     */
+    boolean isDead();
 
-	boolean isMoved();
+    /**
+     * get unit's attack range.
+     * 
+     * @return unit's attack range.
+     */
+    int getAttackRange();
 
-	void setAttack(boolean hasAttacked);
-
-	boolean hasAttacked();
-
-	boolean moveOnKill();
-	
-	void takeDamage(int opponentsStrength);
+    /**
+     * get unit's movement range.
+     * 
+     * @return unit's movement range.
+     */
+    int getMovementRange();
 
     /**
      * tell the unit it has moved and to reorganize it's internal state
@@ -89,10 +78,33 @@ public interface Unit extends GameObject{
     void move();
 
     /**
+     * @return true if the number of movements in a turn is less than the number of
+     *         possible movements.
+     */
+    boolean canMove();
+
+    /**
      * tell the unit it has attacked and to reorganize it's internal state
      * consequently.
      */
     void attack();
+
+    /**
+     * @return true if the number of attacks in a turn is less than the number of
+     *         possible attacks.
+     */
+    boolean canAttack();
+
+    /**
+     * @return if true, when the unit kills the opponent, he moves in the opponent's
+     *         cell.
+     */
+    boolean moveOnKill();
+
+    /**
+     * @param opponentsStrength damage inflicted by the opponent.
+     */
+    void takeDamage(int opponentsStrength);
 
     /**
      * resets the internal state of the unit as if it has never attacked or moved.
@@ -102,12 +114,24 @@ public interface Unit extends GameObject{
     void reset();
 
     /**
+     * get unit's info. strength, hp, possible move, possible attack.
      * 
+     * @return info.
+     */
+    String getInfo();
+
+    /**
      * @return the ability set of the unit
      */
     Set<Ability> getAbilities();
 
+    /**
+     * @param ability is an ability to add to ability set.
+     */
     void addAbility(Ability ability);
 
+    /**
+     * @param ability is an ability to remove to ability set.
+     */
     void removeAbility(Ability ability);
 }

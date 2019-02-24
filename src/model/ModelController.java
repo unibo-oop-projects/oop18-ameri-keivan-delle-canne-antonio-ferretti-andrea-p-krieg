@@ -7,7 +7,6 @@ import model.objects.Structure;
 import model.objects.Terrain;
 import model.objects.unit.Unit;
 import util.Coordinates;
-import view.Selection;
 
 /**
  * Used by the main controller to get information about the map status and to
@@ -41,10 +40,14 @@ public interface ModelController {
      * @param cords
      * @return the selection of the case
      */
-    Optional<Selection> getSelection(Coordinates cords);
+    Optional<Selection> getCaseSelection(Coordinates cords);
 
-    public int getMapSize();
+    int getMapSize();
 
-    public Optional<GameObject> getActualSelection();
+    /**
+     * 
+     * @return the actually selected entity if any
+     */
+    Optional<GameObject> getActualSelection();
 
 }

@@ -3,21 +3,22 @@ package controller;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import model.Selection;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
 import model.objects.Terrain;
-import view.Selection;
 
 /**
- * this class is package protected.
+ * This class is package protected.
  * 
- * the images tobe drawn in the view are retrieved from model object id's in the
- * following way: the model object are identified by and id with the following
- * form: (Terrain/Pg),(specific Pg/Terrain class name); the selection type is
- * idientified by its enum name and by the enum toString; resources to draw are
- * contained in the sprites folder wich contains: -a pg folder -a terrain folder
- * -a selection folder in each of them there are images nambed after the class
- * they represent whit the following form: ClassName -> class_name
+ * The images to be drawn in the view are retrieved from model object ID's in
+ * the following way: the model objects are identified by an ID with the
+ * following form: (Terrain/Pg),(specific Pg/Terrain class name); the selection
+ * type is identified by its enum name and by the enum toString; resources to
+ * draw are contained in the sprites folder which contains: -a pg folder; -a
+ * terrain folder; -a selection folder. In each of them there are images named
+ * after the class they represent whit the following form: ClassName ->
+ * class_name
  */
 final class ModelToViewConverter {
 
@@ -25,14 +26,22 @@ final class ModelToViewConverter {
     // extension
     private static final String SPRITES_PATH = "sprites" + System.getProperty("file.separator");
     private static final String SPRITES_EXTENSION = ".png";
+    private static final String MENU_PATH = "menu";
 
     private ModelToViewConverter() {
+    }
+
+    static String modelMenuToViewId(final String name) {
+        StringBuilder result = new StringBuilder(MENU_PATH);
+        result.append(name.toLowerCase());
+        result.append(SPRITES_EXTENSION);
+        return result.toString();
     }
 
     static String modelObjectToViewId(final GameObject from) {
         StringBuilder result = new StringBuilder(SPRITES_PATH);
         if (from.getOwner().isPresent()) {
-            result.append(getSpacedFromCamelCase(from.getOwner().get().getTribe().getClass().getSimpleName()));
+            result.append(getSpacedFromCamelCase(from.getOwner().get().getRace().getClass().getSimpleName()));
             result.append(System.getProperty("file.separator"));
         }
         if (from instanceof Terrain) {
@@ -48,7 +57,7 @@ final class ModelToViewConverter {
 
     static String modelSelectionToViewId(final Selection from) {
         StringBuilder result = new StringBuilder(SPRITES_PATH);
-        result.append(from.getClass().getSimpleName().toLowerCase());
+        result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
         result.append(System.getProperty("file.separator"));
         result.append(from.toString().toLowerCase());
         result.append("_selection");

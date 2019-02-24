@@ -8,6 +8,7 @@ import java.util.Optional;
 
 import model.GameRules;
 import model.ModelController;
+import model.Selection;
 import model.objects.unit.Unit;
 import model.objects.Terrain;
 import model.player.Player;
@@ -16,7 +17,6 @@ import util.CoordinatesImpl;
 import view.Case;
 import view.CaseBuilder;
 import view.CaseBuilderImpl;
-import view.Selection;
 import view.ViewController;
 
 import static controller.ModelToViewConverter.modelObjectToViewId;
@@ -31,8 +31,8 @@ public class MainControllerImpl implements MainController {
     private final ModelController model;
 
     /**
-     * @param view  to be attatched
-     * @param model view to be attatched
+     * @param view The view to be attached
+     * @param model The model to be attached
      */
     public MainControllerImpl(final ViewController view, final ModelController model) {
         this.model = model;
@@ -79,7 +79,7 @@ public class MainControllerImpl implements MainController {
     private Case getCase(final Coordinates cords) {
         Optional<Unit> pg = this.model.getUnit(cords);
         Terrain terrain = this.model.getTerrain(cords);
-        Optional<Selection> selection = this.model.getSelection(cords);
+        Optional<Selection> selection = this.model.getCaseSelection(cords);
         CaseBuilder builder = new CaseBuilderImpl(modelObjectToViewId(terrain));
         if (pg.isPresent()) {
             builder.setTopLayer(modelObjectToViewId(pg.get()));
