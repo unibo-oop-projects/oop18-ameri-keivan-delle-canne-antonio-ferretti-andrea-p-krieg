@@ -23,7 +23,7 @@ public class LowDistanceBasicUnit extends UnitImpl {
      * class's constructor.
      * 
      * @param owner is the unit's owner.
-     * @param name is unit's name.
+     * @param name  is unit's name.
      */
     public LowDistanceBasicUnit(final Player owner, final String name) {
         super(Optional.of(owner), name, STRENGTH + owner.getRace().getAttRangeBoost(UnitType.lowDistanceBasic),
@@ -32,6 +32,11 @@ public class LowDistanceBasicUnit extends UnitImpl {
                 ATT_RANGE + owner.getRace().getAttRangeBoost(UnitType.lowDistanceBasic),
                 POSSIBLE_MOV + owner.getRace().getPossibleMovBoost(UnitType.lowDistanceBasic),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(UnitType.lowDistanceBasic), true);
+    }
+
+    // PROVAAAA
+    public LowDistanceBasicUnit(final String name) {
+        super(Optional.empty(), name, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_MOV, POSSIBLE_ATT, true);
     }
 
 }

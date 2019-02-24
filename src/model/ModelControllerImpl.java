@@ -53,7 +53,7 @@ public class ModelControllerImpl implements ModelController {
             for (int j = 0; j < mapSize; j++) {
                 Coordinates cords = new CoordinatesImpl(i, j);
                 if (rand.nextBoolean() && actual < maxUnit) {
-                    Unit unit = new LowDistanceBasicUnit(null, "SOLDATO");
+                    Unit unit = new LowDistanceBasicUnit("SOLDATO");
                     this.map.setUnit(cords, unit);
                     actual++;
                 }

@@ -2,6 +2,7 @@ package model;
 
 import java.util.Map;
 
+import model.map.Case;
 import model.player.Player;
 import util.Coordinates;
 

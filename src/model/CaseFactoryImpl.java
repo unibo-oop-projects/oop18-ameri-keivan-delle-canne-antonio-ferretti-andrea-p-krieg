@@ -1,5 +1,7 @@
 package model;
 
+import model.map.Case;
+import model.map.CaseImpl;
 import model.objects.Terrain;
 
 //maybe do with flyweight (cache)

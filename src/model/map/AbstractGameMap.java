@@ -3,7 +3,7 @@ package model.map;
 import java.util.Map;
 import java.util.Optional;
 
-import model.Case;
+import model.map.Case;
 import model.objects.Structure;
 import model.objects.Terrain;
 import model.objects.unit.Unit;
