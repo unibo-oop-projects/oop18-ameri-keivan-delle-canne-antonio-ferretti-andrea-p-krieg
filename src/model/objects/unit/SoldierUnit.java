@@ -7,8 +7,6 @@ import model.player.Player;
 
 /**
  * Terrain normal unit
- * 
- * @author ameri
  *
  */
 public class SoldierUnit implements UnitToRedo {

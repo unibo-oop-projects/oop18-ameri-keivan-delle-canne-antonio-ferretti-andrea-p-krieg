@@ -1,5 +1,8 @@
 package util;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public interface Coordinates {
 
@@ -19,7 +22,7 @@ public interface Coordinates {
      * @return the distance between the passed coordinates
      */
     static int distance(final Coordinates c1, final Coordinates c2) {
-        return (int) Math.sqrt(Math.pow(c1.getX() - c2.getX(), 2) + Math.pow(c1.getY() - c2.getY(), 2));
+        return (int) Math.max(Math.abs(c1.getX() - c2.getX()), Math.abs(c1.getY() - c2.getY()));
     }
 
     /**
@@ -64,6 +67,33 @@ public interface Coordinates {
                 return c1.getX() - c2.getX();
             }
         };
+    }
+
+    /**
+     * 
+     * @param cords
+     * @param distance
+     * @param limitX
+     * @param limitY
+     * @return the set of coordinates in the given range from cords, excluding cords
+     */
+    static Set<Coordinates> getCoordinatesRange(final Coordinates cords, final int distance, final int limitX,
+            final int limitY) {
+        final Set<Coordinates> result = new HashSet<Coordinates>();
+        for (int i = 1; i <= distance; i++) {
+            for (int j = 1; j <= distance; j++) {
+                result.add(new CoordinatesImpl(cords.getX() + j, cords.getY()));
+                result.add(new CoordinatesImpl(cords.getX() - j, cords.getY()));
+                result.add(new CoordinatesImpl(cords.getX(), cords.getY() - i));
+                result.add(new CoordinatesImpl(cords.getX(), cords.getY() + i));
+                result.add(new CoordinatesImpl(cords.getX() + j, cords.getY() + i));
+                result.add(new CoordinatesImpl(cords.getX() - j, cords.getY() + i));
+                result.add(new CoordinatesImpl(cords.getX() + j, cords.getY() - i));
+                result.add(new CoordinatesImpl(cords.getX() - j, cords.getY() - i));
+            }
+        }
+        return result.stream().filter(c -> limitX >= c.getX() && c.getX() >= 0 && limitY >= c.getY() && c.getY() >= 0)
+                .collect(Collectors.toSet());
     }
 
 }
