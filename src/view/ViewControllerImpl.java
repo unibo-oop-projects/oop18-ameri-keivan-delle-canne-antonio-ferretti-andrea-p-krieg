@@ -72,7 +72,7 @@ public class ViewControllerImpl implements ViewController {
                 final int y = j;
                 Coordinates cords = new CoordinatesImpl(x, y);
                 StackPane cell = new StackPane();
-
+                
                 ImageView bottom = new ImageView();
                 bottom.setImage(this.imageFactory.getImageFromRelativePath(map.get(cords).getBottomLayer()));
                 setBottomElementDimensions(bottom);
