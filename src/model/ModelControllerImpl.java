@@ -3,15 +3,12 @@ package model;
 import javafx.util.Pair;
 import model.objects.Structure;
 import model.objects.Vehicle;
-import model.objects.races.HumansRace;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;
 import model.objects.Terrain;
 import model.objects.unit.LowDistanceBasicUnit;
 import model.objects.unit.Unit;
-import model.player.Player;
-import model.player.PlayerImpl;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
@@ -31,7 +28,6 @@ public class ModelControllerImpl implements ModelController {
     private Optional<Pair<Coordinates, GameObject>> actualSelection;
     private final GameMapWithCommands map;
     private final GameRules rules;
-    private final Player PLAYER_PROVA_UNITA;
     private final int mapSize = 15;
     // private final TurnManager turnManager;
     // private final List<Player> players;
@@ -40,16 +36,6 @@ public class ModelControllerImpl implements ModelController {
      * the Game constructor.
      */
     public ModelControllerImpl() {
-        PLAYER_PROVA_UNITA = new PlayerImpl("prova", 1, new HumansRace(),  new Objective() {
-            @Override
-            public boolean isCompleted(final Map<Coordinates, Case> actualGameMap, final Player player) {
-                return false;
-            }
-            @Override
-            public String getDescription() {
-                return null;
-            }
-        });
         int maxUnit = 200;
         int actual = 0;
         this.rules = new LastAliveGameMode();
@@ -67,7 +53,7 @@ public class ModelControllerImpl implements ModelController {
             for (int j = 0; j < mapSize; j++) {
                 Coordinates cords = new CoordinatesImpl(i, j);
                 if (rand.nextBoolean() && actual < maxUnit) {
-                    Unit unit = new LowDistanceBasicUnit(PLAYER_PROVA_UNITA, "SOLDATO");
+                    Unit unit = new LowDistanceBasicUnit(null, "SOLDATO");
                     this.map.setUnit(cords, unit);
                     actual++;
                 }
