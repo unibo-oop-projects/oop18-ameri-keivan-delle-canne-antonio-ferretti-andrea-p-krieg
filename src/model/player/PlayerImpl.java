@@ -7,7 +7,7 @@ import java.util.Map;
 
 import model.Objective;
 import model.objects.ResourceProducer;
-import model.objects.races.Race;
+import model.races.Race;
 import model.resources.Gold;
 import model.resources.Population;
 import model.resources.Resource;

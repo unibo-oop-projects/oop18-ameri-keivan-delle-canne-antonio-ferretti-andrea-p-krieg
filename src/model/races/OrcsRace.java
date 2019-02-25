@@ -1,4 +1,4 @@
-package model.objects.races;
+package model.races;
 
 import java.util.Arrays;
 import java.util.HashMap;
