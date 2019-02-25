@@ -1,4 +1,4 @@
-package model.objects.races;
+package model.races;
 
 import model.objects.unit.UnitType;
 

@@ -2,8 +2,8 @@ package model.map;
 
 import java.util.Set;
 
-import model.buildings.Structure;
 import model.objects.Terrain;
+import model.objects.buildings.Structure;
 
 /**
  * a factory of game maps.

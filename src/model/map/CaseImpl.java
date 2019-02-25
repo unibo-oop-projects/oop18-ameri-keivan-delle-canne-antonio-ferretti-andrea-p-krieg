@@ -2,11 +2,11 @@ package model.map;
 
 import java.util.Optional;
 
-import model.buildings.ResourceProducer;
-import model.buildings.Structure;
-import model.buildings.VehicleProducer;
+import model.objects.buildings.ResourceProducer;
 import model.objects.AbstractGameObject;
 import model.objects.Terrain;
+import model.objects.buildings.Structure;
+import model.objects.buildings.VehicleProducer;
 import model.objects.unit.Unit;
 
 public class CaseImpl extends AbstractGameObject implements Case {

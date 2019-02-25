@@ -2,8 +2,8 @@ package model.map;
 
 import java.util.Optional;
 
-import model.buildings.Structure;
 import model.objects.Terrain;
+import model.objects.buildings.Structure;
 import model.objects.unit.Unit;
 import util.Coordinates;
 

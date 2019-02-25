@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Map;
 
 import model.Objective;
-import model.buildings.ResourceProducer;
-import model.objects.races.Race;
+import model.objects.buildings.ResourceProducer;
 import model.objects.unit.Unit;
+import model.races.Race;
 import model.resources.Gold;
 import model.resources.Population;
 import model.resources.Resource;

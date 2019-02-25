@@ -2,8 +2,8 @@ package model;
 
 import javafx.util.Pair;
 import model.objects.Vehicle;
-import model.objects.races.HumansRace;
-import model.buildings.Structure;
+import model.objects.buildings.Structure;
+import model.races.HumansRace;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;

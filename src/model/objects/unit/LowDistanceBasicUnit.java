@@ -4,7 +4,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.objects.Ability;
-import model.objects.races.Race;
+import model.races.Race;
 import model.player.Player;
 
 /**

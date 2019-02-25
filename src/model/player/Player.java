@@ -3,8 +3,8 @@ package model.player;
 import java.util.List;
 
 import model.Objective;
-import model.objects.races.Race;
 import model.objects.unit.Unit;
+import model.races.Race;
 import model.resources.Resource;
 
 /**
