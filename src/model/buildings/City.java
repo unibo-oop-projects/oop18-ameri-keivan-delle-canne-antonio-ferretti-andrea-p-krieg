@@ -12,5 +12,5 @@ public interface City extends ResourceProducer {
      * 
      * @return unit.
      */
-    Unit crateUnit();
+    Unit createUnit();
 }

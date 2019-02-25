@@ -1,4 +1,5 @@
-package model.objects;
+package model.buildings;
+import model.objects.Vehicle;
 import model.objects.unit.Unit;
 
 public interface VehicleProducer extends Structure {

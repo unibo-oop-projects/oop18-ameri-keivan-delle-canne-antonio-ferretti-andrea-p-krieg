@@ -2,7 +2,7 @@ package model.map;
 
 import java.util.Set;
 
-import model.objects.Structure;
+import model.buildings.Structure;
 import model.objects.Terrain;
 
 /**

@@ -1,4 +1,7 @@
-package model.objects;
+package model.buildings;
+
+import model.objects.GameObject;
+import model.objects.Terrain;
 
 /**
  * 

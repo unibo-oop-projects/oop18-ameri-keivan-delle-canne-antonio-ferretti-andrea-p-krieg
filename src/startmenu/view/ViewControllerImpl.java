@@ -3,6 +3,7 @@ package startmenu.view;
 import java.awt.Dimension;
 import java.awt.Paint;
 import java.awt.Toolkit;
+import java.io.File;
 
 import javax.swing.JComboBox.KeySelectionManager;
 
@@ -38,6 +39,7 @@ import startmenu.controller.MainController;
  */
 public class ViewControllerImpl implements ViewController {
 
+    private static final String SEPARATOR = System.getProperty("file.separator");
     private static final Dimension SCREENSIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final double WIDTH = SCREENSIZE.getWidth() / 1.2;
     private static final double HEIGHT = SCREENSIZE.getHeight() / 1.2;
@@ -77,7 +79,8 @@ public class ViewControllerImpl implements ViewController {
 
     private Node createMidContent() {
         final ImageView title = new ImageView();
-        title.setImage(new Image("menu/title.png"));
+        // TODO this has to be in the controller.
+        title.setImage(new Image("menu" + SEPARATOR + "title.png"));
 
         final FadeTransition fade = new FadeTransition(Duration.seconds(5), title);
         fade.setDelay(Duration.millis(SPACING));
@@ -93,7 +96,7 @@ public class ViewControllerImpl implements ViewController {
         final Pane root = new Pane();
         root.setPrefSize(WIDTH, HEIGHT);
 
-        final ImageView bg = new ImageView("menu/start_background.jpg");
+        final ImageView bg = new ImageView("menu" + SEPARATOR + "start_background.jpg");
         bg.fitHeightProperty().bind(root.heightProperty());
         bg.fitWidthProperty().bind(root.widthProperty());
 

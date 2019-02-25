@@ -2,10 +2,11 @@ package model.buildings;
 
 import java.util.Optional;
 
-
+import model.objects.Terrain;
 import model.objects.unit.LowDistanceBasicUnit;
 import model.objects.unit.Unit;
 import model.player.Player;
+import model.resources.Resource;
 
 /**
  * city.
@@ -25,11 +26,6 @@ public class CityImpl implements City {
     }
 
     @Override
-    public int getResource() {
-        return POPULATION;
-    }
-
-    @Override
     public Optional<Player> getOwner() {
         return this.owner;
     }
@@ -45,9 +41,32 @@ public class CityImpl implements City {
     }
 
     @Override
-    public Unit crateUnit() {
+    public Unit createUnit() {
 //DA STABILIRE
         return new LowDistanceBasicUnit(owner.get(), "PROVA");
+    }
+
+    @Override
+    public int getQuantity() {
+        return POPULATION;
+    }
+
+    @Override
+    public Resource getResource() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public boolean isOver() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
+    @Override
+    public boolean canBeBuilt(Terrain terrain) {
+        // TODO Auto-generated method stub
+        return false;
     }
 
 }

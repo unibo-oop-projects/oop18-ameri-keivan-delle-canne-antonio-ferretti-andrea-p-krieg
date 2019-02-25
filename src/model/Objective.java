@@ -3,6 +3,7 @@ package model;
 import java.util.Map;
 
 import model.map.Case;
+import model.map.GameMap;
 import model.player.Player;
 import util.Coordinates;
 
@@ -20,12 +21,12 @@ public interface Objective {
      * At the end of each turn a player can win if he has completed his objective.
      * This method watches the map and the player status to check if he won.
      * 
-     * @param actualGameMap the actual state of the game map
+     * @param actualGameMap the GameMap at the current state
      * 
      * @param player        the player to check if he completed his objective
      * 
      * @return whether the player won the game
      * 
      */
-    boolean isCompleted(Map<Coordinates, Case> actualGameMap, Player player);
+    boolean isCompleted(GameMap actualGameMap, Player player);
 }

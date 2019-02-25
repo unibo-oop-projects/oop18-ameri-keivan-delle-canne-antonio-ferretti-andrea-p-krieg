@@ -1,12 +1,24 @@
 package model.buildings;
 
-/**
- * like city, mine, ...
- */
-public interface ResourceProducer extends Building {
+import model.resources.Resource;
 
-    /** 
-     * @return resource
+/**
+ * Models every Structure that can produce a specific Resource.
+ */
+public interface ResourceProducer extends Structure {
+    /**
+     * @return the quantity produced
      */
-    int getResource();
+    int getQuantity();
+
+    /**
+     * @return the resource produced
+     */
+    Resource getResource();
+    
+    /**
+     * @return whether the structure has finished to produce
+     */
+    boolean isOver();
+
 }

@@ -7,28 +7,26 @@ public class LastAliveGameMode implements GameRules {
 
     // TODO define the initial values based on the players' selection menu
     //private final int mapSize = 5 + 2 * nOfPlayers;
+    private final int nOfPlayers = 2;
+    private final int mapSize = 15;
     
     @Override
     public int getMapSize() {
-        // TODO Auto-generated method stub
-        return 0;
+        return this.mapSize;
     }
 
     @Override
     public int numberOfPlayers() {
-        // TODO Auto-generated method stub
-        return 0;
+        return this.nOfPlayers;
     }
 
     @Override
     public Objective generateObjective() {
-        // TODO Auto-generated method stub
-        return null;
+        return new LastStandingObjective();
     }
 
     @Override
     public int getInitialValues() {
-        // TODO Auto-generated method stub
         return 0;
     }
 
