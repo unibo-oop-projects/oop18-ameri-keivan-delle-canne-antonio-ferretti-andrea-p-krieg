@@ -8,7 +8,7 @@ import model.CaseFactory;
 import model.CaseFactoryImpl;
 import model.objects.BasicTerrain;
 import model.objects.Terrain;
-import model.objects.buildings.Structure;
+import model.objects.structures.Structure;
 import util.Coordinates;
 import util.CoordinatesImpl;
 

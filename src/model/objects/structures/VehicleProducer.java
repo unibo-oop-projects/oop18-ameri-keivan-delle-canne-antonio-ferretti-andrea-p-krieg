@@ -1,4 +1,4 @@
-package model.objects.buildings;
+package model.objects.structures;
 import model.objects.Vehicle;
 import model.objects.unit.Unit;
 

@@ -1,4 +1,4 @@
-package model.objects.buildings;
+package model.objects.structures;
 
 import model.objects.GameObject;
 import model.objects.Terrain;

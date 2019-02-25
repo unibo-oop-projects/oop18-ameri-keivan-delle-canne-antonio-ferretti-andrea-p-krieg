@@ -3,7 +3,7 @@ package model.map;
 import java.util.Set;
 
 import model.objects.Terrain;
-import model.objects.buildings.Structure;
+import model.objects.structures.Structure;
 
 /**
  * a factory of game maps.
