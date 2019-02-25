@@ -3,6 +3,7 @@ package model;
 import javafx.util.Pair;
 import model.objects.Structure;
 import model.objects.Vehicle;
+import model.map.GameMap;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.BasicUnit;

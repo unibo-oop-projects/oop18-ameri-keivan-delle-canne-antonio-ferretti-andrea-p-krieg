@@ -1,6 +1,7 @@
-package model;
+package model.map;
 
 import java.util.Optional;
+
 import model.objects.AbstractGameObject;
 import model.objects.ResourceProducer;
 import model.objects.Structure;
@@ -8,6 +9,10 @@ import model.objects.Terrain;
 import model.objects.VehicleProducer;
 import model.objects.unit.Unit;
 
+/**
+ * TODO implement actions on city.
+ *
+ */
 public class CaseImpl extends AbstractGameObject implements Case {
 
     private final Terrain terrain;
@@ -66,6 +71,7 @@ public class CaseImpl extends AbstractGameObject implements Case {
             if (this.structure.get() instanceof ResourceProducer && !this.structure.get().getOwner().isPresent()) {
                 this.structure.get().setOwner(unit.getOwner().get());
             }
+            //TODO if(this.structure.get() instanceof City)
             if (this.structure.get() instanceof VehicleProducer) {
                 this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
             }

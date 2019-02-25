@@ -92,7 +92,7 @@ public interface Coordinates {
                 result.add(new CoordinatesImpl(cords.getX() - j, cords.getY() - i));
             }
         }
-        return result.stream().filter(c -> limitX >= c.getX() && c.getX() >= 0 && limitY >= c.getY() && c.getY() >= 0)
+        return result.stream().filter(c -> limitX > c.getX() && c.getX() >= 0 && limitY > c.getY() && c.getY() >= 0)
                 .collect(Collectors.toSet());
     }
 
