@@ -14,11 +14,10 @@ import view.objects.ImageFactoryWithCache;
  * useful since the background never changes.
  */
 public class GameMapBuilderFactoryFromBackground implements GameMapBuilderFactory {
+    private final ImageFactory imageFactory = new ImageFactoryWithCache();
     private final Map<Coordinates, Image> base;
-    private final ImageFactory imageFactory;
 
-    public GameMapBuilderFactoryFromBackground(final Map<Coordinates, String> background, ImageFactory imageFactory) {
-        this.imageFactory = imageFactory;
+    public GameMapBuilderFactoryFromBackground(final Map<Coordinates, String> background) {
         this.base = background.entrySet().stream()
                 .map(e -> new Pair<>(e.getKey(), this.imageFactory.getImageFromRelativePath(e.getValue())))
                 .collect(Collectors.toMap(Pair::getKey, Pair::getValue));
@@ -27,6 +26,6 @@ public class GameMapBuilderFactoryFromBackground implements GameMapBuilderFactor
 
     @Override
     public GameMapBuilder get() {
-        return new GameMapBuilderImpl(this.base, this.imageFactory);
+        return new GameMapBuilderImpl(this.base);
     }
 }

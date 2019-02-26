@@ -16,6 +16,7 @@ import view.map.GameMapBuilderFactory;
 import view.map.GameMapBuilderFactoryFromBackground;
 import view.map.VariableCasePart;
 import view.objects.ImageFactory;
+import view.objects.ImageFactoryWithCache;
 
 /**
  * the view of the game MVC.
@@ -28,7 +29,6 @@ public class ViewControllerImpl implements ViewController {
 
     private MainController main;
     private final Stage stage;
-    private final ImageFactory imageFactory;
     private boolean mainSet;
     private boolean initalized;
 
@@ -45,7 +45,7 @@ public class ViewControllerImpl implements ViewController {
      *                     id
      */
     public ViewControllerImpl(final Stage stage, final ImageFactory imageFactory) {
-        this.imageFactory = imageFactory;
+        // this.imageFactory = imageFactory;
         this.stage = stage;
     }
 
@@ -93,7 +93,7 @@ public class ViewControllerImpl implements ViewController {
     @Override
     public void initializeGameMap(final Map<Coordinates, String> map) {
         this.initalized = true;
-        this.gameMapBuilderFactory = new GameMapBuilderFactoryFromBackground(map, this.imageFactory);
+        this.gameMapBuilderFactory = new GameMapBuilderFactoryFromBackground(map);
         this.gameMapToDraw = this.gameMapBuilderFactory.get();
     }
 
@@ -119,10 +119,12 @@ public class ViewControllerImpl implements ViewController {
     }
 
     // in fact takes in input the side menu structure
+    // image factory shouldn't be present in this class
     private Parent getSideMenu() { // in classe a parte
+        final ImageFactory imageFactory = new ImageFactoryWithCache();
         StackPane box = new StackPane();
         ImageView pane = new ImageView();
-        pane.setImage(this.imageFactory.getImageFromRelativePath("sprites/selection/unit_selection.png"));
+        pane.setImage(imageFactory.getImageFromRelativePath("sprites/selection/attack_selection.png"));
         pane.setFitHeight(BOTTOM_SIZE * 10);
         pane.setFitWidth(BOTTOM_SIZE * 4);
         box.getChildren().add(pane);
