@@ -14,7 +14,5 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="lib" path="lib/classgraph-4.8.8.jar"/>
-	<classpathentry kind="lib" path="lib/classgraph-4.8.8-sources.jar"/>
-	<classpathentry kind="lib" path="lib/classgraph-4.8.8-javadoc.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
