@@ -53,7 +53,7 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
         Unit attackerUnit = super.getUnit(attackerCords).get();
         Unit defenderUnit = super.getUnit(defenderCords).get();
         attackerUnit.attack();
-        defenderUnit.takeDamage(attackerUnit.getAttack());
+        defenderUnit.takeDamage(attackerUnit.getStrength());
         if (defenderUnit.isDead()) {
             super.removeUnit(defenderCords);
             if (attackerUnit.moveOnKill() && getUnitValidMovements(attackerCords).contains(defenderCords)) {
@@ -61,7 +61,7 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
                 return Optional.of(defenderCords);
             }
         } else if (getUnitValidAttacks(defenderCords).contains(attackerCords)) {
-            attackerUnit.takeDamage(defenderUnit.getAttack());
+            attackerUnit.takeDamage(defenderUnit.getStrength());
             if (attackerUnit.isDead()) {
                 super.removeUnit(attackerCords);
                 return Optional.empty();

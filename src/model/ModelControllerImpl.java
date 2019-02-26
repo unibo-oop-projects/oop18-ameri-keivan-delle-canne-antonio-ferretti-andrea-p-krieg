@@ -1,18 +1,22 @@
 package model;
 
 import javafx.util.Pair;
-import model.objects.Structure;
 import model.objects.Vehicle;
-import model.map.GameMap;
+import model.objects.structures.Structure;
+import model.races.HumansRace;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
-import model.objects.BasicUnit;
 import model.objects.GameObject;
 import model.objects.Terrain;
+import model.objects.unit.LowDistanceBasicUnit;
 import model.objects.unit.Unit;
+import model.player.Player;
+import model.player.PlayerImpl;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
@@ -28,9 +32,9 @@ public class ModelControllerImpl implements ModelController {
     private Optional<Pair<Coordinates, GameObject>> actualSelection;
     private final GameMapWithCommands map;
     private final GameRules rules;
-    private final int mapSize = 15;
-    // private final TurnManager turnManager;
-    // private final List<Player> players;
+    private final int mapSize;
+    private final TurnManager turnManager;
+    private final List<Player> players = new LinkedList<>();
 
     /**
      * the Game constructor.
@@ -39,21 +43,21 @@ public class ModelControllerImpl implements ModelController {
         int maxUnit = 200;
         int actual = 0;
         this.rules = new LastAliveGameMode();
+        this.mapSize = this.rules.getMapSize();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         // this.players = TODO will be retrieved from the selection menu
-        // this.turnManager = new TurnManagerImpl(this.players);
-        // this.map = new BasicGameMap(this.rules.getMapSize());
+        this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
         this.map = mapFactory.getBasicGameMap(this.mapSize);
+        this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
-        // this.mapSize = this.rules.getMapSize();
         // this part --------
         Random rand = new Random();
         for (int i = 0; i < mapSize; i++) {
             for (int j = 0; j < mapSize; j++) {
                 Coordinates cords = new CoordinatesImpl(i, j);
                 if (rand.nextBoolean() && actual < maxUnit) {
-                    Unit unit = new BasicUnit();
+                    Unit unit = new LowDistanceBasicUnit("SOLDATO");
                     this.map.setUnit(cords, unit);
                     actual++;
                 }
@@ -177,6 +181,12 @@ public class ModelControllerImpl implements ModelController {
     @Override
     public Optional<GameObject> getActualSelection() {
         return this.actualSelection.isPresent() ? Optional.of(this.actualSelection.get().getValue()) : Optional.empty();
+    }
+
+    @Override
+    public void endGame(final Player winner) {
+        // TODO Antonio: Whenever the TurnManager says that a Player has won, it has to call a method that will close the current GameMap
+        // and will show the winner
     }
 
 }

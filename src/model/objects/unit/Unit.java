@@ -6,33 +6,68 @@ import model.objects.Ability;
 import model.objects.GameObject;
 
 /**
- * the starting point for every unit.
+ * unit's interface.
  */
 public interface Unit extends GameObject {
 
     /**
-     * a unit can attack multiple times, after a unit has moved it can attack.
-     * 
-     * @return whether the unit can attack
+     * @return unit's name.
      */
-    boolean canAttack();
+    String getName();
 
     /**
-     * a unit can only move once, after a unit has attacked it can't move.
+     * VEDERE SE TORNA UTILE!!!!!!!
      * 
-     * @return whether the unit can move
+     * set unit's strength.
+     * 
+     * @param strength is the amount of damage that the unit inflicts. void
+     *                 setStrength(int strength);
      */
-    boolean canMove();
 
     /**
+     * @return unit's strength.
+     */
+    int getStrength();
+
+    /**
+     * set unit's life.
      * 
-     * @return the attack range of the unit
+     * @param hp is the unit's life.
+     */
+    void setHp(int hp);
+
+    /**
+     * get unit's life.
+     * 
+     * @return unit's life.
+     */
+    int getHp();
+
+    /**
+     * get initial life's value.
+     * 
+     * @return initialLife.
+     */
+    int getInitialHp();
+
+    /**
+     * if hp is equal to 0, the unit is dead.
+     * 
+     * @return true if it is dead
+     */
+    boolean isDead();
+
+    /**
+     * get unit's attack range.
+     * 
+     * @return unit's attack range.
      */
     int getAttackRange();
 
     /**
+     * get unit's movement range.
      * 
-     * @return the movement range of the unit
+     * @return unit's movement range.
      */
     int getMovementRange();
 
@@ -43,10 +78,33 @@ public interface Unit extends GameObject {
     void move();
 
     /**
+     * @return true if the number of movements in a turn is less than the number of
+     *         possible movements.
+     */
+    boolean canMove();
+
+    /**
      * tell the unit it has attacked and to reorganize it's internal state
      * consequently.
      */
     void attack();
+
+    /**
+     * @return true if the number of attacks in a turn is less than the number of
+     *         possible attacks.
+     */
+    boolean canAttack();
+
+    /**
+     * @return if true, when the unit kills the opponent, he moves in the opponent's
+     *         cell.
+     */
+    boolean moveOnKill();
+
+    /**
+     * @param opponentsStrength damage inflicted by the opponent.
+     */
+    void takeDamage(int opponentsStrength);
 
     /**
      * resets the internal state of the unit as if it has never attacked or moved.
@@ -55,38 +113,25 @@ public interface Unit extends GameObject {
      */
     void reset();
 
-    void takeDamage(int damage);
-    
-    boolean isDead();
-    
-    boolean moveOnKill();
-
     /**
+     * get unit's info. strength, hp, possible move, possible attack.
      * 
-     * @return the attack status of the unit
+     * @return info.
      */
-    int getAttack();
+    String getInfo();
 
     /**
-     * 
-     * @return the actual hp of the unit
-     */
-    int getHp();
-
-    /**
-     * 
      * @return the ability set of the unit
      */
     Set<Ability> getAbilities();
-    // none of the previous method can be removed because all needed, only others
-    // can be added
 
-    // the following are used for example in power ups, maybe add ability and remove
-    // ability can be removed if abilities in units are permanent
-
+    /**
+     * @param ability is an ability to add to ability set.
+     */
     void addAbility(Ability ability);
 
+    /**
+     * @param ability is an ability to remove to ability set.
+     */
     void removeAbility(Ability ability);
-
-
 }

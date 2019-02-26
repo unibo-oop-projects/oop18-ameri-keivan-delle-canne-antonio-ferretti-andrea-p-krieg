@@ -1,5 +1,6 @@
 package model;
 
+import model.map.GameMap;
 import model.player.Player;
 //Private methods end turn and start turn
 /**

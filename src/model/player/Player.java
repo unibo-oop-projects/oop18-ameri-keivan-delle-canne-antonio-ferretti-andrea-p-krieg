@@ -1,6 +1,10 @@
 package model.player;
 
+import java.util.List;
+
 import model.Objective;
+import model.objects.unit.Unit;
+import model.races.Race;
 import model.resources.Resource;
 
 /**
@@ -21,7 +25,7 @@ public interface Player {
      * 
      * @return the tribe of the player
      */
-    Tribe getTribe();
+    Race getRace();
 
     /**
      * 
@@ -46,10 +50,36 @@ public interface Player {
      * @throws IllegalArgumentException if the remaining quantity is negative
      */
     void decreaseResource(Resource resource, int quantity);
-    
+
     /**
      * 
      * @return the objective of the player
      */
     Objective getObjective();
+    
+    /**
+     * Adds a new Unit for the Player.
+     * @param unit
+     */
+    void addUnit(Unit unit);
+    
+    /**
+     * Remove a dead/lost unit for the Player.
+     * 
+     * @throws IllegalArgumentException if unit isn't present.
+     * @param unit
+     */
+    void removeUnit(Unit unit);
+    
+    /**
+     * 
+     * @return the units owned by this Player.
+     */
+    List<Unit> getUnits();
+    
+    /**
+     * Every beginning of the turn the Player has to reset its unities in
+     * order to make them move/attack again.
+     */
+    void resetUnits();
 }

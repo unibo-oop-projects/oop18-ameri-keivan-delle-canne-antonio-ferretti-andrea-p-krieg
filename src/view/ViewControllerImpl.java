@@ -67,7 +67,6 @@ public class ViewControllerImpl implements ViewController {
     @Override
     public void setPlayerMenu() {
         // TODO Auto-generated method stub
-
     }
 
     // TODO fix resizing, touch doesn't correspond to image

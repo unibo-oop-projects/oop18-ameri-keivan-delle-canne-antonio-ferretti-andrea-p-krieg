@@ -26,22 +26,23 @@ final class ModelToViewConverter {
     // extension
     private static final String SPRITES_PATH = "sprites" + System.getProperty("file.separator");
     private static final String SPRITES_EXTENSION = ".png";
-    private static final String MENU_PATH = "menu";
+    private static final String MENU_PATH = "menu" + System.getProperty("file.separator");
+    private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty("file.separator");
 
     private ModelToViewConverter() {
     }
 
-    static String modelMenuToViewId(final String name) {
-        StringBuilder result = new StringBuilder(MENU_PATH);
-        result.append(name.toLowerCase());
-        result.append(SPRITES_EXTENSION);
+    static String modelMainMenuToViewId(final String name, final String extension) {
+        StringBuilder result = new StringBuilder(MAIN_MENU_PATH);
+        result.append(getSpacedFromCamelCase(name));
+        result.append(extension);
         return result.toString();
     }
 
     static String modelObjectToViewId(final GameObject from) {
         StringBuilder result = new StringBuilder(SPRITES_PATH);
         if (from.getOwner().isPresent()) {
-            result.append(getSpacedFromCamelCase(from.getOwner().get().getTribe().getClass().getSimpleName()));
+            result.append(getSpacedFromCamelCase(from.getOwner().get().getRace().getClass().getSimpleName()));
             result.append(System.getProperty("file.separator"));
         }
         if (from instanceof Terrain) {
