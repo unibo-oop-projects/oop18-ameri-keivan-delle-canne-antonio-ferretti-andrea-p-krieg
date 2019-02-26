@@ -17,7 +17,6 @@ import util.CoordinatesImpl;
 
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 
@@ -59,6 +58,7 @@ public class ModelControllerImpl implements ModelController {
                 Coordinates cords = new CoordinatesImpl(i, j);
                 if (rand.nextBoolean() && actual < maxUnit) {
                     Unit unit = new LowDistanceBasicUnit("SOLDATO");
+                    //unit.setOwner(this.turnManager.getTurnPlayer());
                     this.map.setUnit(cords, unit);
                     actual++;
                 }
@@ -157,10 +157,15 @@ public class ModelControllerImpl implements ModelController {
         return this.map.getStructure(cords);
     }
 
+    // in game object fare metodo get actions, da chiamare solo se chi
+    // seleziona(giocatore attuale)è proprietario, in unità attacco, in città produzione, ecc
+    //rework selection
     @Override
     public Optional<Selection> getCaseSelection(final Coordinates cords) {
         if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
-            if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit)) {
+            if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit
+                    /*&& ((Unit) this.actualSelection.get().getValue()).getOwner().get()
+                            .equals(this.turnManager.getTurnPlayer())*/)) {
                 if (this.map.getUnitValidAttacks(this.actualSelection.get().getKey()).contains(cords)) {
                     return Optional.of(Selection.ATTACK);
                 } else if (this.map.getUnitValidMovements(this.actualSelection.get().getKey()).contains(cords)) {
@@ -169,8 +174,9 @@ public class ModelControllerImpl implements ModelController {
             }
             return Optional.empty();
         } else {
-            return Optional
-                    .of(this.actualSelection.get().getValue() instanceof Unit ? Selection.UNIT : (this.actualSelection.get().getValue() instanceof Structure ? Selection.STRUCTURE : Selection.TERRAIN));
+            return Optional.of(this.actualSelection.get().getValue() instanceof Unit ? Selection.UNIT
+                    : (this.actualSelection.get().getValue() instanceof Structure ? Selection.STRUCTURE
+                            : Selection.TERRAIN));
         }
     }
 
@@ -186,9 +192,9 @@ public class ModelControllerImpl implements ModelController {
 
     @Override
     public void endGame(final Player winner) {
-        // TODO Antonio: Whenever the TurnManager says that a Player has won, it has to call a method that will close the current GameMap
+        // TODO Antonio: Whenever the TurnManager says that a Player has won, it has to
+        // call a method that will close the current GameMap
         // and will show the winner
-        //aaa;
     }
 
 }

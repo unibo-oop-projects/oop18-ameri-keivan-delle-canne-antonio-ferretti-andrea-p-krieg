@@ -22,24 +22,30 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import util.Coordinates;
 import util.CoordinatesImpl;
+import view.map.GameMapBuilder;
+import view.map.GameMapBuilderFactory;
+import view.map.GameMapBuilderFactoryFromBackground;
+import view.map.VariableCasePart;
 import view.objects.ImageFactory;
 
 /**
  * the view of the game MVC.
  */
 public class ViewControllerImpl implements ViewController {
+    private static final int BACKGROUND_SIZE = 50; // to change if resizable
+    private static final int BOTTOM_SIZE = 45; // to change if resizable
     private static final int TOP_SIZE = 40; // to change if resizable
-    private static final int BOTTOM_SIZE = 50; // to change if resizable
     private static final int BORDER_SIZE = 50; // to change if resizable
 
     private MainController main;
     private final Stage stage;
     private final ImageFactory imageFactory;
     private boolean mainSet;
-    private BorderPane mainLayout;
+    private boolean initalized;
 
-    private Map<Coordinates, Case> map;
-    private GameMap gameMap;
+    private GameMapBuilderFactory gameMapBuilderFactory; // thi factory produces map builders at each refresh always
+                                                         // starting from the already generated terrain
+    private GameMapBuilder gameMapToDraw; // this is a map builder generated at each refresh
     private Parent playerMenu;
     private Parent selectionMenu;
 
@@ -50,8 +56,8 @@ public class ViewControllerImpl implements ViewController {
      *                     id
      */
     public ViewControllerImpl(final Stage stage, final ImageFactory imageFactory) {
-        this.stage = stage;
         this.imageFactory = imageFactory;
+        this.stage = stage;
     }
 
     @Override
@@ -63,15 +69,13 @@ public class ViewControllerImpl implements ViewController {
         this.mainSet = true;
     }
 
-    // forse creare un oggetto Game View i cui getters sono i due metodi privati
-    // usati che gettano: il side menu e la grid, builder
-    // TODO ottimizzare performance(bottleneck)
     @Override
-    public void selectGameMap(final Map<Coordinates, Case> map) {
-        this.map = map;
+    public void setSelectionMenu() {
+        // TODO Auto-generated method stub
 
     }
 
+/*<<<<<<< HEAD
     // TODO refactor
     private Parent getMap() { // in classe a parte
         int size = (int) Math.sqrt(map.size());
@@ -113,24 +117,59 @@ public class ViewControllerImpl implements ViewController {
             }
         }
         return grid;
+=======*/
+    @Override
+    public void setPlayerMenu() {
+        // TODO Auto-generated method stub
     }
 
-    // TODO rework the following dimension setters or in general the setting of
-    // dimensions
+    // TODO fix resizing, touch doesn't correspond to image
+    @Override
+    public void draw() {
+        if (!this.initalized) {
+            throw new IllegalStateException();
+        }
+        final BorderPane root = new BorderPane();
+        Scene scene = new Scene(root);
 
-    private void setBorderElementDimensions(final ImageView image) {
-        image.setFitHeight(BORDER_SIZE);
-        image.setFitWidth(BORDER_SIZE);
+        GridPane grid = this.gameMapToDraw.build();
+        grid.getChildren().forEach(c -> {
+            c.setOnMouseClicked(
+                    e -> this.main.cellHit(new CoordinatesImpl(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
+        });
+
+        root.setCenter(grid);
+        root.setLeft(getSideMenu());
+        this.stage.setScene(scene);
+        this.stage.show();
     }
 
-    private void setTopElementDimensions(final ImageView image) {
-        image.setFitHeight(TOP_SIZE);
-        image.setFitWidth(TOP_SIZE);
+    @Override
+    public void initializeGameMap(final Map<Coordinates, String> map) {
+        this.initalized = true;
+        this.gameMapBuilderFactory = new GameMapBuilderFactoryFromBackground(map, this.imageFactory);
+        this.gameMapToDraw = this.gameMapBuilderFactory.get();
     }
 
-    private void setBottomElementDimensions(final ImageView image) {
-        image.setFitHeight(BOTTOM_SIZE);
-        image.setFitWidth(BOTTOM_SIZE);
+    @Override
+    public void updateGameMap(final Map<Coordinates, VariableCasePart> map) {
+        if (!this.initalized) {
+            throw new IllegalStateException();
+        }
+        this.gameMapToDraw = this.gameMapBuilderFactory.get();
+        map.entrySet().stream().forEach(e -> {
+            VariableCasePart varCase = e.getValue();
+            if (varCase.getBottom().isPresent()) {
+                this.gameMapToDraw.setBottom(e.getKey(), varCase.getBottom().get());
+            }
+            if (varCase.getTop().isPresent()) {
+                this.gameMapToDraw.setTop(e.getKey(), varCase.getTop().get());
+            }
+            if (varCase.getBorder().isPresent()) {
+                this.gameMapToDraw.setBorder(e.getKey(), varCase.getBorder().get());
+            }
+
+        });
     }
 
     // in fact takes in input the side menu structure
@@ -139,7 +178,7 @@ public class ViewControllerImpl implements ViewController {
         ImageView pane = new ImageView();
         Pane split = new Pane();
         pane.setImage(this.imageFactory.getImageFromRelativePath("sprites/selection/unit_selection.png"));
-        pane.setFitHeight(BOTTOM_SIZE * 15);
+        pane.setFitHeight(BOTTOM_SIZE * 10);
         pane.setFitWidth(BOTTOM_SIZE * 4);
         box.getChildren().add(pane);
         box.getChildren().add(split);
@@ -163,27 +202,4 @@ public class ViewControllerImpl implements ViewController {
         // End of top side
         return box;
     }
-
-    @Override
-    public void setSelectionMenu() {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void setPlayerMenu() {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void draw() {
-        final BorderPane root = new BorderPane();
-        Scene scene = new Scene(root);
-        root.setCenter(getMap());
-        root.setLeft(getSideMenu());
-        this.stage.setScene(scene);
-        this.stage.show();
-    }
-
 }

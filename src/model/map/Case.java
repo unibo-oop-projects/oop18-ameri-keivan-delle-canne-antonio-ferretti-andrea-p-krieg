@@ -19,7 +19,7 @@ public interface Case extends GameObject {
 
     /**
      * @param unit the unit that tries to step on the case
-     * @return wheter the passed unit can step on the case
+     * @return whether the passed unit can step on the case
      */
     boolean canStep(Unit unit);
 
@@ -44,7 +44,6 @@ public interface Case extends GameObject {
      * Removes the structure associated with the terrain.
      */
     void removeStructure();
-
 
     /**
      * when stepping on a case, the unit conquers any structure on it if present and

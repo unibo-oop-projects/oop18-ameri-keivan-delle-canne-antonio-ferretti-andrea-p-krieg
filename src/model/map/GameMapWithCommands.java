@@ -6,11 +6,14 @@ import java.util.Set;
 import util.Coordinates;
 
 /**
- * a game map with commands.
+ * a game map with commands, used to handle movement and attack.
  */
 public interface GameMapWithCommands extends GameMap {
 
     /**
+     * the unit on from moves on to, beware, after movement the unit can change
+     * since the unit conquers any structure on it if present and steps on a vehicle
+     * if a vehicle producer is there.
      * 
      * @param from
      * @param to

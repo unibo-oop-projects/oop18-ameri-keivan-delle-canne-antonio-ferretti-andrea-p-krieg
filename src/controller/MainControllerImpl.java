@@ -10,14 +10,14 @@ import model.GameRules;
 import model.ModelController;
 import model.Selection;
 import model.objects.unit.Unit;
-import model.objects.Terrain;
+import model.objects.structures.Structure;
 import model.player.Player;
 import util.Coordinates;
 import util.CoordinatesImpl;
-import view.Case;
-import view.CaseBuilder;
-import view.CaseBuilderImpl;
 import view.ViewController;
+import view.map.VariableCasePart;
+import view.map.VariableCasePartBuilder;
+import view.map.VariableCasePartBuilderImpl;
 
 import static controller.ModelToViewConverter.modelObjectToViewId;
 import static controller.ModelToViewConverter.modelSelectionToViewId;
@@ -27,7 +27,7 @@ import static controller.ModelToViewConverter.modelSelectionToViewId;
  */
 public class MainControllerImpl implements MainController {
 
-    private final view.ViewController view;
+    private final ViewController view;
     private final ModelController model;
 
     /**
@@ -42,6 +42,18 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void startGame() {
+        drawInitialGameMap();
+    }
+
+    private void drawInitialGameMap() {
+        Map<Coordinates, String> mapBase = new HashMap<>();
+        for (int i = 0; i < this.model.getMapSize(); i++) {
+            for (int j = 0; j < this.model.getMapSize(); j++) {
+                Coordinates cords = new CoordinatesImpl(i, j);
+                mapBase.put(cords, modelObjectToViewId(this.model.getTerrain(cords)));
+            }
+        }
+        this.view.initializeGameMap(mapBase);
         updateInGameView();
     }
 
@@ -55,16 +67,13 @@ public class MainControllerImpl implements MainController {
 
     private void updateInGameView() {
         // add the side panel drawing
-        Map<Coordinates, Case> grid = generateMapViewFromModel();
-        this.view.selectGameMap(grid);
+        Map<Coordinates, VariableCasePart> grid = generateMapViewFromModel();
+        this.view.updateGameMap(grid);
         this.view.draw();
     }
 
-    // TODO minimize creation of objects if possible(pattern flyweight), create
-    // cases from factory and set equal method, same technique as images, same thing
-    // for coordinates, create a coordinates factory with cash
-    private Map<Coordinates, Case> generateMapViewFromModel() {
-        Map<Coordinates, Case> grid = new HashMap<>();
+    private Map<Coordinates, VariableCasePart> generateMapViewFromModel() {
+        Map<Coordinates, VariableCasePart> grid = new HashMap<>();
         int mapSize = this.model.getMapSize();
         for (int i = 0; i < mapSize; i++) {
             for (int j = 0; j < mapSize; j++) {
@@ -75,14 +84,17 @@ public class MainControllerImpl implements MainController {
         return grid;
     }
 
-    // don't use this, use a factory
-    private Case getCase(final Coordinates cords) {
-        Optional<Unit> pg = this.model.getUnit(cords);
-        Terrain terrain = this.model.getTerrain(cords);
+    //gets the case
+    private VariableCasePart getCase(final Coordinates cords) {
+        Optional<Unit> unit = this.model.getUnit(cords);
+        Optional<Structure> structure = this.model.getStructure(cords);
         Optional<Selection> selection = this.model.getCaseSelection(cords);
-        CaseBuilder builder = new CaseBuilderImpl(modelObjectToViewId(terrain));
-        if (pg.isPresent()) {
-            builder.setTopLayer(modelObjectToViewId(pg.get()));
+        VariableCasePartBuilder builder = new VariableCasePartBuilderImpl();
+        if (structure.isPresent()) {
+            builder.setBottom(modelObjectToViewId(structure.get()));
+        }
+        if (unit.isPresent()) {
+            builder.setTop(modelObjectToViewId(unit.get()));
         }
         if (selection.isPresent()) {
             builder.setBorder(modelSelectionToViewId(selection.get()));
