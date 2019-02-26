@@ -1,23 +1,22 @@
 package model.objects.unit;
 
 import java.util.Optional;
-import java.util.Set;
 
-import model.objects.Ability;
-import model.objects.races.Race;
 import model.player.Player;
 
 /**
- * LowDistanceBasicUnit is the level one unit.
+ * level one unit is a basic soldier.
  */
-public class LowDistanceBasicUnit extends UnitImpl {
+public class Level1Unit extends UnitImpl {
 
-    private static final int STRENGTH = 10;
-    private static final int HP = 10;
+    private static final int STRENGTH = 20;
+    private static final int HP = 20;
     private static final int MOV_RANGE = 1;
     private static final int ATT_RANGE = 1;
     private static final int POSSIBLE_MOV = 1;
     private static final int POSSIBLE_ATT = 1;
+
+    private final UnitType unitType = UnitType.lowDistanceBasic;
 
     /**
      * class's constructor.
@@ -25,7 +24,7 @@ public class LowDistanceBasicUnit extends UnitImpl {
      * @param owner is the unit's owner.
      * @param name  is unit's name.
      */
-    public LowDistanceBasicUnit(final Player owner, final String name) {
+    public Level1Unit(final Player owner, final String name) {
         super(Optional.of(owner), name, STRENGTH + owner.getRace().getAttRangeBoost(UnitType.lowDistanceBasic),
                 HP + owner.getRace().getHpBoost(UnitType.lowDistanceBasic),
                 MOV_RANGE + owner.getRace().getMovRangeBoost(UnitType.lowDistanceBasic),
@@ -34,8 +33,12 @@ public class LowDistanceBasicUnit extends UnitImpl {
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(UnitType.lowDistanceBasic), true);
     }
 
-    // PROVAAAA
-    public LowDistanceBasicUnit(final String name) {
+    /**
+     * PROVA UNITA'. ELIMINALO.
+     * 
+     * @param name nome.
+     */
+    public Level1Unit(final String name) {
         super(Optional.empty(), name, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_MOV, POSSIBLE_ATT, true);
     }
 

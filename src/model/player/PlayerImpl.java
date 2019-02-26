@@ -7,7 +7,7 @@ import java.util.Map;
 
 import model.Objective;
 import model.objects.ResourceProducer;
-import model.objects.races.Race;
+import model.races.Race;
 import model.resources.Gold;
 import model.resources.Population;
 import model.resources.Resource;
@@ -36,10 +36,10 @@ public class PlayerImpl implements Player {
      * 
      * @param objective the objective of the player
      */
-    public PlayerImpl(final String name, final int id, final Race tribe, final Objective objective) {
+    public PlayerImpl(final String name, final int id, final Race race, final Objective objective) {
         this.name = name;
         this.id = id;
-        this.race = tribe;
+        this.race = race;
         this.objective = objective;
         this.producersOwned = new LinkedList<>();
         this.resources = new HashMap<>();

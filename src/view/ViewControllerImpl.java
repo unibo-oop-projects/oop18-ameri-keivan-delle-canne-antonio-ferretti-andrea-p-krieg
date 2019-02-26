@@ -4,10 +4,13 @@ import java.util.Map;
 import controller.MainController;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import util.Coordinates;
 import util.CoordinatesImpl;
@@ -124,9 +127,16 @@ public class ViewControllerImpl implements ViewController {
 
     // in fact takes in input the side menu structure
     private Parent getSideMenu() { // in classe a parte
-        StackPane box = new StackPane();
-        ImageView pane = new ImageView();
-        pane.setImage(this.imageFactory.getImageFromRelativePath("sprites/selection/unit_selection.png"));
+        final StackPane box = new StackPane();
+        final ImageView pane = new ImageView();
+        final TextArea textArea = new TextArea();
+//        final BorderPane sideMenuPanel = new BorderPane();
+//        Scene scene = new Scene(sideMenuPanel);
+//        sideMenuPanel.setBottom(textArea);
+//textArea.setText("PROVA        vciao ");
+//textArea.setEditable(false);
+//        this.stage.setScene(scene);
+        pane.setImage(this.imageFactory.getImageFromRelativePath("sprites/selection/side_menu(temporaneo).png"));
         pane.setFitHeight(BOTTOM_SIZE * 15);
         pane.setFitWidth(BOTTOM_SIZE * 4);
         box.getChildren().add(pane);

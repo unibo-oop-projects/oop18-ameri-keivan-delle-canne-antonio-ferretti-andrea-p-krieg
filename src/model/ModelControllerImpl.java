@@ -7,14 +7,25 @@ import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;
 import model.objects.Terrain;
-import model.objects.unit.LowDistanceBasicUnit;
+import model.objects.unit.Level1Unit;
 import model.objects.unit.Unit;
+import model.player.Player;
+import model.player.PlayerImpl;
+import model.races.HumansRace;
+import model.races.Race;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
+
+import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ClassInfoList;
+import io.github.classgraph.ScanResult;
 
 /**
  * actually it's the map part of the model.
@@ -53,11 +64,38 @@ public class ModelControllerImpl implements ModelController {
             for (int j = 0; j < mapSize; j++) {
                 Coordinates cords = new CoordinatesImpl(i, j);
                 if (rand.nextBoolean() && actual < maxUnit) {
-                    Unit unit = new LowDistanceBasicUnit("SOLDATO");
+                    Unit unit;
+                    try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.objects.unit").scan()) {
+                        ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.objects.unit.Unit");
+                        List<String> widgetClassNames = widgetClasses.getNames();
+                        widgetClassNames.remove("model.objects.unit.UnitImpl");
+                        Class<?> clazz;
+                        try {
+                            clazz = Class.forName(widgetClassNames.get(0));
+                            Constructor<?> ctor;
+
+                            try {
+                                ctor = clazz.getConstructor(String.class);
+                                try {
+                                    Object object = ctor.newInstance(new Object[] { "SOLDATO" });
+                                    unit = (Unit) object;
+                                } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
+                                        | InvocationTargetException e) {
+                                    throw new IllegalAccessError();
+                                }
+                            } catch (NoSuchMethodException | SecurityException e) {
+                                throw new IllegalAccessError();
+
+                            }
+                        } catch (ClassNotFoundException e) {
+                            throw new IllegalAccessError();
+                        }
+                    }
                     this.map.setUnit(cords, unit);
                     actual++;
                 }
             }
+            
         }
         // won't exist ----------
     }

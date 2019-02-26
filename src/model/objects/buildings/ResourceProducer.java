@@ -1,4 +1,4 @@
-package model.buildings;
+package model.objects.buildings;
 
 /**
  * like city, mine, ...

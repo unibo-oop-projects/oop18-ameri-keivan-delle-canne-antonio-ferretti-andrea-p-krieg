@@ -1,4 +1,4 @@
-package model.buildings;
+package model.objects.buildings;
 
 import model.objects.unit.Unit;
 
@@ -12,5 +12,11 @@ public interface City extends ResourceProducer {
      * 
      * @return unit.
      */
-    Unit crateUnit();
+    Unit crateUnit(int unitLevel);
+    
+    /**
+     * numero delle possibili unità creabili.
+     * @return numero.
+     */
+    int getPossibleUnit();
 }

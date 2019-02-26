@@ -1,7 +1,7 @@
 package model.player;
 
 import model.Objective;
-import model.objects.races.Race;
+import model.races.Race;
 import model.resources.Resource;
 
 /**
