@@ -32,7 +32,7 @@ public class ViewControllerImpl implements ViewController {
     private boolean mainSet;
     private boolean initalized;
 
-    private GameMapBuilderFactory gameMapBuilderFactory; // thi factory produces map builders at each refresh always
+    private GameMapBuilderFactory gameMapBuilderFactory; // this factory produces map builders at each refresh always
                                                          // starting from the already generated terrain
     private GameMapBuilder gameMapToDraw; // this is a map builder generated at each refresh
     private Parent playerMenu;
