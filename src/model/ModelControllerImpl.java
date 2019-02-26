@@ -2,7 +2,7 @@ package model;
 
 import javafx.util.Pair;
 import model.objects.Vehicle;
-import model.objects.buildings.Structure;
+import model.objects.structures.Structure;
 import model.races.HumansRace;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
@@ -188,7 +188,7 @@ public class ModelControllerImpl implements ModelController {
     public void endGame(final Player winner) {
         // TODO Antonio: Whenever the TurnManager says that a Player has won, it has to call a method that will close the current GameMap
         // and will show the winner
-        aaa;
+        //aaa;
     }
 
 }

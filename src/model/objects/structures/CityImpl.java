@@ -6,13 +6,14 @@ import model.objects.Terrain;
 import model.objects.unit.LowDistanceBasicUnit;
 import model.objects.unit.Unit;
 import model.player.Player;
+import model.resources.Population;
 import model.resources.Resource;
 
 /**
  * city.
  *
  */
-public class CityImpl implements City {
+public class CityImpl extends AbstractResourceProducer implements City {
 
     private static final int POPULATION = 10;
 
@@ -22,6 +23,7 @@ public class CityImpl implements City {
      * constructor.
      */
     public CityImpl() {
+        super(new Population());
         this.owner = Optional.empty();
     }
 
@@ -64,7 +66,7 @@ public class CityImpl implements City {
     }
 
     @Override
-    public boolean canBeBuilt(Terrain terrain) {
+    public boolean canBeBuilt(final Terrain terrain) {
         // TODO Auto-generated method stub
         return false;
     }

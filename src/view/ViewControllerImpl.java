@@ -1,13 +1,24 @@
 package view;
 
+import javafx.scene.text.Font;
 import java.util.Map;
 import controller.MainController;
+import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import util.Coordinates;
 import util.CoordinatesImpl;
@@ -34,9 +45,9 @@ public class ViewControllerImpl implements ViewController {
 
     /**
      * 
-     * @param stage           the stage to set scenes on
-     * @param imageFactory generator of objects to put on the view from
-     *                        viewObject's id
+     * @param stage        the stage to set scenes on
+     * @param imageFactory generator of objects to put on the view from viewObject's
+     *                     id
      */
     public ViewControllerImpl(final Stage stage, final ImageFactory imageFactory) {
         this.stage = stage;
@@ -72,7 +83,7 @@ public class ViewControllerImpl implements ViewController {
                 final int y = j;
                 Coordinates cords = new CoordinatesImpl(x, y);
                 StackPane cell = new StackPane();
-                
+
                 ImageView bottom = new ImageView();
                 bottom.setImage(this.imageFactory.getImageFromRelativePath(map.get(cords).getBottomLayer()));
                 setBottomElementDimensions(bottom);
@@ -126,10 +137,30 @@ public class ViewControllerImpl implements ViewController {
     private Parent getSideMenu() { // in classe a parte
         StackPane box = new StackPane();
         ImageView pane = new ImageView();
+        Pane split = new Pane();
         pane.setImage(this.imageFactory.getImageFromRelativePath("sprites/selection/unit_selection.png"));
         pane.setFitHeight(BOTTOM_SIZE * 15);
         pane.setFitWidth(BOTTOM_SIZE * 4);
         box.getChildren().add(pane);
+        box.getChildren().add(split);
+        // From this on it's the top side of the side menu
+        VBox top = new VBox();
+        Text text = new Text("Name");
+        Text player = new Text("Race: \nGold: \nPopulation: \nWood: \n");
+        text.setFont(Font.font("Verdana", FontWeight.BOLD, 36));
+        player.setFont(Font.font("Verdana", 20));
+        player.setTranslateX(-40);
+        player.setTranslateY(100);
+        split.getChildren().add(top);
+        top.getChildren().add(text);
+        top.getChildren().add(player);
+        top.setAlignment(Pos.TOP_CENTER);
+        top.setPrefHeight(box.getHeight() / 2);
+        top.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));
+        top.prefHeightProperty().bind(box.heightProperty().divide(2));
+        top.prefWidthProperty().bind(box.widthProperty());
+
+        // End of top side
         return box;
     }
 

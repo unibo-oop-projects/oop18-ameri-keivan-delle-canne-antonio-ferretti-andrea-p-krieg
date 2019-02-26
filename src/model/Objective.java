@@ -1,11 +1,7 @@
 package model;
 
-import java.util.Map;
-
-import model.map.Case;
 import model.map.GameMap;
 import model.player.Player;
-import util.Coordinates;
 
 /**
  * Models the objectives of the game, that are the way for the players to win.
