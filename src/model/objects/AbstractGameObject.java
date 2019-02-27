@@ -9,7 +9,7 @@ import model.player.Player;
  */
 public abstract class AbstractGameObject implements GameObject {
 
-    Optional<Player> owner = Optional.empty();
+    private Optional<Player> owner = Optional.empty();
 
     @Override
     public Optional<Player> getOwner() {

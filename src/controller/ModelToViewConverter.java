@@ -26,15 +26,16 @@ final class ModelToViewConverter {
     // extension
     private static final String SPRITES_PATH = "sprites" + System.getProperty("file.separator");
     private static final String SPRITES_EXTENSION = ".png";
-    private static final String MENU_PATH = "menu";
+    private static final String MENU_PATH = "menu" + System.getProperty("file.separator");
+    private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty("file.separator");
 
     private ModelToViewConverter() {
     }
 
-    static String modelMenuToViewId(final String name) {
-        StringBuilder result = new StringBuilder(MENU_PATH);
-        result.append(name.toLowerCase());
-        result.append(SPRITES_EXTENSION);
+    static String modelMainMenuToViewId(final String name, final String extension) {
+        StringBuilder result = new StringBuilder(MAIN_MENU_PATH);
+        result.append(getSpacedFromCamelCase(name));
+        result.append(extension);
         return result.toString();
     }
 

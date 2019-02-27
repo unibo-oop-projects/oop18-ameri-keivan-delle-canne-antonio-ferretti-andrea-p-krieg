@@ -1,4 +1,4 @@
-package model.objects.buildings;
+package model.objects.structures;
 
 import model.objects.unit.Unit;
 
@@ -7,15 +7,16 @@ import model.objects.unit.Unit;
  */
 public interface City extends ResourceProducer {
 
-    //VEDERE COME SCEGLIERE QUALE UNITA' CREARE
+    // VEDERE COME SCEGLIERE QUALE UNITA' CREARE
     /**
-     * 
+     * @param unitLevel unit level.
      * @return unit.
      */
     Unit crateUnit(int unitLevel);
-    
+
     /**
      * numero delle possibili unità creabili.
+     * 
      * @return numero.
      */
     int getPossibleUnit();

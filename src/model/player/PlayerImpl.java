@@ -1,12 +1,15 @@
 package model.player;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import model.Objective;
-import model.objects.ResourceProducer;
+import model.Objective
+import model.objects.structures.ResourceProducer;
+import model.objects.unit.Unit;
 import model.races.Race;
 import model.resources.Gold;
 import model.resources.Population;
@@ -24,6 +27,7 @@ public class PlayerImpl implements Player {
     private final Map<Resource, Integer> resources;
     private final Objective objective;
     private final SkillTree skillTree;
+    private final List<Unit> units;
 
     /**
      * Initialize the player with its informations.
@@ -48,6 +52,7 @@ public class PlayerImpl implements Player {
         this.resources.put(new Wood(), 0);
         this.resources.put(new Population(), 0);
         this.skillTree = new SkillTreeImpl();
+        this.units = new ArrayList<>();
     }
 
     @Override
@@ -90,6 +95,41 @@ public class PlayerImpl implements Player {
     public Objective getObjective() {
         final Objective returnObjective = this.objective;
         return returnObjective;
+    }
+
+    @Override
+    public void addUnit(final Unit unit) {
+        this.units.add(unit);
+    }
+
+    @Override
+    public void removeUnit(final Unit unit) {
+        if (this.units.contains(unit)) {
+            this.units.remove(unit);
+        } else {
+            throw new IllegalArgumentException("The selected Unit doesn't exist here");
+        }
+    }
+    
+    @Override
+    public List<Unit> getUnits() {
+        return Collections.unmodifiableList(this.units);
+    }
+
+    @Override
+    public void resetUnits() {
+        for (Unit unit : this.units) {
+            unit.reset();
+        }
+    }
+    
+    public String toString() {
+        String returnString = "Player " + this.id + "\nName: " + this.name + ", Race: " + this.race + ", Resources:\n";
+        for (Resource r : this.resources.keySet()) {
+            returnString += "\t" + r.getName() + ": " + this.resources.get(r) + "\n";
+        }
+        returnString += "Units: " + this.units.size();
+        return returnString;
     }
 
 }

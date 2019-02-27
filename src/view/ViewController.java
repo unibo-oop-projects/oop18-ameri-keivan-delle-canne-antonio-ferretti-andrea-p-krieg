@@ -4,6 +4,7 @@ import java.util.Map;
 
 import controller.MainController;
 import util.Coordinates;
+import view.map.VariableCasePart;
 
 /**
  * Manages the View part of the application, it's used by the main controller to
@@ -13,11 +14,19 @@ import util.Coordinates;
 public interface ViewController {
 
     /**
-     * draws the in game view (the map and the side menu).
+     * sets the background of the map, the part that won't change.
      * 
      * @param map a map from position to id of the sprite to draw
      */
-    void selectGameMap(Map<Coordinates, Case> map);
+    void initializeGameMap(Map<Coordinates, String> map);
+
+    /**
+     * updates the map drawing the variable parts of it.
+     * 
+     * @param map a map from position to id of the sprite to draw
+     * @throws IllegalStateException if initializeGame map hasn't been called yet
+     */
+    void updateGameMap(Map<Coordinates, VariableCasePart> map);
 
     /**
      * 
@@ -31,8 +40,8 @@ public interface ViewController {
 
     /**
      * when everything is ready draws the view.
+     * @throws IllegalStateException if initializeGame map hasn't been called yet
      */
-    //redraws only the modified parts
     void draw();
 
     /**

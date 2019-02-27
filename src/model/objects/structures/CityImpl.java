@@ -1,4 +1,4 @@
-package model.objects.buildings;
+package model.objects.structures;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -8,8 +8,10 @@ import java.util.Optional;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
+import model.objects.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
+import model.resources.Resource;
 
 /**
  * city.
@@ -29,11 +31,6 @@ public class CityImpl implements City {
     }
 
     @Override
-    public int getResource() {
-        return POPULATION;
-    }
-
-    @Override
     public Optional<Player> getOwner() {
         return this.owner;
     }
@@ -48,7 +45,6 @@ public class CityImpl implements City {
         this.owner = Optional.empty();
     }
 
-    @Override
     public Unit crateUnit(final int unitLevel) {
         final List<String> widgetClassNames = getUnitsClasses();
         final Class<?> clazz;
@@ -90,5 +86,29 @@ public class CityImpl implements City {
             widgetClassNames.remove("model.objects.unit.UnitImpl");
             return widgetClassNames;
         }
+    }
+
+    @Override
+    public int getQuantity() {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
+    @Override
+    public Resource getResource() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public boolean isOver() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
+    @Override
+    public boolean canBeBuilt(Terrain terrain) {
+        // TODO Auto-generated method stub
+        return false;
     }
 }

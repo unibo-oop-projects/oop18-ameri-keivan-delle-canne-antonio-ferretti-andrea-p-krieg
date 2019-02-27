@@ -1,4 +1,4 @@
-package model.objects;
+package model.objects.structures;
 
 import model.resources.Resource;
 
