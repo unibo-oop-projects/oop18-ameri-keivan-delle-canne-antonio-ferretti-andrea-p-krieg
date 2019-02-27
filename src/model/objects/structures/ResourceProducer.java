@@ -21,4 +21,9 @@ public interface ResourceProducer extends Structure {
      */
     boolean isOver();
 
+    /**
+     * @return the turns this structure has been producing for
+     */
+    int getLifeTime();
+
 }

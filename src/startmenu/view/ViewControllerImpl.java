@@ -223,4 +223,9 @@ public class ViewControllerImpl implements ViewController {
 
     }
 
+    @Override
+    public Stage getPrimaryStage() {
+        return this.stage;
+    }
+
 }

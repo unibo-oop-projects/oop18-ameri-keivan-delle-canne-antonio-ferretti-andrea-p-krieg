@@ -71,4 +71,10 @@ public class CityImpl extends AbstractResourceProducer implements City {
         return false;
     }
 
+    @Override
+    public int produce() {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
 }
