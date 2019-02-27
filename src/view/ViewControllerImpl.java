@@ -1,9 +1,15 @@
 package view;
 
 import javafx.scene.text.Font;
+
+import java.awt.Dimension;
 import java.util.Map;
+
+import com.sun.javafx.tk.Toolkit;
+
 import controller.MainController;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
@@ -17,6 +23,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import util.Coordinates;
 import util.CoordinatesImpl;
@@ -85,16 +92,21 @@ public class ViewControllerImpl implements ViewController {
 			throw new IllegalStateException();
 		}
 		final BorderPane root = new BorderPane();
-		if(!firstDraw) {
-			root.setPrefSize(stage.getScene().getWidth(), stage.getScene().getHeight());			
+		if (!firstDraw) {
+			root.setPrefSize(stage.getScene().getWidth(), stage.getScene().getHeight());
 		} else {
-			root.setPrefSize(1000, 1000);//set in function of screen
+			// dimension set in function of the screen
+			Rectangle2D primaryScreenBounds = Screen.getPrimary().getVisualBounds();
+			stage.setX(primaryScreenBounds.getMinX() / 2);
+			stage.setY(primaryScreenBounds.getMinY() / 2);
+			stage.setWidth(primaryScreenBounds.getWidth() / 2);
+			stage.setHeight(primaryScreenBounds.getHeight() / 2);
 			firstDraw = false;
 		}
 
 		GridPane grid = this.gameMapToDraw.build();
 		grid.prefHeightProperty().bind(root.heightProperty());
-        grid.prefWidthProperty().bind(root.widthProperty());
+		grid.prefWidthProperty().bind(root.widthProperty());
 		grid.setStyle("-fx-border-color: blue;");
 		grid.getChildren().forEach(c -> {
 			c.setOnMouseClicked(
