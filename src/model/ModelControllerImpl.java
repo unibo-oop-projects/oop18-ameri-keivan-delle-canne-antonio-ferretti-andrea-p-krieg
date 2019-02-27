@@ -3,15 +3,19 @@ package model;
 import javafx.util.Pair;
 import model.objects.Structure;
 import model.objects.Vehicle;
+import model.objects.buildings.City;
+import model.objects.buildings.CityImpl;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;
 import model.objects.Terrain;
 import model.objects.unit.Level1Unit;
+import model.objects.unit.Level2Unit;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.HumansRace;
+import model.races.OrcsRace;
 import model.races.Race;
 import util.Coordinates;
 import util.CoordinatesImpl;
@@ -47,7 +51,7 @@ public class ModelControllerImpl implements ModelController {
      * the Game constructor.
      */
     public ModelControllerImpl() {
-        int maxUnit = 200;
+        int maxUnit = 100;
         int actual = 0;
         this.rules = new LastAliveGameMode();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
@@ -62,40 +66,25 @@ public class ModelControllerImpl implements ModelController {
         Random rand = new Random();
         for (int i = 0; i < mapSize; i++) {
             for (int j = 0; j < mapSize; j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
-                if (rand.nextBoolean() && actual < maxUnit) {
-                    Unit unit;
-                    try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.objects.unit").scan()) {
-                        ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.objects.unit.Unit");
-                        List<String> widgetClassNames = widgetClasses.getNames();
-                        widgetClassNames.remove("model.objects.unit.UnitImpl");
-                        Class<?> clazz;
-                        try {
-                            clazz = Class.forName(widgetClassNames.get(0));
-                            Constructor<?> ctor;
-
-                            try {
-                                ctor = clazz.getConstructor(String.class);
-                                try {
-                                    Object object = ctor.newInstance(new Object[] { "SOLDATO" });
-                                    unit = (Unit) object;
-                                } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
-                                        | InvocationTargetException e) {
-                                    throw new IllegalAccessError();
-                                }
-                            } catch (NoSuchMethodException | SecurityException e) {
-                                throw new IllegalAccessError();
-
-                            }
-                        } catch (ClassNotFoundException e) {
-                            throw new IllegalAccessError();
-                        }
+                if (j < mapSize / 2) {
+                    Coordinates cords = new CoordinatesImpl(i, j);
+                    if (rand.nextBoolean() && actual < maxUnit) {
+                        Unit unit = new Level2Unit(
+                                new PlayerImpl("S", 1, new HumansRace(), new LastStandingObjective()), "S");
+                        this.map.setUnit(cords, unit);
+                        actual++;
                     }
-                    this.map.setUnit(cords, unit);
-                    actual++;
+                } else {
+                    Coordinates cords = new CoordinatesImpl(i, j);
+                    if (rand.nextBoolean() && actual < maxUnit) {
+                        Unit unit = new Level1Unit(
+                                new PlayerImpl("S", 1, new OrcsRace(), new LastStandingObjective()), "S");
+                        this.map.setUnit(cords, unit);
+                        actual++;
+                    }
                 }
             }
-            
+
         }
         // won't exist ----------
     }
@@ -202,8 +191,9 @@ public class ModelControllerImpl implements ModelController {
             }
             return Optional.empty();
         } else {
-            return Optional
-                    .of(this.actualSelection.get().getValue() instanceof Unit ? Selection.UNIT : (this.actualSelection.get().getValue() instanceof Structure ? Selection.STRUCTURE : Selection.TERRAIN));
+            return Optional.of(this.actualSelection.get().getValue() instanceof Unit ? Selection.UNIT
+                    : (this.actualSelection.get().getValue() instanceof Structure ? Selection.STRUCTURE
+                            : Selection.TERRAIN));
         }
     }
 

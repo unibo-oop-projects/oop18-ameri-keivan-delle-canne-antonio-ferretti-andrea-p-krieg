@@ -7,7 +7,8 @@ import model.player.Player;
 import util.Coordinates;
 
 /**
- * Synchronizes the ViewController and the ModelCOntroller and gives them orders.
+ * Synchronizes the ViewController and the ModelCOntroller and gives them
+ * orders.
  */
 public interface MainController {
 
