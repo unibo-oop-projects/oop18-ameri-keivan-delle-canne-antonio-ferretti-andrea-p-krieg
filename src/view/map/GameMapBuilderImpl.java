@@ -68,8 +68,11 @@ class GameMapBuilderImpl implements GameMapBuilder {
                 final int x = i;
                 final int y = j;
                 Coordinates cords = new CoordinatesImpl(x, y);
-                Parent cell = this.map.get(cords).get();
+                StackPane cell = this.map.get(cords).get();
+                cell.setStyle("-fx-border-color: black;");
                 result.add(cell, x, y);
+                cell.prefHeightProperty().bind(result.heightProperty().divide(size));
+                cell.prefWidthProperty().bind(result.widthProperty().divide(size));
             }
         }
         return result;

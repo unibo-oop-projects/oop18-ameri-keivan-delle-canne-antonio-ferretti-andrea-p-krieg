@@ -1,6 +1,6 @@
 package view.map;
 
-import javafx.scene.Parent;
+import javafx.scene.layout.StackPane;
 
 /**
  * a case of the map description.
@@ -13,7 +13,7 @@ interface CaseBuilder {
      * 
      * @return the case
      */
-    Parent get();
+    StackPane get();
 
     /**
      * can only be called once.
