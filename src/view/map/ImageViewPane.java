@@ -1,5 +1,6 @@
 package view.map;
 
+
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ChangeListener;
@@ -9,6 +10,7 @@ import javafx.geometry.VPos;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
 
+//source https://bugs.openjdk.java.net/browse/JDK-8091216
 public class ImageViewPane extends Region {
 
 	private ObjectProperty<ImageView> imageViewProperty = new SimpleObjectProperty<ImageView>();
