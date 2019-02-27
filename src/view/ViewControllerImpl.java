@@ -40,6 +40,7 @@ public class ViewControllerImpl implements ViewController {
 	private final Stage stage;
 	private boolean mainSet;
 	private boolean initalized;
+	private boolean firstDraw = true;
 
 	private GameMapBuilderFactory gameMapBuilderFactory; // this factory produces map builders at each refresh always
 															// starting from the already generated terrain
@@ -84,7 +85,12 @@ public class ViewControllerImpl implements ViewController {
 			throw new IllegalStateException();
 		}
 		final BorderPane root = new BorderPane();
-		Scene scene = new Scene(root);
+		if(!firstDraw) {
+			root.setPrefSize(stage.getScene().getWidth(), stage.getScene().getHeight());			
+		} else {
+			root.setPrefSize(1000, 1000);//set in function of screen
+			firstDraw = false;
+		}
 
 		GridPane grid = this.gameMapToDraw.build();
 		grid.prefHeightProperty().bind(root.heightProperty());
@@ -97,6 +103,7 @@ public class ViewControllerImpl implements ViewController {
 
 		root.setCenter(grid);
 		root.setLeft(getSideMenu());
+		Scene scene = new Scene(root);
 		this.stage.setScene(scene);
 		this.stage.show();
 	}
