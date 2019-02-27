@@ -3,22 +3,32 @@ package model;
 import javafx.util.Pair;
 import model.objects.Vehicle;
 import model.objects.structures.Structure;
-import model.races.HumansRace;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;
 import model.objects.Terrain;
-import model.objects.unit.LowDistanceBasicUnit;
+import model.objects.unit.Level1Unit;
+import model.objects.unit.Level2Unit;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.player.PlayerImpl;
+import model.races.HumansRace;
+import model.races.OrcsRace;
+import model.races.Race;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
+
+import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ClassInfoList;
+import io.github.classgraph.ScanResult;
 
 /**
  * actually it's the map part of the model.
@@ -40,7 +50,7 @@ public class ModelControllerImpl implements ModelController {
      * the Game constructor.
      */
     public ModelControllerImpl() {
-        int maxUnit = 200;
+        int maxUnit = 100;
         int actual = 0;
         this.rules = new LastAliveGameMode();
         this.mapSize = this.rules.getMapSize();
@@ -55,14 +65,25 @@ public class ModelControllerImpl implements ModelController {
         Random rand = new Random();
         for (int i = 0; i < mapSize; i++) {
             for (int j = 0; j < mapSize; j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
-                if (rand.nextBoolean() && actual < maxUnit) {
-                    Unit unit = new LowDistanceBasicUnit("SOLDATO");
-                    //unit.setOwner(this.turnManager.getTurnPlayer());
-                    this.map.setUnit(cords, unit);
-                    actual++;
+                if (j < mapSize / 2) {
+                    Coordinates cords = new CoordinatesImpl(i, j);
+                    if (rand.nextBoolean() && actual < maxUnit) {
+                        Unit unit = new Level2Unit(
+                                new PlayerImpl("S", 1, new HumansRace(), new LastStandingObjective()), "S");
+                        this.map.setUnit(cords, unit);
+                        actual++;
+                    }
+                } else {
+                    Coordinates cords = new CoordinatesImpl(i, j);
+                    if (rand.nextBoolean() && actual < maxUnit) {
+                        Unit unit = new Level1Unit(
+                                new PlayerImpl("S", 1, new OrcsRace(), new LastStandingObjective()), "S");
+                        this.map.setUnit(cords, unit);
+                        actual++;
+                    }
                 }
             }
+
         }
         // won't exist ----------
     }

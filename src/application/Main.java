@@ -15,8 +15,7 @@ public class Main extends Application {
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
-
-        MainController main = new MainControllerImpl(new ViewControllerImpl(primaryStage, new ImageFactoryWithCache()),
+        final MainController main = new MainControllerImpl(new ViewControllerImpl(primaryStage, new ImageFactoryWithCache()),
                 new ModelControllerImpl());
         main.startGame();
     }

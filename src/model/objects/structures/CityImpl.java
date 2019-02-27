@@ -1,9 +1,14 @@
 package model.objects.structures;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.List;
 import java.util.Optional;
 
+import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ClassInfoList;
+import io.github.classgraph.ScanResult;
 import model.objects.Terrain;
-import model.objects.unit.LowDistanceBasicUnit;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.resources.Population;
@@ -42,15 +47,53 @@ public class CityImpl extends AbstractResourceProducer implements City {
         this.owner = Optional.empty();
     }
 
+    public Unit crateUnit(final int unitLevel) {
+        final List<String> widgetClassNames = getUnitsClasses();
+        final Class<?> clazz;
+
+        try {
+            clazz = Class.forName(widgetClassNames.get(unitLevel));
+            final Constructor<?> ctor;
+
+            try {
+                ctor = clazz.getConstructor(String.class);
+                try {
+                    final Object object = ctor.newInstance(new Object[] { "POI DA TOGLIERE" });
+                    return (Unit) object;
+                } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
+                        | InvocationTargetException e) {
+                    throw new IllegalAccessError();
+                }
+            } catch (NoSuchMethodException | SecurityException e) {
+                throw new IllegalAccessError();
+
+            }
+        } catch (ClassNotFoundException e) {
+            throw new IllegalAccessError();
+        }
+
+        // DA SETTERLO NELLA MAPPA
+        // this.map.setUnit(cords, unit);
+    }
+
     @Override
-    public Unit createUnit() {
-//DA STABILIRE
-        return new LowDistanceBasicUnit(owner.get(), "PROVA");
+    public int getPossibleUnit() {
+        return getUnitsClasses().size();
+    }
+
+    private List<String> getUnitsClasses() {
+        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.objects.unit").scan()) {
+            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.objects.unit.Unit");
+            List<String> widgetClassNames = widgetClasses.getNames();
+            widgetClassNames.remove("model.objects.unit.UnitImpl");
+            return widgetClassNames;
+        }
     }
 
     @Override
     public int getQuantity() {
-        return POPULATION;
+        // TODO Auto-generated method stub
+        return 0;
     }
 
     @Override
@@ -75,6 +118,12 @@ public class CityImpl extends AbstractResourceProducer implements City {
     public int produce() {
         // TODO Auto-generated method stub
         return 0;
+    }
+
+    @Override
+    public Unit createUnit(final int unitLevel) {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }

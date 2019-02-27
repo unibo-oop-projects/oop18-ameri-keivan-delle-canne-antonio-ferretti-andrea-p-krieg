@@ -25,10 +25,9 @@ class GameMapBuilderImpl implements GameMapBuilder {
     private final Map<Coordinates, CaseBuilder> map;
     private final int size;
     private boolean built;
-    private final ImageFactory imageFactory;
+    private final ImageFactory imageFactory = new ImageFactoryWithCache();
 
-    public GameMapBuilderImpl(Map<Coordinates, Image> base, ImageFactory imageFactory) {
-        this.imageFactory = imageFactory;
+    public GameMapBuilderImpl(Map<Coordinates, Image> base) {
         this.map = new HashMap<>();
         this.size = (int) Math.sqrt(base.size());
         for (int i = 0; i < this.size; i++) {

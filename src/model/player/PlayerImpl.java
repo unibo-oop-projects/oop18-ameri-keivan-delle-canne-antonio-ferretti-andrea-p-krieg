@@ -40,10 +40,10 @@ public class PlayerImpl implements Player {
      * 
      * @param objective the objective of the player
      */
-    public PlayerImpl(final String name, final int id, final Race tribe, final Objective objective) {
+    public PlayerImpl(final String name, final int id, final Race race, final Objective objective) {
         this.name = name;
         this.id = id;
-        this.race = tribe;
+        this.race = race;
         this.objective = objective;
         this.producersOwned = new LinkedList<>();
         this.resources = new HashMap<>();
