@@ -29,6 +29,7 @@ final class ModelToViewConverter {
     private static final String SPRITES_EXTENSION = ".png";
     private static final String MENU_PATH = "menu" + System.getProperty("file.separator");
     private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty("file.separator");
+    private static final String SELECTION_PATH = "selection" + System.getProperty("file.separator");
 
     private ModelToViewConverter() {
     }
@@ -59,10 +60,8 @@ final class ModelToViewConverter {
 
     static String modelSelectionToViewId(final Selection from) {
         StringBuilder result = new StringBuilder(SPRITES_PATH);
-        result.append("selection");
-        result.append(System.getProperty("file.separator"));
+        result.append(SELECTION_PATH);
         result.append(from.getId());
-        result.append("_selection");
         result.append(SPRITES_EXTENSION);
         return result.toString();
     }
