@@ -85,7 +85,6 @@ public class ViewControllerImpl implements ViewController {
 		// TODO Auto-generated method stub
 	}
 
-	// TODO fix resizing
 	@Override
 	public void draw() {
 		if (!this.initalized) {
@@ -93,6 +92,7 @@ public class ViewControllerImpl implements ViewController {
 		}
 		final BorderPane root = new BorderPane();
 		if (!firstDraw) {
+			// dimension set in function of the actual scene dimensions
 			root.setPrefSize(stage.getScene().getWidth(), stage.getScene().getHeight());
 		} else {
 			// dimension set in function of the screen

@@ -14,21 +14,13 @@ import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.HumansRace;
 import model.races.OrcsRace;
-import model.races.Race;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
-
-import io.github.classgraph.ClassGraph;
-import io.github.classgraph.ClassInfoList;
-import io.github.classgraph.ScanResult;
 
 /**
  * actually it's the map part of the model.
@@ -152,7 +144,7 @@ public class ModelControllerImpl implements ModelController {
         if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Unit)) {
             throw new IllegalStateException();
         }
-        if (!(unit.canAttack() || unit.canMove())) {
+        if (this.map.getUnitValidMovements(cords).isEmpty() && this.map.getUnitValidAttacks(cords).isEmpty()) {
             this.actualSelection = Optional.empty();
         } else {
             setActualSelection(cords, this.map.getUnit(cords).get());

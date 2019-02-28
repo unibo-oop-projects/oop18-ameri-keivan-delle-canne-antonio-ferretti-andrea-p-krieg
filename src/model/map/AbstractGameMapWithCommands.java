@@ -56,11 +56,11 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
         defenderUnit.takeDamage(attackerUnit.getStrength());
         if (defenderUnit.isDead()) {
             super.removeUnit(defenderCords);
-            if (attackerUnit.moveOnKill() && getUnitValidMovements(attackerCords).contains(defenderCords)) {
+            if (attackerUnit.moveOnKill() && getInUnitMovementReachCases(attackerCords).contains(defenderCords)) {
                 replaceUnitOnMap(attackerCords, defenderCords);
                 return Optional.of(defenderCords);
             }
-        } else if (getUnitValidAttacks(defenderCords).contains(attackerCords)) {
+        } else if (getInUnitAttackReachCases(defenderCords).contains(attackerCords)) {
             attackerUnit.takeDamage(defenderUnit.getStrength());
             if (attackerUnit.isDead()) {
                 super.removeUnit(attackerCords);
@@ -79,7 +79,12 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
         if (!unit.canAttack()) {
             return new HashSet<>();
         }
-        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(), super.getMapSize(),
+        return getInUnitAttackReachCases(unitCords);
+    }
+    
+    private Set<Coordinates> getInUnitAttackReachCases(final Coordinates unitCords){
+    	Unit unit = super.getUnit(unitCords).get();
+    	Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(), super.getMapSize(),
                 super.getMapSize());
         return area.stream().filter(c -> super.getUnit(c).isPresent() && !super.getUnit(c).get().getOwner().equals(unit.getOwner())).collect(Collectors.toSet());
     }
@@ -93,7 +98,11 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
         if (!unit.canMove()) {
             return new HashSet<>();
         }
-        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), super.getMapSize(),
+        return getInUnitMovementReachCases(unitCords);
+    }
+    private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords){
+    	Unit unit = super.getUnit(unitCords).get();
+    	Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), super.getMapSize(),
                 super.getMapSize()).stream().filter(c -> super.canStep(c, unit)).collect(Collectors.toSet());
         // costruire grafo basandosi su terreni calpestabili e adiacenti
         // sono coordinate adiacenti(distanza 1) e poi chiamare successors
