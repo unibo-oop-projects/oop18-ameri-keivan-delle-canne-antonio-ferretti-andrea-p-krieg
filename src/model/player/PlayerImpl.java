@@ -7,7 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import model.Objective
+import model.Objective;
 import model.objects.structures.ResourceProducer;
 import model.objects.unit.Unit;
 import model.races.Race;

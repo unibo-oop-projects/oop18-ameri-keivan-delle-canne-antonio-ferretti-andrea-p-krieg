@@ -29,6 +29,10 @@ public class CityImpl implements City {
     public CityImpl() {
         this.owner = Optional.empty();
     }
+    
+    public CityImpl(final Player owner) {
+        this.owner = Optional.of(owner);
+    }
 
     @Override
     public Optional<Player> getOwner() {
@@ -57,6 +61,7 @@ public class CityImpl implements City {
                 ctor = clazz.getConstructor(String.class);
                 try {
                     final Object object = ctor.newInstance(new Object[] { "POI DA TOGLIERE" });
+                    owner.get().addUnit((Unit) object);
                     return (Unit) object;
                 } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                         | InvocationTargetException e) {
@@ -69,7 +74,6 @@ public class CityImpl implements City {
         } catch (ClassNotFoundException e) {
             throw new IllegalAccessError();
         }
-
         // DA SETTERLO NELLA MAPPA
         // this.map.setUnit(cords, unit);
     }
@@ -90,25 +94,21 @@ public class CityImpl implements City {
 
     @Override
     public int getQuantity() {
-        // TODO Auto-generated method stub
-        return 0;
+        return POPULATION;
     }
 
     @Override
     public Resource getResource() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public boolean isOver() {
-        // TODO Auto-generated method stub
         return false;
     }
 
     @Override
-    public boolean canBeBuilt(Terrain terrain) {
-        // TODO Auto-generated method stub
+    public boolean canBeBuilt(final Terrain terrain) {
         return false;
     }
 }

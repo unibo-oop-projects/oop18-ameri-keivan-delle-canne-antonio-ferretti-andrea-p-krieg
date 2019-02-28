@@ -11,9 +11,12 @@ import startmenu.view.ViewController;
 public class StartGameMenuControllerImpl implements StartGameMenuController {
 
     private static final int INITIAL_PLAYERS = 2;
+    private static final int MINIMUM_PLAYERS = 2;
+    private static final int MAXIMUM_PLAYERS = 4;
 
     private final StartGameMenuView view;
     private final StartGameMenuModel model;
+    private int currentPlayers;
 
     /**
      * 
@@ -25,6 +28,7 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
         this.model = model;
         this.view = view;
         this.view.setController(this);
+        currentPlayers = INITIAL_PLAYERS;
     }
 
     @Override
@@ -34,6 +38,31 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
 
     @Override
     public void startGame() {
+    }
+
+    @Override
+    public int getInitialPlayers() {
+        return this.INITIAL_PLAYERS;
+    }
+
+    @Override
+    public int getMinimumPlayers() {
+        return this.MINIMUM_PLAYERS;
+    }
+
+    @Override
+    public int getMaximumPlayers() {
+        return this.MAXIMUM_PLAYERS;
+    }
+
+    @Override
+    public int getCurrentPlayers() {
+        return this.currentPlayers;
+    }
+
+    @Override
+    public void setCurrentPlayers(final int currentPlayers) {
+        this.currentPlayers = currentPlayers;
     }
 
 }

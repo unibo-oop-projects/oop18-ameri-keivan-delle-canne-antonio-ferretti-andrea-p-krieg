@@ -1,15 +1,26 @@
 package startmenu.model;
 
+import application.StartGameMenu;
+import javafx.stage.Stage;
+
 /**
  * Handles the communications by the controller.
  */
 public class ModelControllerImpl implements ModelController {
 
-    // private final SecondMenu secondMenu;
+    private final StartGameMenu gameMenu;
+
+    public ModelControllerImpl() {
+        this.gameMenu = new StartGameMenu();
+    }
 
     @Override
-    public void callSecondMenu() {
-        // secondMenu.start();
+    public void callGameMenu() {
+        try {
+            gameMenu.start(new Stage());
+        } catch (Exception e) {
+            e.printStackTrace();
+        };
     }
 
 }

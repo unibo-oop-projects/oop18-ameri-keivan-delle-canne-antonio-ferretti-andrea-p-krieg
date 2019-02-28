@@ -6,7 +6,7 @@ package model.resources;
 public class Gold implements Resource {
 
     private final String name = "Gold";
-    
+
     /**
      * @return the name of the class
      */

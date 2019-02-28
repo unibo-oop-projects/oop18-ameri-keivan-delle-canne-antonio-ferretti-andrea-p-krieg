@@ -25,4 +25,21 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         return this.players;
     }
 
+    @Override
+    public void addPlayers(final Player player) {
+        this.players.add(player);
+    }
+
+    @Override
+    public boolean canBeAdded() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
+    @Override
+    public boolean canStart() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
 }
