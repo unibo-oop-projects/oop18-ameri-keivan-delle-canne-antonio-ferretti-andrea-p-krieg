@@ -27,187 +27,196 @@ import java.util.Random;
  */
 public class ModelControllerImpl implements ModelController {
 
-    // da fae che unit scende da veicolo dove si può muovere, se unit che era in
-    // veicolo
-    // si muove scende, rifare move con grafo, rifattorizzare metodi sotto per no
-    // ripetizioni
-    private Optional<Pair<Coordinates, GameObject>> actualSelection;
-    private final GameMapWithCommands map;
-    private final GameRules rules;
-    private final int mapSize;
-    private final TurnManager turnManager;
-    private final List<Player> players = new LinkedList<>();
+	// da fae che unit scende da veicolo dove si può muovere, se unit che era in
+	// veicolo
+	// si muove scende, rifare move con grafo, rifattorizzare metodi sotto per no
+	// ripetizioni
+	private Optional<Pair<Coordinates, GameObject>> actualSelection;
+	private final GameMapWithCommands map;
+	private final GameRules rules;
+	private final int mapSize;
+	private final TurnManager turnManager;
+	private final List<Player> players = new LinkedList<>();
 
-    /**
-     * the Game constructor.
-     */
-    public ModelControllerImpl() {
-        int maxUnit = 100;
-        int actual = 0;
-        this.rules = new LastAliveGameMode();
-        this.mapSize = this.rules.getMapSize();
-        GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
-        // this.players = TODO will be retrieved from the selection menu
-        this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
-        this.map = mapFactory.getBasicGameMap(this.mapSize);
-        this.turnManager = new TurnManagerImpl(this.players, this.map);
-        this.actualSelection = Optional.empty();
-        // map size and cells content will be retrieved from rules, random won't exist
-        // this part --------
-        Random rand = new Random();
-        for (int i = 0; i < mapSize; i++) {
-            for (int j = 0; j < mapSize; j++) {
-                if (j < mapSize / 2) {
-                    Coordinates cords = new CoordinatesImpl(i, j);
-                    if (rand.nextBoolean() && actual < maxUnit) {
-                        Unit unit = new Level2Unit(
-                                new PlayerImpl("S", 1, new HumansRace(), new LastStandingObjective()), "S");
-                        this.map.setUnit(cords, unit);
-                        actual++;
-                    }
-                } else {
-                    Coordinates cords = new CoordinatesImpl(i, j);
-                    if (rand.nextBoolean() && actual < maxUnit) {
-                        Unit unit = new Level1Unit(
-                                new PlayerImpl("S", 1, new OrcsRace(), new LastStandingObjective()), "S");
-                        this.map.setUnit(cords, unit);
-                        actual++;
-                    }
-                }
-            }
+	/**
+	 * the Game constructor.
+	 */
+	public ModelControllerImpl() {
+		int maxUnit = 100;
+		int actual = 0;
+		this.rules = new LastAliveGameMode();
+		this.mapSize = this.rules.getMapSize();
+		GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
+		// this.players = TODO will be retrieved from the selection menu
+		this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
+		this.map = mapFactory.getBasicGameMap(this.mapSize);
+		this.turnManager = new TurnManagerImpl(this.players, this.map);
+		this.actualSelection = Optional.empty();
+		// map size and cells content will be retrieved from rules, random won't exist
+		// this part --------
+		Random rand = new Random();
+		for (int i = 0; i < mapSize; i++) {
+			for (int j = 0; j < mapSize; j++) {
+				if (j < mapSize / 2) {
+					Coordinates cords = new CoordinatesImpl(i, j);
+					if (rand.nextBoolean() && actual < maxUnit) {
+						Unit unit = new Level2Unit(
+								new PlayerImpl("S", 1, new HumansRace(), new LastStandingObjective()), "S");
+						this.map.setUnit(cords, unit);
+						actual++;
+					}
+				} else {
+					Coordinates cords = new CoordinatesImpl(i, j);
+					if (rand.nextBoolean() && actual < maxUnit) {
+						Unit unit = new Level1Unit(new PlayerImpl("S", 1, new OrcsRace(), new LastStandingObjective()),
+								"S");
+						this.map.setUnit(cords, unit);
+						actual++;
+					}
+				}
+			}
 
-        }
-        // won't exist ----------
-    }
+		}
+		// won't exist ----------
+	}
 
-    @Override
-    public void selectCell(final Coordinates cords) {
+	@Override
+	public void selectCell(final Coordinates cords) {
 
-        Optional<Selection> newSelection = getCaseSelection(cords); // the one that also appears in the view
-        if (!newSelection.isPresent()) {
-            selectNext(cords);
-        } else {
-            switch (newSelection.get()) {
-            case UNIT:
-            case STRUCTURE:
-            case TERRAIN:
-                selectNext(cords);
-                break;
-            case MOVEMENT:
-                this.map.moveUnit(this.actualSelection.get().getKey(), cords);
-                updateUnitSelection(cords, (Unit) this.actualSelection.get().getValue());
-                break;
-            case ATTACK:
-                Optional<Coordinates> battleResult = this.map.makeUnitFight(this.actualSelection.get().getKey(), cords);
-                if (!battleResult.isPresent()) {
-                    this.actualSelection = Optional.empty();
-                } else {
-                    updateUnitSelection(battleResult.get(), (Unit) this.actualSelection.get().getValue());
-                }
-                break;
-            default:
-                throw new IllegalStateException();
-            }
-        }
-    }
+		Optional<Selection> newSelection = getCaseSelection(cords); // the one that also appears in the
+																	// view
+		if (!newSelection.isPresent()) {
+			selectNext(cords);
+		} else {
+			Selection selection = newSelection.get();
+			if (selection instanceof BasicGameObjectSelection) {
+				selectNext(cords);
+			} else if (selection instanceof BasicUnitActionSelection) {
+				BasicUnitActionSelection action = (BasicUnitActionSelection) selection;
+				switch (action) {
+				case MOVEMENT:
+					this.map.moveUnit(this.actualSelection.get().getKey(), cords);
+					updateUnitSelection(cords, (Unit) this.actualSelection.get().getValue());
+					break;
+				case ATTACK:
+					Optional<Coordinates> battleResult = this.map.makeUnitFight(this.actualSelection.get().getKey(),
+							cords);
+					if (!battleResult.isPresent()) {
+						this.actualSelection = Optional.empty();
+					} else {
+						updateUnitSelection(battleResult.get(), (Unit) this.actualSelection.get().getValue());
+					}
+					break;
+				default:
+					throw new IllegalStateException();
+				}
+			} else {
+				throw new IllegalStateException();
+			}
+		}
 
-    // selects the object under the actually selected one, if the actual one is a
-    // terrain(the bottom layer), actual selection is set to empty
-    private void selectNext(final Coordinates cords) {
-        Optional<Unit> newUnit = this.map.getUnit(cords);
-        Optional<Structure> newStruct = this.map.getStructure(cords);
-        Terrain newTerrain = this.map.getTerrain(cords);
-        if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
-            setActualSelection(cords,
-                    newUnit.isPresent() ? newUnit.get() : (newStruct.isPresent() ? newStruct.get() : newTerrain));
-        } else {
-            GameObject actualGo = this.actualSelection.get().getValue();
-            if (actualGo instanceof Terrain) {
-                this.actualSelection = Optional.empty();
-            } else if (actualGo instanceof Structure) {
-                setActualSelection(cords, this.map.getTerrain(cords));
-            } else if (actualGo instanceof Unit) {
-                if (actualGo instanceof Vehicle) {
-                    setActualSelection(cords, ((Vehicle) actualGo).getRidingUnit());
-                } else {
-                    setActualSelection(cords,
-                            this.map.getStructure(cords).isPresent() ? this.map.getStructure(cords).get()
-                                    : this.map.getTerrain(cords));
-                }
-            }
-        }
-    }
+	}
 
-    // updates the selction of the unit after performing an action with it, if can
-    // move update cords, else reset
-    private void updateUnitSelection(final Coordinates cords, final Unit unit) {
-        if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Unit)) {
-            throw new IllegalStateException();
-        }
-        if (this.map.getUnitValidMovements(cords).isEmpty() && this.map.getUnitValidAttacks(cords).isEmpty()) {
-            this.actualSelection = Optional.empty();
-        } else {
-            setActualSelection(cords, this.map.getUnit(cords).get());
-        }
-    }
+	// selects the object under the actually selected one, if the actual one is a
+	// terrain(the bottom layer), actual selection is set to empty
+	private void selectNext(final Coordinates cords) {
+		Optional<Unit> newUnit = this.map.getUnit(cords);
+		Optional<Structure> newStruct = this.map.getStructure(cords);
+		Terrain newTerrain = this.map.getTerrain(cords);
+		if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
+			setActualSelection(cords,
+					newUnit.isPresent() ? newUnit.get() : (newStruct.isPresent() ? newStruct.get() : newTerrain));
+		} else {
+			GameObject actualGo = this.actualSelection.get().getValue();
+			if (actualGo instanceof Terrain) {
+				this.actualSelection = Optional.empty();
+			} else if (actualGo instanceof Structure) {
+				setActualSelection(cords, this.map.getTerrain(cords));
+			} else if (actualGo instanceof Unit) {
+				if (actualGo instanceof Vehicle) {
+					setActualSelection(cords, ((Vehicle) actualGo).getRidingUnit());
+				} else {
+					setActualSelection(cords,
+							this.map.getStructure(cords).isPresent() ? this.map.getStructure(cords).get()
+									: this.map.getTerrain(cords));
+				}
+			}
+		}
+	}
 
-    private void setActualSelection(final Coordinates cords, final GameObject gameObject) {
-        this.actualSelection = Optional.of(new Pair<>(cords, gameObject));
-    }
+	// updates the selction of the unit after performing an action with it, if can
+	// move update cords, else reset
+	private void updateUnitSelection(final Coordinates cords, final Unit unit) {
+		if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Unit)) {
+			throw new IllegalStateException();
+		}
+		if (this.map.getUnitValidMovements(cords).isEmpty() && this.map.getUnitValidAttacks(cords).isEmpty()) {
+			this.actualSelection = Optional.empty();
+		} else {
+			setActualSelection(cords, this.map.getUnit(cords).get());
+		}
+	}
 
-    @Override
-    public Optional<Unit> getUnit(final Coordinates cords) {
-        return this.map.getUnit(cords);
-    }
+	private void setActualSelection(final Coordinates cords, final GameObject gameObject) {
+		this.actualSelection = Optional.of(new Pair<>(cords, gameObject));
+	}
 
-    @Override
-    public Terrain getTerrain(final Coordinates cords) {
-        return this.map.getTerrain(cords);
-    }
+	@Override
+	public Optional<Unit> getUnit(final Coordinates cords) {
+		return this.map.getUnit(cords);
+	}
 
-    @Override
-    public Optional<Structure> getStructure(final Coordinates cords) {
-        return this.map.getStructure(cords);
-    }
+	@Override
+	public Terrain getTerrain(final Coordinates cords) {
+		return this.map.getTerrain(cords);
+	}
 
-    // in game object fare metodo get actions, da chiamare solo se chi
-    // seleziona(giocatore attuale)è proprietario, in unità attacco, in città produzione, ecc
-    //rework selection
-    @Override
-    public Optional<Selection> getCaseSelection(final Coordinates cords) {
-        if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
-            if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit
-                    /*&& ((Unit) this.actualSelection.get().getValue()).getOwner().get()
-                            .equals(this.turnManager.getTurnPlayer())*/)) {
-                if (this.map.getUnitValidAttacks(this.actualSelection.get().getKey()).contains(cords)) {
-                    return Optional.of(Selection.ATTACK);
-                } else if (this.map.getUnitValidMovements(this.actualSelection.get().getKey()).contains(cords)) {
-                    return Optional.of(Selection.MOVEMENT);
-                }
-            }
-            return Optional.empty();
-        } else {
-            return Optional.of(this.actualSelection.get().getValue() instanceof Unit ? Selection.UNIT
-                    : (this.actualSelection.get().getValue() instanceof Structure ? Selection.STRUCTURE
-                            : Selection.TERRAIN));
-        }
-    }
+	@Override
+	public Optional<Structure> getStructure(final Coordinates cords) {
+		return this.map.getStructure(cords);
+	}
 
-    @Override
-    public int getMapSize() {
-        return this.mapSize;
-    }
+	// in game object fare metodo get actions, da chiamare solo se chi
+	// seleziona(giocatore attuale)è proprietario, in unità attacco, in città
+	// produzione, ecc
+	// rework selection
+	@Override
+	public Optional<Selection> getCaseSelection(final Coordinates cords) {
+		if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
+			if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit
+			/*
+			 * && ((Unit) this.actualSelection.get().getValue()).getOwner().get()
+			 * .equals(this.turnManager.getTurnPlayer())
+			 */)) {
+				if (this.map.getUnitValidAttacks(this.actualSelection.get().getKey()).contains(cords)) {
+					return Optional.of(BasicUnitActionSelection.ATTACK);
+				} else if (this.map.getUnitValidMovements(this.actualSelection.get().getKey()).contains(cords)) {
+					return Optional.of(BasicUnitActionSelection.MOVEMENT);
+				}
+			}
+			return Optional.empty();
+		} else {
+			return Optional.of(this.actualSelection.get().getValue() instanceof Unit ? BasicGameObjectSelection.UNIT
+					: (this.actualSelection.get().getValue() instanceof Structure ? BasicGameObjectSelection.STRUCTURE
+							: BasicGameObjectSelection.TERRAIN));
+		}
+	}
 
-    @Override
-    public Optional<GameObject> getActualSelection() {
-        return this.actualSelection.isPresent() ? Optional.of(this.actualSelection.get().getValue()) : Optional.empty();
-    }
+	@Override
+	public int getMapSize() {
+		return this.mapSize;
+	}
 
-    @Override
-    public void endGame(final Player winner) {
-        // TODO Antonio: Whenever the TurnManager says that a Player has won, it has to
-        // call a method that will close the current GameMap
-        // and will show the winner
-    }
+	@Override
+	public Optional<GameObject> getActualSelection() {
+		return this.actualSelection.isPresent() ? Optional.of(this.actualSelection.get().getValue()) : Optional.empty();
+	}
+
+	@Override
+	public void endGame(final Player winner) {
+		// TODO Antonio: Whenever the TurnManager says that a Player has won, it has to
+		// call a method that will close the current GameMap
+		// and will show the winner
+	}
 
 }

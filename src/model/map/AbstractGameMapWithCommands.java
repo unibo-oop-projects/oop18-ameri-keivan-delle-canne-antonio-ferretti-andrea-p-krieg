@@ -2,7 +2,6 @@ package model.map;
 
 import static util.Coordinates.distance;
 
-import java.lang.annotation.Inherited;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;

@@ -3,6 +3,7 @@ package controller;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import model.BasicUnitActionSelection;
 import model.Selection;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
@@ -58,9 +59,9 @@ final class ModelToViewConverter {
 
     static String modelSelectionToViewId(final Selection from) {
         StringBuilder result = new StringBuilder(SPRITES_PATH);
-        result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
+        result.append("selection");
         result.append(System.getProperty("file.separator"));
-        result.append(from.toString().toLowerCase());
+        result.append(from.getId());
         result.append("_selection");
         result.append(SPRITES_EXTENSION);
         return result.toString();
