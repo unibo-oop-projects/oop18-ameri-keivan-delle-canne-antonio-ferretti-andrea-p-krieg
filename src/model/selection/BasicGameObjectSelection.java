@@ -1,7 +1,7 @@
-package model;
+package model.selection;
 
 /**
- *selection for basic game objects. 
+ * selection for basic game objects.
  */
 public enum BasicGameObjectSelection implements Selection {
     /** the unit on this case is selected. */

@@ -14,6 +14,9 @@ import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.HumansRace;
 import model.races.OrcsRace;
+import model.selection.BasicGameObjectSelection;
+import model.selection.BasicUnitActionSelection;
+import model.selection.Selection;
 import util.Coordinates;
 import util.CoordinatesImpl;
 

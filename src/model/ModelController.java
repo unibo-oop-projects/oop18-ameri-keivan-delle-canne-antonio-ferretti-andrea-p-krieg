@@ -7,6 +7,7 @@ import model.objects.Terrain;
 import model.objects.structures.Structure;
 import model.objects.unit.Unit;
 import model.player.Player;
+import model.selection.Selection;
 import util.Coordinates;
 
 /**

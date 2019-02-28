@@ -1,4 +1,4 @@
-package model;
+package model.selection;
 
 /**
  *selection for unit's basic actions. 
