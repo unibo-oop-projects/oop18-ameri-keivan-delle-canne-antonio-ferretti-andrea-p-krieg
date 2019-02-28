@@ -17,7 +17,7 @@ public abstract class AbstractGameObject implements GameObject {
     }
 
     @Override
-    public void setOwner(Player player) {
+    public void setOwner(final Player player) {
         this.owner = Optional.of(player);
     }
 

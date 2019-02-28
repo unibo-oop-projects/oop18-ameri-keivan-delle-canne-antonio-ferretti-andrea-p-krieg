@@ -16,11 +16,13 @@ public interface Player {
      * @return the name of the player
      */
     String getName();
+
     /**
      * 
      * @return the unique identifier of the player
      */
     int getId();
+
     /**
      * 
      * @return the tribe of the player
@@ -56,30 +58,32 @@ public interface Player {
      * @return the objective of the player
      */
     Objective getObjective();
-    
+
     /**
      * Adds a new Unit for the Player.
-     * @param unit
+     * 
+     * @param unit the unit to be added
      */
     void addUnit(Unit unit);
-    
+
     /**
      * Remove a dead/lost unit for the Player.
      * 
      * @throws IllegalArgumentException if unit isn't present.
-     * @param unit
+     * 
+     * @param unit the unit to be removed
      */
     void removeUnit(Unit unit);
-    
+
     /**
      * 
      * @return the units owned by this Player.
      */
     List<Unit> getUnits();
-    
+
     /**
-     * Every beginning of the turn the Player has to reset its unities in
-     * order to make them move/attack again.
+     * Every beginning of the turn the Player has to reset its unities in order to
+     * make them move/attack again.
      */
     void resetUnits();
 }

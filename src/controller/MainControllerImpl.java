@@ -8,10 +8,11 @@ import java.util.Optional;
 
 import model.GameRules;
 import model.ModelController;
-import model.Selection;
 import model.objects.unit.Unit;
 import model.objects.structures.Structure;
 import model.player.Player;
+import model.selection.BasicUnitActionSelection;
+import model.selection.Selection;
 import util.Coordinates;
 import util.CoordinatesImpl;
 import view.ViewController;

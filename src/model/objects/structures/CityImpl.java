@@ -11,6 +11,7 @@ import io.github.classgraph.ScanResult;
 import model.objects.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
+import model.resources.Population;
 import model.resources.Resource;
 
 /**
@@ -27,6 +28,7 @@ public class CityImpl implements City {
      * constructor.
      */
     public CityImpl() {
+        super(new Population());
         this.owner = Optional.empty();
     }
     
@@ -49,6 +51,7 @@ public class CityImpl implements City {
         this.owner = Optional.empty();
     }
 
+    @Override
     public Unit crateUnit(final int unitLevel) {
         final List<String> widgetClassNames = getUnitsClasses();
         final Class<?> clazz;
@@ -111,4 +114,17 @@ public class CityImpl implements City {
     public boolean canBeBuilt(final Terrain terrain) {
         return false;
     }
+
+    @Override
+    public int produce() {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
+    @Override
+    public int getLifeTime() {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
 }

@@ -1,5 +1,6 @@
 package startmenu.view;
 
+import javafx.stage.Stage;
 import startmenu.controller.MainController;
 
 /**
@@ -28,5 +29,10 @@ public interface ViewController {
      * Shows the credits for this game.
      */
     void credits();
+    
+    /**
+     * @return the Stage where the menu is being set (useful to start the game)
+     */
+    Stage getPrimaryStage();
     
 }

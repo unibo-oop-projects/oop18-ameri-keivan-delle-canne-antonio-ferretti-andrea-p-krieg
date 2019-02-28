@@ -26,7 +26,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
@@ -222,6 +221,11 @@ public class ViewControllerImpl implements ViewController {
         this.stage.centerOnScreen();
         this.stage.show();
 
+    }
+
+    @Override
+    public Stage getPrimaryStage() {
+        return this.stage;
     }
 
 }
