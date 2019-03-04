@@ -1,18 +1,59 @@
 package startgamemenu.model;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ClassInfoList;
+import io.github.classgraph.ScanResult;
+import model.LastStandingObjective;
 import model.player.Player;
+import model.player.PlayerImpl;
+import model.races.Race;
 
+/**
+ * model.
+ *
+ */
 public class StartGameMenuModelImpl implements StartGameMenuModel {
 
     private int numberOfPlayers;
     private final List<Player> players;
+    private final List<Race> races;
 
+    /**
+     * 
+     * @param numberOfPlayers numero di giocatori.
+     */
     public StartGameMenuModelImpl(final int numberOfPlayers) {
         this.numberOfPlayers = numberOfPlayers;
         players = new LinkedList<>();
+        this.races = getRace();
+    }
+
+    private List<Race> getRace() {
+        final List<Race> racesList = new LinkedList<>();
+        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.races").scan()) {
+            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.races.Race");
+            List<String> widgetClassNames = widgetClasses.getNames();
+            widgetClassNames.remove("model.races.RaceImpl");
+
+            widgetClassNames.forEach(i -> {
+                try {
+                    final Class<?> clazz = Class.forName(i);
+                    final Object object = clazz.newInstance();
+                    racesList.add((Race) object);
+                } catch (ClassNotFoundException e) {
+                    throw new IllegalAccessError();
+                } catch (InstantiationException | IllegalAccessException e) {
+                    e.printStackTrace();
+                }
+            });
+        }
+        return racesList;
     }
 
     @Override
@@ -23,6 +64,34 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
     @Override
     public List<Player> getPlayers() {
         return this.players;
+    }
+
+    @Override
+    public List<String> getRaceNameList() {
+        return races.stream().map(r -> r.getRaceName()).collect(Collectors.toList());
+    }
+
+    @Override
+    public boolean canBeAdded() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
+    @Override
+    public boolean canStart(final int currentPlayers) {
+        return this.players.size() == currentPlayers;
+    }
+
+    @Override
+    public boolean canAddThePlayer(final int id, final String name, final String raceName) {
+        if (players.stream().map(p -> p.getName()).anyMatch(n -> n.equals(name))
+                || players.stream().map(p -> p.getRace().getRaceName()).anyMatch(n -> n.equals(raceName))) {
+            return false;
+        }
+        this.players.add(new PlayerImpl(name, id + 1,
+                races.stream().filter(r -> r.getRaceName().equals(raceName)).findFirst().get(),
+                new LastStandingObjective()));
+        return true;
     }
 
 }

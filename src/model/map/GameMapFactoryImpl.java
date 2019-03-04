@@ -6,9 +6,9 @@ import java.util.Set;
 
 import model.CaseFactory;
 import model.CaseFactoryImpl;
-import model.objects.BasicTerrain;
-import model.objects.Terrain;
 import model.objects.structures.Structure;
+import model.objects.terrains.BasicTerrain;
+import model.objects.terrains.Terrain;
 import util.Coordinates;
 import util.CoordinatesImpl;
 

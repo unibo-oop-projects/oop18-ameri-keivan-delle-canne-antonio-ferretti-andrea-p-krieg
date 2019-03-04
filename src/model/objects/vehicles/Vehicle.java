@@ -1,4 +1,4 @@
-package model.objects;
+package model.objects.vehicles;
 
 import model.objects.unit.Unit;
 
@@ -12,7 +12,7 @@ public interface Vehicle extends Unit {
 
     /**
      * 
-     * @return the pg on the vehicle
+     * @return the Unit on the vehicle
      */
     Unit getRidingUnit();
 

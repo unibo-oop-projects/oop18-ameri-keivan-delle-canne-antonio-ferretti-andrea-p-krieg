@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Iterator;
 import java.util.List;
 
 import model.map.GameMap;
@@ -13,6 +14,7 @@ public class TurnManagerImpl implements TurnManager {
     private final List<Player> inGamePlayers;
     private Player actualTurnPlayer;
     private final GameMap actualGameMap;
+    private Iterator<Player> playerIterator;
 
     /**
      * 
@@ -23,8 +25,9 @@ public class TurnManagerImpl implements TurnManager {
     public TurnManagerImpl(final List<Player> players, final GameMap map) {
         this.inGamePlayers = players;
         this.inGamePlayers.sort((x, y) -> x.getId() - y.getId());
-        this.actualTurnPlayer = this.inGamePlayers.get(0);
         this.actualGameMap = map;
+        this.playerIterator = this.inGamePlayers.iterator();
+        this.actualTurnPlayer = this.playerIterator.next();
     }
 
     @Override
@@ -33,9 +36,12 @@ public class TurnManagerImpl implements TurnManager {
     }
 
     private void startTurn() {
-        final Player nextPlayer = this.inGamePlayers
-                .get(this.inGamePlayers.indexOf(this.actualTurnPlayer) + 1 % (this.inGamePlayers.size() - 1));
-        this.actualTurnPlayer = nextPlayer;
+        if (this.playerIterator.hasNext()) {
+            this.actualTurnPlayer = this.playerIterator.next();
+        } else {
+            this.playerIterator = this.inGamePlayers.iterator();
+            this.actualTurnPlayer = this.playerIterator.next();
+        }
     }
 
     @Override

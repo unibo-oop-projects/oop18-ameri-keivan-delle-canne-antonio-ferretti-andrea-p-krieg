@@ -3,8 +3,8 @@ package model;
 import java.util.Optional;
 
 import model.objects.GameObject;
-import model.objects.Terrain;
 import model.objects.structures.Structure;
+import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.selection.Selection;
@@ -51,6 +51,11 @@ public interface ModelController {
      * @return the actually selected entity if any
      */
     Optional<GameObject> getActualSelection();
+    
+    /**
+     * Initiate a new turn changing the current player.
+     */
+    void nextTurn();
     
     void endGame(Player winner);
 

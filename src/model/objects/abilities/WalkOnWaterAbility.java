@@ -1,0 +1,24 @@
+package model.objects.abilities;
+
+/**
+ * The ability to walk on water.
+ */
+public class WalkOnWaterAbility implements Ability {
+
+    private static final String ID = "WalkOnWater";
+
+    private static final WalkOnWaterAbility SINGLETON = new WalkOnWaterAbility();
+
+    /**
+     * @return the singleton
+     */
+    public static WalkOnWaterAbility getWalkOnWaterAbility() {
+        return SINGLETON;
+    }
+
+    @Override
+    public String getId() {
+        return ID;
+    }
+
+}

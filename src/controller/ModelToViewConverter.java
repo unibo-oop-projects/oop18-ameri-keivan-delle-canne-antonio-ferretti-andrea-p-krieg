@@ -4,10 +4,11 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import model.objects.GameObject;
+import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
-import model.objects.Terrain;
+import model.objects.terrains.Terrain;
 
 /**
  * This class is package protected.
@@ -35,14 +36,14 @@ final class ModelToViewConverter {
     }
 
     static String modelMainMenuToViewId(final String name, final String extension) {
-        StringBuilder result = new StringBuilder(MAIN_MENU_PATH);
+        final StringBuilder result = new StringBuilder(MAIN_MENU_PATH);
         result.append(getSpacedFromCamelCase(name));
         result.append(extension);
         return result.toString();
     }
 
     static String modelObjectToViewId(final GameObject from) {
-        StringBuilder result = new StringBuilder(SPRITES_PATH);
+        final StringBuilder result = new StringBuilder(SPRITES_PATH);
         if (from.getOwner().isPresent()) {
             result.append(getSpacedFromCamelCase(from.getOwner().get().getRace().getClass().getSimpleName()));
             result.append(System.getProperty("file.separator"));

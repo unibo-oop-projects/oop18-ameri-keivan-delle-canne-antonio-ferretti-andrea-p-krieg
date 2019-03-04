@@ -12,6 +12,7 @@ import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -103,18 +104,23 @@ public class ViewControllerImpl implements ViewController {
 			stage.setHeight(primaryScreenBounds.getHeight() / 2);
 			firstDraw = false;
 		}
-
+		root.prefHeightProperty().bind(stage.heightProperty());
+		root.prefWidthProperty().bind(stage.widthProperty());
 		GridPane grid = this.gameMapToDraw.build();
-		grid.prefHeightProperty().bind(root.heightProperty());
-		grid.prefWidthProperty().bind(root.widthProperty());
-		grid.setStyle("-fx-border-color: blue;");
+		grid.prefHeightProperty().bind(grid.heightProperty());
+		grid.prefWidthProperty().bind(grid.widthProperty());
 		grid.getChildren().forEach(c -> {
 			c.setOnMouseClicked(
 					e -> this.main.cellHit(new CoordinatesImpl(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
 		});
-
+		
+		StackPane side = getSideMenu();
+		side.prefHeightProperty().bind(root.heightProperty());
+        side.prefWidthProperty().bind(root.widthProperty().divide(10));
+        
 		root.setCenter(grid);
-		root.setLeft(getSideMenu());
+		root.setLeft(side);
+		//root.leftProperty().bind();
 		Scene scene = new Scene(root);
 		this.stage.setScene(scene);
 		this.stage.show();
@@ -150,13 +156,40 @@ public class ViewControllerImpl implements ViewController {
 
 	// in fact takes in input the side menu structure
 	// image factory shouldn't be present in this class
-	private Parent getSideMenu() { // in classe a parte
-//        final BorderPane sideMenuPanel = new BorderPane();
-//        Scene scene = new Scene(sideMenuPanel);
-//        sideMenuPanel.setBottom(textArea);
-//textArea.setText("PROVA        vciao ");
-//textArea.setEditable(false);
-//        this.stage.setScene(scene);
+	private StackPane getSideMenu() { // in classe a parte
+        final ImageFactory imageFactory = new ImageFactoryWithCache();
+        final StackPane box = new StackPane();
+        final ImageView pane = new ImageView();
+        final Pane split = new Pane();
+        final Button turn = new Button("End turn");
+        turn.setOnAction(e -> this.main.nextTurn());
+        pane.setImage(imageFactory.getImageFromRelativePath("sprites/selection/attack_selection.png"));
+        pane.setFitHeight(BOTTOM_SIZE * 10);
+        pane.setFitWidth(BOTTOM_SIZE * 4);
+        box.getChildren().add(pane);
+        box.getChildren().add(split);
+        // From this on it's the top side of the side menu
+        VBox top = new VBox();
+        Text text = new Text("Name");
+        Text player = new Text("Race: \nGold: \nPopulation: \nWood: \n");
+        text.setFont(Font.font("Verdana", FontWeight.BOLD, 36));
+        player.setFont(Font.font("Verdana", 20));
+        player.setTranslateX(-40);
+        player.setTranslateY(100);
+        split.getChildren().add(top);
+        top.getChildren().add(text);
+        top.getChildren().add(player);
+        top.getChildren().add(turn);
+        top.setAlignment(Pos.TOP_CENTER);
+        top.setPrefHeight(box.getHeight() / 2);
+        top.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));
+        top.prefHeightProperty().bind(box.heightProperty().divide(2));
+        top.prefWidthProperty().bind(box.widthProperty());
+
+        // End of top side
+        return box;
+    }
+	/*
 		final ImageFactory imageFactory = new ImageFactoryWithCache();
 		StackPane box = new StackPane();
 		ImageView pane = new ImageView();
@@ -185,5 +218,5 @@ public class ViewControllerImpl implements ViewController {
 
 		// End of top side
 		return box;
-	}
+	}*/
 }

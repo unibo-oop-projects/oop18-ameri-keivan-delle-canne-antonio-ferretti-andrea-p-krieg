@@ -1,9 +1,15 @@
 package startgamemenu.controller;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+import model.races.Race;
 import startgamemenu.model.StartGameMenuModel;
 import startgamemenu.view.StartGameMenuView;
-import startmenu.model.ModelController;
-import startmenu.view.ViewController;
 
 /**
  * controller del menu che appare prima di iniziare la partita.
@@ -11,9 +17,12 @@ import startmenu.view.ViewController;
 public class StartGameMenuControllerImpl implements StartGameMenuController {
 
     private static final int INITIAL_PLAYERS = 2;
+    private static final int MINIMUM_PLAYERS = 2;
+    private static final int MAXIMUM_PLAYERS = 4;
 
     private final StartGameMenuView view;
     private final StartGameMenuModel model;
+    private int currentPlayers;
 
     /**
      * 
@@ -25,6 +34,7 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
         this.model = model;
         this.view = view;
         this.view.setController(this);
+        currentPlayers = INITIAL_PLAYERS;
     }
 
     @Override
@@ -35,5 +45,50 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
     @Override
     public void startGame() {
     }
+
+    @Override
+    public int getInitialPlayers() {
+        return this.INITIAL_PLAYERS;
+    }
+
+    @Override
+    public int getMinimumPlayers() {
+        return this.MINIMUM_PLAYERS;
+    }
+
+    @Override
+    public int getMaximumPlayers() {
+        return this.MAXIMUM_PLAYERS;
+    }
+
+    @Override
+    public int getCurrentPlayers() {
+        return this.currentPlayers;
+    }
+
+    @Override
+    public void setCurrentPlayers(final int currentPlayers) {
+        this.currentPlayers = currentPlayers;
+    }
+
+    @Override
+    public List<String> getRaceNameList() {
+        return model.getRaceNameList();
+    }
+
+    @Override
+    public boolean verify(final int id, final String name, final String raceName) {
+        return (!checkEmptyOrNullStr(name) && !checkEmptyOrNullStr(raceName)) ? model.canAddThePlayer(id, name, raceName) : false;
+    }
+
+    private boolean checkEmptyOrNullStr(final String string) {
+        return string == null || string.isEmpty();
+    }
+
+    @Override
+    public boolean canStartGame() {
+        return model.canStart(currentPlayers);
+    }
+
 
 }

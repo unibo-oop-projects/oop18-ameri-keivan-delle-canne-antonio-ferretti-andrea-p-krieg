@@ -4,12 +4,12 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import model.objects.Ability;
+import model.objects.abilities.Ability;
 import model.player.Player;
 
 /**
  * 
- * classe astratta che viene usata per gestire le unità.
+ * classe che viene usata per gestire le unità.
  *
  */
 public class UnitImpl implements Unit {
@@ -58,6 +58,7 @@ public class UnitImpl implements Unit {
         this.attackCount = 0;
         this.moveOnKill = moveOnKill;
         this.abilities = new HashSet<>();
+        this.owner.get().addUnit(this);
     }
 
     @Override

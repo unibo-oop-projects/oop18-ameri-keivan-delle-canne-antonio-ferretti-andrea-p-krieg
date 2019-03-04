@@ -17,9 +17,4 @@ public interface StartGameMenuView {
      * Draws the GUI and refresh it depending on the button selected.
      */
     void draw();
-
-    /**
-     * When clicked new game has to communicate it to the controller.
-     */
-    void newGame();
 }

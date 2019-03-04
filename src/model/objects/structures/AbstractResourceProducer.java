@@ -1,7 +1,10 @@
 package model.objects.structures;
 
+import java.util.LinkedList;
+import java.util.List;
+
 import model.objects.AbstractGameObject;
-import model.objects.Terrain;
+import model.objects.terrains.Terrain;
 import model.resources.Resource;
 
 /**
@@ -14,6 +17,7 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
 
     private final Resource resource;
     private int lifeTime = 0;
+    private final List<String> correctTerrains = new LinkedList<>();
 
     /**
      * @param resource the resource that this ResourceProducer will produce
@@ -22,9 +26,16 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
         this.resource = resource;
     }
 
+    /**
+     * @param list the list of terrains on which this structure can be built
+     */
+    public void addBuildableTerrain(final List<String> list) {
+        this.correctTerrains.addAll(list);
+    }
+
     @Override
     public boolean canBeBuilt(final Terrain terrain) {
-        return !terrain.containsStructure();
+        return this.correctTerrains.contains(terrain.getId());
     }
 
     /**

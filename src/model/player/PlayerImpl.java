@@ -15,6 +15,7 @@ import model.resources.Gold;
 import model.resources.Population;
 import model.resources.Resource;
 import model.resources.Wood;
+
 /**
  * The player for the current game.
  */
@@ -32,11 +33,11 @@ public class PlayerImpl implements Player {
     /**
      * Initialize the player with its informations.
      * 
-     * @param name the name of the player
+     * @param name      the name of the player
      * 
-     * @param id the unique identifier of the player
+     * @param id        the unique identifier of the player
      * 
-     * @param tribe the tribe of the player
+     * @param race      the race of the player
      * 
      * @param objective the objective of the player
      */
@@ -110,7 +111,7 @@ public class PlayerImpl implements Player {
             throw new IllegalArgumentException("The selected Unit doesn't exist here");
         }
     }
-    
+
     @Override
     public List<Unit> getUnits() {
         return Collections.unmodifiableList(this.units);
@@ -122,14 +123,27 @@ public class PlayerImpl implements Player {
             unit.reset();
         }
     }
-    
+
+    /**
+     * @return the description of the Player
+     */
     public String toString() {
-        String returnString = "Player " + this.id + "\nName: " + this.name + ", Race: " + this.race + ", Resources:\n";
+        String returnString = "Player " + this.id + "\nName: " + this.name + ", Race: " + this.race.getRaceName()
+                + ", Resources:\n";
         for (Resource r : this.resources.keySet()) {
             returnString += "\t" + r.getName() + ": " + this.resources.get(r) + "\n";
         }
         returnString += "Units: " + this.units.size();
         return returnString;
+    }
+
+    /**
+     * @param other the player to be compared
+     * 
+     * @return whether this player is the same of the one passed
+     */
+    public boolean equals(final Player other) {
+        return this.id == other.getId();
     }
 
 }

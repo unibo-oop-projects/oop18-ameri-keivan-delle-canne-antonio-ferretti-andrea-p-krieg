@@ -1,7 +1,7 @@
 package model.objects.structures;
 
 import model.objects.GameObject;
-import model.objects.Terrain;
+import model.objects.terrains.Terrain;
 
 /**
  * 

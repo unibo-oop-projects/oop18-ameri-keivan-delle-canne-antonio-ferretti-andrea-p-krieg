@@ -25,7 +25,7 @@ public class MainControllerImpl implements MainController {
 
     @Override
     public void startGame() {
-        this.model.callSecondMenu(this.view.getPrimaryStage());
+        this.model.callGameMenu();//this.view.getPrimaryStage());
     }
 
     @Override
