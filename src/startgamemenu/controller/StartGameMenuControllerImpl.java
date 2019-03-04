@@ -1,9 +1,15 @@
 package startgamemenu.controller;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+import model.races.Race;
 import startgamemenu.model.StartGameMenuModel;
 import startgamemenu.view.StartGameMenuView;
-import startmenu.model.ModelController;
-import startmenu.view.ViewController;
 
 /**
  * controller del menu che appare prima di iniziare la partita.
@@ -64,5 +70,25 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
     public void setCurrentPlayers(final int currentPlayers) {
         this.currentPlayers = currentPlayers;
     }
+
+    @Override
+    public List<String> getRaceNameList() {
+        return model.getRaceNameList();
+    }
+
+    @Override
+    public boolean verify(final int id, final String name, final String raceName) {
+        return (!checkEmptyOrNullStr(name) && !checkEmptyOrNullStr(raceName)) ? model.canAddThePlayer(id, name, raceName) : false;
+    }
+
+    private boolean checkEmptyOrNullStr(final String string) {
+        return string == null || string.isEmpty();
+    }
+
+    @Override
+    public boolean canStartGame() {
+        return model.canStart(currentPlayers);
+    }
+
 
 }
