@@ -9,7 +9,7 @@ import model.player.Player;
 
 /**
  * 
- * classe astratta che viene usata per gestire le unità.
+ * classe che viene usata per gestire le unità.
  *
  */
 public class UnitImpl implements Unit {

@@ -7,6 +7,7 @@ import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
+import model.selection.Selection;
 import util.Coordinates;
 
 /**
@@ -51,6 +52,9 @@ public interface ModelController {
      */
     Optional<GameObject> getActualSelection();
     
+    /**
+     * Initiate a new turn changing the current player.
+     */
     void nextTurn();
     
     void endGame(Player winner);

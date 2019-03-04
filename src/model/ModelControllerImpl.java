@@ -14,21 +14,16 @@ import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.HumansRace;
 import model.races.OrcsRace;
-import model.races.Race;
+import model.selection.BasicGameObjectSelection;
+import model.selection.BasicUnitActionSelection;
+import model.selection.Selection;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
-
-import io.github.classgraph.ClassGraph;
-import io.github.classgraph.ClassInfoList;
-import io.github.classgraph.ScanResult;
 
 /**
  * actually it's the map part of the model.
@@ -88,7 +83,7 @@ public class ModelControllerImpl implements ModelController {
         System.out.println(this.players);
         // won't exist ----------
     }
-    
+
     public void nextTurn() {
         this.turnManager.nextTurn();
         System.out.println(this.turnManager.getTurnPlayer());
@@ -97,32 +92,38 @@ public class ModelControllerImpl implements ModelController {
     @Override
     public void selectCell(final Coordinates cords) {
 
-        Optional<Selection> newSelection = getCaseSelection(cords); // the one that also appears in the view
+        Optional<Selection> newSelection = getCaseSelection(cords); // the one that also appears in the
+                                                                    // view
         if (!newSelection.isPresent()) {
             selectNext(cords);
         } else {
-            switch (newSelection.get()) {
-            case UNIT:
-            case STRUCTURE:
-            case TERRAIN:
+            Selection selection = newSelection.get();
+            if (selection instanceof BasicGameObjectSelection) {
                 selectNext(cords);
-                break;
-            case MOVEMENT:
-                this.map.moveUnit(this.actualSelection.get().getKey(), cords);
-                updateUnitSelection(cords, (Unit) this.actualSelection.get().getValue());
-                break;
-            case ATTACK:
-                Optional<Coordinates> battleResult = this.map.makeUnitFight(this.actualSelection.get().getKey(), cords);
-                if (!battleResult.isPresent()) {
-                    this.actualSelection = Optional.empty();
-                } else {
-                    updateUnitSelection(battleResult.get(), (Unit) this.actualSelection.get().getValue());
+            } else if (selection instanceof BasicUnitActionSelection) {
+                BasicUnitActionSelection action = (BasicUnitActionSelection) selection;
+                switch (action) {
+                case MOVEMENT:
+                    this.map.moveUnit(this.actualSelection.get().getKey(), cords);
+                    updateUnitSelection(cords, (Unit) this.actualSelection.get().getValue());
+                    break;
+                case ATTACK:
+                    Optional<Coordinates> battleResult = this.map.makeUnitFight(this.actualSelection.get().getKey(),
+                            cords);
+                    if (!battleResult.isPresent()) {
+                        this.actualSelection = Optional.empty();
+                    } else {
+                        updateUnitSelection(battleResult.get(), (Unit) this.actualSelection.get().getValue());
+                    }
+                    break;
+                default:
+                    throw new IllegalStateException();
                 }
-                break;
-            default:
+            } else {
                 throw new IllegalStateException();
             }
         }
+
     }
 
     // selects the object under the actually selected one, if the actual one is a
@@ -158,7 +159,7 @@ public class ModelControllerImpl implements ModelController {
         if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Unit)) {
             throw new IllegalStateException();
         }
-        if (!(unit.canAttack() || unit.canMove())) {
+        if (this.map.getUnitValidMovements(cords).isEmpty() && this.map.getUnitValidAttacks(cords).isEmpty()) {
             this.actualSelection = Optional.empty();
         } else {
             setActualSelection(cords, this.map.getUnit(cords).get());
@@ -185,25 +186,27 @@ public class ModelControllerImpl implements ModelController {
     }
 
     // in game object fare metodo get actions, da chiamare solo se chi
-    // seleziona(giocatore attuale)è proprietario, in unità attacco, in città produzione, ecc
-    //rework selection
+    // seleziona(giocatore attuale)è proprietario, in unità attacco, in città
+    // produzione, ecc
+    // rework selection
     @Override
     public Optional<Selection> getCaseSelection(final Coordinates cords) {
         if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
             if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit
+
                     && ((Unit) this.actualSelection.get().getValue()).getOwner().get()
                             .equals(this.turnManager.getTurnPlayer()))) {
                 if (this.map.getUnitValidAttacks(this.actualSelection.get().getKey()).contains(cords)) {
-                    return Optional.of(Selection.ATTACK);
+                    return Optional.of(BasicUnitActionSelection.ATTACK);
                 } else if (this.map.getUnitValidMovements(this.actualSelection.get().getKey()).contains(cords)) {
-                    return Optional.of(Selection.MOVEMENT);
+                    return Optional.of(BasicUnitActionSelection.MOVEMENT);
                 }
             }
             return Optional.empty();
         } else {
-            return Optional.of(this.actualSelection.get().getValue() instanceof Unit ? Selection.UNIT
-                    : (this.actualSelection.get().getValue() instanceof Structure ? Selection.STRUCTURE
-                            : Selection.TERRAIN));
+            return Optional.of(this.actualSelection.get().getValue() instanceof Unit ? BasicGameObjectSelection.UNIT
+                    : (this.actualSelection.get().getValue() instanceof Structure ? BasicGameObjectSelection.STRUCTURE
+                            : BasicGameObjectSelection.TERRAIN));
         }
     }
 
@@ -219,7 +222,7 @@ public class ModelControllerImpl implements ModelController {
 
     @Override
     public void endGame(final Player winner) {
-        // TODO Antonio: Whenever the TurnManager says that a Player has won, it has to
+        // TODO Ferro: Whenever the TurnManager says that a Player has won, it has to
         // call a method that will close the current GameMap
         // and will show the winner
     }

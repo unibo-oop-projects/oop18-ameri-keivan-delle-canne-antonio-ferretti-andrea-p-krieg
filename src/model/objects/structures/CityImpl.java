@@ -31,6 +31,11 @@ public class CityImpl extends AbstractResourceProducer implements City {
         super(new Population());
         this.owner = Optional.empty();
     }
+    
+    public CityImpl(final Player owner) {
+        super(new Population());
+        this.owner = Optional.of(owner);
+    }
 
     @Override
     public Optional<Player> getOwner() {
@@ -47,6 +52,7 @@ public class CityImpl extends AbstractResourceProducer implements City {
         this.owner = Optional.empty();
     }
 
+    @Override
     public Unit createUnit(final int unitLevel) {
         final List<String> widgetClassNames = getUnitsClasses();
         final Class<?> clazz;
@@ -59,6 +65,7 @@ public class CityImpl extends AbstractResourceProducer implements City {
                 ctor = clazz.getConstructor(String.class);
                 try {
                     final Object object = ctor.newInstance(new Object[] { "POI DA TOGLIERE" });
+                    owner.get().addUnit((Unit) object);
                     return (Unit) object;
                 } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                         | InvocationTargetException e) {
@@ -71,7 +78,6 @@ public class CityImpl extends AbstractResourceProducer implements City {
         } catch (ClassNotFoundException e) {
             throw new IllegalAccessError();
         }
-
         // DA SETTERLO NELLA MAPPA
         // this.map.setUnit(cords, unit);
     }
@@ -92,30 +98,32 @@ public class CityImpl extends AbstractResourceProducer implements City {
 
     @Override
     public int getQuantity() {
-        // TODO Auto-generated method stub
-        return 0;
+        return POPULATION;
     }
 
     @Override
     public Resource getResource() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public boolean isOver() {
-        // TODO Auto-generated method stub
         return false;
     }
 
     @Override
     public boolean canBeBuilt(final Terrain terrain) {
-        // TODO Auto-generated method stub
         return false;
     }
 
     @Override
     public int produce() {
+        // TODO Auto-generated method stub
+        return 0;
+    }
+
+    @Override
+    public int getLifeTime() {
         // TODO Auto-generated method stub
         return 0;
     }

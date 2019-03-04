@@ -11,5 +11,5 @@ public interface ModelController {
     /**
      * When called has to give the control to the second menu.
      */
-    void callSecondMenu(Stage stage);
+    void callGameMenu();//Stage stage);
 }

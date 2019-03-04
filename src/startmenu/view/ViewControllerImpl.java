@@ -79,7 +79,7 @@ public class ViewControllerImpl implements ViewController {
     private Node createMidContent() {
         final ImageView title = new ImageView();
         // TODO this has to be in the controller.
-        title.setImage(new Image("menu" + SEPARATOR + "main/title.png"));
+        title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR + "title.png"));
 
         final FadeTransition fade = new FadeTransition(Duration.seconds(5), title);
         fade.setDelay(Duration.millis(SPACING));
@@ -95,7 +95,7 @@ public class ViewControllerImpl implements ViewController {
         final Pane root = new Pane();
         root.setPrefSize(WIDTH, HEIGHT);
 
-        final ImageView bg = new ImageView("menu" + SEPARATOR + "main/start_background.jpg");
+        final ImageView bg = new ImageView("menu" + SEPARATOR + "main" + SEPARATOR + "start_background.jpg");
         bg.fitHeightProperty().bind(root.heightProperty());
         bg.fitWidthProperty().bind(root.widthProperty());
 
@@ -205,12 +205,12 @@ public class ViewControllerImpl implements ViewController {
                 this.draw();
             }
         };
-        
+
         final Button bt = new Button("Press space to go back");
         bt.setOnAction(e -> this.draw());
         bt.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
         bt.setTextFill(Color.WHITE);
-        
+
         cred.getChildren().add(bt);
         cred.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
 
