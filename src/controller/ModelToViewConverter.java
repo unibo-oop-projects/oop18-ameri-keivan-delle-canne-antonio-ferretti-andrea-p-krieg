@@ -5,8 +5,8 @@ import java.util.stream.Stream;
 
 import model.Selection;
 import model.objects.GameObject;
+import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
-import model.objects.Terrain;
 
 /**
  * This class is package protected.

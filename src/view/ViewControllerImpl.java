@@ -6,6 +6,7 @@ import controller.MainController;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -73,49 +74,6 @@ public class ViewControllerImpl implements ViewController {
 
     }
 
-/*<<<<<<< HEAD
-    // TODO refactor
-    private Parent getMap() { // in classe a parte
-        int size = (int) Math.sqrt(map.size());
-        GridPane grid = new GridPane();
-
-        for (int i = 0; i < size; i++) {
-            for (int j = 0; j < size; j++) {
-                final int x = i;
-                final int y = j;
-                Coordinates cords = new CoordinatesImpl(x, y);
-                StackPane cell = new StackPane();
-
-                ImageView bottom = new ImageView();
-                bottom.setImage(this.imageFactory.getImageFromRelativePath(map.get(cords).getBottomLayer()));
-                setBottomElementDimensions(bottom);
-                bottom.setOnMouseClicked(e -> {
-                    main.cellHit(cords);
-                });
-
-                cell.getChildren().add(bottom);
-
-                if (map.get(cords).getTopLayer().isPresent()) {
-                    ImageView top = new ImageView();
-                    top.setImage(this.imageFactory.getImageFromRelativePath(map.get(cords).getTopLayer().get()));
-                    setTopElementDimensions(top);
-                    top.setMouseTransparent(true);
-                    cell.getChildren().add(top);
-                }
-
-                if (map.get(cords).getBorder().isPresent()) {
-                    ImageView border = new ImageView();
-                    border.setImage(this.imageFactory.getImageFromRelativePath(map.get(cords).getBorder().get()));
-                    setBorderElementDimensions(border);
-                    border.setMouseTransparent(true);
-                    cell.getChildren().add(border);
-                }
-
-                grid.add(cell, x, y);
-            }
-        }
-        return grid;
-=======*/
     @Override
     public void setPlayerMenu() {
         // TODO Auto-generated method stub
@@ -180,9 +138,11 @@ public class ViewControllerImpl implements ViewController {
 //textArea.setEditable(false);
 //        this.stage.setScene(scene);
         final ImageFactory imageFactory = new ImageFactoryWithCache();
-        StackPane box = new StackPane();
-        ImageView pane = new ImageView();
-        Pane split = new Pane();
+        final StackPane box = new StackPane();
+        final ImageView pane = new ImageView();
+        final Pane split = new Pane();
+        final Button turn = new Button("End turn");
+        turn.setOnAction(e -> this.main.nextTurn());
         pane.setImage(imageFactory.getImageFromRelativePath("sprites/selection/attack_selection.png"));
         pane.setFitHeight(BOTTOM_SIZE * 10);
         pane.setFitWidth(BOTTOM_SIZE * 4);
@@ -199,6 +159,7 @@ public class ViewControllerImpl implements ViewController {
         split.getChildren().add(top);
         top.getChildren().add(text);
         top.getChildren().add(player);
+        top.getChildren().add(turn);
         top.setAlignment(Pos.TOP_CENTER);
         top.setPrefHeight(box.getHeight() / 2);
         top.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));

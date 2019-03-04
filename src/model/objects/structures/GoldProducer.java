@@ -1,5 +1,9 @@
 package model.objects.structures;
 
+import java.util.LinkedList;
+import java.util.List;
+
+import model.objects.terrains.Terrain;
 import model.resources.Gold;
 
 /**
@@ -10,11 +14,16 @@ public class GoldProducer extends AbstractResourceProducer {
     private static final int START_VALUE = 100;
     private static final int DECADING_PER_TURN = 2;
 
+    private final List<String> correctTerrains;
+
     /**
      * Initiate the Structure.
      */
     public GoldProducer() {
         super(new Gold());
+        this.correctTerrains = new LinkedList<>();
+        this.correctTerrains.add("Rock");
+        super.addBuildableTerrain(this.correctTerrains);
     }
 
     @Override
@@ -22,4 +31,5 @@ public class GoldProducer extends AbstractResourceProducer {
         super.checkOwner();
         return START_VALUE - (getLifeTime() * DECADING_PER_TURN);
     }
+
 }

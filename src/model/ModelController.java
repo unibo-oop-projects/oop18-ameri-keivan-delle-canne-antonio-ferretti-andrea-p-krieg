@@ -3,8 +3,8 @@ package model;
 import java.util.Optional;
 
 import model.objects.GameObject;
-import model.objects.Terrain;
 import model.objects.structures.Structure;
+import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
 import util.Coordinates;
@@ -50,6 +50,8 @@ public interface ModelController {
      * @return the actually selected entity if any
      */
     Optional<GameObject> getActualSelection();
+    
+    void nextTurn();
     
     void endGame(Player winner);
 

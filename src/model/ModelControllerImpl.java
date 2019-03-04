@@ -1,15 +1,15 @@
 package model;
 
 import javafx.util.Pair;
-import model.objects.Vehicle;
 import model.objects.structures.Structure;
+import model.objects.terrains.Terrain;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;
-import model.objects.Terrain;
 import model.objects.unit.Level1Unit;
 import model.objects.unit.Level2Unit;
 import model.objects.unit.Unit;
+import model.objects.vehicles.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.HumansRace;
@@ -57,8 +57,10 @@ public class ModelControllerImpl implements ModelController {
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         // this.players = TODO will be retrieved from the selection menu
         this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
+        this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
         this.map = mapFactory.getBasicGameMap(this.mapSize);
         this.turnManager = new TurnManagerImpl(this.players, this.map);
+        System.out.println(this.turnManager.getTurnPlayer());
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
         // this part --------
@@ -68,16 +70,14 @@ public class ModelControllerImpl implements ModelController {
                 if (j < mapSize / 2) {
                     Coordinates cords = new CoordinatesImpl(i, j);
                     if (rand.nextBoolean() && actual < maxUnit) {
-                        Unit unit = new Level2Unit(
-                                new PlayerImpl("S", 1, new HumansRace(), new LastStandingObjective()), "S");
+                        Unit unit = new Level2Unit(this.players.get(0), "S");
                         this.map.setUnit(cords, unit);
                         actual++;
                     }
                 } else {
                     Coordinates cords = new CoordinatesImpl(i, j);
                     if (rand.nextBoolean() && actual < maxUnit) {
-                        Unit unit = new Level1Unit(
-                                new PlayerImpl("S", 1, new OrcsRace(), new LastStandingObjective()), "S");
+                        Unit unit = new Level1Unit(this.players.get(1), "A");
                         this.map.setUnit(cords, unit);
                         actual++;
                     }
@@ -85,7 +85,13 @@ public class ModelControllerImpl implements ModelController {
             }
 
         }
+        System.out.println(this.players);
         // won't exist ----------
+    }
+    
+    public void nextTurn() {
+        this.turnManager.nextTurn();
+        System.out.println(this.turnManager.getTurnPlayer());
     }
 
     @Override
@@ -185,8 +191,8 @@ public class ModelControllerImpl implements ModelController {
     public Optional<Selection> getCaseSelection(final Coordinates cords) {
         if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
             if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit
-                    /*&& ((Unit) this.actualSelection.get().getValue()).getOwner().get()
-                            .equals(this.turnManager.getTurnPlayer())*/)) {
+                    && ((Unit) this.actualSelection.get().getValue()).getOwner().get()
+                            .equals(this.turnManager.getTurnPlayer()))) {
                 if (this.map.getUnitValidAttacks(this.actualSelection.get().getKey()).contains(cords)) {
                     return Optional.of(Selection.ATTACK);
                 } else if (this.map.getUnitValidMovements(this.actualSelection.get().getKey()).contains(cords)) {

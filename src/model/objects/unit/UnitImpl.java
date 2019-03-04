@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import model.objects.Ability;
+import model.objects.abilities.Ability;
 import model.player.Player;
 
 /**
@@ -58,6 +58,7 @@ public class UnitImpl implements Unit {
         this.attackCount = 0;
         this.moveOnKill = moveOnKill;
         this.abilities = new HashSet<>();
+        this.owner.get().addUnit(this);
     }
 
     @Override

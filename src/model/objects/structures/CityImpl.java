@@ -8,7 +8,7 @@ import java.util.Optional;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import model.objects.Terrain;
+import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.resources.Population;
@@ -47,7 +47,7 @@ public class CityImpl extends AbstractResourceProducer implements City {
         this.owner = Optional.empty();
     }
 
-    public Unit crateUnit(final int unitLevel) {
+    public Unit createUnit(final int unitLevel) {
         final List<String> widgetClassNames = getUnitsClasses();
         final Class<?> clazz;
 
@@ -118,12 +118,6 @@ public class CityImpl extends AbstractResourceProducer implements City {
     public int produce() {
         // TODO Auto-generated method stub
         return 0;
-    }
-
-    @Override
-    public Unit createUnit(final int unitLevel) {
-        // TODO Auto-generated method stub
-        return null;
     }
 
 }
