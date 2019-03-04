@@ -182,7 +182,6 @@ public class ModelControllerImpl implements ModelController {
 	// in game object fare metodo get actions, da chiamare solo se chi
 	// seleziona(giocatore attuale)è proprietario, in unità attacco, in città
 	// produzione, ecc
-	// rework selection
 	@Override
 	public Optional<Selection> getCaseSelection(final Coordinates cords) {
 		if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
