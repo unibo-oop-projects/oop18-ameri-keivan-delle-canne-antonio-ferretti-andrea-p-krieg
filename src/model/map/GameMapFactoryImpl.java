@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -51,7 +52,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 final RectangleFactory<Terrain> terrainFactory = new RectangleFactoryImpl<>();
 
                 // creating a capital for each player
-                final List<City> capitals = players.stream().map(p -> new CityImpl(p)).collect(Collectors.toList());
+                final List<City> capitals = players.stream().map(p -> new CityImpl(Optional.of(p))).collect(Collectors.toList());
                 // generating the map terrain
                 // generating the islands, those will be sourrounded with one layer of water and
                 // a port
