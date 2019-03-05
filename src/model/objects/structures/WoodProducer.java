@@ -20,6 +20,6 @@ public class WoodProducer extends AbstractResourceProducer {
     @Override
     public int produce() {
         super.checkOwner();
-        return START_VALUE - (getLifeTime() * DECADING_PER_TURN);
+        return START_VALUE - (getLifeTime().get() * DECADING_PER_TURN);
     }
 }

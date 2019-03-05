@@ -16,6 +16,11 @@ public interface StartGameMenuModel {
 
     /**
      * 
+     * @param currentPlayers numero attuale di giocatori.
+     */
+    void setCurrentPlayers(int currentPlayers);
+    /**
+     * 
      * @return la lista di giocatori
      */
     List<Player> getPlayers();
@@ -28,17 +33,12 @@ public interface StartGameMenuModel {
 
     /**
      * se può essere aggiunto lo aggiungo.
+     * @param id.
      * @param name .
      * @param raceName .
      * @return true se è stato aggiunto.
      */
     boolean canAddThePlayer(int id, String name, String raceName);
-
-    /**
-     * 
-     * @return true se i campi del giocatore sono tutti presenti.
-     */
-    boolean canBeAdded();
 
     /**
      * 

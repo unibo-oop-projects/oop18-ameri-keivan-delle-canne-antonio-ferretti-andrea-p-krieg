@@ -20,6 +20,8 @@ import model.races.Race;
  */
 public class StartGameMenuModelImpl implements StartGameMenuModel {
 
+    private static final int INITIAL_PLAYERS = 2;
+
     private int numberOfPlayers;
     private final List<Player> players;
     private final List<Race> races;
@@ -29,9 +31,14 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
      * @param numberOfPlayers numero di giocatori.
      */
     public StartGameMenuModelImpl(final int numberOfPlayers) {
-        this.numberOfPlayers = numberOfPlayers;
+        this.numberOfPlayers = INITIAL_PLAYERS;
         players = new LinkedList<>();
         this.races = getRace();
+        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.objects").scan()) {
+            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.objects.GameObject");
+            List<String> widgetClassNames = widgetClasses.getNames();
+            System.out.println(widgetClassNames);
+        }
     }
 
     private List<Race> getRace() {
@@ -57,6 +64,14 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
     }
 
     @Override
+    public void setCurrentPlayers(final int currentPlayers) {
+        if (currentPlayers < this.numberOfPlayers) {
+            players.stream().filter(p -> p.getId() > currentPlayers).peek(players::remove);
+        }
+        this.numberOfPlayers = currentPlayers;
+    }
+
+    @Override
     public int getPlayerNumber() {
         return this.numberOfPlayers;
     }
@@ -69,12 +84,6 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
     @Override
     public List<String> getRaceNameList() {
         return races.stream().map(r -> r.getRaceName()).collect(Collectors.toList());
-    }
-
-    @Override
-    public boolean canBeAdded() {
-        // TODO Auto-generated method stub
-        return false;
     }
 
     @Override

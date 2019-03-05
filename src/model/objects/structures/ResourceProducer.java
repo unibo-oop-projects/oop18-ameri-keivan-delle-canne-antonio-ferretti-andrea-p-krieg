@@ -1,5 +1,7 @@
 package model.objects.structures;
 
+import java.util.Optional;
+
 import model.resources.Resource;
 
 /**
@@ -24,6 +26,6 @@ public interface ResourceProducer extends Structure {
     /**
      * @return the turns this structure has been producing for
      */
-    int getLifeTime();
+    Optional<Integer> getLifeTime();
 
 }

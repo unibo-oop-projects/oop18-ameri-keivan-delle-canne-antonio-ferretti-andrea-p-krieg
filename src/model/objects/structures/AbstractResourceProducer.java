@@ -1,5 +1,7 @@
 package model.objects.structures;
 
+import java.util.Optional;
+
 import model.objects.AbstractGameObject;
 import model.objects.Terrain;
 import model.resources.Resource;
@@ -33,8 +35,8 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
     public abstract int produce();
 
     @Override
-    public int getLifeTime() {
-        return this.lifeTime++;
+    public Optional<Integer> getLifeTime() {
+        return Optional.of(lifeTime++);
     }
 
     @Override

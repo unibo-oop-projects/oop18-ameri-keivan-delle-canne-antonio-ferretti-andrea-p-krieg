@@ -14,10 +14,4 @@ public interface City extends ResourceProducer {
      */
     Unit createUnit(int unitLevel);
 
-    /**
-     * numero delle possibili unità creabili.
-     * 
-     * @return numero.
-     */
-    int getPossibleUnit();
 }

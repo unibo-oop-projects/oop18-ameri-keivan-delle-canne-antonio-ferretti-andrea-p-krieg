@@ -17,8 +17,6 @@ public interface StartGameMenuController {
      */
     void startGame();
 
-    int getInitialPlayers();
-
     int getMinimumPlayers();
 
     int getMaximumPlayers();
@@ -28,15 +26,15 @@ public interface StartGameMenuController {
     void setCurrentPlayers(int currentPlayers);
 
     /**
-     * controllo uno per uno se le info del giocatore sono giuste.
-     * chiama il controllo al model dopo aver verificato che entrambi ci siano.
+     * controllo uno per uno se le info del giocatore sono giuste. chiama il
+     * controllo al model dopo aver verificato che entrambi ci siano.
      * 
-     * @param name nome del player.
+     * @param name     nome del player.
      * @param raceName nome della razza.
      * @return true se sono presenti entrambi
      */
     boolean verify(int id, String name, String raceName);
-    
+
     /**
      * 
      * @return true se i giocatori inseriti sono uguali a quelli in lista

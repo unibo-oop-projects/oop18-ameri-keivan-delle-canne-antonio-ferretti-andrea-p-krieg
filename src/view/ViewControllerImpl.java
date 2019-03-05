@@ -182,8 +182,12 @@ public class ViewControllerImpl implements ViewController {
 		top.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));
 		top.prefHeightProperty().bind(box.heightProperty().divide(2));
 		top.prefWidthProperty().bind(box.widthProperty());
-
+		
 		// End of top side
 		return box;
+	}
+	
+	private VBox sideMenuBottom() {
+	    return null;
 	}
 }
