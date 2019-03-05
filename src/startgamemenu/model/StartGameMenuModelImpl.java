@@ -90,7 +90,8 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         }
         this.players.add(new PlayerImpl(name, id + 1,
                 races.stream().filter(r -> r.getRaceName().equals(raceName)).findFirst().get(),
-                new LastStandingObjective()));
+                new LastStandingObjective(), id));
+        // TODO get initialValues and the Objective based on the GameMode selected and its relative GameRules
         return true;
     }
 

@@ -5,8 +5,17 @@ package model.resources;
  */
 public class Population implements Resource {
 
-    private final String name = "Population";
-    
+    private static final String NAME = "Population";
+
+    private final String name;
+
+    /**
+     * Initiate the class.
+     */
+    public Population() {
+        this.name = NAME;
+    }
+
     /**
      * @return the name of the class
      */

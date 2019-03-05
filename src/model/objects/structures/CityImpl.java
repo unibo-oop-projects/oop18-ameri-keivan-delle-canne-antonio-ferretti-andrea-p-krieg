@@ -112,18 +112,13 @@ public class CityImpl extends AbstractResourceProducer implements City {
     }
 
     @Override
-    public boolean canBeBuilt(final Terrain terrain) {
-        return false;
-    }
-
-    @Override
-    public int produce() {
+    public int getLifeTime() {
         // TODO Auto-generated method stub
         return 0;
     }
 
     @Override
-    public int getLifeTime() {
+    public int produce() {
         // TODO Auto-generated method stub
         return 0;
     }

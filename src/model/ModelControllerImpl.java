@@ -51,11 +51,10 @@ public class ModelControllerImpl implements ModelController {
         this.mapSize = this.rules.getMapSize();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         // this.players = TODO will be retrieved from the selection menu
-        this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
-        this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
+        this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective(), this.rules.getInitialValues()));
+        this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective(), this.rules.getInitialValues()));
         this.map = mapFactory.getBasicGameMap(this.mapSize);
         this.turnManager = new TurnManagerImpl(this.players, this.map);
-        System.out.println(this.turnManager.getTurnPlayer());
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
         // this part --------
@@ -80,10 +79,10 @@ public class ModelControllerImpl implements ModelController {
             }
 
         }
-        System.out.println(this.players);
         // won't exist ----------
     }
 
+    @Override
     public void nextTurn() {
         this.turnManager.nextTurn();
         System.out.println(this.turnManager.getTurnPlayer());

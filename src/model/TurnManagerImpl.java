@@ -42,6 +42,7 @@ public class TurnManagerImpl implements TurnManager {
             this.playerIterator = this.inGamePlayers.iterator();
             this.actualTurnPlayer = this.playerIterator.next();
         }
+        this.actualTurnPlayer.addResource();
     }
 
     @Override
