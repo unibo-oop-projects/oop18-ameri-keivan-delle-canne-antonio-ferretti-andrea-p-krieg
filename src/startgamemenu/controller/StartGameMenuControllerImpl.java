@@ -16,7 +16,6 @@ import startgamemenu.view.StartGameMenuView;
  */
 public class StartGameMenuControllerImpl implements StartGameMenuController {
 
-    private static final int INITIAL_PLAYERS = 2;
     private static final int MINIMUM_PLAYERS = 2;
     private static final int MAXIMUM_PLAYERS = 4;
 
@@ -34,7 +33,7 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
         this.model = model;
         this.view = view;
         this.view.setController(this);
-        currentPlayers = INITIAL_PLAYERS;
+        currentPlayers = getCurrentPlayers();
     }
 
     @Override
@@ -47,28 +46,23 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
     }
 
     @Override
-    public int getInitialPlayers() {
-        return this.INITIAL_PLAYERS;
-    }
-
-    @Override
     public int getMinimumPlayers() {
-        return this.MINIMUM_PLAYERS;
+        return MINIMUM_PLAYERS;
     }
 
     @Override
     public int getMaximumPlayers() {
-        return this.MAXIMUM_PLAYERS;
-    }
-
-    @Override
-    public int getCurrentPlayers() {
-        return this.currentPlayers;
+        return MAXIMUM_PLAYERS;
     }
 
     @Override
     public void setCurrentPlayers(final int currentPlayers) {
-        this.currentPlayers = currentPlayers;
+        model.setCurrentPlayers(currentPlayers);
+    }
+
+    @Override
+    public int getCurrentPlayers() {
+        return model.getPlayerNumber();
     }
 
     @Override
@@ -78,7 +72,9 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
 
     @Override
     public boolean verify(final int id, final String name, final String raceName) {
-        return (!checkEmptyOrNullStr(name) && !checkEmptyOrNullStr(raceName)) ? model.canAddThePlayer(id, name, raceName) : false;
+        return (!checkEmptyOrNullStr(name) && !checkEmptyOrNullStr(raceName))
+                ? model.canAddThePlayer(id, name, raceName)
+                : false;
     }
 
     private boolean checkEmptyOrNullStr(final String string) {
@@ -89,6 +85,5 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
     public boolean canStartGame() {
         return model.canStart(currentPlayers);
     }
-
 
 }

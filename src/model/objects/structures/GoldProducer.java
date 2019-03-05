@@ -15,6 +15,7 @@ public class GoldProducer extends AbstractResourceProducer {
     private static final int DECADING_PER_TURN = 2;
 
     private final List<String> correctTerrains;
+    private int currentValue;
 
     /**
      * Initiate the Structure.
@@ -24,12 +25,13 @@ public class GoldProducer extends AbstractResourceProducer {
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add("Rock");
         super.addBuildableTerrain(this.correctTerrains);
+        this.currentValue = START_VALUE;
     }
 
     @Override
     public int produce() {
         super.checkOwner();
-        return START_VALUE - (getLifeTime() * DECADING_PER_TURN);
+        return this.currentValue - (getLifeTime() * DECADING_PER_TURN);
     }
 
 }

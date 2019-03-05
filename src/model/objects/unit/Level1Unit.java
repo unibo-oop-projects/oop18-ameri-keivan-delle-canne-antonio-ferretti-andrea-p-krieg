@@ -9,6 +9,7 @@ import model.player.Player;
  */
 public class Level1Unit extends UnitImpl {
 
+    private static final UnitType TYPE = UnitType.lowDistanceBasic;
     private static final int STRENGTH = 20;
     private static final int HP = 20;
     private static final int MOV_RANGE = 1;
@@ -25,12 +26,12 @@ public class Level1Unit extends UnitImpl {
      * @param name  is unit's name.
      */
     public Level1Unit(final Player owner, final String name) {
-        super(Optional.of(owner), name, STRENGTH + owner.getRace().getAttRangeBoost(UnitType.lowDistanceBasic),
-                HP + owner.getRace().getHpBoost(UnitType.lowDistanceBasic),
-                MOV_RANGE + owner.getRace().getMovRangeBoost(UnitType.lowDistanceBasic),
-                ATT_RANGE + owner.getRace().getAttRangeBoost(UnitType.lowDistanceBasic),
-                POSSIBLE_MOV + owner.getRace().getPossibleMovBoost(UnitType.lowDistanceBasic),
-                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(UnitType.lowDistanceBasic), true);
+        super(Optional.of(owner), name, STRENGTH + owner.getRace().getAttRangeBoost(TYPE),
+                HP + owner.getRace().getHpBoost(TYPE),
+                MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
+                ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
+                POSSIBLE_MOV + owner.getRace().getPossibleMovBoost(TYPE),
+                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), true);
     }
 
     /**

@@ -28,7 +28,7 @@ public class LastAliveGameMode implements GameRules {
 
     @Override
     public int getInitialValues() {
-        return 0;
+        return 100;
     }
 
 }

@@ -9,6 +9,7 @@ import model.player.Player;
  */
 public class Level2Unit extends UnitImpl {
 
+    private static final UnitType TYPE = UnitType.midDistance;
     private static final int STRENGTH = 10;
     private static final int HP = 15;
     private static final int MOV_RANGE = 1;
@@ -23,12 +24,12 @@ public class Level2Unit extends UnitImpl {
      * @param name  is unit's name.
      */
     public Level2Unit(final Player owner, final String name) {
-        super(Optional.of(owner), name, STRENGTH + owner.getRace().getAttRangeBoost(UnitType.midDistance),
-                HP + owner.getRace().getHpBoost(UnitType.midDistance),
-                MOV_RANGE + owner.getRace().getMovRangeBoost(UnitType.midDistance),
-                ATT_RANGE + owner.getRace().getAttRangeBoost(UnitType.midDistance),
-                POSSIBLE_MOV + owner.getRace().getPossibleMovBoost(UnitType.midDistance),
-                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(UnitType.midDistance), true);
+        super(Optional.of(owner), name, STRENGTH + owner.getRace().getAttRangeBoost(TYPE),
+                HP + owner.getRace().getHpBoost(TYPE),
+                MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
+                ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
+                POSSIBLE_MOV + owner.getRace().getPossibleMovBoost(TYPE),
+                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), true);
     }
 
     /**

@@ -13,10 +13,12 @@ import model.objects.unit.UnitType;
  */
 public class HumansRace extends RaceImpl {
 
-    private static final int LOW_DISTANCE_BASIC_HP = 5;
-    private static final int LOW_DISTANCE_MOV_RANGE = 2;
-    private static final int LOW_DISTANCE_POSSIBLE_ATT = 1;
-    private static final int MID_DISTANCE_STR = 3;
+    private static final int LOW_DISTANCE_BASIC_HP = +5;
+
+    private static final int LOW_DISTANCE_MOV_RANGE = +2;
+    private static final int LOW_DISTANCE_POSSIBLE_ATT = +1;
+
+    private static final int MID_DISTANCE_STR = +3;
 
     /**
      * Humans race constructor.
