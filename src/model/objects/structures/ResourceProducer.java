@@ -27,5 +27,4 @@ public interface ResourceProducer extends Structure {
      * @return the turns this structure has been producing for
      */
     Optional<Integer> getLifeTime();
-
 }

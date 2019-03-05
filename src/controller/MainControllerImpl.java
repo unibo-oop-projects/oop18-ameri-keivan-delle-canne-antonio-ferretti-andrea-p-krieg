@@ -109,4 +109,9 @@ public class MainControllerImpl implements MainController {
         updateInGameView();
     }
 
+    @Override
+    public void nextTurn() {
+        this.model.nextTurn();
+    }
+
 }

@@ -4,8 +4,8 @@ import java.util.Map;
 import java.util.Optional;
 
 import model.map.Case;
-import model.objects.Terrain;
 import model.objects.structures.Structure;
+import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import util.Coordinates;
 

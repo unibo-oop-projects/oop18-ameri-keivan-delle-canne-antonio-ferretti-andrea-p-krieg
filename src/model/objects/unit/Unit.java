@@ -2,8 +2,8 @@ package model.objects.unit;
 
 import java.util.Set;
 
-import model.objects.Ability;
 import model.objects.GameObject;
+import model.objects.abilities.Ability;
 
 /**
  * unit's interface.

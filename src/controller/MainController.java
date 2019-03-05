@@ -37,4 +37,9 @@ public interface MainController {
      * @param cords The cords in which the user hit
      */
     void cellHit(Coordinates cords);
+    
+    /**
+     * Passes the control to the next Player.
+     */
+    void nextTurn();
 }

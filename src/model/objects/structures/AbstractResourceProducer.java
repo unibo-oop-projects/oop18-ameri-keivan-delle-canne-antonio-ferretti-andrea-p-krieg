@@ -1,21 +1,23 @@
 package model.objects.structures;
 
-import java.util.Optional;
+import java.util.LinkedList;
+import java.util.List;
 
 import model.objects.AbstractGameObject;
-import model.objects.Terrain;
+import model.objects.terrains.Terrain;
 import model.resources.Resource;
 
 /**
  * Class that defines the standard behavior for the ResourceProducers.
  * Implemented using Template Method pattern.
  */
-public abstract class AbstractResourceProducer extends AbstractGameObject implements ResourceProducer {
+public abstract class AbstractResourceProducer extends AbstractGameObject implements ResourceProducerScalable {
 
     private static final int TURNS_DURATION = 10;
 
     private final Resource resource;
     private int lifeTime = 0;
+    private final List<String> correctTerrains = new LinkedList<>();
 
     /**
      * @param resource the resource that this ResourceProducer will produce
@@ -24,9 +26,16 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
         this.resource = resource;
     }
 
+    /**
+     * @param list the list of terrains on which this structure can be built
+     */
+    public void addBuildableTerrain(final List<String> list) {
+        this.correctTerrains.addAll(list);
+    }
+
     @Override
     public boolean canBeBuilt(final Terrain terrain) {
-        return !terrain.containsStructure();
+        return this.correctTerrains.contains(terrain.getId());
     }
 
     /**

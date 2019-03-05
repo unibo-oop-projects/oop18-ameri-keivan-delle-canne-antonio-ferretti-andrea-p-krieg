@@ -8,7 +8,7 @@ import java.util.Optional;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import model.objects.Terrain;
+import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.resources.Population;
@@ -19,7 +19,7 @@ import model.resources.Resource;
  * city.
  *
  */
-public class CityImpl implements City {
+public class CityImpl extends AbstractResourceProducer implements City {
 
     private static final int POPULATION = 10;
 
@@ -49,6 +49,11 @@ public class CityImpl implements City {
     @Override
     public void removeOwner() {
         this.owner = Optional.empty();
+    }
+
+    @Override
+    public int getPossibleUnit() {
+        return getUnitsClasses().size();
     }
 
     private List<String> getUnitsClasses() {
@@ -113,6 +118,12 @@ public class CityImpl implements City {
         }
         // DA SETTERLO NELLA MAPPA
         // this.map.setUnit(cords, unit);
+    }
+
+    @Override
+    public int produce() {
+        // TODO Auto-generated method stub
+        return 0;
     }
 
 }

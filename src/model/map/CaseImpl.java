@@ -3,10 +3,10 @@ package model.map;
 import java.util.Optional;
 
 import model.objects.AbstractGameObject;
-import model.objects.Terrain;
 import model.objects.structures.ResourceProducer;
 import model.objects.structures.Structure;
 import model.objects.structures.VehicleProducer;
+import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 
 /**
