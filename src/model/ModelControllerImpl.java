@@ -86,6 +86,7 @@ public class ModelControllerImpl implements ModelController {
 
     public void nextTurn() {
         this.turnManager.nextTurn();
+        this.actualSelection = Optional.empty();
         System.out.println(this.turnManager.getTurnPlayer());
     }
 
