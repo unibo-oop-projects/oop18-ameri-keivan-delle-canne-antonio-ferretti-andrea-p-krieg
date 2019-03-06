@@ -24,7 +24,7 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public void startGame() {
+    public void callGameMenu() {
         this.model.callGameMenu();
     }
 

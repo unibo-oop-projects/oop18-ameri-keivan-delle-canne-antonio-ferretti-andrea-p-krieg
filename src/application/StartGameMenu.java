@@ -6,6 +6,7 @@ import startgamemenu.controller.StartGameMenuController;
 import startgamemenu.controller.StartGameMenuControllerImpl;
 import startgamemenu.model.StartGameMenuModelImpl;
 import startgamemenu.view.StartGameMenuViewImpl;
+import startmenu.model.ModelController;
 
 /**
  * menu secondario dove seleziono numero giocatori e rispettive razze.

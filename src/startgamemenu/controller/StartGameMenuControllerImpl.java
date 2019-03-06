@@ -44,11 +44,12 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
 
     @Override
     public void startGame() {
+        this.model.startGame();
     }
 
     @Override
     public int getInitialPlayers() {
-        return this.INITIAL_PLAYERS;
+        return INITIAL_PLAYERS;
     }
 
     @Override

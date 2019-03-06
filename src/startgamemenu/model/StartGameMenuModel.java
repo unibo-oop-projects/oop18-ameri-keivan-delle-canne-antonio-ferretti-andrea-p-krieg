@@ -28,7 +28,8 @@ public interface StartGameMenuModel {
 
     /**
      * se può essere aggiunto lo aggiungo.
-     * @param name .
+     * 
+     * @param name     .
      * @param raceName .
      * @return true se è stato aggiunto.
      */
@@ -45,5 +46,10 @@ public interface StartGameMenuModel {
      * @return true se ci sono tutti i player.
      */
     boolean canStart(int currentPlayers);
-    
+
+    /**
+     * Initiate a new game with the given players.
+     */
+    void startGame();
+
 }
