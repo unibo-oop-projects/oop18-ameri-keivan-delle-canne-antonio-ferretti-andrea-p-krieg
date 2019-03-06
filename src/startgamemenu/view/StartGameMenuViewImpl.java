@@ -110,7 +110,7 @@ public class StartGameMenuViewImpl implements StartGameMenuView {
         final VBox root = new VBox();
         // create label
         Label firstLabel = new Label(SLIDER_FIRST_TEXT);
-        Label secondLabel = new Label(SLIDER_SECOND_TEXT + controller.getInitialPlayers());
+        Label secondLabel = new Label(SLIDER_SECOND_TEXT + controller.getCurrentPlayers());
         firstLabel.setFont(FONT_1);
         secondLabel.setFont(FONT_1);
 
@@ -120,7 +120,7 @@ public class StartGameMenuViewImpl implements StartGameMenuView {
 
         // create slider
         final Slider slider = new Slider(controller.getMinimumPlayers(), controller.getMaximumPlayers(),
-                controller.getInitialPlayers());
+                controller.getCurrentPlayers());
 
         // enable TickLabels and Tick Marks
         slider.setShowTickLabels(true); // enable numbers under ticks

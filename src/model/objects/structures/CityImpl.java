@@ -15,26 +15,25 @@ import model.resources.Population;
 import model.resources.Resource;
 
 /**
+ * NOTA: SISTEMARE TUTTI QUEI METODI COME GETRESOURCE CON UN CLASSE ASTRATTA COMUNQ A TUTTE LE RISORSE
  * city.
  *
  */
-public class CityImpl extends AbstractResourceProducer implements City {
+public class CityImpl implements City {
 
     private static final int POPULATION = 10;
 
     private Optional<Player> owner;
+    private final Resource resource;
 
     /**
      * constructor.
+     * 
+     * @param player giocatore.
      */
-    public CityImpl() {
-        super(new Population());
-        this.owner = Optional.empty();
-    }
-    
-    public CityImpl(final Player owner) {
-        super(new Population());
-        this.owner = Optional.of(owner);
+    public CityImpl(final Optional<Player> player) {
+        this.resource = new Population();
+        this.owner = player;
     }
 
     @Override
@@ -50,6 +49,35 @@ public class CityImpl extends AbstractResourceProducer implements City {
     @Override
     public void removeOwner() {
         this.owner = Optional.empty();
+    }
+
+    /*@Override
+    public int getPossibleUnit() {
+        return getUnitsClasses().size();
+    }*/
+
+    private List<String> getUnitsClasses() {
+        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.objects.unit").scan()) {
+            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.objects.unit.Unit");
+            List<String> widgetClassNames = widgetClasses.getNames();
+            widgetClassNames.remove("model.objects.unit.UnitImpl");
+            return widgetClassNames;
+        }
+    }
+
+    @Override
+    public int getQuantity() {
+        return POPULATION;
+    }
+
+    @Override
+    public Resource getResource() {
+        return this.resource;
+    }
+
+    @Override
+    public boolean canBeBuilt(final Terrain terrain) {
+        return false;
     }
 
     @Override
@@ -80,47 +108,6 @@ public class CityImpl extends AbstractResourceProducer implements City {
         }
         // DA SETTERLO NELLA MAPPA
         // this.map.setUnit(cords, unit);
-    }
-
-    @Override
-    public int getPossibleUnit() {
-        return getUnitsClasses().size();
-    }
-
-    private List<String> getUnitsClasses() {
-        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.objects.unit").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.objects.unit.Unit");
-            List<String> widgetClassNames = widgetClasses.getNames();
-            widgetClassNames.remove("model.objects.unit.UnitImpl");
-            return widgetClassNames;
-        }
-    }
-
-    @Override
-    public int getQuantity() {
-        return POPULATION;
-    }
-
-    @Override
-    public Resource getResource() {
-        return null;
-    }
-
-    @Override
-    public boolean isOver() {
-        return false;
-    }
-
-    @Override
-    public int getLifeTime() {
-        // TODO Auto-generated method stub
-        return 0;
-    }
-
-    @Override
-    public int produce() {
-        // TODO Auto-generated method stub
-        return 0;
     }
 
 }

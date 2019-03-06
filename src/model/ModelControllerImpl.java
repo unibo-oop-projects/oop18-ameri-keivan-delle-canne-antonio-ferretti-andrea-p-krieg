@@ -12,8 +12,10 @@ import model.objects.unit.Unit;
 import model.objects.vehicles.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
+import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
+import model.races.SkeletonsRace;
 import model.selection.BasicGameObjectSelection;
 import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
@@ -85,6 +87,7 @@ public class ModelControllerImpl implements ModelController {
     @Override
     public void nextTurn() {
         this.turnManager.nextTurn();
+        this.actualSelection = Optional.empty();
         System.out.println(this.turnManager.getTurnPlayer());
     }
 
@@ -192,7 +195,6 @@ public class ModelControllerImpl implements ModelController {
     public Optional<Selection> getCaseSelection(final Coordinates cords) {
         if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
             if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit
-
                     && ((Unit) this.actualSelection.get().getValue()).getOwner().get()
                             .equals(this.turnManager.getTurnPlayer()))) {
                 if (this.map.getUnitValidAttacks(this.actualSelection.get().getKey()).contains(cords)) {

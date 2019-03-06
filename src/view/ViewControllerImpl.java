@@ -176,8 +176,7 @@ public class ViewControllerImpl implements ViewController {
         top.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));
         top.prefHeightProperty().bind(split.heightProperty().divide(2));
         top.prefWidthProperty().bind(split.widthProperty());
-        
-        
+
         // End of top side
         VBox bot = new VBox();
         split.setBottom(bot);
