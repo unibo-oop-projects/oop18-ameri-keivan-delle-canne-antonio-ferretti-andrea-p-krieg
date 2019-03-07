@@ -9,12 +9,13 @@ import model.objects.abilities.Ability;
 import model.objects.abilities.WalkOnWaterAbility;
 
 /**
- * The water structure on which only ships can go and only ports can be built on.
+ * The water structure on which only ships can go and only ports can be built
+ * on.
  */
 public class WaterTerrain extends AbstractGameObject implements Terrain {
 
     private static final String ID = "Water";
-    
+
     @Override
     public Optional<Set<Ability>> getRequiredAbilities() {
         final Set<Ability> required = new HashSet<>();

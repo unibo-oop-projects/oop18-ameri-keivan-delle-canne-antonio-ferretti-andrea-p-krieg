@@ -12,12 +12,13 @@ import model.objects.abilities.Ability;
 public class BasicTerrain extends AbstractGameObject implements Terrain {
 
     private static final String ID = "Base";
-    
+
     @Override
     public Optional<Set<Ability>> getRequiredAbilities() {
         return Optional.empty();
     }
-    
+
+    @Override
     public String getId() {
         return ID;
     }

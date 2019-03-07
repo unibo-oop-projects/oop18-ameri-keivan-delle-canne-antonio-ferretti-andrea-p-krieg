@@ -30,8 +30,15 @@ public class TurnManagerImpl implements TurnManager {
         this.actualTurnPlayer = this.playerIterator.next();
     }
 
-    @Override
-    public boolean isWinner(final Player player) {
+    /**
+     * At the end of each turn a player wins if he completed his objective, this
+     * method watches the map and the player status to check if he won.
+     * 
+     * @param player the player to check victory
+     * 
+     * @return whether the player won the game
+     */
+    private boolean isWinner(final Player player) {
         return this.actualTurnPlayer.getObjective().isCompleted(this.actualGameMap, player);
     }
 
@@ -46,11 +53,12 @@ public class TurnManagerImpl implements TurnManager {
     }
 
     @Override
-    public void nextTurn() {
+    public boolean nextTurn() {
         if (this.isWinner(this.actualTurnPlayer)) {
-            // TODO end game
+            return true;
         } else {
             this.startTurn();
+            return false;
         }
     }
 
