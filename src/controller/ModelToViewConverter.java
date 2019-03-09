@@ -4,6 +4,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import model.objects.GameObject;
+import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.selection.BasicUnitActionSelection;
@@ -24,56 +25,58 @@ import model.objects.terrains.Terrain;
  */
 final class ModelToViewConverter {
 
-    // info about the directory containing the sprites and the sprites file
-    // extension
-    private static final String SPRITES_PATH = "sprites" + System.getProperty("file.separator");
-    private static final String SPRITES_EXTENSION = ".png";
-    private static final String MENU_PATH = "menu" + System.getProperty("file.separator");
-    private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty("file.separator");
-    private static final String SELECTION_PATH = "selection" + System.getProperty("file.separator");
+	// info about the directory containing the sprites and the sprites file
+	// extension
+	private static final String SPRITES_PATH = "sprites" + System.getProperty("file.separator");
+	private static final String SPRITES_EXTENSION = ".png";
+	private static final String MENU_PATH = "menu" + System.getProperty("file.separator");
+	private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty("file.separator");
+	private static final String SELECTION_PATH = "selection" + System.getProperty("file.separator");
 
-    private ModelToViewConverter() {
-    }
+	private ModelToViewConverter() {
+	}
 
-    static String modelMainMenuToViewId(final String name, final String extension) {
-        final StringBuilder result = new StringBuilder(MAIN_MENU_PATH);
-        result.append(getSpacedFromCamelCase(name));
-        result.append(extension);
-        return result.toString();
-    }
+	static String modelMainMenuToViewId(final String name, final String extension) {
+		final StringBuilder result = new StringBuilder(MAIN_MENU_PATH);
+		result.append(getSpacedFromCamelCase(name));
+		result.append(extension);
+		return result.toString();
+	}
 
-    static String modelObjectToViewId(final GameObject from) {
-        final StringBuilder result = new StringBuilder(SPRITES_PATH);
-        if (from.getOwner().isPresent()) {
-            result.append(getSpacedFromCamelCase(from.getOwner().get().getRace().getClass().getSimpleName()));
-            result.append(System.getProperty("file.separator"));
-        }
-        if (from instanceof Terrain) {
-            result.append(getSpacedFromCamelCase(Terrain.class.getSimpleName()));
-        } else {
-            result.append(getSpacedFromCamelCase(Unit.class.getSimpleName()));
-        }
-        result.append(System.getProperty("file.separator"));
-        result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
-        result.append(SPRITES_EXTENSION);
-        return result.toString();
-    }
+	static String modelObjectToViewId(final GameObject from) {
+		final StringBuilder result = new StringBuilder(SPRITES_PATH);
+		if (from.getOwner().isPresent()) {
+			result.append(getSpacedFromCamelCase(from.getOwner().get().getRace().getClass().getSimpleName()));
+			result.append(System.getProperty("file.separator"));
+		}
+		if (from instanceof Terrain) {
+			result.append(getSpacedFromCamelCase(Terrain.class.getSimpleName()));
+		} else if (from instanceof Structure) {
+			result.append(getSpacedFromCamelCase(Structure.class.getSimpleName()));
+		} else {
+			result.append(getSpacedFromCamelCase(Unit.class.getSimpleName()));
+		}
+		result.append(System.getProperty("file.separator"));
+		result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
+		result.append(SPRITES_EXTENSION);
+		return result.toString();
+	}
 
-    static String modelSelectionToViewId(final Selection from) {
-        StringBuilder result = new StringBuilder(SPRITES_PATH);
-        result.append(SELECTION_PATH);
-        result.append(from.getId());
-        result.append(SPRITES_EXTENSION);
-        return result.toString();
-    }
+	static String modelSelectionToViewId(final Selection from) {
+		StringBuilder result = new StringBuilder(SPRITES_PATH);
+		result.append(SELECTION_PATH);
+		result.append(from.getId());
+		result.append(SPRITES_EXTENSION);
+		return result.toString();
+	}
 
-    // static String modelObjectToDescription(GameObject);
+	// static String modelObjectToDescription(GameObject);
 
-    /**
-     * @param camelCase CamelCase
-     * @return camel_case
-     */
-    static String getSpacedFromCamelCase(final String camelCase) {
-        return Stream.of(camelCase.split("(?=\\p{Upper})")).collect(Collectors.joining("_")).toLowerCase();
-    }
+	/**
+	 * @param camelCase CamelCase
+	 * @return camel_case
+	 */
+	static String getSpacedFromCamelCase(final String camelCase) {
+		return Stream.of(camelCase.split("(?=\\p{Upper})")).collect(Collectors.joining("_")).toLowerCase();
+	}
 }

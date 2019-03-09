@@ -9,7 +9,7 @@ import model.resources.Wood;
 /**
  * Produces Wood.
  */
-public class WoodProducer extends AbstractResourceProducer {
+public class carpentry extends AbstractResourceProducer {
 
     private static final int START_VALUE = 75;
     private static final int DECADING_PER_TURN = 3;
@@ -19,7 +19,7 @@ public class WoodProducer extends AbstractResourceProducer {
     /**
      * Initialize the Structure.
      */
-    public WoodProducer() {
+    public carpentry() {
         super(new Wood());
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add("Forest");

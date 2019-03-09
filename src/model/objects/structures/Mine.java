@@ -8,7 +8,7 @@ import model.resources.Gold;
 /**
  * ResourceProducer that produces Gold as a Resource.
  */
-public class GoldProducer extends AbstractResourceProducer {
+public class Mine extends AbstractResourceProducer {
 
     private static final int START_VALUE = 100;
     private static final int DECADING_PER_TURN = 2;
@@ -19,7 +19,7 @@ public class GoldProducer extends AbstractResourceProducer {
     /**
      * Initiate the Structure.
      */
-    public GoldProducer() {
+    public Mine() {
         super(new Gold());
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add("Rock");

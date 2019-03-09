@@ -16,10 +16,10 @@ import model.CaseFactory;
 import model.CaseFactoryImpl;
 import model.objects.structures.City;
 import model.objects.structures.CityImpl;
-import model.objects.structures.GoldProducer;
+import model.objects.structures.Mine;
 import model.objects.structures.ShipProducer;
 import model.objects.structures.Structure;
-import model.objects.structures.WoodProducer;
+import model.objects.structures.carpentry;
 import model.objects.terrains.BasicTerrain;
 import model.objects.terrains.Terrain;
 import model.objects.terrains.WaterTerrain;
@@ -103,7 +103,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                                 (p) -> caseFactory.getEmptyCase(new BasicTerrain()));
                         // put capitals on the island
                         if (!capitals.isEmpty()) {
-                            island.get(new CoordinatesImpl(island.height() / 2, island.width() / 2))
+                            island.get(new CoordinatesImpl(island.width() / 2, island.height() / 2))
                                     .setStructure(capitals.remove(0));
                         }
                         int structuresToGenerate = randomBetween(minStructures, maxStructures);
@@ -118,7 +118,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                         // wood//instead foreach resource do this while number of structures > 0
                         IntStream.range(0, randomBetween(0, nextGeneration) + 1).forEach(n -> {
                             if (positions.hasNext()) {// TODO modify
-                                island.get(positions.next()).setStructure(new WoodProducer());
+                                island.get(positions.next()).setStructure(new carpentry());
                             }
                         });
                         // gold
@@ -126,14 +126,14 @@ public class GameMapFactoryImpl implements GameMapFactory {
                             final int nextGeneration1 = structuresToGenerate > 1 ? randomBetween(1, structuresToGenerate) : 1;
                             IntStream.range(0, randomBetween(0, nextGeneration1) + 1).forEach(n -> {
                                 if (positions.hasNext()) {// TODO modify
-                                    island.get(positions.next()).setStructure(new GoldProducer());
+                                    island.get(positions.next()).setStructure(new Mine());
                                 }
                             });
                         }
                         // adding the new island to the map
                         background.setSubrectangle(edge, island);
                         // setting ports, 2 to 3
-                        background.get(sum(edge, new CoordinatesImpl(island.height(), island.width())))
+                        background.get(sum(edge, new CoordinatesImpl(island.width(), island.height())))
                                 .setStructure(new ShipProducer());
 
                         topWidth = max(topWidth, width);
