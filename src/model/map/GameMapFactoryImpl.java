@@ -2,6 +2,7 @@ package model.map;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -105,28 +106,34 @@ public class GameMapFactoryImpl implements GameMapFactory {
                             island.get(new CoordinatesImpl(island.height() / 2, island.width() / 2))
                                     .setStructure(capitals.remove(0));
                         }
+                        int structuresToGenerate = randomBetween(minStructures, maxStructures);
+                        final int nextGeneration = randomBetween(1, structuresToGenerate);
+                        structuresToGenerate -= nextGeneration;
                         // generate casual structures on the background, to be replaced with expandable
-                        // wood
-                        IntStream.generate(() -> randomBetween(0, island.width()))// to improve, make sure those are all
-                                                                                  // different
-                                .limit(randomBetween(minStructures, maxStructures))
-                                .mapToObj(x -> new CoordinatesImpl(x, randomBetween(0, island.height()))).forEach(p -> {
-                                    island.get(p).setStructure(new WoodProducer());
-                                });
-
+                        // the position in wich the structures will be placed
+                        Iterator<CoordinatesImpl> positions = Stream
+                                .generate(() -> new CoordinatesImpl(randomBetween(0, island.width() - 1),
+                                        randomBetween(0, island.height() - 1)))
+                                .distinct().limit(structuresToGenerate).iterator();
+                        // wood//instead foreach resource do this while number of structures > 0
+                        IntStream.range(0, randomBetween(0, nextGeneration) + 1).forEach(n -> {
+                            if (positions.hasNext()) {// TODO modify
+                                island.get(positions.next()).setStructure(new WoodProducer());
+                            }
+                        });
                         // gold
-                        IntStream.generate(() -> randomBetween(0, island.width()))// to improve, make sure those are all
-                                                                                  // different
-                                .limit(randomBetween(minStructures, maxStructures))
-                                .mapToObj(x -> new CoordinatesImpl(x, randomBetween(0, island.height()))).forEach(p -> {
-                                    island.get(p).setStructure(new GoldProducer());
-                                });
-                        //adding the new island to the map
+                        if (structuresToGenerate > 0) {
+                            final int nextGeneration1 = structuresToGenerate > 1 ? randomBetween(1, structuresToGenerate) : 1;
+                            IntStream.range(0, randomBetween(0, nextGeneration1) + 1).forEach(n -> {
+                                if (positions.hasNext()) {// TODO modify
+                                    island.get(positions.next()).setStructure(new GoldProducer());
+                                }
+                            });
+                        }
+                        // adding the new island to the map
                         background.setSubrectangle(edge, island);
                         // setting ports, 2 to 3
-                        background.get(sum(edge, new CoordinatesImpl(island.height(), island.width() - 2)))
-                                .setStructure(new ShipProducer());
-                        background.get(sum(edge, new CoordinatesImpl(island.height() + 2, island.width())))
+                        background.get(sum(edge, new CoordinatesImpl(island.height(), island.width())))
                                 .setStructure(new ShipProducer());
 
                         topWidth = max(topWidth, width);
@@ -156,20 +163,3 @@ public class GameMapFactoryImpl implements GameMapFactory {
         return rand.nextInt(max - min) + min;
     }
 }
-
-/*
- * //assigning the zone size for each zone final Map<MapZone, Integer> zonesSize
- * = new HashMap<>();
- * 
- * //generating each zone final Map<MapZone, Map<Coordinates, Case>> zones = new
- * HashMap<>(); //generating the angles
- * Arrays.asList(ComposedCardinalPoints.values()).forEach(p -> { private
- * interface MapZone{};
- * 
- * private enum CardinalPoint implements MapZone{ NORTH, EAST, SOUTH, WEST; }
- * 
- * private enum ComposedCardinalPoints implements MapZone{ NORTH_EAST,
- * SOUTH_EAST, SOUTH_WEST, NORTH_WEST; }
- * 
- * private enum CenterPosition implements MapZone { CENTER; } });
- */

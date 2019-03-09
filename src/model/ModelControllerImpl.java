@@ -61,7 +61,7 @@ public class ModelControllerImpl implements ModelController {
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
         // this part --------
-        Random rand = new Random();
+        /*Random rand = new Random();
         for (int i = 0; i < mapSize; i++) {
             for (int j = 0; j < mapSize; j++) {
                 if (j < mapSize / 2) {
@@ -81,7 +81,7 @@ public class ModelControllerImpl implements ModelController {
                 }
             }
 
-        }
+        }*/
         // won't exist ----------
     }
 

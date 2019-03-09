@@ -2,6 +2,7 @@ package model.objects.structures;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 
 import model.objects.AbstractGameObject;
 import model.objects.terrains.Terrain;
@@ -35,7 +36,8 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
 
     @Override
     public boolean canBeBuilt(final Terrain terrain) {
-        return this.correctTerrains.contains(terrain.getId());
+        return true;//TODO modify
+        //return this.correctTerrains.contains(terrain.getId());
     }
 
     /**

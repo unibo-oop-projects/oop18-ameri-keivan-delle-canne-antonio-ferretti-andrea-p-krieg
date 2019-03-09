@@ -32,6 +32,7 @@ public class CityImpl extends AbstractResourceProducer implements City {
      * @param player giocatore.
      */
     public CityImpl(final Optional<Player> player) {
+        super(new Population());
         this.resource = new Population();
         this.owner = player;
     }
@@ -51,7 +52,6 @@ public class CityImpl extends AbstractResourceProducer implements City {
         this.owner = Optional.empty();
     }
 
-    @Override
     public int getPossibleUnit() {
         return getUnitsClasses().size();
     }

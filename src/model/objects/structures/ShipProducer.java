@@ -20,7 +20,8 @@ public class ShipProducer extends AbstractGameObject implements VehicleProducer 
 
     @Override
     public boolean canBeBuilt(final Terrain terrain) {
-        return terrain.getId().equals(TERRAIN);
+        return true;//TODO to modify
+       // return terrain.getId().equals(TERRAIN);
     }
 
 }
