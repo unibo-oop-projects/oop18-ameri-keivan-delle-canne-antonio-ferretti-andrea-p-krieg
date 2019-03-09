@@ -31,18 +31,7 @@ public interface Coordinates {
      * @return the sum of the two coordinates
      */
     static Coordinates sum(final Coordinates c1, final Coordinates c2) {
-        return new Coordinates() {
-
-            @Override
-            public int getY() {
-                return c1.getY() + c2.getY();
-            }
-
-            @Override
-            public int getX() {
-                return c1.getX() + c2.getX();
-            }
-        };
+        return new CoordinatesImpl(c1.getX() + c2.getX(), c1.getY() + c2.getY());
     }
 
     /**

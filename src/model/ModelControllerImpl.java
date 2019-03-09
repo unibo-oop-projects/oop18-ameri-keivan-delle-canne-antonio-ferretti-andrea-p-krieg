@@ -12,16 +12,16 @@ import model.objects.unit.Unit;
 import model.objects.vehicles.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
-import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
-import model.races.SkeletonsRace;
 import model.selection.BasicGameObjectSelection;
 import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -55,7 +55,8 @@ public class ModelControllerImpl implements ModelController {
         // this.players = TODO will be retrieved from the selection menu
         this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective(), this.rules.getInitialValues()));
         this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective(), this.rules.getInitialValues()));
-        this.map = mapFactory.getBasicGameMap(this.mapSize);
+        //this.map = mapFactory.getBasicGameMap(this.mapSize);
+        this.map = mapFactory.getMapFromTerrainAndStructures(this.mapSize, new HashSet<>(), new HashMap<>());
         this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist

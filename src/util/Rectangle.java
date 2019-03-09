@@ -23,15 +23,22 @@ public interface Rectangle<X> {
      * 
      * @param position
      * @param element
-     * @throws IllegalArgumentException if the position is out of range
+     * @throws IllegalArgumentException if the position is out of bound
      */
     public void set(Coordinates position, X element);
 
     /**
      * 
-     * @throws IllegalArgumentException if the subrectangle doesn't fit in the passed position
+     * @throws IllegalArgumentException if the subrectangle doesn't fit in the
+     *                                  passed position
      */
-    public void setSubrectangle(final Coordinates edgePosition, final Rectangle<X> subrectangle);
+    public void setSubrectangle(Coordinates edgePosition, Rectangle<X> subrectangle);
+
+    /**
+     * 
+     * @throws IllegalArgumentException if the edges are out of bound
+     */
+    public Rectangle<X> getSubrectangle(Coordinates edge, int height, int width);
 
     public int height();
 
