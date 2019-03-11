@@ -95,4 +95,9 @@ public class CaseImpl extends AbstractGameObject implements Case {
         this.unit = Optional.empty();
     }
 
+    @Override
+    public String getDescription() {
+        return "BOH";
+    }
+
 }

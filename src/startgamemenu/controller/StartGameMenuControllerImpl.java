@@ -16,12 +16,8 @@ import startgamemenu.view.StartGameMenuView;
  */
 public class StartGameMenuControllerImpl implements StartGameMenuController {
 
-    private static final int MINIMUM_PLAYERS = 2;
-    private static final int MAXIMUM_PLAYERS = 4;
-
     private final StartGameMenuView view;
     private final StartGameMenuModel model;
-    private int currentPlayers;
 
     /**
      * 
@@ -33,7 +29,6 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
         this.model = model;
         this.view = view;
         this.view.setController(this);
-        currentPlayers = getCurrentPlayers();
     }
 
     @Override
@@ -41,18 +36,18 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
         this.view.draw();
     }
 
-    @Override
+    @Override// DEVO PASSARE UNA COPIA DIFENSIVA DEI GIOCATORI
     public void startGame() {
     }
 
     @Override
     public int getMinimumPlayers() {
-        return MINIMUM_PLAYERS;
+        return model.getMinimumPlayers();
     }
 
     @Override
     public int getMaximumPlayers() {
-        return MAXIMUM_PLAYERS;
+        return model.getMaximumPlayers();
     }
 
     @Override
@@ -83,7 +78,7 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
 
     @Override
     public boolean canStartGame() {
-        return model.canStart(currentPlayers);
-    }
+        return model.canStart();
+    } 
 
 }

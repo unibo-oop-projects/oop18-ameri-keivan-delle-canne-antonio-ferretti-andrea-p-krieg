@@ -19,6 +19,11 @@ public interface StartGameMenuModel {
      * @param currentPlayers numero attuale di giocatori.
      */
     void setCurrentPlayers(int currentPlayers);
+
+    int getMinimumPlayers();
+
+    int getMaximumPlayers();
+
     /**
      * 
      * @return la lista di giocatori
@@ -33,8 +38,9 @@ public interface StartGameMenuModel {
 
     /**
      * se può essere aggiunto lo aggiungo.
-     * @param id.
-     * @param name .
+     * 
+     * @param id       .
+     * @param name     .
      * @param raceName .
      * @return true se è stato aggiunto.
      */
@@ -44,6 +50,6 @@ public interface StartGameMenuModel {
      * 
      * @return true se ci sono tutti i player.
      */
-    boolean canStart(int currentPlayers);
-    
+    boolean canStart();
+
 }

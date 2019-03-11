@@ -1,6 +1,10 @@
 package model;
 
 import javafx.util.Pair;
+import model.objects.structures.Capital;
+import model.objects.structures.CapitalImpl;
+import model.objects.structures.City;
+import model.objects.structures.CityImpl;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.map.GameMapFactoryImpl;
@@ -53,35 +57,32 @@ public class ModelControllerImpl implements ModelController {
         this.mapSize = this.rules.getMapSize();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         // this.players = TODO will be retrieved from the selection menu
-        this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective(), this.rules.getInitialValues()));
-        this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective(), this.rules.getInitialValues()));
+        this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective(),
+                this.rules.getInitialValues()));
+        this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective(),
+                this.rules.getInitialValues()));
+        this.players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective(),
+                this.rules.getInitialValues()));
+        this.players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective(),
+                this.rules.getInitialValues()));
+
         this.map = mapFactory.getBasicGameMap(this.mapSize);
         this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
         // this part --------
         Random rand = new Random();
-        for (int i = 0; i < mapSize; i++) {
-            for (int j = 0; j < mapSize; j++) {
-                if (j < mapSize / 2) {
-                    Coordinates cords = new CoordinatesImpl(i, j);
-                    if (rand.nextBoolean() && actual < maxUnit) {
-                        Unit unit = new Level2Unit(this.players.get(0), "S");
-                        this.map.setUnit(cords, unit);
-                        actual++;
-                    }
-                } else {
-                    Coordinates cords = new CoordinatesImpl(i, j);
-                    if (rand.nextBoolean() && actual < maxUnit) {
-                        Unit unit = new Level1Unit(this.players.get(1), "A");
-                        this.map.setUnit(cords, unit);
-                        actual++;
-                    }
-                }
-            }
+        Capital c1 = new CapitalImpl(Optional.of(players.get(0)));
+        map.setStructure(new CoordinatesImpl(1, 1), c1);
 
-        }
-        // won't exist ----------
+        Capital city2 = new CapitalImpl(Optional.of(players.get(1)));
+        map.setStructure(new CoordinatesImpl(13, 1), city2);
+
+        Capital city3 = new CapitalImpl(Optional.of(players.get(2)));
+        map.setStructure(new CoordinatesImpl(1, 13), city3);
+
+        Capital city4 = new CapitalImpl(Optional.of(players.get(3)));
+        map.setStructure(new CoordinatesImpl(13, 13), city4);
     }
 
     @Override
@@ -225,6 +226,20 @@ public class ModelControllerImpl implements ModelController {
         // TODO Ferro: Whenever the TurnManager says that a Player has won, it has to
         // call a method that will close the current GameMap
         // and will show the winner
+    }
+
+    @Override
+    public void createUnitFromSelectedCity(final int unitLevel) {
+        if (this.actualSelection.get().getValue() instanceof City) {
+            final City selectedCity = (City) this.actualSelection.get().getValue();
+            if (actualSelection.isPresent()) {
+                this.map.setUnit(this.actualSelection.get().getKey(), selectedCity.createUnit(unitLevel));
+            } else {
+                throw new IllegalStateException();
+            }
+        } else {
+            throw new IllegalArgumentException();
+        }
     }
 
 }

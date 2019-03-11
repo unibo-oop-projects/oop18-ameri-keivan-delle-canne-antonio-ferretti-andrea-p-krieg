@@ -1,8 +1,11 @@
 package view;
 
 import java.util.Map;
+import java.util.Optional;
 
 import controller.MainController;
+import model.objects.GameObject;
+import model.objects.unit.Unit;
 import util.Coordinates;
 import view.map.VariableCasePart;
 
@@ -51,4 +54,11 @@ public interface ViewController {
      */
     void setMainControler(MainController main);
 
+    /**
+     * Ameri.
+     * 
+     * @param gameObject aggiorno ad ogni selezione il bottom side menu;
+     * 
+     */
+    void updateBottomSideMenu(Optional<GameObject> gameObject);
 }

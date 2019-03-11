@@ -86,4 +86,11 @@ public interface Player {
      * make them move/attack again.
      */
     void resetUnits();
+
+    /**
+     * AMERI.
+     * 
+     * @return player's skilltree;
+     */
+    SkillTree getSkillTree();
 }

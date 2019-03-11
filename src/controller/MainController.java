@@ -32,12 +32,17 @@ public interface MainController {
     void setPlayers(List<Player> gamePlayers);
 
     /**
+     * @param unitLevel is the level of the unit to create.
+     */
+    void createUnit(int unitLevel);
+
+    /**
      * Handle the hit on a cell done by the User.
      * 
      * @param cords The cords in which the user hit
      */
     void cellHit(Coordinates cords);
-    
+
     /**
      * Passes the control to the next Player.
      */

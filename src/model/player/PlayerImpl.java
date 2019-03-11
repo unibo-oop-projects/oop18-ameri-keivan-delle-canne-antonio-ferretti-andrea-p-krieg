@@ -55,7 +55,7 @@ public class PlayerImpl implements Player {
         this.producersOwned = new LinkedList<>();
         // TODO Get the initial value from the current GameMode selected
         this.resources = this.getResource(initialValues);
-        this.skillTree = new SkillTreeImpl();
+        this.skillTree = new SkillTreeImpl(this);
         this.units = new ArrayList<>();
     }
 
@@ -171,6 +171,11 @@ public class PlayerImpl implements Player {
      */
     public boolean equals(final Player other) {
         return this.id == other.getId();
+    }
+
+    @Override
+    public SkillTree getSkillTree() {
+        return this.skillTree;
     }
 
 }

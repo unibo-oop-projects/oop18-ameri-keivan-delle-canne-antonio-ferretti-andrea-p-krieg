@@ -17,14 +17,4 @@ public interface ResourceProducer extends Structure {
      * @return the resource produced
      */
     Resource getResource();
-
-    /**
-     * @return whether the structure has finished to produce
-     */
-    boolean isOver();
-
-    /**
-     * @return the turns this structure has been producing for
-     */
-    Optional<Integer> getLifeTime();
 }

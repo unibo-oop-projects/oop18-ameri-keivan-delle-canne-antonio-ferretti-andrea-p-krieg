@@ -31,7 +31,7 @@ public class GoldProducer extends AbstractResourceProducer {
     @Override
     public int produce() {
         super.checkOwner();
-        return this.currentValue - (getLifeTime() * DECADING_PER_TURN);
+        return this.currentValue - (getLifeTime().get() * DECADING_PER_TURN);
     }
 
 }

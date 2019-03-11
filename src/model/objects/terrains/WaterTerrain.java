@@ -26,5 +26,10 @@ public class WaterTerrain extends AbstractGameObject implements Terrain {
     public String getId() {
         return ID;
     }
+    
+    @Override
+    public String getDescription() {
+        return ID; // POI DA SISTEMARE, MAGARI CON DESCRIZIONE DEL TERRENO E DELLE SUE CARATTERISTICHE
+        }
 
 }

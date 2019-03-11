@@ -32,7 +32,7 @@ public class MainControllerImpl implements MainController {
     private final ModelController model;
 
     /**
-     * @param view The view to be attached
+     * @param view  The view to be attached
      * @param model The model to be attached
      */
     public MainControllerImpl(final ViewController view, final ModelController model) {
@@ -65,11 +65,17 @@ public class MainControllerImpl implements MainController {
     @Override
     public void setPlayers(final List<Player> gamePlayers) {
     }
+    
+    @Override //AMERI: AGGIUNTA.
+    public void createUnit(final int unitLevel) {
+        model.createUnitFromSelectedCity(unitLevel);
+    } 
 
     private void updateInGameView() {
         // add the side panel drawing
         Map<Coordinates, VariableCasePart> grid = generateMapViewFromModel();
         this.view.updateGameMap(grid);
+        this.view.updateBottomSideMenu(model.getActualSelection());
         this.view.draw();
     }
 
@@ -85,12 +91,12 @@ public class MainControllerImpl implements MainController {
         return grid;
     }
 
-    //gets the case
+    // gets the case
     private VariableCasePart getCase(final Coordinates cords) {
-        Optional<Unit> unit = this.model.getUnit(cords);
-        Optional<Structure> structure = this.model.getStructure(cords);
-        Optional<Selection> selection = this.model.getCaseSelection(cords);
-        VariableCasePartBuilder builder = new VariableCasePartBuilderImpl();
+        final Optional<Unit> unit = this.model.getUnit(cords);
+        final Optional<Structure> structure = this.model.getStructure(cords);
+        final Optional<Selection> selection = this.model.getCaseSelection(cords);
+        final VariableCasePartBuilder builder = new VariableCasePartBuilderImpl();
         if (structure.isPresent()) {
             builder.setBottom(modelObjectToViewId(structure.get()));
         }

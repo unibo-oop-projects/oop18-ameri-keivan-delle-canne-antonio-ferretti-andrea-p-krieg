@@ -21,6 +21,8 @@ import model.races.Race;
 public class StartGameMenuModelImpl implements StartGameMenuModel {
 
     private static final int INITIAL_PLAYERS = 2;
+    private static final int MINIMUM_PLAYERS = 2;
+    private static final int MAXIMUM_PLAYERS = 4;
 
     private int numberOfPlayers;
     private final List<Player> players;
@@ -34,11 +36,6 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         this.numberOfPlayers = INITIAL_PLAYERS;
         players = new LinkedList<>();
         this.races = getRace();
-        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.objects").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.objects.GameObject");
-            List<String> widgetClassNames = widgetClasses.getNames();
-            System.out.println(widgetClassNames);
-        }
     }
 
     private List<Race> getRace() {
@@ -65,8 +62,11 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
 
     @Override
     public void setCurrentPlayers(final int currentPlayers) {
-        if (currentPlayers < this.numberOfPlayers) {
-            players.stream().filter(p -> p.getId() > currentPlayers).peek(players::remove);
+        if (this.numberOfPlayers > currentPlayers) {
+            players.stream().filter(p -> p.getId() > currentPlayers).forEach(p -> players.remove(p));
+            System.out.println(numberOfPlayers);
+            System.out.println(currentPlayers);
+            System.out.println(players.size());
         }
         this.numberOfPlayers = currentPlayers;
     }
@@ -74,6 +74,16 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
     @Override
     public int getPlayerNumber() {
         return this.numberOfPlayers;
+    }
+
+    @Override
+    public int getMinimumPlayers() {
+        return MINIMUM_PLAYERS;
+    }
+
+    @Override
+    public int getMaximumPlayers() {
+        return MAXIMUM_PLAYERS;
     }
 
     @Override
@@ -87,8 +97,8 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
     }
 
     @Override
-    public boolean canStart(final int currentPlayers) {
-        return this.players.size() == currentPlayers;
+    public boolean canStart() {
+        return this.players.size() == numberOfPlayers;
     }
 
     @Override
@@ -100,7 +110,8 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         this.players.add(new PlayerImpl(name, id + 1,
                 races.stream().filter(r -> r.getRaceName().equals(raceName)).findFirst().get(),
                 new LastStandingObjective(), id));
-        // TODO get initialValues and the Objective based on the GameMode selected and its relative GameRules
+        // TODO get initialValues and the Objective based on the GameMode selected and
+        // its relative GameRules
         return true;
     }
 

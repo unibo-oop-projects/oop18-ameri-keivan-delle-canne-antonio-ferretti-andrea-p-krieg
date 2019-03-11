@@ -2,6 +2,7 @@ package model;
 
 import java.util.Optional;
 
+import model.map.GameMapWithCommands;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
@@ -39,7 +40,7 @@ public interface ModelController {
     Terrain getTerrain(Coordinates cords);
 
     /**
-     * @param cords
+     * @param cords .
      * @return the selection of the case
      */
     Optional<Selection> getCaseSelection(Coordinates cords);
@@ -51,12 +52,14 @@ public interface ModelController {
      * @return the actually selected entity if any
      */
     Optional<GameObject> getActualSelection();
-    
+
     /**
      * Initiate a new turn changing the current player.
      */
     void nextTurn();
-    
+
+    void createUnitFromSelectedCity(int unitLevel);
+
     void endGame(Player winner);
 
 }

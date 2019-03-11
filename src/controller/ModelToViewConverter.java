@@ -4,6 +4,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import model.objects.GameObject;
+import model.objects.structures.Capital;
+import model.objects.structures.City;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.selection.BasicUnitActionSelection;
@@ -31,6 +33,7 @@ final class ModelToViewConverter {
     private static final String MENU_PATH = "menu" + System.getProperty("file.separator");
     private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty("file.separator");
     private static final String SELECTION_PATH = "selection" + System.getProperty("file.separator");
+    private static final int GAME_OBJECT_INTERFACE_POSITION = 0;
 
     private ModelToViewConverter() {
     }
@@ -42,16 +45,18 @@ final class ModelToViewConverter {
         return result.toString();
     }
 
+    // AMERI: resa estendibile e funzionante per ogni game object. Problema con classi come Unit che estendono e non implementano interfaccie direttamente
     static String modelObjectToViewId(final GameObject from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
         if (from.getOwner().isPresent()) {
             result.append(getSpacedFromCamelCase(from.getOwner().get().getRace().getClass().getSimpleName()));
             result.append(System.getProperty("file.separator"));
         }
-        if (from instanceof Terrain) {
-            result.append(getSpacedFromCamelCase(Terrain.class.getSimpleName()));
-        } else {
+        if (from instanceof Unit) {
             result.append(getSpacedFromCamelCase(Unit.class.getSimpleName()));
+        } else {
+            result.append(getSpacedFromCamelCase(
+                    from.getClass().getInterfaces()[GAME_OBJECT_INTERFACE_POSITION].getSimpleName()));
         }
         result.append(System.getProperty("file.separator"));
         result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
@@ -60,7 +65,7 @@ final class ModelToViewConverter {
     }
 
     static String modelSelectionToViewId(final Selection from) {
-        StringBuilder result = new StringBuilder(SPRITES_PATH);
+        final StringBuilder result = new StringBuilder(SPRITES_PATH);
         result.append(SELECTION_PATH);
         result.append(from.getId());
         result.append(SPRITES_EXTENSION);
