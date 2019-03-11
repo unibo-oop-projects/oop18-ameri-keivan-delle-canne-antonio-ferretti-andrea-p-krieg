@@ -9,7 +9,7 @@ import model.resources.Wood;
 /**
  * Produces Wood.
  */
-public class WoodProducer extends AbstractResourceProducer {
+public class Carpentry extends AbstractResourceProducer {
 
     private static final int START_VALUE = 75;
     private static final int DECADING_PER_TURN = 3;
@@ -19,7 +19,7 @@ public class WoodProducer extends AbstractResourceProducer {
     /**
      * Initialize the Structure.
      */
-    public WoodProducer() {
+    public Carpentry() {
         super(new Wood());
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add("Forest");
@@ -29,7 +29,13 @@ public class WoodProducer extends AbstractResourceProducer {
     @Override
     public int produce() {
         super.checkOwner();
-        return START_VALUE - (getLifeTime().get() * DECADING_PER_TURN);
+        return START_VALUE - (getLifeTime() * DECADING_PER_TURN);
+    }
+
+    @Override
+    public String getDescription() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }

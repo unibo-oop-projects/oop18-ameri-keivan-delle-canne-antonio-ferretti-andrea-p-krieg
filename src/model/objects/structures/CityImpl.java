@@ -1,19 +1,12 @@
 package model.objects.structures;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import java.util.Optional;
 
-import io.github.classgraph.ClassGraph;
-import io.github.classgraph.ClassInfoList;
-import io.github.classgraph.ScanResult;
 import model.objects.AbstractGameObject;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
-import model.objects.unit.UnitImpl;
 import model.player.Player;
-import model.races.Race;
 import model.resources.Population;
 import model.resources.Resource;
 

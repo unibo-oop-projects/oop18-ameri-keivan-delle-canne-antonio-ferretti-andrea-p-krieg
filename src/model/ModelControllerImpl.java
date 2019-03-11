@@ -4,14 +4,11 @@ import javafx.util.Pair;
 import model.objects.structures.Capital;
 import model.objects.structures.CapitalImpl;
 import model.objects.structures.City;
-import model.objects.structures.CityImpl;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;
-import model.objects.unit.Level1Unit;
-import model.objects.unit.Level2Unit;
 import model.objects.unit.Unit;
 import model.objects.vehicles.Vehicle;
 import model.player.Player;
@@ -29,7 +26,6 @@ import util.CoordinatesImpl;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Random;
 
 /**
  * actually it's the map part of the model.
@@ -71,7 +67,6 @@ public class ModelControllerImpl implements ModelController {
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
         // this part --------
-        Random rand = new Random();
         Capital c1 = new CapitalImpl(Optional.of(players.get(0)));
         map.setStructure(new CoordinatesImpl(1, 1), c1);
 
@@ -83,11 +78,13 @@ public class ModelControllerImpl implements ModelController {
 
         Capital city4 = new CapitalImpl(Optional.of(players.get(3)));
         map.setStructure(new CoordinatesImpl(13, 13), city4);
+
     }
 
     @Override
     public void nextTurn() {
         this.turnManager.nextTurn();
+        this.actualSelection = Optional.empty();
         System.out.println(this.turnManager.getTurnPlayer());
     }
 
