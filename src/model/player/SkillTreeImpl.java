@@ -3,23 +3,28 @@ package model.player;
 import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 import model.objects.unit.Unit;
+import model.resources.Resource;
 
-// FORSE DA METTERE VISIBILE SOLO DA PACKAGE
 /**
  * skillTree, gestirà: unità creabili. boost risorse. incremento popolazione e
  * difesa della capitale.
  */
 public class SkillTreeImpl implements SkillTree {
 
-    private static final int INITIAL_UNIT_LEVEL = 2;
+    private static final int INITIAL_UNIT_LEVEL = 3;
+    private static final int INITIAL_CAPITAL_POP_BOOST = 0;
+    private static final double INITIAL_CAPITAL_DEFENSE_BOOST = 1;
 
     private int unitLevel;
+    private int capitalPopBoost;
+    private double capitalDefBoost;
     private final Player owner;
 
     /**
@@ -32,8 +37,8 @@ public class SkillTreeImpl implements SkillTree {
     }
 
     @Override
-    public boolean canIncreaseUnitLevel(final int gold, final int wood) {
-        return false;
+    public boolean canIncreaseUnitLevel(Map<Resource, Integer> boostMap) {
+        return true;
     }
 
     @Override
@@ -67,5 +72,38 @@ public class SkillTreeImpl implements SkillTree {
         });
         return unitList;
     }
+
+    @Override
+    public boolean canIncreaseCapitalPopBoost(Map<Resource, Integer> boostMap) {
+        return true;
+    }
+
+    @Override
+    public void increaseCapitalPopulation() {
+        this.capitalPopBoost++;
+    }
+
+    @Override
+    public double getCapitalPopBoost() {
+        return this.getCapitalPopBoost();
+    }
+
+//    @Override
+//    public boolean canIncreaseCapitalDefBoost(Map<Resource, Integer> boostMap) {
+//        // TODO Auto-generated method stub
+//        return false;
+//    }
+//
+//    @Override
+//    public void increaseCapitalDefense() {
+//        // TODO Auto-generated method stub
+//        
+//    }
+//
+//    @Override
+//    public double getCapitalPopDefense() {
+//        // TODO Auto-generated method stub
+//        return 0;
+//    }
 
 }

@@ -8,7 +8,7 @@ import model.objects.vehicles.Vehicle;
 /**
  * The VehicleProducer that produces ships.
  */
-public class ShipProducer extends AbstractGameObject implements VehicleProducer {
+public class Harbor extends AbstractGameObject implements VehicleProducer {
 
     private static final String TERRAIN = "Water";
 

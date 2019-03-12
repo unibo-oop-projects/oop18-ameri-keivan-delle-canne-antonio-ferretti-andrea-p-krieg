@@ -1,0 +1,59 @@
+package model.objects.unit;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+
+import model.objects.abilities.Ability;
+import model.player.Player;
+import model.resources.Resource;
+
+/**
+ * implementazione veicoli.
+ *
+ */
+public class VehicleImpl extends UnitImpl implements Vehicle {
+
+    private final Unit passenger;
+    private final List<UnitType> passengerTypesAccept;
+
+    /**
+     * VehicleImpl constructor.
+     * 
+     * @param owner                vehicle's owner.
+     * @param name                 vehicle's name.
+     * @param strength             vehicle's strength.
+     * @param initialHp            vehicle's initial life.
+     * @param moveRange            vehicle's movement range.
+     * @param attackRange          vehicle's attack range.
+     * @param possibleMove         vehicle's possible movement in a turn.
+     * @param possibleAttack       vehicle's possible attack in a turn.
+     * @param moveOnKill           if the unit kills the opponent, he moves in the
+     *                             opponent's cell.
+     * @param passenger            vehicle's passenger.
+     * @param passengerTypesAccept list of UnitTypes that rapresent who can ride
+     *                             that vehicle.
+     */
+    public VehicleImpl(final Player owner, final String name, final int strength, final int initialHp,
+            final int moveRange, int attackRange, final int possibleMove, final int possibleAttack,
+            final boolean moveOnKill, final Map<Resource, Integer> unitCost,
+            final Map<Resource, Integer> unitUnlockCost, final Unit passenger,
+            final List<UnitType> passengerTypesAccept) {
+        super(owner, name, strength, initialHp, moveRange, attackRange, possibleMove, possibleAttack, moveOnKill,
+                unitCost, unitUnlockCost);
+        this.passenger = passenger;
+        this.passengerTypesAccept = passengerTypesAccept;
+    }
+
+    @Override
+    public Unit getPassenger() {
+        return this.passenger;
+    }
+
+    @Override
+    public List<UnitType> getPassengerTypesAccept() {
+        return null;
+    }
+
+}

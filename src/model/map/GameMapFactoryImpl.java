@@ -14,12 +14,14 @@ import java.util.stream.Stream;
 
 import model.CaseFactory;
 import model.CaseFactoryImpl;
+import model.objects.structures.Capital;
+import model.objects.structures.CapitalImpl;
+import model.objects.structures.Carpentry;
 import model.objects.structures.City;
 import model.objects.structures.CityImpl;
 import model.objects.structures.Mine;
-import model.objects.structures.ShipProducer;
+import model.objects.structures.Harbor;
 import model.objects.structures.Structure;
-import model.objects.structures.carpentry;
 import model.objects.terrains.BasicTerrain;
 import model.objects.terrains.Terrain;
 import model.objects.terrains.WaterTerrain;
@@ -64,8 +66,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 final RectangleFactory<Case> cellFactory = new RectangleFactoryImpl<>();
 
                 // creating a capital for each player
-                final List<City> capitals = players.stream().map(p -> new CityImpl(Optional.of(p)))
-                        .collect(Collectors.toList());
+                final List<Capital> capitals = players.stream().map(p -> new CapitalImpl(p)).collect(Collectors.toList());
                 // generating the map terrain
                 // generating the islands, those will be sourrounded with one layer of water and
                 // a port
@@ -118,7 +119,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                         // wood//instead foreach resource do this while number of structures > 0
                         IntStream.range(0, randomBetween(0, nextGeneration) + 1).forEach(n -> {
                             if (positions.hasNext()) {// TODO modify
-                                island.get(positions.next()).setStructure(new carpentry());
+                                island.get(positions.next()).setStructure(new Carpentry());
                             }
                         });
                         // gold
@@ -134,7 +135,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                         background.setSubrectangle(edge, island);
                         // setting ports, 2 to 3
                         background.get(sum(edge, new CoordinatesImpl(island.width(), island.height())))
-                                .setStructure(new ShipProducer());
+                                .setStructure(new Harbor());
 
                         topWidth = max(topWidth, width);
                         j += island.height();

@@ -4,6 +4,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import model.objects.GameObject;
+import model.objects.structures.Structure;
+import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.selection.Selection;
 
@@ -45,17 +47,30 @@ final class ModelToViewConverter {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
         if (from.getOwner().isPresent()) {
             result.append(getSpacedFromCamelCase(from.getOwner().get().getRace().getClass().getSimpleName()));
-            result.append(System.getProperty("file.separator"));
+        } else if(from instanceof Terrain) {
+            result.append("terrain");
+        } else {
+            result.append("neutral");
         }
+        result.append(System.getProperty("file.separator"));
+
+        
         if (from instanceof Unit) {
             result.append(getSpacedFromCamelCase(Unit.class.getSimpleName()));
-        } else {
-            result.append(getSpacedFromCamelCase(
-                    from.getClass().getInterfaces()[GAME_OBJECT_INTERFACE_POSITION].getSimpleName()));
+        } else if (from instanceof Structure) {
+            System.out.println(result);
+            result.append(getSpacedFromCamelCase(Structure.class.getSimpleName()));
         }
+
+//        else {
+//            result.append(getSpacedFromCamelCase(
+//                    from.getClass().getInterfaces()[GAME_OBJECT_INTERFACE_POSITION].getSimpleName()));
+//        }
         result.append(System.getProperty("file.separator"));
         result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
         result.append(SPRITES_EXTENSION);
+
+        System.out.println(result);
         return result.toString();
     }
 

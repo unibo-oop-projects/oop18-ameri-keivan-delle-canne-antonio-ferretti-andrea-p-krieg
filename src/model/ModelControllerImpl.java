@@ -23,6 +23,8 @@ import model.selection.Selection;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -62,22 +64,23 @@ public class ModelControllerImpl implements ModelController {
         this.players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective(),
                 this.rules.getInitialValues()));
 
-        this.map = mapFactory.getBasicGameMap(this.mapSize);
+//       this.map = mapFactory.getBasicGameMap(this.mapSize);
+        this.map = mapFactory.getMapFromTerrainAndStructures(this.mapSize, new HashSet<>(players), new HashMap<>());
         this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
         // this part --------
-        Capital c1 = new CapitalImpl(Optional.of(players.get(0)));
-        map.setStructure(new CoordinatesImpl(1, 1), c1);
-
-        Capital city2 = new CapitalImpl(Optional.of(players.get(1)));
-        map.setStructure(new CoordinatesImpl(13, 1), city2);
-
-        Capital city3 = new CapitalImpl(Optional.of(players.get(2)));
-        map.setStructure(new CoordinatesImpl(1, 13), city3);
-
-        Capital city4 = new CapitalImpl(Optional.of(players.get(3)));
-        map.setStructure(new CoordinatesImpl(13, 13), city4);
+//        Capital c1 = new CapitalImpl(Optional.of(players.get(0)));
+//        map.setStructure(new CoordinatesImpl(1, 1), c1);
+//
+//        Capital city2 = new CapitalImpl(Optional.of(players.get(1)));
+//        map.setStructure(new CoordinatesImpl(13, 1), city2);
+//
+//        Capital city3 = new CapitalImpl(Optional.of(players.get(2)));
+//        map.setStructure(new CoordinatesImpl(1, 13), city3);
+//
+//        Capital city4 = new CapitalImpl(Optional.of(players.get(3)));
+//        map.setStructure(new CoordinatesImpl(13, 13), city4);
 
     }
 

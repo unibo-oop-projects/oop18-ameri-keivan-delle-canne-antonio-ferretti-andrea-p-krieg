@@ -15,8 +15,8 @@ public class CapitalImpl extends CityImpl implements Capital {
      * 
      * @param player .
      */
-    public CapitalImpl(final Optional<Player> player) {
-        super(player);
+    public CapitalImpl(final Player player) {
+        super(Optional.of(player));
     }
 
     @Override
