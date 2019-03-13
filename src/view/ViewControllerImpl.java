@@ -8,6 +8,7 @@ import java.util.Map;
 import com.sun.javafx.tk.Toolkit;
 
 import controller.MainController;
+import controller.MainControllerImpl;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
@@ -26,6 +27,7 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import sidemenu.top.TopSide;
 import util.Coordinates;
 import util.CoordinatesImpl;
 import view.map.GameMapBuilder;
@@ -158,24 +160,14 @@ public class ViewControllerImpl implements ViewController {
     private StackPane getSideMenu() { // in classe a parte
         final StackPane box = new StackPane();
         final BorderPane split = new BorderPane();
-        final Button turn = new Button("End turn");
-        turn.setOnAction(e -> this.main.nextTurn());
         box.getChildren().add(split);
         split.prefHeightProperty().bind(box.heightProperty());
         split.prefWidthProperty().bind(box.widthProperty());
         // From this on it's the top side of the side menu
-        VBox top = new VBox();
-        Text text = new Text("Name");
-        Text player = new Text("Race: \nGold: \nPopulation: \nWood: \n");
-        text.setFont(Font.font("Verdana", FontWeight.BOLD, 20));
-        player.setFont(Font.font("Verdana", 15));
-        split.setTop(top);
-        top.getChildren().add(text);
-        top.getChildren().add(player);
-        top.getChildren().add(turn);
-        top.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));
-        top.prefHeightProperty().bind(split.heightProperty().divide(2));
-        top.prefWidthProperty().bind(split.widthProperty());
+//        final VBox top = (VBox) this.main.getTopSide();
+//        split.setTop(top);
+//        top.prefHeightProperty().bind(split.heightProperty().divide(2));
+//        top.prefWidthProperty().bind(split.widthProperty());
 
         // End of top side
         VBox bot = new VBox();

@@ -93,7 +93,7 @@ public class CityImpl implements City {
                 ctor = clazz.getConstructor(String.class);
                 try {
                     final Object object = ctor.newInstance(new Object[] { "POI DA TOGLIERE" });
-                    owner.get().addUnit((Unit) object);
+                    //owner.get().addUnit((Unit) object);
                     return (Unit) object;
                 } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                         | InvocationTargetException e) {

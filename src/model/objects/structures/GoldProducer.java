@@ -21,7 +21,7 @@ public class GoldProducer extends AbstractResourceProducer {
      * Initiate the Structure.
      */
     public GoldProducer() {
-        super(new Gold());
+        super(Gold.getGold());
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add("Rock");
         super.addBuildableTerrain(this.correctTerrains);

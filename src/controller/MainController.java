@@ -3,6 +3,7 @@ package controller;
 import java.util.List;
 
 import model.GameRules;
+import model.ModelController;
 import model.player.Player;
 import util.Coordinates;
 
@@ -39,7 +40,8 @@ public interface MainController {
     void cellHit(Coordinates cords);
     
     /**
-     * Passes the control to the next Player.
+     * Observe whenever the Top Side Controller calls the nextTurn method.
      */
     void nextTurn();
+    
 }

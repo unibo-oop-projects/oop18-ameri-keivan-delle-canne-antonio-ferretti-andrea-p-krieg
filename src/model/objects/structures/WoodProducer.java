@@ -20,7 +20,7 @@ public class WoodProducer extends AbstractResourceProducer {
      * Initialize the Structure.
      */
     public WoodProducer() {
-        super(new Wood());
+        super(Wood.getWood());
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add("Forest");
         super.addBuildableTerrain(correctTerrains);

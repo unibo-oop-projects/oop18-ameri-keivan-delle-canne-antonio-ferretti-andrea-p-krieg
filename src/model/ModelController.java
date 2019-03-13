@@ -52,6 +52,8 @@ public interface ModelController {
      */
     Optional<GameObject> getActualSelection();
     
+    Player getCurrentPlayer();
+    
     /**
      * Initiate a new turn changing the current player.
      */

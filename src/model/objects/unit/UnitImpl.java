@@ -58,7 +58,6 @@ public class UnitImpl implements Unit {
         this.attackCount = 0;
         this.moveOnKill = moveOnKill;
         this.abilities = new HashSet<>();
-        this.owner.get().addUnit(this);
     }
 
     @Override

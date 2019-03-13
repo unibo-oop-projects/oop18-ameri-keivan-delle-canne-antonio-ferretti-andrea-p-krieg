@@ -19,7 +19,7 @@ public class WaterTerrain extends AbstractGameObject implements Terrain {
     @Override
     public Optional<Set<Ability>> getRequiredAbilities() {
         final Set<Ability> required = new HashSet<>();
-        required.add(new WalkOnWaterAbility());
+        required.add(WalkOnWaterAbility.getWalkOnWaterAbility());
         return Optional.of(required);
     }
 

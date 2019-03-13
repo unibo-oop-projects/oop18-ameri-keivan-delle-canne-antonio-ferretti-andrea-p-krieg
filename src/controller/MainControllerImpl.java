@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import javafx.scene.Parent;
 import model.GameRules;
 import model.ModelController;
 import model.objects.unit.Unit;
@@ -13,6 +14,9 @@ import model.objects.structures.Structure;
 import model.player.Player;
 import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
+import sidemenu.top.TopSide;
+import sidemenu.top.TopSideController;
+import sidemenu.top.TopSideControllerImpl;
 import util.Coordinates;
 import util.CoordinatesImpl;
 import view.ViewController;
@@ -30,15 +34,25 @@ public class MainControllerImpl implements MainController {
 
     private final ViewController view;
     private final ModelController model;
+    private TopSideController topSideMenu;
 
     /**
-     * @param view The view to be attached
+     * @param view  The view to be attached
      * @param model The model to be attached
      */
     public MainControllerImpl(final ViewController view, final ModelController model) {
         this.model = model;
         this.view = view;
         this.view.setMainControler(this);
+        this.createSideMenu();
+    }
+
+    /**
+     * Initialize the top side menu.
+     */
+    private void createSideMenu() {
+        this.topSideMenu = new TopSideControllerImpl(this.model, new TopSide());
+        this.topSideMenu.addObserver(this);
     }
 
     @Override
@@ -85,7 +99,7 @@ public class MainControllerImpl implements MainController {
         return grid;
     }
 
-    //gets the case
+    // gets the case
     private VariableCasePart getCase(final Coordinates cords) {
         Optional<Unit> unit = this.model.getUnit(cords);
         Optional<Structure> structure = this.model.getStructure(cords);
@@ -112,6 +126,11 @@ public class MainControllerImpl implements MainController {
     @Override
     public void nextTurn() {
         this.model.nextTurn();
+        updateInGameView();
+        this.topSideMenu.setCurrentPlayer();
     }
 
+//    public Parent getTopSide() {
+//        return this.topSideMenu.retTop();
+//    }
 }

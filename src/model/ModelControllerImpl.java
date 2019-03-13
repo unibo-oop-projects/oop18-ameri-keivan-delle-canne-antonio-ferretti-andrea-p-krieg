@@ -53,8 +53,10 @@ public class ModelControllerImpl implements ModelController {
         this.mapSize = this.rules.getMapSize();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         // this.players = TODO will be retrieved from the selection menu
-        this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective(), this.rules.getInitialValues()));
-        this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective(), this.rules.getInitialValues()));
+        this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective(),
+                this.rules.getInitialValues()));
+        this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective(),
+                this.rules.getInitialValues()));
         this.map = mapFactory.getBasicGameMap(this.mapSize);
         this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
@@ -84,9 +86,20 @@ public class ModelControllerImpl implements ModelController {
         // won't exist ----------
     }
 
+    /**
+     * Whenever a turn starts for a Player, some checks have to be made: - checks
+     * for every ResourceProducer if it is owned by this player it has to produce
+     * for him; - checks for every of his Unit if is on a Structure not owned by him
+     * it has to be owned by him.
+     */
+    private void beginningOfTurn() {
+        // TODO pull from Antonio's method
+    }
+
     @Override
     public void nextTurn() {
         this.turnManager.nextTurn();
+        this.beginningOfTurn();
         this.actualSelection = Optional.empty();
         System.out.println(this.turnManager.getTurnPlayer());
     }
@@ -226,6 +239,11 @@ public class ModelControllerImpl implements ModelController {
         // TODO Ferro: Whenever the TurnManager says that a Player has won, it has to
         // call a method that will close the current GameMap
         // and will show the winner
+    }
+
+    @Override
+    public Player getCurrentPlayer() {
+        return this.turnManager.getTurnPlayer();
     }
 
 }
