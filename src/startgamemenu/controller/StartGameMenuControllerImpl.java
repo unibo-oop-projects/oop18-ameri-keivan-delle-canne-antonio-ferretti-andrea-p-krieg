@@ -38,6 +38,7 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
 
     @Override// DEVO PASSARE UNA COPIA DIFENSIVA DEI GIOCATORI
     public void startGame() {
+        this.model.startGame();
     }
 
     @Override

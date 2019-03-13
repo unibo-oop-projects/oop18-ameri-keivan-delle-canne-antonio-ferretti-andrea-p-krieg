@@ -47,7 +47,7 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
 
     @Override
     public int getLifeTime() {
-        return lifeTime++;
+        return this.lifeTime++;
     }
 
     @Override

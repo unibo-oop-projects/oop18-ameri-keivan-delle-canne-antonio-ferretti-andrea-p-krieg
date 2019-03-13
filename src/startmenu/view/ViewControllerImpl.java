@@ -186,7 +186,7 @@ public class ViewControllerImpl implements ViewController {
 
     @Override
     public void newGame() {
-        this.main.startGame();
+        this.main.callGameMenu();
     }
 
     @Override

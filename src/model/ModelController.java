@@ -61,5 +61,7 @@ public interface ModelController {
     void createUnitFromSelectedCity(int unitLevel);
 
     void endGame(Player winner);
+    
+    Player getCurrentPlayer();
 
 }

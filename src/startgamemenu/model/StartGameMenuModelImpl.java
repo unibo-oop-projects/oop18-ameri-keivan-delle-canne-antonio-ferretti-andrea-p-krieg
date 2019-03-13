@@ -1,14 +1,15 @@
 package startgamemenu.model;
 
 import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import application.Main;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
+import javafx.stage.Stage;
 import model.LastStandingObjective;
 import model.player.Player;
 import model.player.PlayerImpl;
@@ -24,18 +25,23 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
     private static final int MINIMUM_PLAYERS = 2;
     private static final int MAXIMUM_PLAYERS = 4;
 
+    private final Main main;
+//    private final startmenu.model.ModelController menuModel;
     private int numberOfPlayers;
     private final List<Player> players;
     private final List<Race> races;
 
     /**
+     * @param numberOfPlayers numero di giocatori
      * 
-     * @param numberOfPlayers numero di giocatori.
+     * @param model the model which gives informations about the GameMode
      */
-    public StartGameMenuModelImpl(final int numberOfPlayers) {
-        this.numberOfPlayers = INITIAL_PLAYERS;
+    public StartGameMenuModelImpl(final int numberOfPlayers/*, final startmenu.model.ModelController model*/) {
+        this.numberOfPlayers = numberOfPlayers;
         players = new LinkedList<>();
         this.races = getRace();
+        this.main = new Main();
+//        this.menuModel = model;
     }
 
     private List<Race> getRace() {
@@ -113,6 +119,19 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         // TODO get initialValues and the Objective based on the GameMode selected and
         // its relative GameRules
         return true;
+    }
+
+    @Override
+    public void startGame() {
+        if (this.canStart()) {
+            try {
+                this.main.start(new Stage());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            // TODO Keivan: handle the response on a bad Start Game call.
+        }
     }
 
 }

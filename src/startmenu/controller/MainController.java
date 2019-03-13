@@ -13,6 +13,6 @@ public interface MainController {
     /**
      * Calls the second menu for the choice of the players.
      */
-    void startGame();
+    void callGameMenu();
 
 }

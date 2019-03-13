@@ -2,6 +2,7 @@ package model.objects.abilities;
 
 /**
  * The ability to walk on water.
+ * Implemented using Singleton pattern.
  */
 public class WalkOnWaterAbility implements Ability {
 

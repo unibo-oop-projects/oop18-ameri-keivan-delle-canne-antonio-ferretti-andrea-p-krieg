@@ -1,9 +1,6 @@
 package model.player;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -11,13 +8,8 @@ import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 import model.Objective;
-import model.objects.structures.ResourceProducer;
-import model.objects.unit.Unit;
 import model.races.Race;
-import model.resources.Gold;
-import model.resources.Population;
 import model.resources.Resource;
-import model.resources.Wood;
 
 /**
  * The player for the current game.
@@ -27,11 +19,9 @@ public class PlayerImpl implements Player {
     private final String name;
     private final int id;
     private final Race race;
-    private final List<ResourceProducer> producersOwned;
     private final Map<Resource, Integer> resources;
     private final Objective objective;
     private final SkillTree skillTree;
-    private final List<Unit> units;
 
     /**
      * Initialize the player with its informations.
@@ -52,11 +42,9 @@ public class PlayerImpl implements Player {
         this.id = id;
         this.race = race;
         this.objective = objective;
-        this.producersOwned = new LinkedList<>();
         // TODO Get the initial value from the current GameMode selected
         this.resources = this.getResource(initialValues);
         this.skillTree = new SkillTreeImpl(this);
-        this.units = new ArrayList<>();
     }
 
     /**
@@ -104,10 +92,8 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public void addResource() {
-        for (ResourceProducer rp : this.producersOwned) {
-            this.resources.put(rp.getResource(), this.resources.get(rp.getResource()) + rp.getQuantity());
-        }
+    public void addResource(final Resource resource, final int quantity) {
+        
     }
 
     @Override
@@ -125,32 +111,6 @@ public class PlayerImpl implements Player {
         return returnObjective;
     }
 
-    @Override
-    public void addUnit(final Unit unit) {
-        this.units.add(unit);
-    }
-
-    @Override
-    public void removeUnit(final Unit unit) {
-        if (this.units.contains(unit)) {
-            this.units.remove(unit);
-        } else {
-            throw new IllegalArgumentException("The selected Unit doesn't exist here");
-        }
-    }
-
-    @Override
-    public List<Unit> getUnits() {
-        return Collections.unmodifiableList(this.units);
-    }
-
-    @Override
-    public void resetUnits() {
-        for (Unit unit : this.units) {
-            unit.reset();
-        }
-    }
-
     /**
      * @return the description of the Player
      */
@@ -160,7 +120,6 @@ public class PlayerImpl implements Player {
         for (Resource r : this.resources.keySet()) {
             returnString += "\t" + r.getName() + ": " + this.resources.get(r) + "\n";
         }
-        returnString += "Units: " + this.units.size();
         return returnString;
     }
 

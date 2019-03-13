@@ -6,10 +6,18 @@ package model;
  */
 public class LastAliveGameMode implements GameRules {
 
+    private static final LastAliveGameMode SINGLETON = new LastAliveGameMode();
+
     // TODO define the initial values based on the players' selection menu
-    // private final int mapSize = 5 + 2 * nOfPlayers;
     private final int nOfPlayers = 2;
     private final int mapSize = 15;
+
+    /**
+     * @return the singleton
+     */
+    public static LastAliveGameMode getLastAliveGameMode() {
+        return SINGLETON;
+    }
 
     @Override
     public int getMapSize() {
