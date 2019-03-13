@@ -1,6 +1,6 @@
 package model.objects.structures;
 import model.objects.unit.Unit;
-import model.objects.vehicles.Vehicle;
+import model.objects.unit.Vehicle;
 
 /**
  * Models a Structure responsible of the production of vehicles.
