@@ -55,7 +55,7 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
         defenderUnit.takeDamage(attackerUnit.getStrength());
         if (defenderUnit.isDead()) {
             super.removeUnit(defenderCords);
-            if (attackerUnit.moveOnKill() && getInUnitMovementReachCases(attackerCords).contains(defenderCords)) {
+            if (attackerUnit.movesAfterKill() && getInUnitMovementReachCases(attackerCords).contains(defenderCords)) {
                 replaceUnitOnMap(attackerCords, defenderCords);
                 return Optional.of(defenderCords);
             }

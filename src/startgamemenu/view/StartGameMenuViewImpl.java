@@ -25,10 +25,6 @@ import javafx.stage.Stage;
 import startgamemenu.controller.StartGameMenuController;
 
 /**
- * PROBLEMA DA RISOLVERE: SE HO SETTATO AD ESEMPIO 3 GIOCATORI, QUESTI 3 SARANNO NELLA LISTA DEL MODEL, SE POI METTO IL NUMERO DI GIOCATORI A 2
- * NELLA LISTA RIMANE IL TERZO.
- * POSSIBILE SOLUZIONE: CLASSE A PARTE PER IL BOX DEL GIOCATORI CON METODI PER PRENDERE I CONTENUTI E POI METTERE UN UNICO TASTO VERIFY
- * 
  * implementazione view.
  *
  */
@@ -57,24 +53,24 @@ public class StartGameMenuViewImpl implements StartGameMenuView {
     private final Stage stage;
     private final HBox playersBox;
     private final Button startGame;
-    private boolean mainSet; // SERVEEE???
+    private boolean controllerSet;
 
     /**
      * @param stage the stage to set scenes on
      */
     public StartGameMenuViewImpl(final Stage stage) {
         this.stage = stage;
-        this.mainSet = false;
+        this.controllerSet = false;
         this.startGame = new Button(START_GAME);
         this.playersBox = new HBox(SPACING);
     }
 
     @Override
     public void setController(final StartGameMenuController controller) {
-        if (this.mainSet) {
+        if (this.controllerSet) {
             throw new IllegalStateException();
         }
-        this.mainSet = true;
+        this.controllerSet = true;
         this.controller = controller;
     }
 
@@ -109,8 +105,8 @@ public class StartGameMenuViewImpl implements StartGameMenuView {
         // create a VBox
         final VBox root = new VBox();
         // create label
-        Label firstLabel = new Label(SLIDER_FIRST_TEXT);
-        Label secondLabel = new Label(SLIDER_SECOND_TEXT + controller.getCurrentPlayers());
+        final Label firstLabel = new Label(SLIDER_FIRST_TEXT);
+        final Label secondLabel = new Label(SLIDER_SECOND_TEXT + controller.getCurrentPlayers());
         firstLabel.setFont(FONT_1);
         secondLabel.setFont(FONT_1);
 
@@ -128,7 +124,7 @@ public class StartGameMenuViewImpl implements StartGameMenuView {
         slider.setSnapToTicks(true); // without intermediate values
         slider.setMajorTickUnit(1);
         slider.setMinorTickCount(0);
-        slider.setMaxWidth(WIDTH / 4);
+        slider.setMaxWidth(WIDTH / 4); //SISTEMA IL MAGIC NUMBER
 
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
             secondLabel.setText(SLIDER_SECOND_TEXT + Math.round(newVal.doubleValue()));
@@ -194,6 +190,8 @@ public class StartGameMenuViewImpl implements StartGameMenuView {
         }
         if (controller.canStartGame()) {
             startGame.setDisable(false);
+        } else {
+            startGame.setDisable(true);
         }
     }
 

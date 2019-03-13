@@ -9,6 +9,7 @@ import model.player.Player;
  */
 public abstract class AbstractGameObject implements GameObject {
 
+    private static final String NEUTRAL = "Neutral";
     private Optional<Player> owner = Optional.empty();
 
     @Override
@@ -24,6 +25,16 @@ public abstract class AbstractGameObject implements GameObject {
     @Override
     public void removeOwner() {
         this.owner = Optional.empty();
+    }
+
+    @Override
+    public boolean hasComplexDescription() {
+        return false;
+    }
+    
+    @Override
+    public String getOwnerName() {
+        return this.owner.isPresent() ? owner.get().getName() : NEUTRAL;
     }
 
 }

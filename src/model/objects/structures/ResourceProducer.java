@@ -15,5 +15,4 @@ public interface ResourceProducer extends Structure {
      * @return the resource produced
      */
     Resource getResource();
-
 }

@@ -1,9 +1,11 @@
 package model.objects.unit;
 
+import java.util.Map;
 import java.util.Set;
 
 import model.objects.GameObject;
 import model.objects.abilities.Ability;
+import model.resources.Resource;
 
 /**
  * unit's interface.
@@ -99,7 +101,7 @@ public interface Unit extends GameObject {
      * @return if true, when the unit kills the opponent, he moves in the opponent's
      *         cell.
      */
-    boolean moveOnKill();
+    boolean movesAfterKill();
 
     /**
      * @param opponentsStrength damage inflicted by the opponent.
@@ -112,13 +114,6 @@ public interface Unit extends GameObject {
      * turn.
      */
     void reset();
-
-    /**
-     * get unit's info. strength, hp, possible move, possible attack.
-     * 
-     * @return info.
-     */
-    String getInfo();
 
     /**
      * @return the ability set of the unit
@@ -134,4 +129,27 @@ public interface Unit extends GameObject {
      * @param ability is an ability to remove to ability set.
      */
     void removeAbility(Ability ability);
+
+    /**
+     * @return the cost of the unit.
+     */
+    Map<Resource, Integer> getUnitCost();
+    
+    /**
+     * 
+     * @return unit's cost STRINGA.
+     */
+    String getUnitCostToString();
+
+    /**
+     * @return costo per sbloccare l'unità.
+     * 
+     */
+    Map<Resource, Integer> getUnlockUnitCost();
+    
+    /**
+     * 
+     * @return unit's cost STRINGA.
+     */
+    String getUnitUnlockCostToString();
 }

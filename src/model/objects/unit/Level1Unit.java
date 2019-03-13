@@ -1,46 +1,60 @@
 package model.objects.unit;
 
-import java.util.Optional;
+import java.util.HashMap;
+import java.util.Map;
 
 import model.player.Player;
+import model.resources.Gold;
+import model.resources.Population;
+import model.resources.Resource;
+import model.resources.Wood;
 
 /**
  * level one unit is a basic soldier.
  */
 public class Level1Unit extends UnitImpl {
 
+    /**
+     * HUMANS: str 20 hp 25 movR 1 attR 1 posM 1 posA 1 ;
+     * 
+     * ORCS: str 25 hp 20 movR 1 attR 1 posM 1 posA 1 ;
+     * 
+     * ELVES: str 15 hp 15 movR 1 attR 1 posM 2 posA 1 ;
+     * 
+     * SKELETONS: str 20 hp 20 movR 1 attR 1 posM 1 posA 1 (DA MODIFICARE) .
+     */
+
     private static final UnitType TYPE = UnitType.lowDistanceBasic;
+    private static final String NAME = "Soldier";
     private static final int STRENGTH = 20;
     private static final int HP = 20;
     private static final int MOV_RANGE = 1;
     private static final int ATT_RANGE = 1;
     private static final int POSSIBLE_MOV = 1;
     private static final int POSSIBLE_ATT = 1;
-
-    private final UnitType unitType = UnitType.lowDistanceBasic;
+    private static final int GOLD_COST = 100;
+    private static final int WOOD_COST = 100;
+    private static final int POPULATION_COST = 1;
 
     /**
      * class's constructor.
      * 
      * @param owner is the unit's owner.
-     * @param name  is unit's name.
      */
-    public Level1Unit(final Player owner, final String name) {
-        super(Optional.of(owner), name, STRENGTH + owner.getRace().getAttRangeBoost(TYPE),
-                HP + owner.getRace().getHpBoost(TYPE),
-                MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
+    public Level1Unit(final Player owner) {
+        super(owner, NAME, STRENGTH + owner.getRace().getStrBoost(TYPE),
+                HP + owner.getRace().getHpBoost(TYPE), MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
                 ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_MOV + owner.getRace().getPossibleMovBoost(TYPE),
-                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), true);
+                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), true, mapOfCost(), new HashMap<>());
     }
 
-    /**
-     * PROVA UNITA'. ELIMINALO.
-     * 
-     * @param name nome.
-     */
-    public Level1Unit(final String name) {
-        super(Optional.empty(), name, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_MOV, POSSIBLE_ATT, true);
+    private static Map<Resource, Integer> mapOfCost() {
+        final Map<Resource, Integer> map = new HashMap<>();
+        map.put(new Gold(), GOLD_COST);
+        map.put(new Wood(), WOOD_COST);
+        map.put(new Population(), POPULATION_COST);
+        return map;
     }
 
 }

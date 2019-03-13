@@ -23,4 +23,8 @@ public class RockyTerrain extends AbstractGameObject implements Terrain {
         return ID;
     }
 
+    @Override
+    public String getDescription() {
+        return ID;
+    }
 }

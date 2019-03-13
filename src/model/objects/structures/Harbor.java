@@ -3,12 +3,12 @@ package model.objects.structures;
 import model.objects.AbstractGameObject;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
-import model.objects.vehicles.Vehicle;
+import model.objects.unit.Vehicle;
 
 /**
  * The VehicleProducer that produces ships.
  */
-public class ShipProducer extends AbstractGameObject implements VehicleProducer {
+public class Harbor extends AbstractGameObject implements VehicleProducer {
 
     private static final String TERRAIN = "Water";
 
@@ -20,7 +20,12 @@ public class ShipProducer extends AbstractGameObject implements VehicleProducer 
 
     @Override
     public boolean canBeBuilt(final Terrain terrain) {
-        return terrain.getId().equals(TERRAIN);
+       return terrain.getId().equals(TERRAIN);
+    }
+
+    @Override
+    public String getDescription() {
+        return null;
     }
 
 }

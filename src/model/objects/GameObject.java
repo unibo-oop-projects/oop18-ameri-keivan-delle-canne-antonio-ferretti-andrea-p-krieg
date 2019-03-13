@@ -5,8 +5,8 @@ import java.util.Optional;
 import model.player.Player;
 
 /**
- * Describes an object on the game map.
- * create class ownable game object, since terrain doesn't have owner.
+ * Describes an object on the game map. create class ownable game object, since
+ * terrain doesn't have owner.
  */
 public interface GameObject {
 
@@ -18,6 +18,7 @@ public interface GameObject {
 
     /**
      * sets the owner of the object as player.
+     * 
      * @param player the new owner.
      */
     void setOwner(Player player);
@@ -27,4 +28,23 @@ public interface GameObject {
      */
     void removeOwner();
 
+    /**
+     * AMERI.
+     * 
+     * @return ritorna la descrizione dell'oggeto utile per il sideButtomMenu.
+     */
+    String getDescription();
+
+    /**
+     * 
+     * @return con descrizione complessa intendo che ha la necessità di avere un
+     *         bottone.
+     */
+    boolean hasComplexDescription();
+
+    /**
+     * 
+     * @return il nome del possessore. se non esiste ritorna che il possessore è neutrale.
+     */
+    String getOwnerName();
 }

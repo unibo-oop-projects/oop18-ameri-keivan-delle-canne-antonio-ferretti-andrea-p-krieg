@@ -2,9 +2,7 @@ package util;
 
 import java.util.HashMap;
 import java.util.Map;
-
-import com.google.common.base.Supplier;
-
+import java.util.function.Function;
 
 public class RectangleImpl<X> implements Rectangle<X> {
 
@@ -12,13 +10,14 @@ public class RectangleImpl<X> implements Rectangle<X> {
     private final int height;
     private final int width;
 
-    public RectangleImpl(int height, int width, Supplier<X> base) {
+    public RectangleImpl(int height, int width, Function<Coordinates, X> base) {
         this.grid = new HashMap<>();
         this.height = height;
         this.width = width;
         for (int i = 0; i < width; i++) {
             for (int j = 0; j < height; j++) {
-                this.grid.put(new CoordinatesImpl(i, j), base.get());
+                Coordinates cords = new CoordinatesImpl(i, j);
+                this.grid.put(cords, base.apply(cords));
             }
         }
     }
@@ -48,10 +47,12 @@ public class RectangleImpl<X> implements Rectangle<X> {
 
     @Override
     public void setSubrectangle(final Coordinates edgePosition, final Rectangle<X> subrectangle) {
-        if (coordiantesOutOfRange(edgePosition) || coordiantesOutOfRange(new CoordinatesImpl(edgePosition.getX() + subrectangle.width(), edgePosition.getY() + subrectangle.height()))) {
+        if (coordiantesOutOfRange(edgePosition)
+                || coordiantesOutOfRange(new CoordinatesImpl(edgePosition.getX() + subrectangle.width(),
+                        edgePosition.getY() + subrectangle.height()))) {
             throw new IllegalArgumentException();
         }
-        subrectangle.toMap().entrySet().forEach(e -> this.grid.put(e.getKey(), e.getValue()));
+        subrectangle.toMap().entrySet().forEach(e -> this.set(Coordinates.sum(e.getKey(), edgePosition), e.getValue()));
     }
 
     @Override
@@ -67,6 +68,18 @@ public class RectangleImpl<X> implements Rectangle<X> {
     @Override
     public Map<Coordinates, X> toMap() {
         return new HashMap<>(this.grid);
+    }
+
+    @Override
+    public Rectangle<X> getSubrectangle(final Coordinates edge, final int height, final int width) {
+        Rectangle<X> result = new RectangleImpl<X>(height, width, (p) -> this.get(p));
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < width; j++) {
+                Coordinates cords = new CoordinatesImpl(i, j);
+                result.set(cords, this.get(Coordinates.sum(cords, edge)));
+            }
+        }
+        return result;
     }
 
 }

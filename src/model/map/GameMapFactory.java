@@ -25,5 +25,5 @@ public interface GameMapFactory {
      * @throws IllegalArgumentException if one of the passed structures can't be built in
      *                                  any of the passed terrains
      */
-    GameMap getMapFromTerrainAndStructures(int size, final Set<Player> players, final Map<Terrain, Set<Structure>> terrainOrganization);
+    GameMapWithCommands getMapFromTerrainAndStructures(int size, final Set<Player> players, final Map<Terrain, Map<Structure, Integer>> terrainOrganization);
 }

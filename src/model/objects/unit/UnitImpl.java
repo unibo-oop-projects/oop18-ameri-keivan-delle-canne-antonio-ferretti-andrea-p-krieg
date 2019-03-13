@@ -1,20 +1,24 @@
 package model.objects.unit;
 
 import java.util.HashSet;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
+import model.objects.AbstractGameObject;
 import model.objects.abilities.Ability;
 import model.player.Player;
+import model.resources.Resource;
 
 /**
  * 
  * classe che viene usata per gestire le unità.
  *
  */
-public class UnitImpl implements Unit {
+public class UnitImpl extends AbstractGameObject implements Unit {
 
-    private Optional<Player> owner;
     private final String name;
     private final int strength;
     private final int initialHp;
@@ -27,6 +31,8 @@ public class UnitImpl implements Unit {
     private int attackCount;
     private final boolean moveOnKill;
     private final Set<Ability> abilities;
+    private final Map<Resource, Integer> unitCost;
+    private final Map<Resource, Integer> unitUnlockCost;
 
     /**
      * UnitImpl constructor.
@@ -42,10 +48,10 @@ public class UnitImpl implements Unit {
      * @param moveOnKill     if the unit kills the opponent, he moves in the
      *                       opponent's cell.
      */
-    public UnitImpl(final Optional<Player> owner, final String name, final int strength, final int initialHp,
-            final int moveRange, final int attackRange, final int possibleMove, final int possibleAttack,
-            final boolean moveOnKill) {
-        this.owner = owner;
+    public UnitImpl(final Player owner, final String name, final int strength, final int initialHp, final int moveRange,
+            final int attackRange, final int possibleMove, final int possibleAttack, final boolean moveOnKill,
+            final Map<Resource, Integer> unitCost, Map<Resource, Integer> unitUnlockCost) {
+        setOwner(owner);
         this.name = name;
         this.strength = strength;
         this.initialHp = initialHp;
@@ -58,23 +64,8 @@ public class UnitImpl implements Unit {
         this.attackCount = 0;
         this.moveOnKill = moveOnKill;
         this.abilities = new HashSet<>();
-    }
-
-    @Override
-    public Optional<Player> getOwner() {
-        return this.owner;
-    }
-
-    // NON SERVE PER ORA
-    @Override
-    public void setOwner(final Player player) {
-        this.owner = Optional.of(player);
-    }
-
-    // NON SERVE PER ORA
-    @Override
-    public void removeOwner() {
-        this.owner = Optional.empty();
+        this.unitCost = unitCost;
+        this.unitUnlockCost = unitUnlockCost;
     }
 
     @Override
@@ -104,7 +95,7 @@ public class UnitImpl implements Unit {
 
     @Override
     public boolean isDead() {
-        return this.hp == 0;
+        return this.hp <= 0;
     }
 
     @Override
@@ -142,7 +133,7 @@ public class UnitImpl implements Unit {
     }
 
     @Override
-    public boolean moveOnKill() {
+    public boolean movesAfterKill() {
         return this.moveOnKill;
     }
 
@@ -158,13 +149,6 @@ public class UnitImpl implements Unit {
     public void reset() {
         this.moveCount = 0;
         this.attackCount = 0;
-    }
-
-    @Override
-    public String getInfo() {
-        return this.name + "\nStrength: " + this.strength + "\nHp: " + this.hp + "/" + this.initialHp
-                + "\nRemaining Movements: " + (this.possibleMove - this.moveCount) + "\nRemainig Attacks: "
-                + (this.possibleAttack - this.attackCount);
     }
 
     @Override
@@ -186,4 +170,43 @@ public class UnitImpl implements Unit {
         }
     }
 
+    @Override
+    public String getDescription() {
+        return this.name + "\nStrength: " + this.strength + "\nHp: " + this.hp + "/" + this.initialHp
+                + "\nRemaining Movements: " + (this.possibleMove - this.moveCount) + "\nRemainig Attacks: "
+                + (this.possibleAttack - this.attackCount);
+    }
+
+    @Override
+    public Map<Resource, Integer> getUnitCost() {
+        return this.unitCost;
+    }
+
+    @Override
+    public String getUnitCostToString() {
+        return getCostToString(this.unitCost);
+
+    }
+
+    @Override
+    public Map<Resource, Integer> getUnlockUnitCost() {
+        return this.unitUnlockCost;
+    }
+
+    @Override
+    public String getUnitUnlockCostToString() {
+        return getCostToString(this.unitUnlockCost);
+    }
+
+    private String getCostToString(final Map<Resource, Integer> map) {
+        String result = "";
+        for (Entry<Resource, Integer> e : map.entrySet()
+                                             .stream()
+                                             .sorted((e1, e2) -> e1.getKey().getName().compareTo(e2.getKey().getName()))
+                                             .collect(Collectors.toList())) {
+            result += (e.getValue() + " " + e.getKey().getName() + ", ");
+        }
+        result = result.substring(0, result.length()-2);                       // da sistemare;
+        return result;
+    }
 }

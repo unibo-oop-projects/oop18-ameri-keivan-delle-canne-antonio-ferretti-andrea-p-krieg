@@ -1,7 +1,7 @@
 package util;
 
-import com.google.common.base.Supplier;
+import java.util.function.Function;
 
 public interface RectangleFactory<X> {
-    public Rectangle<X> getFromElement(int height, int width, Supplier<X> base);
+    Rectangle<X> getFromElement(int height, int width, Function<Coordinates, X> base);
 }

@@ -23,4 +23,9 @@ public class BasicTerrain extends AbstractGameObject implements Terrain {
         return ID;
     }
 
+    @Override
+    public String getDescription() {
+        return ID; //GRASS
+    }
+
 }

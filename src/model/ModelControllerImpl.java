@@ -1,15 +1,16 @@
 package model;
 
 import javafx.util.Pair;
+import model.objects.structures.Capital;
+import model.objects.structures.CapitalImpl;
+import model.objects.structures.City;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;
-import model.objects.unit.Level1Unit;
-import model.objects.unit.Level2Unit;
 import model.objects.unit.Unit;
-import model.objects.vehicles.Vehicle;
+import model.objects.unit.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.ElvesRace;
@@ -22,10 +23,11 @@ import model.selection.Selection;
 import util.Coordinates;
 import util.CoordinatesImpl;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Random;
 
 /**
  * actually it's the map part of the model.
@@ -57,33 +59,29 @@ public class ModelControllerImpl implements ModelController {
                 this.rules.getInitialValues()));
         this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective(),
                 this.rules.getInitialValues()));
-        this.map = mapFactory.getBasicGameMap(this.mapSize);
+        this.players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective(),
+                this.rules.getInitialValues()));
+        this.players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective(),
+                this.rules.getInitialValues()));
+
+//       this.map = mapFactory.getBasicGameMap(this.mapSize);
+        this.map = mapFactory.getMapFromTerrainAndStructures(this.mapSize, new HashSet<>(players), new HashMap<>());
         this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
         // this part --------
-        Random rand = new Random();
-        for (int i = 0; i < mapSize; i++) {
-            for (int j = 0; j < mapSize; j++) {
-                if (j < mapSize / 2) {
-                    Coordinates cords = new CoordinatesImpl(i, j);
-                    if (rand.nextBoolean() && actual < maxUnit) {
-                        Unit unit = new Level2Unit(this.players.get(0), "S");
-                        this.map.setUnit(cords, unit);
-                        actual++;
-                    }
-                } else {
-                    Coordinates cords = new CoordinatesImpl(i, j);
-                    if (rand.nextBoolean() && actual < maxUnit) {
-                        Unit unit = new Level1Unit(this.players.get(1), "A");
-                        this.map.setUnit(cords, unit);
-                        actual++;
-                    }
-                }
-            }
+//        Capital c1 = new CapitalImpl(Optional.of(players.get(0)));
+//        map.setStructure(new CoordinatesImpl(1, 1), c1);
+//
+//        Capital city2 = new CapitalImpl(Optional.of(players.get(1)));
+//        map.setStructure(new CoordinatesImpl(13, 1), city2);
+//
+//        Capital city3 = new CapitalImpl(Optional.of(players.get(2)));
+//        map.setStructure(new CoordinatesImpl(1, 13), city3);
+//
+//        Capital city4 = new CapitalImpl(Optional.of(players.get(3)));
+//        map.setStructure(new CoordinatesImpl(13, 13), city4);
 
-        }
-        // won't exist ----------
     }
 
     /**
@@ -158,7 +156,7 @@ public class ModelControllerImpl implements ModelController {
                 setActualSelection(cords, this.map.getTerrain(cords));
             } else if (actualGo instanceof Unit) {
                 if (actualGo instanceof Vehicle) {
-                    setActualSelection(cords, ((Vehicle) actualGo).getRidingUnit());
+                    //setActualSelection(cords, ((Vehicle) actualGo).getRidingUnit());
                 } else {
                     setActualSelection(cords,
                             this.map.getStructure(cords).isPresent() ? this.map.getStructure(cords).get()
@@ -241,9 +239,23 @@ public class ModelControllerImpl implements ModelController {
         // and will show the winner
     }
 
+    public void createUnitFromSelectedCity(final int unitLevel) {
+        if (this.actualSelection.get().getValue() instanceof City) {
+            final City selectedCity = (City) this.actualSelection.get().getValue();
+            if (actualSelection.isPresent()) {
+                this.map.setUnit(this.actualSelection.get().getKey(), selectedCity.createUnit(unitLevel));
+            } else {
+                throw new IllegalStateException();
+            }
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
+
     @Override
     public Player getCurrentPlayer() {
-        return this.turnManager.getTurnPlayer();
+        Player returnPlayer = this.turnManager.getTurnPlayer();
+        return returnPlayer;
     }
 
 }

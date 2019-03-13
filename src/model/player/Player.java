@@ -57,4 +57,11 @@ public interface Player {
      * @return the objective of the player
      */
     Objective getObjective();
+    
+    /**
+     * AMERI.
+     * 
+     * @return player's skilltree;
+     */
+    SkillTree getSkillTree();
 }

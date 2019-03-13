@@ -73,7 +73,7 @@ public class CaseImpl extends AbstractGameObject implements Case {
             }
             //TODO if(this.structure.get() instanceof City)
             if (this.structure.get() instanceof VehicleProducer) {
-                this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
+                //this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
             }
         }
     }
@@ -93,6 +93,11 @@ public class CaseImpl extends AbstractGameObject implements Case {
     @Override
     public void removeUnit() {
         this.unit = Optional.empty();
+    }
+
+    @Override
+    public String getDescription() {
+        return "BOH";
     }
 
 }
