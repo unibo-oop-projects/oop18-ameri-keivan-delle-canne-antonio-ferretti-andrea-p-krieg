@@ -19,11 +19,12 @@ import model.resources.Resource;
  */
 public class UnitImpl extends AbstractGameObject implements Unit {
 
+    private static final String FREE = "Free";
     private final String name;
     private final int strength;
     private final int initialHp;
     private int hp;
-    private final int moveRange;
+    private final int movementRange;
     private final int attackRange;
     private final int possibleMove;
     private final int possibleAttack;
@@ -31,8 +32,8 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     private int attackCount;
     private final boolean moveOnKill;
     private final Set<Ability> abilities;
-    private final Map<Resource, Integer> unitCost;
-    private final Map<Resource, Integer> unitUnlockCost;
+    private final Optional<Map<Resource, Integer>> unitCost;
+    private final Optional<Map<Resource, Integer>> unitUnlockCost;
 
     /**
      * UnitImpl constructor.
@@ -41,22 +42,25 @@ public class UnitImpl extends AbstractGameObject implements Unit {
      * @param name           unit's name.
      * @param strength       unit's strength.
      * @param initialHp      unit's initial life.
-     * @param moveRange      unit's movement range.
+     * @param movementRange      unit's movement range.
      * @param attackRange    unit's attack range.
      * @param possibleMove   unit's possible movement in a turn.
      * @param possibleAttack unit's possible attack in a turn.
+     * @param unitCost       unit's cost.
+     * @param unitUnlockCost unit's unlock cost.
      * @param moveOnKill     if the unit kills the opponent, he moves in the
      *                       opponent's cell.
      */
-    public UnitImpl(final Player owner, final String name, final int strength, final int initialHp, final int moveRange,
-            final int attackRange, final int possibleMove, final int possibleAttack, final boolean moveOnKill,
-            final Map<Resource, Integer> unitCost, Map<Resource, Integer> unitUnlockCost) {
+    public UnitImpl(final Player owner, final String name, final int strength, final int initialHp,
+            final int movementRange, final int attackRange, final int possibleMove, final int possibleAttack,
+            final boolean moveOnKill, final Optional<Map<Resource, Integer>> unitCost,
+            final Optional<Map<Resource, Integer>> unitUnlockCost) {
         setOwner(owner);
         this.name = name;
         this.strength = strength;
         this.initialHp = initialHp;
         this.hp = initialHp;
-        this.moveRange = moveRange;
+        this.movementRange = movementRange;
         this.attackRange = attackRange;
         this.possibleMove = possibleMove;
         this.possibleAttack = possibleAttack;
@@ -106,7 +110,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
 
     @Override
     public int getMovementRange() {
-        return this.moveRange;
+        return this.movementRange;
     }
 
     @Override
@@ -174,12 +178,13 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     @Override
     public String getDescription() {
         return this.name + "\nStrength: " + this.strength + "\nHp: " + this.hp + "/" + this.initialHp
+                + "\nMovement Range: " + (this.movementRange) + "\nAttack Range: " + (this.attackRange)
                 + "\nRemaining Movements: " + (this.possibleMove - this.moveCount) + "\nRemainig Attacks: "
                 + (this.possibleAttack - this.attackCount);
     }
 
     @Override
-    public Map<Resource, Integer> getUnitCost() {
+    public Optional<Map<Resource, Integer>> getUnitCost() {
         return this.unitCost;
     }
 
@@ -190,7 +195,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     }
 
     @Override
-    public Map<Resource, Integer> getUnlockUnitCost() {
+    public Optional<Map<Resource, Integer>> getUnlockUnitCost() {
         return this.unitUnlockCost;
     }
 
@@ -199,15 +204,23 @@ public class UnitImpl extends AbstractGameObject implements Unit {
         return getCostToString(this.unitUnlockCost);
     }
 
-    private String getCostToString(final Map<Resource, Integer> map) {
-        String result = "";
-        for (Entry<Resource, Integer> e : map.entrySet()
-                                             .stream()
-                                             .sorted((e1, e2) -> e1.getKey().getName().compareTo(e2.getKey().getName()))
-                                             .collect(Collectors.toList())) {
-            result += (e.getValue() + " " + e.getKey().getName() + ", ");
+    private String getCostToString(final Optional<Map<Resource, Integer>> map) {
+        if(!map.isPresent()) {
+            return FREE;
+        } else {
+            String result = "";
+            boolean first = true;
+            for (Entry<Resource, Integer> e : map.get().entrySet().stream()
+                    .sorted((e1, e2) -> e1.getKey().getName().compareTo(e2.getKey().getName()))
+                    .collect(Collectors.toList())) {
+                if (first) {
+                    result += (e.getValue() + " " + e.getKey().getName());
+                    first = false;
+                } else {
+                    result += (", " + e.getValue() + " " + e.getKey().getName());
+                }
+            }
+            return result;
         }
-        result = result.substring(0, result.length()-2);                       // da sistemare;
-        return result;
     }
 }

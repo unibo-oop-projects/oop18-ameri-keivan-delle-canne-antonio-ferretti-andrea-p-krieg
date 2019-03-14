@@ -15,8 +15,8 @@ import model.resources.Wood;
  */
 public class Level2Unit extends UnitImpl {
 
-    private static final UnitType TYPE = UnitType.midDistance;
-    private static final String NAME = "Mid-Distance Soldier";
+    private static final UnitType TYPE = UnitType.BasicDistanceFighter;
+    private static final String NAME = "Basic Distance Soldier";
     private static final int STRENGTH = 10;
     private static final int HP = 15;
     private static final int MOV_RANGE = 1;
@@ -38,7 +38,7 @@ public class Level2Unit extends UnitImpl {
                 MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), 
                 ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_MOV + owner.getRace().getPossibleMovBoost(TYPE),
-                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), true, mapOfCost(), new HashMap<>());
+                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), true, Optional.of(mapOfCost()), Optional.empty());
     }
 
     private static Map<Resource, Integer> mapOfCost() {

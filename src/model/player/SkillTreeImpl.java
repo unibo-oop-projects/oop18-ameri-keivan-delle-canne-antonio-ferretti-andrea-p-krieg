@@ -14,11 +14,11 @@ import model.resources.Resource;
 
 /**
  * skillTree, gestirà: unità creabili. boost risorse. incremento popolazione e
- * difesa della capitale.
+ * difesa della capitale.    FORNIRE DOC DI CLASSGRAPH
  */
 public class SkillTreeImpl implements SkillTree {
 
-    private static final int INITIAL_UNIT_LEVEL = 3;
+    private static final int INITIAL_UNIT_LEVEL = 6;                    //POI DA TOGLIERE E SETTARLO IN BASE ALLE UNITa SENZA COSTI DI SBLOCCO
     private static final int INITIAL_CAPITAL_POP_BOOST = 0;
     private static final double INITIAL_CAPITAL_DEFENSE_BOOST = 1;
 
@@ -49,8 +49,10 @@ public class SkillTreeImpl implements SkillTree {
     private List<String> getUnitsClasses() {
         try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.objects.unit").scan()) {
             ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.objects.unit.Unit");
-            List<String> widgetClassNames = widgetClasses.getNames();
-            widgetClassNames.remove("model.objects.unit.UnitImpl");
+            List<String> widgetClassNames = widgetClasses.getNames()
+                                                         .stream()
+                                                         .filter(s -> s.contains("model.objects.unit.Level"))
+                                                         .collect(Collectors.toList());
             return widgetClassNames;
         }
     }

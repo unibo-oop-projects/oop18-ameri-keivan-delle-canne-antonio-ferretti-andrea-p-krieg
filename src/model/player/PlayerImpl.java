@@ -20,7 +20,7 @@ import model.resources.Resource;
 import model.resources.Wood;
 
 /**
- * The player for the current game.
+ * The player for the current game.     FORNIRE DOC DI CLASSGRAPH
  */
 public class PlayerImpl implements Player {
 
