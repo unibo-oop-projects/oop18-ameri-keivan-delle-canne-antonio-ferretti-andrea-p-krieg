@@ -16,7 +16,7 @@ public interface Terrain extends GameObject {
      * @return the abilities required to step on this terrain
      */
     Optional<Set<Ability>> getRequiredAbilities();
-    
+
     /**
      * @return the unique name identifier of this terrain
      */

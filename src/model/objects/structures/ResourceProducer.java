@@ -1,7 +1,5 @@
 package model.objects.structures;
 
-import java.util.Optional;
-
 import model.resources.Resource;
 
 /**

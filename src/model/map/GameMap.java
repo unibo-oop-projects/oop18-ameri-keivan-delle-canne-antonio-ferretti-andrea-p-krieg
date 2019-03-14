@@ -90,5 +90,4 @@ public interface GameMap {
      * @throws IllegalStateException if there is no Unit in the case
      */
     void removeUnit(Coordinates cords);
-
 }

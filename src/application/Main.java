@@ -5,6 +5,8 @@ import controller.MainControllerImpl;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import model.ModelControllerImpl;
+import sidemenu.top.TopSide;
+import sidemenu.top.TopSideControllerImpl;
 import view.ViewControllerImpl;
 import view.objects.ImageFactoryWithCache;
 

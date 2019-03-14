@@ -45,6 +45,7 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import sidemenu.top.TopSide;
 import model.objects.GameObject;
 import model.objects.structures.Capital;
 import model.objects.structures.City;
@@ -199,12 +200,15 @@ public class ViewControllerImpl implements ViewController {
     private StackPane getSideMenu() { // in classe a parte
         final StackPane box = new StackPane();
         final BorderPane split = new BorderPane();
-        final Button turn = new Button("End turn");
-        turn.setOnAction(e -> this.main.nextTurn());
         box.getChildren().add(split);
         split.prefHeightProperty().bind(box.heightProperty());
         split.prefWidthProperty().bind(box.widthProperty());
         // From this on it's the top side of the side menu
+//        final VBox top = (VBox) this.main.getTopSide();
+//        split.setTop(top);
+//        top.prefHeightProperty().bind(split.heightProperty().divide(2));
+//        top.prefWidthProperty().bind(split.widthProperty());
+
         VBox top = new VBox();
         Text text = new Text("Name");
         Text player = new Text("Race: \nGold: \nPopulation: \nWood: \n");
@@ -213,7 +217,7 @@ public class ViewControllerImpl implements ViewController {
         split.setTop(top);
         top.getChildren().add(text);
         top.getChildren().add(player);
-        top.getChildren().add(turn);
+//        top.getChildren().add(turn);
         top.setBackground(new Background(new BackgroundFill(Color.RED, null, null)));
         top.prefHeightProperty().bind(split.heightProperty().divide(2));
         top.prefWidthProperty().bind(split.widthProperty());

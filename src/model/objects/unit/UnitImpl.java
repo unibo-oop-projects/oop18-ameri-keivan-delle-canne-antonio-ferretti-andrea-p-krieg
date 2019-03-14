@@ -70,7 +70,6 @@ public class UnitImpl extends AbstractGameObject implements Unit {
         this.abilities = new HashSet<>();
         this.unitCost = unitCost;
         this.unitUnlockCost = unitUnlockCost;
-        getOwner().get().addUnit(this);
     }
 
     @Override

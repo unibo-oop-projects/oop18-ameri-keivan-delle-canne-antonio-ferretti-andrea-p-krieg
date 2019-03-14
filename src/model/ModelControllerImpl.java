@@ -84,9 +84,20 @@ public class ModelControllerImpl implements ModelController {
 
     }
 
+    /**
+     * Whenever a turn starts for a Player, some checks have to be made: - checks
+     * for every ResourceProducer if it is owned by this player it has to produce
+     * for him; - checks for every of his Unit if is on a Structure not owned by him
+     * it has to be owned by him.
+     */
+    private void beginningOfTurn() {
+        // TODO pull from Antonio's method
+    }
+
     @Override
     public void nextTurn() {
         this.turnManager.nextTurn();
+        this.beginningOfTurn();
         this.actualSelection = Optional.empty();
         System.out.println(this.turnManager.getTurnPlayer());
     }
@@ -228,7 +239,6 @@ public class ModelControllerImpl implements ModelController {
         // and will show the winner
     }
 
-    @Override
     public void createUnitFromSelectedCity(final int unitLevel) {
         if (this.actualSelection.get().getValue() instanceof City) {
             final City selectedCity = (City) this.actualSelection.get().getValue();
@@ -240,6 +250,12 @@ public class ModelControllerImpl implements ModelController {
         } else {
             throw new IllegalArgumentException();
         }
+    }
+
+    @Override
+    public Player getCurrentPlayer() {
+        Player returnPlayer = this.turnManager.getTurnPlayer();
+        return returnPlayer;
     }
 
 }
