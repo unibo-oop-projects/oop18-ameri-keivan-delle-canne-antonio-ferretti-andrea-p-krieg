@@ -130,8 +130,7 @@ public class MainControllerImpl implements MainController {
     }
 
     @Override
-    public void nextTurn() {
-        this.model.nextTurn();
+    public void update() {
         updateInGameView();
         this.topSideMenu.setCurrentPlayer();
     }

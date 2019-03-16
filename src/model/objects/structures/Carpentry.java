@@ -3,7 +3,6 @@ package model.objects.structures;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.objects.terrains.Terrain;
 import model.resources.Wood;
 
 /**
@@ -34,8 +33,7 @@ public class Carpentry extends AbstractResourceProducer {
 
     @Override
     public String getDescription() {
-        // TODO Auto-generated method stub
-        return null;
+        return "Carpentry\n" + super.getOwnerName();
     }
 
 }

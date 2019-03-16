@@ -35,7 +35,7 @@ public class Mine extends AbstractResourceProducer {
 
     @Override
     public String getDescription() {
-        return null;
+        return "Mine\n" + super.getOwnerName();
     }
 
 }

@@ -25,7 +25,7 @@ public class Harbor extends AbstractGameObject implements VehicleProducer {
 
     @Override
     public String getDescription() {
-        return null;
+        return "Harbor\n" + super.getOwnerName();
     }
 
 }

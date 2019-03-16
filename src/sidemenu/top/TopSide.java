@@ -48,7 +48,7 @@ public class TopSide {
 
         this.top.getChildren().add(this.turn);
     }
-    
+
     /**
      * @param cont the controller for this view
      */
@@ -65,7 +65,7 @@ public class TopSide {
 
     /**
      * Updates the view of the menu (Could be because of the current player changed
-     * or his infos changed).
+     * or his info changed).
      * 
      * @param playerToBeShown the current player playing
      */
@@ -74,7 +74,7 @@ public class TopSide {
     }
 
     /**
-     * @param playerToBeShown the player to be shown infos from
+     * @param playerToBeShown the player to be shown info from
      */
     private void draw(final Player playerToBeShown) {
         for (final Entry<Resource, Integer> entryset : this.controller.getResourceInfo().entrySet()) {

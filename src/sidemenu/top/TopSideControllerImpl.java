@@ -8,7 +8,6 @@ import controller.MainController;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import javafx.scene.Parent;
 import model.ModelController;
 import model.player.Player;
 import model.resources.Resource;
@@ -25,7 +24,7 @@ public class TopSideControllerImpl implements TopSideController {
 
     /**
      * Initiates the logics part of the menu by passing the game model to call the
-     * next Turn method on and to get the infos from.
+     * next Turn method on and to get the info from.
      * 
      * @param model the model of the game
      * 
@@ -92,10 +91,6 @@ public class TopSideControllerImpl implements TopSideController {
     @Override
     public void notifyObserver() {
         System.out.println(this.observer.toString() + " notified");
-        this.observer.nextTurn();
-    }
-    
-    public Parent retTop() {
-        return this.topView.getTopSide();
+        this.observer.update();
     }
 }

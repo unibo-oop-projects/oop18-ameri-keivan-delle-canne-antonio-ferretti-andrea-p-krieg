@@ -41,10 +41,10 @@ public class CaseImpl extends AbstractGameObject implements Case {
     @Override
     public void setStructure(final Structure structure) {
         if (this.structure.isPresent()) {
-            throw new IllegalStateException();
+            throw new IllegalStateException("Structure " + structure.getDescription() + " already present");
         }
         if (!structure.canBeBuilt(this.terrain)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Can't build " + structure.getDescription() + " in " + terrain.getDescription());
         }
         this.structure = Optional.of(structure);
     }
