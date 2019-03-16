@@ -11,27 +11,29 @@ import java.util.Map;
  */
 public enum UnitType {
     /**
-     * LowDistanceBasic è per indicare le unità di piccole dimensioni che colpiscono
-     * solo nemici a distanza 1.
+     * unità di piccole dimensioni che colpiscono solo nemici a distanza 1.
      */
-    lowDistanceBasic,
+    BasicCloseFighter,
     /**
-     * LowDistance è per indicare unità di taglia maggiore che colpiscono solo
-     * nemici a distanza 1.
+     * unità di taglia maggiore che colpiscono solo nemici a distanza 1.
      */
-    lowDistance,
+    CloseFighter,
     /**
-     * MidDistance è per indicere unità con gittata media.
+     * unità con gittata media.
      */
-    midDistance,
+    BasicDistanceFighter,
     /**
-     * HighDistance è per indicare unità con gittata elevata.
+     * unità con gittata elevata.
      */
-    highDistance,
+    DistanceFighter,
     /**
-     * Hero è l'unità eroe.
+     * unità eroe fisica.
      */
-    Hero;
+    CloseHero,
+    /**
+     * unità eroe che combatte da lontano.
+     */
+    DistanceHero;
 
 //    /**
 //     *  LowDistanceBasic data.

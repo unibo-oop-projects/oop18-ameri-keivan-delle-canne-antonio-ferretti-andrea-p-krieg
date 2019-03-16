@@ -12,7 +12,7 @@ import model.races.Race;
 import model.resources.Resource;
 
 /**
- * The player for the current game.
+ * The player for the current game.     FORNIRE DOC DI CLASSGRAPH
  */
 public class PlayerImpl implements Player {
 

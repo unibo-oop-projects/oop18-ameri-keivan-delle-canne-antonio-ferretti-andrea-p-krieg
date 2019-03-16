@@ -10,7 +10,7 @@ import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
-import model.objects.unit.Vehicle;
+import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.ElvesRace;
@@ -156,7 +156,7 @@ public class ModelControllerImpl implements ModelController {
                 setActualSelection(cords, this.map.getTerrain(cords));
             } else if (actualGo instanceof Unit) {
                 if (actualGo instanceof Vehicle) {
-                    //setActualSelection(cords, ((Vehicle) actualGo).getRidingUnit());
+                    setActualSelection(cords, ((Vehicle) actualGo).getPassenger());
                 } else {
                     setActualSelection(cords,
                             this.map.getStructure(cords).isPresent() ? this.map.getStructure(cords).get()

@@ -1,11 +1,15 @@
-package model.objects.unit;
+package model.objects.unit.vehicle;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
 import model.objects.abilities.Ability;
+import model.objects.unit.Unit;
+import model.objects.unit.UnitImpl;
+import model.objects.unit.UnitType;
 import model.player.Player;
 import model.resources.Resource;
 
@@ -31,17 +35,19 @@ public class VehicleImpl extends UnitImpl implements Vehicle {
      * @param possibleAttack       vehicle's possible attack in a turn.
      * @param moveOnKill           if the unit kills the opponent, he moves in the
      *                             opponent's cell.
+     * @param vehicleCost          vehicle's cost.
+     * @param vehicleUnlockCost    vehicle's unlock cost. If empty is already unlock.
      * @param passenger            vehicle's passenger.
-     * @param passengerTypesAccept list of UnitTypes that rapresent who can ride
+     * @param passengerTypesAccept list of UnitTypes that represent who can ride
      *                             that vehicle.
      */
     public VehicleImpl(final Player owner, final String name, final int strength, final int initialHp,
-            final int moveRange, int attackRange, final int possibleMove, final int possibleAttack,
-            final boolean moveOnKill, final Map<Resource, Integer> unitCost,
-            final Map<Resource, Integer> unitUnlockCost, final Unit passenger,
+            final int moveRange, final int attackRange, final int possibleMove, final int possibleAttack,
+            final boolean moveOnKill, final Optional<Map<Resource, Integer>> vehicleCost,
+            final Optional<Map<Resource, Integer>> vehicleUnlockCost, final Unit passenger,
             final List<UnitType> passengerTypesAccept) {
         super(owner, name, strength, initialHp, moveRange, attackRange, possibleMove, possibleAttack, moveOnKill,
-                unitCost, unitUnlockCost);
+                vehicleCost, vehicleUnlockCost);
         this.passenger = passenger;
         this.passengerTypesAccept = passengerTypesAccept;
     }
@@ -51,9 +57,9 @@ public class VehicleImpl extends UnitImpl implements Vehicle {
         return this.passenger;
     }
 
-    @Override
+    @Override       //POI DA VERIFICARE SE UN'UNITA' PUO' DIVENTARE PASSEGGERO.
     public List<UnitType> getPassengerTypesAccept() {
-        return null;
+        return this.passengerTypesAccept;
     }
 
 }

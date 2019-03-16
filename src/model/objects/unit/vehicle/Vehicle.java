@@ -1,6 +1,9 @@
-package model.objects.unit;
+package model.objects.unit.vehicle;
 
 import java.util.List;
+
+import model.objects.unit.Unit;
+import model.objects.unit.UnitType;
 
 /**
  * interfaccia del veicolo. ogni veicolo viene trattato come un'unità la quale

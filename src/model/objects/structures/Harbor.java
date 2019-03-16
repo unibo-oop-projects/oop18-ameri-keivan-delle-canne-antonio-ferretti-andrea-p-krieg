@@ -3,7 +3,7 @@ package model.objects.structures;
 import model.objects.AbstractGameObject;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
-import model.objects.unit.Vehicle;
+import model.objects.unit.vehicle.Vehicle;
 
 /**
  * The VehicleProducer that produces ships.

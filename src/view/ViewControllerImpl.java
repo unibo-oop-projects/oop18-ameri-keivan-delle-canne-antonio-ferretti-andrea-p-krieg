@@ -66,15 +66,14 @@ import view.objects.ImageFactoryWithCache;
 public class ViewControllerImpl implements ViewController {
     private static final Font FONT = Font.font("", FontWeight.BOLD, 15);
     private static final double CHILDREN_SPACING = 20;
-    private static final double DIALOG_BUTTON_SPACING = 5;
+    private static final double DIALOG_BUTTON_SPACING = 9;
     private static final double PADDING = 30;
     private static final int BACKGROUND_SIZE = 50; // to change if resizable
     private static final int BOTTOM_SIZE = 45; // to change if resizable
     private static final int TOP_SIZE = 40; // to change if resizable
     private static final int BORDER_SIZE = 50; // to change if resizable
     private static final String SEPARATOR = System.getProperty("file.separator");
-    private static final String SIDE_MENU_ALERT_ICON = "menu" + SEPARATOR + "game" + SEPARATOR + "sidemenu" + SEPARATOR
-            + "side_icon.png";
+    private static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
 
     private MainController main;
     private final Stage stage;
@@ -163,6 +162,7 @@ public class ViewControllerImpl implements ViewController {
         root.setCenter(grid);
         root.setLeft(side);
         Scene scene = new Scene(root);
+        this.stage.getIcons().add(new Image(MENU_ICON));
         this.stage.setScene(scene);
         this.stage.show();
     }
@@ -259,7 +259,7 @@ public class ViewControllerImpl implements ViewController {
         DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
         dialogPane.setContent(complexDescriptionMenuContent(gameObject));
-        ((Stage) alert.getDialogPane().getScene().getWindow()).getIcons().add(new Image(SIDE_MENU_ALERT_ICON));
+        ((Stage) alert.getDialogPane().getScene().getWindow()).getIcons().add(new Image(MENU_ICON));
         alert.showAndWait();
     }
 
@@ -292,7 +292,7 @@ public class ViewControllerImpl implements ViewController {
         costs.setPadding(new Insets(PADDING));
         costs.setSpacing(CHILDREN_SPACING);
         buttons.setPadding(new Insets(PADDING));
-        buttons.setSpacing(DIALOG_BUTTON_SPACING);  //da SISTEMARE
+        buttons.setSpacing(DIALOG_BUTTON_SPACING); // da SISTEMARE
         hBox.getChildren().addAll(names, costs, buttons);
         return hBox;
     }

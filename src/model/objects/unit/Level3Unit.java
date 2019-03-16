@@ -2,6 +2,7 @@ package model.objects.unit;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import model.player.Player;
 import model.resources.Gold;
@@ -14,17 +15,17 @@ import model.resources.Wood;
  *
  */
 public class Level3Unit extends UnitImpl {
-    private static final UnitType TYPE = UnitType.lowDistance;
-    private static final String NAME = "Army General";
-    private static final int STRENGTH = 20;
-    private static final int HP = 25;
-    private static final int MOV_RANGE = 2;
+    private static final UnitType TYPE = UnitType.CloseFighter;
+    private static final String NAME = "Spare Soldier";
+    private static final int STRENGTH = 10;
+    private static final int HP = 10;
+    private static final int MOV_RANGE = 1;
     private static final int ATT_RANGE = 1;
     private static final int POSSIBLE_MOV = 1;
-    private static final int POSSIBLE_ATT = 1;
-    private static final int GOLD_COST = 200;
-    private static final int WOOD_COST = 200;
-    private static final int POPULATION_COST = 2;
+    private static final int POSSIBLE_ATT = 2;
+    private static final int GOLD_COST = 225;
+    private static final int WOOD_COST = 250;
+    private static final int POPULATION_COST = 1;
 
     /**
      * class's constructor.
@@ -37,7 +38,7 @@ public class Level3Unit extends UnitImpl {
                 MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), 
                 ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_MOV + owner.getRace().getPossibleMovBoost(TYPE),
-                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), true, mapOfCost(), new HashMap<>());
+                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), true, Optional.of(mapOfCost()), Optional.empty());
     }
 
     private static Map<Resource, Integer> mapOfCost() {

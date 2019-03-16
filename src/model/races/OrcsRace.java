@@ -14,35 +14,46 @@ import model.objects.unit.UnitType;
  */
 public class OrcsRace extends RaceImpl {
 
-    private static final int LOW_DISTANCE_BASIC_STR = +5;
+    private static final int BASIC_CLOSE_FIGHTER_STR = -5;
+    private static final int BASIC_CLOSE_FIGHTER_HP = +10;
 
-    private static final int LOW_DISTANCE_STR = +10;
-    private static final int LOW_DISTANCE_HP = -5;
+    private static final int BASIC_DISTANCE_FIGHTER_STR = +5;
+    private static final int BASIC_DISTANCE_FIGHTER_HP = -10;
+    private static final int BASIC_DISTANCE_FIGHTER_ATT_RANGE = +1;
 
-    private static final int MID_DISTANCE_STR = -2;
-    private static final int MID_DISTANCE_HP = -3;
-    private static final int MID_DISTANCE_MOV_RANGE = +1;
-    private static final int MID_DISTANCE_ATT_RANGE = +1;
+    private static final int CLOSE_FIGHTER_STR = -15;
+    private static final int CLOSE_FIGHTER_HP = +15;
+    private static final int CLOSE_FIGHTER_POSSIBLE_ATT = +1;
 
     /**
-     * Orcs race constructor.
+     * Elves race constructor.
      */
     public OrcsRace() {
         super("Orcs", getBoostMap());
     }
 
-    // TODO: VEDERE SE FARE LA CLASSE ASTRATTA CON QUESTO METODO: PER ORA MI DAVA PROBLEMI.
-    // NEL COSTRUTTORE.
+    /**
+     * order: STR, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_MOV, POSSIBLE_ATT.
+     * 
+     * @return boostMap.
+     */
     private static Map<UnitType, List<Optional<Integer>>> getBoostMap() {
         final Map<UnitType, List<Optional<Integer>>> boostMap = new HashMap<>();
-        boostMap.put(UnitType.lowDistanceBasic, Arrays.asList(Optional.of(LOW_DISTANCE_BASIC_STR), Optional.empty(),
-                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));
-        boostMap.put(UnitType.lowDistance, Arrays.asList(Optional.of(LOW_DISTANCE_STR), Optional.of(LOW_DISTANCE_HP),
-                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));
-        boostMap.put(UnitType.midDistance,
-                Arrays.asList(Optional.of(MID_DISTANCE_STR), Optional.of(MID_DISTANCE_HP),
-                        Optional.of(MID_DISTANCE_MOV_RANGE), Optional.of(MID_DISTANCE_ATT_RANGE), Optional.empty(),
+        boostMap.put(UnitType.BasicCloseFighter,
+                Arrays.asList(Optional.of(BASIC_CLOSE_FIGHTER_STR), Optional.of(BASIC_CLOSE_FIGHTER_HP),
+                        Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.BasicDistanceFighter,
+                Arrays.asList(Optional.of(BASIC_DISTANCE_FIGHTER_STR), Optional.of(BASIC_DISTANCE_FIGHTER_HP),
+                        Optional.empty(), Optional.of(BASIC_DISTANCE_FIGHTER_ATT_RANGE), Optional.empty(),
                         Optional.empty()));
+        boostMap.put(UnitType.CloseFighter, Arrays.asList(Optional.of(CLOSE_FIGHTER_STR), Optional.of(CLOSE_FIGHTER_HP),
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.of(CLOSE_FIGHTER_POSSIBLE_ATT)));
+        boostMap.put(UnitType.DistanceFighter, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
+                Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.CloseHero, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
+                Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.DistanceHero, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
+                Optional.empty(), Optional.empty(), Optional.empty()));
         return boostMap;
     }
 }
