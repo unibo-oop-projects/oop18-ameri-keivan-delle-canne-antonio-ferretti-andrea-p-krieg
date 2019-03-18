@@ -3,7 +3,6 @@ package sidemenu.top;
 import java.util.Map;
 
 import controller.MainController;
-import model.player.Player;
 import model.resources.Resource;
 
 /**
@@ -22,7 +21,7 @@ public interface TopSideController {
     void updateInfo();
 
     /**
-     * Sets the current player to be shown infos.
+     * Sets the current player to be shown.
      */
     void setCurrentPlayer();
 

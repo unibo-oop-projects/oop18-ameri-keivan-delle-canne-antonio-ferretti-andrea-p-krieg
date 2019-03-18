@@ -1,0 +1,81 @@
+package controller;
+
+import static controller.ModelToViewConverter.modelObjectToViewId;
+import static controller.ModelToViewConverter.modelSelectionToViewId;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+import model.ModelController;
+import model.objects.structures.Structure;
+import model.objects.unit.Unit;
+import model.selection.Selection;
+import util.Coordinates;
+import util.CoordinatesImpl;
+import view.UpdatableView;
+import view.map.VariableCasePart;
+import view.map.VariableCasePartBuilder;
+import view.map.VariableCasePartBuilderImpl;
+
+/**
+ * The controller of the map.
+ */
+public class MapController extends SecondaryControllerImpl {
+
+    private final ModelController model;
+
+    /**
+     * @param view  the view related to this controller
+     * 
+     * @param model the model of the game
+     */
+    public MapController(final UpdatableView view, final ModelController model) {
+        super(view);
+        this.model = model;
+    }
+
+    /**
+     * @return a grid represening the actual state of the map
+     */
+    public Map<Coordinates, VariableCasePart> getActualMapState() {
+        Map<Coordinates, VariableCasePart> grid = new HashMap<>();
+        int mapSize = this.model.getMapSize();
+        for (int i = 0; i < mapSize; i++) {
+            for (int j = 0; j < mapSize; j++) {
+                Coordinates cords = new CoordinatesImpl(i, j);
+                grid.put(cords, getCase(cords));
+            }
+        }
+        return grid;
+    }
+
+    // gets the case
+    private VariableCasePart getCase(final Coordinates cords) {
+        final Optional<Unit> unit = this.model.getUnit(cords);
+        final Optional<Structure> structure = this.model.getStructure(cords);
+        final Optional<Selection> selection = this.model.getCaseSelection(cords);
+        final VariableCasePartBuilder builder = new VariableCasePartBuilderImpl();
+        if (structure.isPresent()) {
+            builder.setBottom(modelObjectToViewId(structure.get()));
+        }
+        if (unit.isPresent()) {
+            builder.setTop(modelObjectToViewId(unit.get()));
+        }
+        if (selection.isPresent()) {
+            builder.setBorder(modelSelectionToViewId(selection.get()));
+        }
+        return builder.build();
+    }
+
+    /**
+     * Handle the hit on a cell done by the User.
+     * 
+     * @param cords The cords in which the user hit
+     */
+    public void cellHit(final CoordinatesImpl cords) {
+        model.selectCell(cords);
+        super.notifyObserver();
+    }
+
+}

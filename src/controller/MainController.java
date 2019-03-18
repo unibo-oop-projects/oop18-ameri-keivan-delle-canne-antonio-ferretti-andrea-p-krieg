@@ -45,8 +45,9 @@ public interface MainController {
     void cellHit(Coordinates cords);
 
     /**
-     * Observe whenever the Top Side Controller calls the nextTurn method.
+     * Observe whenever someone calls the update in reaction at some graphical
+     * change to be made.
      */
-    void nextTurn();
-    
+    void update();
+
 }

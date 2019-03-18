@@ -1,0 +1,41 @@
+package controller;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import view.UpdatableView;
+
+/**
+ * Models each single controller that can notify the main controller or be
+ * notified by it. When the view notifies it, all of the observers are notified,
+ * then one of them eventually calls the update.
+ */
+public abstract class SecondaryControllerImpl implements SecondaryController {
+
+    private final List<Updater> observers;
+    private final UpdatableView view;
+
+    /**
+     * @param view  the view for this controller
+     */
+    public SecondaryControllerImpl(final UpdatableView view) {
+        this.observers = new ArrayList<>();
+        this.view = view;
+    }
+
+    @Override
+    public void update() {
+        this.view.update();
+    }
+
+    @Override
+    public void addObserver(final Updater observer) {
+        this.observers.add(observer);
+    }
+
+    @Override
+    public void notifyObserver() {
+        this.observers.forEach(o -> o.update());
+    }
+
+}
