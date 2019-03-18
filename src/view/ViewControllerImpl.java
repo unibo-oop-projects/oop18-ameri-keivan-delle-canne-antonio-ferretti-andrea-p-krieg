@@ -2,31 +2,21 @@ package view;
 
 import javafx.scene.text.Font;
 
-import java.awt.Dimension;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import com.sun.javafx.tk.Toolkit;
-
 import controller.MainController;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.Dialog;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.Border;
@@ -37,7 +27,6 @@ import javafx.scene.layout.BorderWidths;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -45,12 +34,9 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import sidemenu.top.TopSide;
 import model.objects.GameObject;
 import model.objects.structures.Capital;
 import model.objects.structures.City;
-import model.objects.unit.Unit;
-import sun.font.TextLabel;
 import util.Coordinates;
 import util.CoordinatesImpl;
 import view.map.GameMapBuilder;
@@ -58,7 +44,6 @@ import view.map.GameMapBuilderFactory;
 import view.map.GameMapBuilderFactoryFromBackground;
 import view.map.VariableCasePart;
 import view.objects.ImageFactory;
-import view.objects.ImageFactoryWithCache;
 
 /**
  * the view of the game MVC.
@@ -68,10 +53,6 @@ public class ViewControllerImpl implements ViewController {
     private static final double CHILDREN_SPACING = 20;
     private static final double DIALOG_BUTTON_SPACING = 9;
     private static final double PADDING = 30;
-    private static final int BACKGROUND_SIZE = 50; // to change if resizable
-    private static final int BOTTOM_SIZE = 45; // to change if resizable
-    private static final int TOP_SIZE = 40; // to change if resizable
-    private static final int BORDER_SIZE = 50; // to change if resizable
     private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
 
@@ -85,9 +66,6 @@ public class ViewControllerImpl implements ViewController {
                                                          // starting from the already generated terrain
     private GameMapBuilder gameMapToDraw; // this is a map builder generated at each refresh
     private final VBox bottomSideMenu;
-    private Parent playerMenu;
-    private Parent selectionMenu;
-
     /**
      * 
      * @param stage        the stage to set scenes on
@@ -240,7 +218,7 @@ public class ViewControllerImpl implements ViewController {
             textArea.setText(gameObject.get().getDescription());
             if (gameObject.get().hasComplexDescription()) {
                 final Button button = new Button("Action"); // FORSE DA METTERE ESTERNO
-                final Button buttonPROVA = new Button("INC");
+                new Button("INC");
 
                 button.setOnAction(e -> complexDescriptionMenuDialog(gameObject.get()));
                 bottomSideMenu.getChildren().add(button);

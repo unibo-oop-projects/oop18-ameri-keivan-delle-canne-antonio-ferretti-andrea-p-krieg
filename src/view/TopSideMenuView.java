@@ -7,6 +7,7 @@ import java.util.Map.Entry;
 import controller.SecondaryController;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import model.player.Player;
@@ -16,13 +17,14 @@ import sidemenu.top.TopSideController;
 /**
  * The graphical part of the top side of the side menu.
  */
-public class TopSideMenuView extends SecondaryViewImpl {
+public class TopSideMenuView implements SecondaryViewImpl {
 
     private static final String TURN_BUTTON = "End turn";
 
     private final VBox top = new VBox();
     private final Button turn = new Button(TURN_BUTTON);
     private final List<Text> info = new LinkedList<>();
+    private final SecondaryController controller;
 
     /**
      * Starts the side menu.
@@ -30,7 +32,7 @@ public class TopSideMenuView extends SecondaryViewImpl {
      * @param controller the controller of this view
      */
     public TopSideMenuView(final SecondaryController controller) {
-        super(controller);
+        this.controller = controller;
 
         this.turn.setOnAction(e -> controller.);
 
@@ -66,6 +68,12 @@ public class TopSideMenuView extends SecondaryViewImpl {
         for (final Entry<Resource, Integer> entryset : this.controller.getResourceInfo().entrySet()) {
             info.add(new Text(entryset.getKey().toString() + ": " + entryset.getValue().toString()));
         }
+    }
+
+    @Override
+    public Region get() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }
