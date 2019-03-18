@@ -9,19 +9,22 @@ import javafx.scene.layout.Region;
  */
 public abstract class SecondaryViewImpl implements UpdatableView, ViewElement {
 
-	private final SecondaryController controller;
-	private Region view;
+    private final SecondaryController controller;
+    private Region view;
 
-	public SecondaryViewImpl(SecondaryController controller) {
-		this.controller = controller;
-	}
+    /**
+     * @param controller the controller of this view
+     */
+    public SecondaryViewImpl(final SecondaryController controller) {
+        this.controller = controller;
+    }
 
-	@Override
-	public abstract void update();
+    @Override
+    public abstract void update();
 
-	@Override
-	public Region get() {
-		return this.view;
-	}
+    @Override
+    public Region get() {
+        return this.view;
+    }
 
 }

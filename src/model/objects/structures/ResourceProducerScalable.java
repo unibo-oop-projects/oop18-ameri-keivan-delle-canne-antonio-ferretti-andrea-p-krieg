@@ -1,7 +1,5 @@
 package model.objects.structures;
 
-import java.util.Optional;
-
 /**
  * Models every Structure that can produce a specific Resource and has a life duration.
  */

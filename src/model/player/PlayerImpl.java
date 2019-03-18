@@ -93,7 +93,7 @@ public class PlayerImpl implements Player {
 
     @Override
     public void addResource(final Resource resource, final int quantity) {
-        
+        this.resources.put(resource, this.resources.get(resource) + quantity);
     }
 
     @Override
