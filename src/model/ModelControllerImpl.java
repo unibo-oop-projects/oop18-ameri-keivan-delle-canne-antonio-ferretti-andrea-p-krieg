@@ -2,6 +2,7 @@ package model;
 
 import javafx.util.Pair;
 import model.objects.structures.City;
+import model.objects.structures.ResourceProducerScalable;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.map.GameMapFactoryImpl;
@@ -19,6 +20,7 @@ import model.selection.BasicGameObjectSelection;
 import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
 import util.Coordinates;
+import util.CoordinatesImpl;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -79,7 +81,7 @@ public class ModelControllerImpl implements ModelController {
 //
 //        Capital city4 = new CapitalImpl(Optional.of(players.get(3)));
 //        map.setStructure(new CoordinatesImpl(13, 13), city4);
-
+        System.out.println(this.turnManager.getTurnPlayer());
     }
 
     /**
@@ -89,7 +91,19 @@ public class ModelControllerImpl implements ModelController {
      * it has to be owned by him.
      */
     private void beginningOfTurn() {
-        // TODO pull from Antonio's method
+        for (int i = 0; i < map.getMapSize(); i++) {
+            for (int j = 0; j < map.getMapSize(); j++) {
+                CoordinatesImpl coords = new CoordinatesImpl(i, j);
+                if (map.getStructure(coords).isPresent()) {
+                    Structure struct = map.getStructure(coords).get();
+                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
+                        if (struct instanceof ResourceProducerScalable) {
+                            this.turnManager.getTurnPlayer().addResource(((ResourceProducerScalable) struct).getResource(), ((ResourceProducerScalable) struct).getQuantity());
+                        }
+                    }
+                }
+            }
+        }
     }
 
     @Override
@@ -103,6 +117,9 @@ public class ModelControllerImpl implements ModelController {
     @Override
     public void selectCell(final Coordinates cords) {
 
+     // TODO: to remove
+        this.nextTurn();
+        
         Optional<Selection> newSelection = getCaseSelection(cords); // the one that also appears in the
                                                                     // view
         if (!newSelection.isPresent()) {
