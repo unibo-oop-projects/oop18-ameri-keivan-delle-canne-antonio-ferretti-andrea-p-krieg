@@ -2,13 +2,9 @@ package view;
 
 import javafx.scene.text.Font;
 
-import java.awt.Dimension;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
-import com.sun.javafx.tk.Toolkit;
 
 import controller.MainController;
 import javafx.geometry.Insets;
@@ -240,7 +236,6 @@ public class ViewControllerImpl implements ViewController {
             textArea.setText(gameObject.get().getDescription());
             if (gameObject.get().hasComplexDescription()) {
                 final Button button = new Button("Action"); // FORSE DA METTERE ESTERNO
-                final Button buttonPROVA = new Button("INC");
 
                 button.setOnAction(e -> complexDescriptionMenuDialog(gameObject.get()));
                 bottomSideMenu.getChildren().add(button);
@@ -256,7 +251,7 @@ public class ViewControllerImpl implements ViewController {
         final Alert alert = new Alert(AlertType.NONE);
         alert.setTitle("Actions Menu");
         alert.setHeaderText(null);
-        DialogPane dialogPane = alert.getDialogPane();
+        final DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
         dialogPane.setContent(complexDescriptionMenuContent(gameObject));
         ((Stage) alert.getDialogPane().getScene().getWindow()).getIcons().add(new Image(MENU_ICON));
@@ -269,11 +264,11 @@ public class ViewControllerImpl implements ViewController {
         final VBox costs = new VBox();
         final VBox buttons = new VBox();
         if (gameObject instanceof City || gameObject instanceof Capital) {
-            for (int i = 0; i < gameObject.getOwner().get().getSkillTree().getPossibleUnit().size(); i++) {
-                final Label nameLabel = new Label(
-                        gameObject.getOwner().get().getSkillTree().getPossibleUnit().get(i).getName());
-                final Label costLabel = new Label(
-                        gameObject.getOwner().get().getSkillTree().getPossibleUnit().get(i).getUnitCostToString());
+            final List<Unit> unitList = gameObject.getOwner().get().getSkillTree().getPossibleUnit();
+            for (int i = 0; i < unitList.size(); i++) {
+                Unit unit = unitList.get(i);
+                final Label nameLabel = new Label(unit.getName());
+                final Label costLabel = new Label(unit.getUnitCostToString());
                 nameLabel.setFont(FONT);
                 nameLabel.setTextFill(Color.BLACK);
                 final Button button = new Button("Create");

@@ -18,7 +18,7 @@ import model.resources.Resource;
  */
 public class SkillTreeImpl implements SkillTree {
 
-    private static final int INITIAL_UNIT_LEVEL = 6;                    //POI DA TOGLIERE E SETTARLO IN BASE ALLE UNITa SENZA COSTI DI SBLOCCO
+    private static final int INITIAL_UNIT_LEVEL = 7;                    //POI DA TOGLIERE E SETTARLO IN BASE ALLE UNITa SENZA COSTI DI SBLOCCO
     private static final int INITIAL_CAPITAL_POP_BOOST = 0;
     private static final double INITIAL_CAPITAL_DEFENSE_BOOST = 1;
 

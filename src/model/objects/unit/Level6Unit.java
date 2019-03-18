@@ -16,12 +16,12 @@ import model.resources.Wood;
  */
 public class Level6Unit extends UnitImpl {
 
-    private static final UnitType TYPE = UnitType.DistanceHero;
-    private static final String NAME = "The King";          //poi potrei mettere nomi casuali per gli eroi
-    private static final int STRENGTH = 20;
+    private static final UnitType TYPE = UnitType.CloseHero;
+    private static final String NAME = "General";          //poi potrei mettere nomi casuali per gli eroi
+    private static final int STRENGTH = 30;
     private static final int HP = 25;
     private static final int MOV_RANGE = 2;
-    private static final int ATT_RANGE = 4;
+    private static final int ATT_RANGE = 1;
     private static final int POSSIBLE_MOV = 1;
     private static final int POSSIBLE_ATT = 1;
     private static final int GOLD_COST = 550;

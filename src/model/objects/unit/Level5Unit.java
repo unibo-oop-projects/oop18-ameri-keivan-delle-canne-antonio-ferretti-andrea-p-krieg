@@ -17,7 +17,7 @@ import model.resources.Wood;
 public class Level5Unit extends UnitImpl {
 
     private static final UnitType TYPE = UnitType.CloseFighter;
-    private static final String NAME = "General";
+    private static final String NAME = "Elite Soldier";
     private static final int STRENGTH = 25;
     private static final int HP = 25;
     private static final int MOV_RANGE = 1;
