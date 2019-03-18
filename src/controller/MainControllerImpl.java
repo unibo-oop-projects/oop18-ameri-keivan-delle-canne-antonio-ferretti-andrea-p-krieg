@@ -6,13 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javafx.scene.Parent;
 import model.GameRules;
 import model.ModelController;
 import model.objects.unit.Unit;
 import model.objects.structures.Structure;
 import model.player.Player;
-import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
 import sidemenu.top.TopSide;
 import sidemenu.top.TopSideController;
@@ -134,8 +132,4 @@ public class MainControllerImpl implements MainController {
         updateInGameView();
         this.topSideMenu.setCurrentPlayer();
     }
-
-//    public Parent getTopSide() {
-//        return this.topSideMenu.retTop();
-//    }
 }

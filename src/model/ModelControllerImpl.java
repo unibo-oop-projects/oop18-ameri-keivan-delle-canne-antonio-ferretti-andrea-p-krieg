@@ -1,8 +1,6 @@
 package model;
 
 import javafx.util.Pair;
-import model.objects.structures.Capital;
-import model.objects.structures.CapitalImpl;
 import model.objects.structures.City;
 import model.objects.structures.ResourceProducerScalable;
 import model.objects.structures.Structure;
@@ -28,6 +26,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
