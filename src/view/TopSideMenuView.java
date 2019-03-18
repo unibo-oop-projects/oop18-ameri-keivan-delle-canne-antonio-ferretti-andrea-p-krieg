@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map.Entry;
 
 import controller.SecondaryController;
+import controller.TopSideMenuController;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
@@ -20,6 +21,7 @@ public class TopSideMenuView extends SecondaryViewImpl {
 
     private static final String TURN_BUTTON = "End turn";
 
+    private final TopSideMenuController controller;
     private final VBox top = new VBox();
     private final Button turn = new Button(TURN_BUTTON);
     private final List<Text> info = new LinkedList<>();
@@ -29,10 +31,10 @@ public class TopSideMenuView extends SecondaryViewImpl {
      * 
      * @param controller the controller of this view
      */
-    public TopSideMenuView(final SecondaryController controller) {
-        super(controller);
+    public TopSideMenuView(final TopSideMenuController controller) {
+        this.controller = controller;
 
-        this.turn.setOnAction(e -> controller.);
+        this.turn.setOnAction(e -> this.controller.notifyObserver());
 
         this.top.setPadding(new Insets(8));
         this.top.setSpacing(8);

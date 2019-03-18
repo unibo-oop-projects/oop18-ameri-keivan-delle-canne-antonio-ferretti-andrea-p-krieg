@@ -53,7 +53,7 @@ public class PlayerImpl implements Player {
     private Map<Resource, Integer> getResource(final int value) {
         final Map<Resource, Integer> resourcesMap = new HashMap<>();
         try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.resources").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.resources.Resource");
+            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.resources.Resource").filter(c -> !c.getName().equals("model.resources.AbstractResource"));
             List<String> widgetClassNames = widgetClasses.getNames();
 
             widgetClassNames.forEach(i -> {

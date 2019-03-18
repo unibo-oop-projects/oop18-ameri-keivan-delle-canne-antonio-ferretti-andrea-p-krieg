@@ -36,7 +36,8 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
 
     @Override
     public boolean canBeBuilt(final Terrain terrain) {
-        return this.correctTerrains.contains(terrain.getId());
+//        return this.correctTerrains.contains(terrain.getId());
+        return true;
     }
 
     /**
