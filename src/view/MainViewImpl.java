@@ -1,8 +1,10 @@
 package view;
 
+
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
@@ -11,6 +13,8 @@ import javafx.stage.Stage;
  */
 public class MainViewImpl implements MainView {
 
+    private static final double REDUCTION_OF_SIDE_MENU = 5;
+    
     private final Stage stage;
     private final ViewElement upLeft;
     private final ViewElement downLeft;
@@ -44,7 +48,16 @@ public class MainViewImpl implements MainView {
 
     // TODO ferro e keivan, returns a region consisting in the side menu
     private Region getSide() {
-        return null;
+        final BorderPane split = new BorderPane();
+        split.prefHeightProperty().bind(this.root.heightProperty());
+        split.prefWidthProperty().bind(this.root.widthProperty().divide(REDUCTION_OF_SIDE_MENU));
+        final VBox top = (VBox) this.upLeft.get();
+        split.setTop(top);
+        
+        top.prefHeightProperty().bind(split.heightProperty().divide(2));
+        top.prefWidthProperty().bind(split.widthProperty());
+        
+        return split;
     }
 
 }
