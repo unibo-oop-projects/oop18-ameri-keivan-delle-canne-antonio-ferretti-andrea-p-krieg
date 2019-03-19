@@ -65,7 +65,7 @@ public class ModelControllerImpl implements ModelController {
                 this.rules.getInitialValues()));
 
 //       this.map = mapFactory.getBasicGameMap(this.mapSize);
-        this.map = mapFactory.getMapFromTerrainAndStructures(this.mapSize, new HashSet<>(players), new HashMap<>());
+        this.map = mapFactory.GameMapWithIslands(this.mapSize, new HashSet<>(players));
         this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
         // map size and cells content will be retrieved from rules, random won't exist
