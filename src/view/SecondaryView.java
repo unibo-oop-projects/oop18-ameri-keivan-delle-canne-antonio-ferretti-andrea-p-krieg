@@ -6,4 +6,5 @@ package view;
  */
 
 public interface SecondaryView extends UpdatableView, ViewElement {
+    //COMMENTO
 }
