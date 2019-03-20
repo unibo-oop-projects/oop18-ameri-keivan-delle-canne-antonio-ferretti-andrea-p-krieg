@@ -40,8 +40,8 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
     private static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
 
     private BottomSideMenuController controller;
-    private final VBox bottomSideMenu;
     private boolean controllerSet;
+    private final VBox bottomSideMenu;
 
     /**
      * constructor.

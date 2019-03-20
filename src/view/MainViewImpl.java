@@ -35,6 +35,8 @@ public class MainViewImpl implements MainView {
         this.topLeft = upLeft;
         this.bottomLeft = downLeft;
     }
+    
+    
 
     @Override
     public void update() {
