@@ -21,7 +21,7 @@ import view.map.VariableCasePart;
 /**
  * the view of the map.
  */
-public class MapView implements SecondaryViewImpl {
+public class MapView implements SecondaryView {
 
     private final MapController controller;
     private GameMapBuilderFactory gameMapBuilderFactory; // this factory produces map builders at each refresh always

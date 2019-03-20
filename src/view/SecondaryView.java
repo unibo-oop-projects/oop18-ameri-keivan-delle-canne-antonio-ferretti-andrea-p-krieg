@@ -5,5 +5,5 @@ package view;
  * controller, which will be based on the actual state of the model.
  */
 
-public interface SecondaryViewImpl extends UpdatableView, ViewElement {
+public interface SecondaryView extends UpdatableView, ViewElement {
 }

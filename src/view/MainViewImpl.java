@@ -1,6 +1,5 @@
 package view;
 
-
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
@@ -14,10 +13,10 @@ import javafx.stage.Stage;
 public class MainViewImpl implements MainView {
 
     private static final double REDUCTION_OF_SIDE_MENU = 5;
-    
+
     private final Stage stage;
-    private final ViewElement upLeft;
-    private final ViewElement downLeft;
+    private final ViewElement topLeft;
+    private final ViewElement bottomLeft;
     private final ViewElement center;
     private final BorderPane root;
 
@@ -33,8 +32,8 @@ public class MainViewImpl implements MainView {
         this.root = new BorderPane();
         this.stage = stage;
         this.center = center;
-        this.upLeft = upLeft;
-        this.downLeft = downLeft;
+        this.topLeft = upLeft;
+        this.bottomLeft = downLeft;
     }
 
     @Override
@@ -51,12 +50,14 @@ public class MainViewImpl implements MainView {
         final BorderPane split = new BorderPane();
         split.prefHeightProperty().bind(this.root.heightProperty());
         split.prefWidthProperty().bind(this.root.widthProperty().divide(REDUCTION_OF_SIDE_MENU));
-        final VBox top = (VBox) this.upLeft.get();
+        final VBox top = (VBox) this.topLeft.get();
+        final VBox bottom = (VBox) this.bottomLeft.get();
         split.setTop(top);
-        
+        split.setBottom(bottom);
+
         top.prefHeightProperty().bind(split.heightProperty().divide(2));
         top.prefWidthProperty().bind(split.widthProperty());
-        
+
         return split;
     }
 

@@ -1,12 +1,11 @@
 package sidemenu.bottom;
 
-import java.util.Optional;
+import view.SecondaryView;
 
-import model.objects.GameObject;
+/**
+ * AMERI.
+ */
+public interface BottomSideMenuView extends SecondaryView {
 
-public interface BottomSideMenuView {
-
-    void setMenuControler(BottomSideMenuController controller);
-    
-    void updateBottomSideMenu(final Optional<GameObject> gameObject);
+    void setMenuController(BottomSideMenuController controller);
 }

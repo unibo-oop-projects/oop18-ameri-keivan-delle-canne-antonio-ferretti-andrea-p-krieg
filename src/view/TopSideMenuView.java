@@ -13,7 +13,7 @@ import model.resources.Resource;
 /**
  * The graphical part of the top side of the side menu.
  */
-public class TopSideMenuView implements SecondaryViewImpl {
+public class TopSideMenuView implements SecondaryView {
 
     private static final String TURN_BUTTON = "End turn";
 
