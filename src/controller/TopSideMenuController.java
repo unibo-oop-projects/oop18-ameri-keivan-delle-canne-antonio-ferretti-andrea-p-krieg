@@ -41,7 +41,8 @@ public class TopSideMenuController extends SecondaryControllerImpl {
                 try {
                     final Class<?> clazz = Class.forName(i);
                     final Object object = clazz.newInstance();
-                    resourcesMap.put((Resource) object, this.gameModel.getCurrentPlayer().getResource((Resource) object));
+                    resourcesMap.put((Resource) object,
+                            this.gameModel.getCurrentPlayer().getResource((Resource) object));
                 } catch (ClassNotFoundException e) {
                     throw new IllegalAccessError();
                 } catch (InstantiationException | IllegalAccessException e) {
@@ -50,5 +51,12 @@ public class TopSideMenuController extends SecondaryControllerImpl {
             });
         }
         return resourcesMap;
+    }
+
+    /**
+     * @return the name of the current turn player
+     */
+    public String getPlayerName() {
+        return this.gameModel.getCurrentPlayer().getName();
     }
 }

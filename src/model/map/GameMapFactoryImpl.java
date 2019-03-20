@@ -2,14 +2,12 @@ package model.map;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import model.CaseFactory;
@@ -17,12 +15,10 @@ import model.CaseFactoryImpl;
 import model.objects.structures.Capital;
 import model.objects.structures.CapitalImpl;
 import model.objects.structures.Carpentry;
-import model.objects.structures.City;
-import model.objects.structures.CityImpl;
-import model.objects.structures.Mine;
 import model.objects.structures.Harbor;
 import model.objects.structures.Structure;
 import model.objects.terrains.BasicTerrain;
+import model.objects.terrains.RockyTerrain;
 import model.objects.terrains.Terrain;
 import model.objects.terrains.WaterTerrain;
 import model.player.Player;
@@ -53,34 +49,29 @@ public class GameMapFactoryImpl implements GameMapFactory {
     }
 
     @Override
-    public GameMapWithCommands getMapFromTerrainAndStructures(final int size, final Set<Player> players,
-            final Map<Terrain, Map<Structure, Integer>> terrainOrganization) {
+    public GameMapWithCommands gameMapWithIslands(final int size, final Set<Player> players) {
         return new AbstractGameMapWithCommands(size) {
 
             @Override
             protected Map<Coordinates, Case> generateGameMap() {
-                final Map<Coordinates, Case> result = new HashMap<>();
                 final CaseFactory caseFactory = new CaseFactoryImpl();
-                final int playerSpaceSize = size / 2;
-                final RectangleFactory<Terrain> terrainFactory = new RectangleFactoryImpl<>();
+                new RectangleFactoryImpl<>();
                 final RectangleFactory<Case> cellFactory = new RectangleFactoryImpl<>();
 
                 // creating a capital for each player
-                final List<Capital> capitals = players.stream().map(p -> new CapitalImpl(p)).collect(Collectors.toList());
-                // generating the map terrain
-                // generating the islands, those will be sourrounded with one layer of water and
-                // a port
-                List<Rectangle<Terrain>> islands = new ArrayList<>();
+                final List<Capital> capitals = players.stream().map(p -> new CapitalImpl(p))
+                        .collect(Collectors.toList());
+                new ArrayList<>();
                 int maxIslandHeight = 7;
-                int maxIslandWidth = 7;
                 int minIslandHeight = 5;
+                int maxIslandWidth = 7;
                 int minIslandWidth = 5;
                 int minOffset = 1;
                 int maxOffset = 2;
-                int maxPorts = 3;
-                int minPorts = 2;
                 int minStructures = 2;
                 int maxStructures = 3;
+                int minTerrains = maxStructures;
+                int maxTerrains = minTerrains + 2;
                 // generate the islands with random dimension between max area and a min area,
                 // considering a max total area wich has to be > than the sum of all the max
                 // area
@@ -93,6 +84,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 for (int i = 0; i < background.width() - (minIslandWidth + maxOffset); i++) {
                     int topWidth = 0;
                     for (int j = 0; j < background.height() - (minIslandHeight + maxOffset); j++) {
+                        // set the island position
                         int sideOffset = randomBetween(minOffset, maxOffset);
                         int heightOffset = randomBetween(minOffset, maxOffset);
                         int remainingWidth = background.width() - i - sideOffset - 1;
@@ -100,40 +92,31 @@ public class GameMapFactoryImpl implements GameMapFactory {
                         int height = min(randomBetween(minIslandHeight, maxIslandHeight), remainingHeight);
                         int width = min(randomBetween(minIslandWidth, maxIslandWidth), remainingWidth);
                         Coordinates edge = new CoordinatesImpl(i + sideOffset, j + heightOffset);
+
+                        // generate the island
                         Rectangle<Case> island = cellFactory.getFromElement(height, width,
                                 (p) -> caseFactory.getEmptyCase(new BasicTerrain()));
+
                         // put capitals on the island
                         if (!capitals.isEmpty()) {
                             island.get(new CoordinatesImpl(island.width() / 2, island.height() / 2))
                                     .setStructure(capitals.remove(0));
                         }
+
+                        // differenciate the terrains on the island
+                        int terrainsToGenerate = randomBetween(minTerrains, maxTerrains);
+                        generateTerrainsOnSquare(island, () -> new BasicTerrain(), terrainsToGenerate);
+
+                        // generate the structures
                         int structuresToGenerate = randomBetween(minStructures, maxStructures);
-                        final int nextGeneration = randomBetween(1, structuresToGenerate);
-                        structuresToGenerate -= nextGeneration;
-                        // generate casual structures on the background, to be replaced with expandable
-                        // the position in wich the structures will be placed
-                        Iterator<CoordinatesImpl> positions = Stream
-                                .generate(() -> new CoordinatesImpl(randomBetween(0, island.width() - 1),
-                                        randomBetween(0, island.height() - 1)))
-                                .distinct().limit(structuresToGenerate).iterator();
-                        // wood//instead foreach resource do this while number of structures > 0
-                        IntStream.range(0, randomBetween(0, nextGeneration) + 1).forEach(n -> {
-                            if (positions.hasNext()) {// TODO modify
-                                island.get(positions.next()).setStructure(new Carpentry());
-                            }
-                        });
-                        // gold
-                        if (structuresToGenerate > 0) {
-                            final int nextGeneration1 = structuresToGenerate > 1 ? randomBetween(1, structuresToGenerate) : 1;
-                            IntStream.range(0, randomBetween(0, nextGeneration1) + 1).forEach(n -> {
-                                if (positions.hasNext()) {// TODO modify
-                                    island.get(positions.next()).setStructure(new Mine());
-                                }
-                            });
-                        }
+                        // TODO make this extendible, for each structure, not only for carpentry
+
+                        generateStructuresOnSquare(island, () -> new Carpentry(), structuresToGenerate);
+
                         // adding the new island to the map
                         background.setSubrectangle(edge, island);
                         // setting ports, 2 to 3
+                        // TODO make port position random
                         background.get(sum(edge, new CoordinatesImpl(island.width(), island.height())))
                                 .setStructure(new Harbor());
 
@@ -155,8 +138,31 @@ public class GameMapFactoryImpl implements GameMapFactory {
                  */
                 return background.toMap();
             }
-        };
 
+        };
+    }
+
+    private void generateStructuresOnSquare(final Rectangle<Case> island, final Supplier<Structure> structureSupplier,
+            final int structuresToGenerate) {
+        Stream.generate(
+                () -> new CoordinatesImpl(randomBetween(0, island.width() - 1), randomBetween(0, island.height() - 1)))
+                .distinct().filter(c -> !island.get(c).getStructure().isPresent())
+                .filter(c -> structureSupplier.get().canBeBuilt(island.get(c).getTerrain())).limit(structuresToGenerate)
+                .forEach(c -> {
+                    island.get(c).setStructure(structureSupplier.get());
+                });
+    }
+
+    private <X> void generateTerrainsOnSquare(final Rectangle<Case> island, final Supplier<Terrain> terrainSupplier,
+            final int terrainsToGenerate) {
+        CaseFactory caseFactory = new CaseFactoryImpl();
+        Stream.generate(
+                () -> new CoordinatesImpl(randomBetween(0, island.width() - 1), randomBetween(0, island.height() - 1)))
+                .distinct().filter(c -> !island.get(c).getStructure().isPresent()).limit(terrainsToGenerate)
+                .filter(c -> !island.get(c).getStructure().isPresent())
+                .filter(c -> island.get(c).getTerrain() instanceof BasicTerrain).forEach(c -> {
+                    island.set(c, caseFactory.getEmptyCase(terrainSupplier.get()));
+                });
     }
 
     private int randomBetween(final int min, final int max) {

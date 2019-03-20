@@ -29,8 +29,16 @@ public class CaseImpl extends AbstractGameObject implements Case {
     }
 
     @Override
-    public boolean canStep(final Unit pg) {
-        return !this.unit.isPresent() ? true : false;
+    public boolean canStep(final Unit unit) {
+        if (this.getUnit().isPresent()) {
+            return false;
+        }
+        if (!(this.getStructure().isPresent() && this.getStructure().get() instanceof VehicleProducer)
+                && (this.getTerrain().getRequiredAbilities().isPresent()
+                        && !unit.getAbilities().containsAll(this.getTerrain().getRequiredAbilities().get()))) {
+            return false;
+        }
+        return true;
     }
 
     @Override
@@ -44,7 +52,8 @@ public class CaseImpl extends AbstractGameObject implements Case {
             throw new IllegalStateException("Structure " + structure.getDescription() + " already present");
         }
         if (!structure.canBeBuilt(this.terrain)) {
-            throw new IllegalArgumentException("Can't build " + structure.getDescription() + " in " + terrain.getDescription());
+            throw new IllegalArgumentException(
+                    "Can't build " + structure.getDescription() + " in " + terrain.getDescription());
         }
         this.structure = Optional.of(structure);
     }
@@ -59,7 +68,9 @@ public class CaseImpl extends AbstractGameObject implements Case {
         this.structure = Optional.empty();
     }
 
-    // stuff to do when a unit is set on the case
+    // stuff to do when a unit is set on the case:
+    // 1.conquer the structure if conquerable
+    // 2.step on a vehicle if there is a vehicle producer
     private void onStep(final Unit unit) {
         if (!this.unit.isPresent()) {
             throw new IllegalStateException();
@@ -68,12 +79,10 @@ public class CaseImpl extends AbstractGameObject implements Case {
             throw new IllegalArgumentException();
         }
         if (this.structure.isPresent()) {
-            if (this.structure.get() instanceof ResourceProducer && !this.structure.get().getOwner().isPresent()) {
-                this.structure.get().setOwner(unit.getOwner().get());
-            }
-            //TODO if(this.structure.get() instanceof City)
             if (this.structure.get() instanceof VehicleProducer) {
-                //this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
+                this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
+            } else {
+                this.structure.get().setOwner(unit.getOwner().get());
             }
         }
     }

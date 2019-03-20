@@ -17,7 +17,8 @@ import static util.Coordinates.getCoordinatesRange;
 import static util.Algorithms.breadthFirstSearch;
 
 /**
- *TODO, units that step on vehicle producer become vehicles if not already on a vehicle, to put on setPg.
+ * TODO, units that step on vehicle producer become vehicles if not already on a
+ * vehicle, to put on setPg.
  */
 public abstract class AbstractGameMapWithCommands extends AbstractGameMap implements GameMapWithCommands {
 
@@ -80,12 +81,14 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
         }
         return getInUnitAttackReachCases(unitCords);
     }
-    
-    private Set<Coordinates> getInUnitAttackReachCases(final Coordinates unitCords){
-    	Unit unit = super.getUnit(unitCords).get();
-    	Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(), super.getMapSize(),
+
+    private Set<Coordinates> getInUnitAttackReachCases(final Coordinates unitCords) {
+        Unit unit = super.getUnit(unitCords).get();
+        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(), super.getMapSize(),
                 super.getMapSize());
-        return area.stream().filter(c -> super.getUnit(c).isPresent() && !super.getUnit(c).get().getOwner().equals(unit.getOwner())).collect(Collectors.toSet());
+        return area.stream()
+                .filter(c -> super.getUnit(c).isPresent() && !super.getUnit(c).get().getOwner().equals(unit.getOwner()))
+                .collect(Collectors.toSet());
     }
 
     @Override
@@ -99,9 +102,10 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
         }
         return getInUnitMovementReachCases(unitCords);
     }
-    private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords){
-    	Unit unit = super.getUnit(unitCords).get();
-    	Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), super.getMapSize(),
+
+    private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords) {
+        Unit unit = super.getUnit(unitCords).get();
+        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), super.getMapSize(),
                 super.getMapSize()).stream().filter(c -> super.canStep(c, unit)).collect(Collectors.toSet());
         // costruire grafo basandosi su terreni calpestabili e adiacenti
         // sono coordinate adiacenti(distanza 1) e poi chiamare successors
