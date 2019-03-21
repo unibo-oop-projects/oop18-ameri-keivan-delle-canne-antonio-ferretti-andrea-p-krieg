@@ -8,7 +8,7 @@ public class Wood extends AbstractResource {
     private static final String NAME = "Wood";
 
     /**
-     * Initiates the class.
+     * Initiate the class.
      */
     public Wood() {
         super(NAME);

@@ -1,14 +1,14 @@
 package model.resources;
 
 /**
- * Models each Resource that consists of a name.
+ * Every Resource that consists of a name.
  */
-public abstract class AbstractResource implements Resource {
+public class AbstractResource implements Resource {
 
-    private String name;
+    private final String name;
 
     /**
-     * @param name the name of this resource
+     * @param name the name of the Resource
      */
     public AbstractResource(final String name) {
         this.name = name;

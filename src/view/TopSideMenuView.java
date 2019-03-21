@@ -17,66 +17,61 @@ import sidemenu.top.TopSideController;
  */
 public class TopSideMenuView implements SecondaryView {
 
-	private static final String TURN_BUTTON = "End turn";
+    private static final String TURN_BUTTON = "End turn";
 
-	private TopSideMenuController controller;
-	private final VBox top = new VBox();
-	private final Button turn = new Button(TURN_BUTTON);
-	private final TextArea info = new TextArea();
-	private boolean controllerSet;
+    private TopSideMenuController controller;
+    private final VBox top = new VBox();
+    private final Button turn = new Button(TURN_BUTTON);
+    private final TextArea info = new TextArea();
+    private boolean controllerSet;
 
-	/**
-	 * Starts the side menu.
-	 * 
-	 * @param controller the controller of this view
-	 */
-	public TopSideMenuView() {
-		this.top.setPadding(new Insets(8));
-		this.top.setSpacing(8);
+    /**
+     * Starts the side menu.
+     */
+    public TopSideMenuView() {
+        this.top.setPadding(new Insets(8));
+        this.top.setSpacing(8);
 
-		for (int i = 0; i < 8; i++) {
-			info.setText(info.getText() + String.valueOf(i));
-		}
+        /*
+         * info.stream().forEach(e -> {
+         * e.paddingProperty().bind(this.top.paddingProperty());
+         * e.prefHeightProperty().bind(this.top.heightProperty());
+         * e.prefWidthProperty().bind(this.top.widthProperty());
+         * top.getChildren().add(e); VBox.setVgrow(e, Priority.NEVER); });
+         */
 
-		/*
-		 * info.stream().forEach(e -> {
-		 * e.paddingProperty().bind(this.top.paddingProperty());
-		 * e.prefHeightProperty().bind(this.top.heightProperty());
-		 * e.prefWidthProperty().bind(this.top.widthProperty());
-		 * top.getChildren().add(e); VBox.setVgrow(e, Priority.NEVER); });
-		 */
+        this.info.setEditable(false);
+        this.top.getChildren().add(this.info);
+        this.top.getChildren().add(this.turn);
+    }
 
-		this.top.getChildren().add(this.info);
-		this.top.getChildren().add(this.turn);
-	}
+    public void setMenuController(final TopSideMenuController controller) {
+        if (this.controllerSet) {
+            throw new IllegalStateException();
+        }
+        this.controller = controller;
+        this.controllerSet = true;
+        this.turn.setOnAction(e -> this.controller.notifyObserver());
+    }
 
-	public void setMenuController(final TopSideMenuController controller) {
-		if (this.controllerSet) {
-			throw new IllegalStateException();
-		}
-		this.controller = controller;
-		this.controllerSet = true;
-		this.turn.setOnAction(e -> this.controller.notifyObserver());
-	}
+    @Override
+    public void update() {
+        this.draw();
+    }
 
-	@Override
-	public void update() {
-		this.draw();
-	}
+    /**
+     * Draws the menu with the actual player's info.
+     */
+    private void draw() {
+        info.setText(this.controller.getPlayerName());
+        for (final Entry<Resource, Integer> entryset : this.controller.getResourceInfo().entrySet()) {
+            info.setText(info.getText() + "\n" + entryset.getKey().getName() + ": " + entryset.getValue().toString());
+        }
+    }
 
-	/**
-	 * Draws the menu with the actual player's info.
-	 */
-	private void draw() {
-		info.setText(this.controller.getPlayerName());
-		for (final Entry<Resource, Integer> entryset : this.controller.getResourceInfo().entrySet()) {
-			info.setText(info.getText() + "\n" + entryset.getKey().toString() + ": " + entryset.getValue().toString());
-		}
-	}
-
-	@Override
-	public Region get() {
-		return this.top;
-	}
+    @Override
+    public Region get() {
+        return this.top;
+    }
 
 }
