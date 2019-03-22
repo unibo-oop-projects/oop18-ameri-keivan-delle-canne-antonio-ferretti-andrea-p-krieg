@@ -8,6 +8,7 @@ import model.objects.structures.Structure;
 import model.objects.structures.VehicleProducer;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
+import model.objects.unit.vehicle.Vehicle;
 
 /**
  * TODO implement actions on city.
@@ -79,10 +80,11 @@ public class CaseImpl extends AbstractGameObject implements Case {
             throw new IllegalArgumentException();
         }
         if (this.structure.isPresent()) {
-            if (this.structure.get() instanceof VehicleProducer) {
+            if (this.structure.get() instanceof VehicleProducer && !(unit instanceof Vehicle)) {
                 this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
-            } else {
-                this.structure.get().setOwner(unit.getOwner().get());
+            } else if (!this.structure.get().getOwner().isPresent()
+                    || !this.structure.get().getOwner().equals(unit.getOwner())) {
+                this.structure.get().initiateConquer(unit.getOwner().get());
             }
         }
     }

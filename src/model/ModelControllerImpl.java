@@ -65,7 +65,6 @@ public class ModelControllerImpl implements ModelController {
         this.map = mapFactory.gameMapWithIslands(this.mapSize, new HashSet<>(players));
         this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
-        System.out.println(this.turnManager.getTurnPlayer());
     }
 
     /**
@@ -82,8 +81,14 @@ public class ModelControllerImpl implements ModelController {
                     Structure struct = map.getStructure(coords).get();
                     if (struct.getOwner().isPresent() && struct.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
                         if (struct instanceof ResourceProducerScalable) {
-                            this.turnManager.getTurnPlayer().addResource(((ResourceProducerScalable) struct).getResource(), ((ResourceProducerScalable) struct).getQuantity());
+                            if (((ResourceProducerScalable) struct).isOver()) {
+                                map.removeStructure(coords);
+                            } else {
+                                this.turnManager.getTurnPlayer().addResource(((ResourceProducerScalable) struct).getResource(), ((ResourceProducerScalable) struct).getQuantity());
+                            }
                         }
+                    } else if (struct.getConqueror().isPresent() && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
+                        struct.setOwner(this.turnManager.getTurnPlayer());
                     }
                 }
                 if (map.getUnit(coords).isPresent()) {
@@ -101,7 +106,6 @@ public class ModelControllerImpl implements ModelController {
         this.turnManager.nextTurn();
         this.beginningOfTurn();
         this.actualSelection = Optional.empty();
-        System.out.println(this.turnManager.getTurnPlayer());
     }
 
     @Override

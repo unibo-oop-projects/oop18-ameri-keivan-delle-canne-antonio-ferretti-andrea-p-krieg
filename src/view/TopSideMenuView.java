@@ -21,6 +21,8 @@ public class TopSideMenuView implements SecondaryView {
 
     private static final Font FONT = Font.font("", FontWeight.BOLD, 15);
     private static final String TURN_BUTTON = "End turn";
+    private static final double INSETS_DIMENSION = 8;
+    private static final double SPACING_DIMENSION = 16;
 
     private TopSideMenuController controller;
     private final VBox top = new VBox();
@@ -32,23 +34,21 @@ public class TopSideMenuView implements SecondaryView {
      * Starts the side menu.
      */
     public TopSideMenuView() {
-        this.top.setPadding(new Insets(8));
-        this.top.setSpacing(8);
-
-        /*
-         * info.stream().forEach(e -> {
-         * e.paddingProperty().bind(this.top.paddingProperty());
-         * e.prefHeightProperty().bind(this.top.heightProperty());
-         * e.prefWidthProperty().bind(this.top.widthProperty());
-         * top.getChildren().add(e); VBox.setVgrow(e, Priority.NEVER); });
-         */
+        this.top.setPadding(new Insets(INSETS_DIMENSION));
+        this.top.setSpacing(SPACING_DIMENSION);
 
         this.info.setFont(FONT);
         this.info.setEditable(false);
+        this.info.setMouseTransparent(true);
+        this.info.setFocusTraversable(false);
+        this.turn.setFocusTraversable(false);
         this.top.getChildren().add(this.info);
         this.top.getChildren().add(this.turn);
     }
 
+    /**
+     * @param controller the controller for this view
+     */
     public void setMenuController(final TopSideMenuController controller) {
         if (this.controllerSet) {
             throw new IllegalStateException();

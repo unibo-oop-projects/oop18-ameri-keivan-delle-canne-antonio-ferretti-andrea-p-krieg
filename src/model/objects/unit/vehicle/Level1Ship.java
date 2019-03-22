@@ -1,10 +1,14 @@
 package model.objects.unit.vehicle;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
+import model.objects.abilities.Ability;
+import model.objects.abilities.WalkOnWaterAbility;
 import model.objects.unit.Unit;
 import model.objects.unit.UnitType;
 import model.player.Player;
@@ -28,11 +32,13 @@ public class Level1Ship extends VehicleImpl {
     private static final int POPULATION_COST = 0;
 
     public Level1Ship(final Player owner, final Unit passenger) {
-        super(owner, NAME, STRENGTH, HP,
-                MOV_RANGE, ATT_RANGE,
-                POSSIBLE_MOV,
-                POSSIBLE_ATT, false, Optional.empty(),
+        super(owner, NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_MOV, POSSIBLE_ATT, false, Optional.empty(),
                 Optional.empty(), passenger, Arrays.asList(UnitType.values()));
+    }
+
+    @Override
+    public Set<Ability> getAbilities() {
+        return new HashSet<Ability>(Arrays.asList(WalkOnWaterAbility.getWalkOnWaterAbility()));
     }
 
 }

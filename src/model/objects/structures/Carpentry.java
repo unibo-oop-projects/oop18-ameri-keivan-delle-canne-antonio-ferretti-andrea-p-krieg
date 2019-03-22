@@ -10,6 +10,7 @@ import model.resources.Wood;
  */
 public class Carpentry extends AbstractResourceProducer {
 
+    private static final String TERRAIN = "Base";
     private static final int START_VALUE = 75;
     private static final int DECADING_PER_TURN = 3;
 
@@ -21,7 +22,7 @@ public class Carpentry extends AbstractResourceProducer {
     public Carpentry() {
         super(new Wood());
         this.correctTerrains = new LinkedList<>();
-        this.correctTerrains.add("Forest");
+        this.correctTerrains.add(TERRAIN);
         super.addBuildableTerrain(correctTerrains);
     }
 

@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import model.objects.AbstractGameObject;
 import model.objects.terrains.Terrain;
+import model.player.Player;
 import model.resources.Resource;
 
 /**
@@ -19,6 +20,7 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
     private final Resource resource;
     private int lifeTime = 0;
     private final List<String> correctTerrains = new LinkedList<>();
+    private Optional<Player> conqueror = Optional.empty();
 
     /**
      * @param resource the resource that this ResourceProducer will produce
@@ -36,8 +38,7 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
 
     @Override
     public boolean canBeBuilt(final Terrain terrain) {
-//        return this.correctTerrains.contains(terrain.getId());
-        return true;
+        return this.correctTerrains.contains(terrain.getId());
     }
 
     /**
@@ -63,6 +64,16 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
     @Override
     public boolean isOver() {
         return this.lifeTime == TURNS_DURATION;
+    }
+
+    @Override
+    public void initiateConquer(final Player player) {
+        this.conqueror = Optional.of(player);
+    }
+
+    @Override
+    public Optional<Player> getConqueror() {
+        return this.conqueror;
     }
 
     /**
