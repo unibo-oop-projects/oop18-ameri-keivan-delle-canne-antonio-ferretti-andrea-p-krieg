@@ -9,6 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import model.resources.Resource;
 import sidemenu.top.TopSideController;
 
@@ -17,6 +19,7 @@ import sidemenu.top.TopSideController;
  */
 public class TopSideMenuView implements SecondaryView {
 
+    private static final Font FONT = Font.font("", FontWeight.BOLD, 15);
     private static final String TURN_BUTTON = "End turn";
 
     private TopSideMenuController controller;
@@ -40,6 +43,7 @@ public class TopSideMenuView implements SecondaryView {
          * top.getChildren().add(e); VBox.setVgrow(e, Priority.NEVER); });
          */
 
+        this.info.setFont(FONT);
         this.info.setEditable(false);
         this.top.getChildren().add(this.info);
         this.top.getChildren().add(this.turn);

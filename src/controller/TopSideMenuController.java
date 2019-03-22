@@ -24,7 +24,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
     }
 
     /**
-     * @return the map initialized with every Resource implemented
+     * @return the map of the resources and their quantities of the current turn player
      */
     public Map<Resource, Integer> getResourceInfo() {
         return this.gameModel.getCurrentPlayer().getResourceMap();
@@ -35,5 +35,11 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      */
     public String getPlayerName() {
         return this.gameModel.getCurrentPlayer().getName();
+    }
+    
+    @Override
+    public void notifyObserver() {
+        this.gameModel.nextTurn();
+        super.notifyObserver();
     }
 }

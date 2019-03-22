@@ -86,6 +86,12 @@ public class ModelControllerImpl implements ModelController {
                         }
                     }
                 }
+                if (map.getUnit(coords).isPresent()) {
+                    Unit unit = map.getUnit(coords).get();
+                    if (unit.getOwner().isPresent() && unit.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
+                        unit.reset();
+                    }
+                }
             }
         }
     }

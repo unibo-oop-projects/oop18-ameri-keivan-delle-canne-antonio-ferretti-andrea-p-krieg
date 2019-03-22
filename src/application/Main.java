@@ -1,7 +1,5 @@
 package application;
 
-import controller.MainController;
-import controller.MainControllerImpl;
 import controller.MainControllerObserver;
 import controller.MainControllerObserverImpl;
 import controller.MapController;
@@ -14,9 +12,6 @@ import sidemenu.bottom.BottomSideMenuController;
 import sidemenu.bottom.BottomSideMenuControllerImpl;
 import sidemenu.bottom.BottomSideMenuView;
 import sidemenu.bottom.BottomSideMenuViewImpl;
-import sidemenu.top.TopSide;
-import sidemenu.top.TopSideController;
-import sidemenu.top.TopSideControllerImpl;
 import view.MainViewImpl;
 import view.MapView;
 import view.TopSideMenuView;
@@ -49,6 +44,9 @@ public class Main extends Application {
         main.addController(mapController);
         main.addController(topSideMenuController);
         main.addController(bottomSideMenuController);
+        topSideMenuController.addObserver(main);
+        bottomSideMenuController.addObserver(main);
+        mapController.addObserver(main);
         main.update();
     }
 

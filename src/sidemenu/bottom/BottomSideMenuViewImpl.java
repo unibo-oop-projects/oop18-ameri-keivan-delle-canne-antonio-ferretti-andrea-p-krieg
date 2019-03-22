@@ -127,7 +127,6 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
 
     @Override
     public Region get() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.bottomSideMenu;
     }
 }
