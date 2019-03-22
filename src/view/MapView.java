@@ -11,6 +11,7 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
+import sidemenu.bottom.BottomSideMenuController;
 import util.Coordinates;
 import util.CoordinatesImpl;
 import view.map.GameMapBuilder;
@@ -23,10 +24,12 @@ import view.map.VariableCasePart;
  */
 public class MapView implements SecondaryView {
 
-    private final MapController controller;
+    private MapController controller;
     private GameMapBuilderFactory gameMapBuilderFactory; // this factory produces map builders at each refresh always
                                                          // starting from the already generated terrain
     private GameMapBuilder gameMapToDraw; // this is a map builder generated at each refresh
+    private boolean controllerSet;
+    private boolean mapBuilt;
 
     /**
      * 
@@ -35,14 +38,28 @@ public class MapView implements SecondaryView {
      * @param map        the base of the map, consisting only of the terrains, this
      *                   part is permanent and won't be updated
      */
-    public MapView(final MapController controller, final Map<Coordinates, String> map) {
+    public MapView() {
+    }
+
+    /**
+     * sets the controller for this view.
+     * 
+     * @param controller the controller to set
+     */
+    public void setController(final MapController controller) {
+        if (this.controllerSet) {
+            throw new IllegalStateException();
+        }
         this.controller = controller;
-        this.gameMapBuilderFactory = new GameMapBuilderFactoryFromBackground(map);
-        this.gameMapToDraw = this.gameMapBuilderFactory.get();
+        this.controllerSet = true;
     }
 
     @Override
     public void update() {
+        if (!this.mapBuilt) {
+            this.gameMapBuilderFactory = new GameMapBuilderFactoryFromBackground(this.controller.getTerrains());
+            this.mapBuilt = true;
+        }
         final Map<Coordinates, VariableCasePart> map = this.controller.getActualMapState();
         this.gameMapToDraw = this.gameMapBuilderFactory.get();
         map.entrySet().stream().forEach(e -> {

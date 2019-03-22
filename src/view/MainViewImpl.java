@@ -1,9 +1,11 @@
 package view;
 
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 /**
@@ -18,7 +20,7 @@ public class MainViewImpl implements MainView {
     private final ViewElement topLeft;
     private final ViewElement bottomLeft;
     private final ViewElement center;
-    private final BorderPane root;
+    private boolean firstDraw = true;
 
     /**
      * 
@@ -29,7 +31,7 @@ public class MainViewImpl implements MainView {
      */
     public MainViewImpl(final Stage stage, final ViewElement upLeft, final ViewElement downLeft,
             final ViewElement center) {
-        this.root = new BorderPane();
+//        this.root = new BorderPane();
         this.stage = stage;
         this.center = center;
         this.topLeft = upLeft;
@@ -38,6 +40,21 @@ public class MainViewImpl implements MainView {
 
     @Override
     public void update() {
+        final BorderPane root = new BorderPane();
+        if (!firstDraw) {
+            // dimension set in function of the actual scene dimensions
+            root.setPrefSize(stage.getScene().getWidth(), stage.getScene().getHeight());
+        } else {
+            // dimension set in function of the screen
+            Rectangle2D primaryScreenBounds = Screen.getPrimary().getVisualBounds();
+            stage.setX(primaryScreenBounds.getMinX() / 2);
+            stage.setY(primaryScreenBounds.getMinY() / 2);
+            stage.setWidth(primaryScreenBounds.getWidth() / 2);
+            stage.setHeight(primaryScreenBounds.getHeight() / 2);
+            firstDraw = false;
+        }
+        root.prefHeightProperty().bind(stage.heightProperty());
+        root.prefWidthProperty().bind(stage.widthProperty());
         root.setCenter(this.center.get());
         root.setLeft(getSide());
         Scene scene = new Scene(root);
@@ -45,11 +62,10 @@ public class MainViewImpl implements MainView {
         this.stage.show();
     }
 
-    // TODO ferro e keivan, returns a region consisting in the side menu
     private Region getSide() {
         final BorderPane split = new BorderPane();
-        split.prefHeightProperty().bind(this.root.heightProperty());
-        split.prefWidthProperty().bind(this.root.widthProperty().divide(REDUCTION_OF_SIDE_MENU));
+        split.prefHeightProperty().bind(this.stage.heightProperty());
+        split.prefWidthProperty().bind(this.stage.widthProperty().divide(REDUCTION_OF_SIDE_MENU));
         final VBox top = (VBox) this.topLeft.get();
         final VBox bottom = (VBox) this.bottomLeft.get();
         split.setTop(top);
@@ -57,6 +73,9 @@ public class MainViewImpl implements MainView {
 
         top.prefHeightProperty().bind(split.heightProperty().divide(2));
         top.prefWidthProperty().bind(split.widthProperty());
+
+        bottom.prefHeightProperty().bind(split.heightProperty().divide(2));
+        bottom.prefWidthProperty().bind(split.widthProperty());
 
         return split;
     }

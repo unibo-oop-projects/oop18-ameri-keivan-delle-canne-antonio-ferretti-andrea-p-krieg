@@ -1,5 +1,7 @@
 package model.player;
 
+import java.util.Map;
+
 import model.Objective;
 import model.races.Race;
 import model.resources.Resource;
@@ -34,8 +36,11 @@ public interface Player {
      */
     int getResource(Resource resource);
 
-    // scan the map and find the resource producers with Player as owner and gets
-    // quantity and Resource
+    /**
+     * @return the map of the resources owned by this player
+     */
+    Map<Resource, Integer> getResourceMap();
+    
     /**
      * @param resource the resource to be increased
      * 

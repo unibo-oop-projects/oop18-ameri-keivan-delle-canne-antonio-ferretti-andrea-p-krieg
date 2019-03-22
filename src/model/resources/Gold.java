@@ -8,7 +8,7 @@ public class Gold extends AbstractResource {
     private static final String NAME = "Gold";
 
     /**
-     * Initiates the class.
+     * Initiate the class.
      */
     public Gold() {
         super(NAME);

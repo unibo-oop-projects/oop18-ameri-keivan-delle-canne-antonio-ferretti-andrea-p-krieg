@@ -8,21 +8,20 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import com.google.common.graph.GraphBuilder;
-import com.google.common.graph.Graphs;
 import com.google.common.graph.MutableGraph;
 
 import model.objects.unit.Unit;
+import model.objects.unit.vehicle.Vehicle;
 import util.Coordinates;
 import static util.Coordinates.getCoordinatesRange;
-import static util.Algorithms.breadthFirstSearch;
+import static util.AlgorithmsUtils.breadthFirstSearch;
 
 /**
- * TODO, units that step on vehicle producer become vehicles if not already on a
- * vehicle, to put on setPg.
+ *package protected.
  */
-public abstract class AbstractGameMapWithCommands extends AbstractGameMap implements GameMapWithCommands {
+abstract class AbstractGameMapWithCommands extends AbstractGameMap implements GameMapWithCommands {
 
-    public AbstractGameMapWithCommands(int size) {
+    AbstractGameMapWithCommands(final int size) {
         super(size);
     }
 
@@ -106,7 +105,7 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
     private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords) {
         Unit unit = super.getUnit(unitCords).get();
         Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), super.getMapSize(),
-                super.getMapSize()).stream().filter(c -> super.canStep(c, unit)).collect(Collectors.toSet());
+                super.getMapSize()).stream().filter(c -> unit instanceof Vehicle ? (super.canStep(c, unit) || super.canStep(c, ((Vehicle) unit).getPassenger())) : super.canStep(c, unit)).collect(Collectors.toSet());
         // costruire grafo basandosi su terreni calpestabili e adiacenti
         // sono coordinate adiacenti(distanza 1) e poi chiamare successors
         // partendo da strat aggiungi coorinates a distance 1 dove pg can step su mappa
@@ -116,9 +115,6 @@ public abstract class AbstractGameMapWithCommands extends AbstractGameMap implem
         area.forEach(c -> result.addNode(c));
         result.nodes().forEach(n1 -> result.nodes().stream().filter(n2 -> distance(n1, n2) == 1)
                 .forEach(n2 -> result.putEdge(n1, n2)));
-        // rimuovo nodi non raggiungibili da unit
-        result.nodes().stream().filter(n -> !Graphs.reachableNodes(result, unitCords).contains(n))
-                .forEach(n -> result.removeNode(n));
         // bfs che ritorna mappa nodi distanze, la filtro e tengo solo i nodi a distanza
         // inferiore a unit movement range
         return breadthFirstSearch(unitCords, result).entrySet().stream()

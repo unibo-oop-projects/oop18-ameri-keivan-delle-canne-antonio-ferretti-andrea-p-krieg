@@ -1,8 +1,10 @@
 package model.player;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
@@ -43,7 +45,7 @@ public class PlayerImpl implements Player {
         this.race = race;
         this.objective = objective;
         // TODO Get the initial value from the current GameMode selected
-        this.resources = this.getResource(initialValues);
+        this.resources = getResource(initialValues);
         this.skillTree = new SkillTreeImpl(this);
     }
 
@@ -53,7 +55,7 @@ public class PlayerImpl implements Player {
     private Map<Resource, Integer> getResource(final int value) {
         final Map<Resource, Integer> resourcesMap = new HashMap<>();
         try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.resources").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.resources.Resource").filter(c -> !c.getName().equals("model.resources.AbstractResource"));
+            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.resources.Resource").filter(c -> !c.getSimpleName().equals("AbstractResource"));
             List<String> widgetClassNames = widgetClasses.getNames();
 
             widgetClassNames.forEach(i -> {
@@ -135,6 +137,11 @@ public class PlayerImpl implements Player {
     @Override
     public SkillTree getSkillTree() {
         return this.skillTree;
+    }
+
+    @Override
+    public Map<Resource, Integer> getResourceMap() {
+        return Collections.unmodifiableMap(this.resources);
     }
 
 }

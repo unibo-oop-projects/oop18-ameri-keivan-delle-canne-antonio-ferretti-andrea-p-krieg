@@ -20,6 +20,7 @@ public class CityImpl extends AbstractGameObject implements City {
     private static final int POPULATION = 10;
 
     private final Resource resource;
+    private Optional<Player> conqueror = Optional.empty();
 
     /**
      * constructor.
@@ -77,5 +78,15 @@ public class CityImpl extends AbstractGameObject implements City {
     public boolean canCreateThisUnit(final int unitLevel) { //DA MODIFICARE
         return getOwner().isPresent() ? (getOwner().get().getSkillTree().getPossibleUnit().size() < unitLevel)
                 : false;
+    }
+
+    @Override
+    public void initiateConquer(final Player player) {
+        this.conqueror = Optional.of(player);
+    }
+
+    @Override
+    public Optional<Player> getConqueror() {
+        return this.conqueror;
     }
 }

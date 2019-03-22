@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 
 import model.objects.AbstractGameObject;
 import model.objects.abilities.Ability;
+import model.objects.abilities.WalkOnLandAbility;
 import model.player.Player;
 import model.resources.Resource;
 
@@ -70,6 +71,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
         this.abilities = new HashSet<>();
         this.unitCost = unitCost;
         this.unitUnlockCost = unitUnlockCost;
+        this.abilities.add(WalkOnLandAbility.getWalkOnLandAbility());
     }
 
     @Override

@@ -22,8 +22,8 @@ import view.map.VariableCasePart;
 import view.map.VariableCasePartBuilder;
 import view.map.VariableCasePartBuilderImpl;
 
-import static controller.ModelToViewConverter.modelObjectToViewId;
-import static controller.ModelToViewConverter.modelSelectionToViewId;
+import static controller.ModelToViewConverterUtils.modelObjectToViewId;
+import static controller.ModelToViewConverterUtils.modelSelectionToViewId;
 
 /**
  * the controller class for the game MVC.

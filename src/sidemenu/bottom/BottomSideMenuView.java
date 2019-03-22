@@ -6,5 +6,10 @@ import view.SecondaryView;
  */
 public interface BottomSideMenuView extends SecondaryView {
 
-    void setMenuController(BottomSideMenuController controller);
+	/**
+	 * sets the controller.
+	 * 
+	 * @param controller the controller to set.
+	 */
+	void setMenuController(BottomSideMenuController controller);
 }

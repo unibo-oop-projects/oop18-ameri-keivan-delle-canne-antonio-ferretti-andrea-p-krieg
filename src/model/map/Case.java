@@ -9,8 +9,9 @@ import model.objects.unit.Unit;
 
 /**
  * This interface models each case of the game map.
+ * package protected.
  */
-public interface Case extends GameObject {
+interface Case {
     /**
      * 
      * @return the Unit on the case if present
