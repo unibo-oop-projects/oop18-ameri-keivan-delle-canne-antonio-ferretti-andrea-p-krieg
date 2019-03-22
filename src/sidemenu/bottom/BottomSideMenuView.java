@@ -1,5 +1,4 @@
 package sidemenu.bottom;
-
 import view.SecondaryView;
 
 /**
