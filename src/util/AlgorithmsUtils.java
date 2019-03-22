@@ -10,9 +10,9 @@ import com.google.common.graph.MutableGraph;
  * 
  * a static class with useful algorithms.
  */
-public final class Algorithms {
+public final class AlgorithmsUtils {
 
-    private Algorithms() {
+    private AlgorithmsUtils() {
     }
 
     /**

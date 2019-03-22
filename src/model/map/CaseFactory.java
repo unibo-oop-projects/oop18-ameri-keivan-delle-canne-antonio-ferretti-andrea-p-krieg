@@ -1,8 +1,10 @@
-package model;
+package model.map;
 
-import model.map.Case;
 import model.objects.terrains.Terrain;
-
-public interface CaseFactory {
+/**
+ * package protected.
+ *
+ */
+interface CaseFactory {
     Case getEmptyCase(Terrain caseTerrain);
 }

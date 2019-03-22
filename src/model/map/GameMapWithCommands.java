@@ -15,16 +15,16 @@ public interface GameMapWithCommands extends GameMap {
      * since the unit conquers any structure on it if present and steps on a vehicle
      * if a vehicle producer is there.
      * 
-     * @param from
-     * @param to
+     * @param from actual unit position
+     * @param to   destination
      * @throws IllegalArgumentException
      */
     void moveUnit(Coordinates from, Coordinates to);
 
     /**
      * 
-     * @param attackerCords
-     * @param defenderCords
+     * @param attackerCords the attacker position
+     * @param defenderCords the defender position
      * @return the coordinates of the attacker unit after the fight if still alive
      * @throws IllegalArgumentException if any of the passed coordinates doesn't
      *                                  have unit on them or the defender isn't the
@@ -33,17 +33,13 @@ public interface GameMapWithCommands extends GameMap {
     Optional<Coordinates> makeUnitFight(Coordinates attackerCords, Coordinates defenderCords);
 
     /**
-     * 
-     * @param from
-     * @param to
+     * @param unitCords the unit position
      * @return the coordinates the unit can move to
      */
     Set<Coordinates> getUnitValidMovements(Coordinates unitCords);
 
     /**
-     * 
-     * @param from
-     * @param to
+     * @param unitCords the unit position
      * @return the coordinates the unit can attack
      */
     Set<Coordinates> getUnitValidAttacks(Coordinates unitCords);

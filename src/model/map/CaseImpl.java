@@ -11,16 +11,15 @@ import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
 
 /**
- * TODO implement actions on city.
- *
+ *package protected.
  */
-public class CaseImpl extends AbstractGameObject implements Case {
+class CaseImpl implements Case {
 
     private final Terrain terrain;
     private Optional<Unit> unit = Optional.empty();
     private Optional<Structure> structure = Optional.empty();
 
-    public CaseImpl(Terrain terrain) {
+    CaseImpl(final Terrain terrain) {
         this.terrain = terrain;
     }
 
@@ -80,8 +79,13 @@ public class CaseImpl extends AbstractGameObject implements Case {
             throw new IllegalArgumentException();
         }
         if (this.structure.isPresent()) {
-            if (this.structure.get() instanceof VehicleProducer && !(unit instanceof Vehicle)) {
-                this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
+            if (this.structure.get() instanceof VehicleProducer) {
+                if (unit instanceof Vehicle) {
+                    this.unit = Optional
+                            .of(((VehicleProducer) this.structure.get()).getVehicle(((Vehicle) unit).getPassenger()));
+                } else {
+                    this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
+                }
             } else if (!this.structure.get().getOwner().isPresent()
                     || !this.structure.get().getOwner().equals(unit.getOwner())) {
                 this.structure.get().initiateConquer(unit.getOwner().get());
@@ -94,21 +98,21 @@ public class CaseImpl extends AbstractGameObject implements Case {
         if (this.unit.isPresent()) {
             throw new IllegalStateException();
         }
+        Unit validUnit = unit;
         if (!canStep(unit)) {
-            throw new IllegalArgumentException();
+            if (unit instanceof Vehicle && canStep(((Vehicle) unit).getPassenger())) {
+                validUnit = ((Vehicle) unit).getPassenger();
+            } else {
+                throw new IllegalArgumentException();
+            }
         }
-        this.unit = Optional.of(unit);
-        onStep(unit);
+        this.unit = Optional.of(validUnit);
+        onStep(validUnit);
     }
 
     @Override
     public void removeUnit() {
         this.unit = Optional.empty();
-    }
-
-    @Override
-    public String getDescription() {
-        return "BOH";
     }
 
 }

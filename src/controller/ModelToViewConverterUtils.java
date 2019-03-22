@@ -21,7 +21,7 @@ import model.selection.Selection;
  * after the class they represent whit the following form: ClassName ->
  * class_name
  */
-final class ModelToViewConverter {
+final class ModelToViewConverterUtils {
 
     // info about the directory containing the sprites and the sprites file
     // extension
@@ -32,7 +32,7 @@ final class ModelToViewConverter {
     private static final String SELECTION_PATH = "selection" + System.getProperty("file.separator");
     private static final int GAME_OBJECT_INTERFACE_POSITION = 0;
 
-    private ModelToViewConverter() {
+    private ModelToViewConverterUtils() {
     }
 
     static String modelMainMenuToViewId(final String name, final String extension) {

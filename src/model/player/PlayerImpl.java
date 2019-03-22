@@ -45,7 +45,7 @@ public class PlayerImpl implements Player {
         this.race = race;
         this.objective = objective;
         // TODO Get the initial value from the current GameMode selected
-        this.resources = this.getResource(initialValues);
+        this.resources = getResource(initialValues);
         this.skillTree = new SkillTreeImpl(this);
     }
 

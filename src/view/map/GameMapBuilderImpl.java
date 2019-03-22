@@ -3,13 +3,10 @@ package view.map;
 import java.nio.channels.IllegalSelectorException;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
-import javafx.scene.Parent;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import model.CaseFactoryImpl;
 import util.Coordinates;
 import util.CoordinatesImpl;
 import view.objects.ImageFactory;

@@ -1,7 +1,7 @@
 package controller;
 
-import static controller.ModelToViewConverter.modelObjectToViewId;
-import static controller.ModelToViewConverter.modelSelectionToViewId;
+import static controller.ModelToViewConverterUtils.modelObjectToViewId;
+import static controller.ModelToViewConverterUtils.modelSelectionToViewId;
 
 import java.util.HashMap;
 import java.util.Map;
