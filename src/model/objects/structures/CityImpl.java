@@ -75,14 +75,18 @@ public class CityImpl extends AbstractGameObject implements City {
     }
 
     @Override
-    public boolean canCreateThisUnit(final int unitLevel) { //DA MODIFICARE
-        return getOwner().isPresent() ? (getOwner().get().getSkillTree().getPossibleUnit().size() < unitLevel)
-                : false;
+    public boolean canCreateThisUnit(final int unitLevel) { // DA MODIFICARE
+        return getOwner().isPresent() ? (getOwner().get().getSkillTree().getPossibleUnit().size() < unitLevel) : false;
     }
 
     @Override
     public void initiateConquer(final Player player) {
         this.conqueror = Optional.of(player);
+    }
+
+    @Override
+    public void endConquer() {
+        this.conqueror = Optional.empty();
     }
 
     @Override

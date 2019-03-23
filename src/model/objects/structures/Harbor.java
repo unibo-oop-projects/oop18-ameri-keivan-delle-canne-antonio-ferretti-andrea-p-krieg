@@ -39,6 +39,11 @@ public class Harbor extends AbstractGameObject implements VehicleProducer {
     }
 
     @Override
+    public void endConquer() {
+
+    }
+
+    @Override
     public Optional<Player> getConqueror() {
         return Optional.empty();
     }

@@ -1,6 +1,7 @@
 package model;
 
 import javafx.util.Pair;
+import model.objects.structures.Capital;
 import model.objects.structures.City;
 import model.objects.structures.ResourceProducerScalable;
 import model.objects.structures.Structure;
@@ -79,16 +80,27 @@ public class ModelControllerImpl implements ModelController {
                 CoordinatesImpl coords = new CoordinatesImpl(i, j);
                 if (map.getStructure(coords).isPresent()) {
                     Structure struct = map.getStructure(coords).get();
-                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
+                    if (struct.getOwner().isPresent()
+                            && struct.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
                         if (struct instanceof ResourceProducerScalable) {
                             if (((ResourceProducerScalable) struct).isOver()) {
                                 map.removeStructure(coords);
                             } else {
-                                this.turnManager.getTurnPlayer().addResource(((ResourceProducerScalable) struct).getResource(), ((ResourceProducerScalable) struct).getQuantity());
+                                this.turnManager.getTurnPlayer().addResource(
+                                        ((ResourceProducerScalable) struct).getResource(),
+                                        ((ResourceProducerScalable) struct).getQuantity());
                             }
                         }
-                    } else if (struct.getConqueror().isPresent() && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
-                        struct.setOwner(this.turnManager.getTurnPlayer());
+                    } else if (struct.getConqueror().isPresent()
+                            && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
+                        if (struct instanceof Capital) {
+                            Player defeated = struct.getOwner().get();
+                            this.changeOwner(defeated);
+                            this.turnManager.removePlayer(defeated);
+                            struct.endConquer();
+                        } else {
+                            struct.setOwner(this.turnManager.getTurnPlayer());
+                        }
                     }
                 }
                 if (map.getUnit(coords).isPresent()) {
@@ -96,6 +108,27 @@ public class ModelControllerImpl implements ModelController {
                     if (unit.getOwner().isPresent() && unit.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
                         unit.reset();
                     }
+                }
+            }
+        }
+    }
+
+    /**
+     * @param player the player defeated from which remove the units
+     */
+    private void changeOwner(final Player player) {
+        for (int i = 0; i < map.getMapSize(); i++) {
+            for (int j = 0; j < map.getMapSize(); j++) {
+                CoordinatesImpl coords = new CoordinatesImpl(i, j);
+                if (map.getStructure(coords).isPresent()) {
+                    Structure struct = map.getStructure(coords).get();
+                    if (struct.getOwner().isPresent()
+                            && struct.getOwner().get().equals(player)) {
+                        struct.removeOwner();
+                    }
+                }
+                if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get().equals(player)) {
+                    map.removeUnit(coords);
                 }
             }
         }
