@@ -10,8 +10,6 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import model.CaseFactory;
-import model.CaseFactoryImpl;
 import model.objects.structures.Capital;
 import model.objects.structures.CapitalImpl;
 import model.objects.structures.Carpentry;
