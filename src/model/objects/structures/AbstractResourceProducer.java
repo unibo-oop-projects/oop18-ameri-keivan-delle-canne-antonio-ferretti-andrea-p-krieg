@@ -72,6 +72,11 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
     }
 
     @Override
+    public void endConquer() {
+        this.conqueror = Optional.empty();
+    }
+
+    @Override
     public Optional<Player> getConqueror() {
         return this.conqueror;
     }

@@ -47,6 +47,7 @@ public class Main extends Application {
         topSideMenuController.addObserver(main);
         bottomSideMenuController.addObserver(main);
         mapController.addObserver(main);
+        model.nextTurn();
         main.update();
     }
 

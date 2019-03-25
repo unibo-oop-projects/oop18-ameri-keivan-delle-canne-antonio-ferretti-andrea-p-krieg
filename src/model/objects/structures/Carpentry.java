@@ -11,7 +11,7 @@ import model.resources.Wood;
 public class Carpentry extends AbstractResourceProducer {
 
     private static final String TERRAIN = "Base";
-    private static final int START_VALUE = 75;
+    private static final int START_VALUE = 100;
     private static final int DECADING_PER_TURN = 3;
 
     private final List<String> correctTerrains;

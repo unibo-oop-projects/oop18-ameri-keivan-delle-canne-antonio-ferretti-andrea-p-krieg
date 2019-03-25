@@ -26,9 +26,14 @@ public interface Structure extends GameObject {
      * @param player the player of the unit that step on the structure
      */
     void initiateConquer(Player player);
-    
+
     /**
      * @return the player that is trying to conquer the structure
      */
     Optional<Player> getConqueror();
+
+    /**
+     * Resets the conqueror.
+     */
+    void endConquer();
 }
