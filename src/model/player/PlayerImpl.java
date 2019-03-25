@@ -62,7 +62,11 @@ public class PlayerImpl implements Player {
                 try {
                     final Class<?> clazz = Class.forName(i);
                     final Object object = clazz.newInstance();
-                    resourcesMap.put((Resource) object, value);
+                    if (clazz.getSimpleName().equals("Population")) {
+                        resourcesMap.put((Resource) object, 0);
+                    } else {
+                        resourcesMap.put((Resource) object, value);
+                    }
                 } catch (ClassNotFoundException e) {
                     throw new IllegalAccessError();
                 } catch (InstantiationException | IllegalAccessException e) {

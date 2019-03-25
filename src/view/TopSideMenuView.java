@@ -2,9 +2,9 @@ package view;
 
 import java.util.Map.Entry;
 
-import controller.MapController;
 import controller.TopSideMenuController;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.Region;
@@ -12,14 +12,13 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import model.resources.Resource;
-import sidemenu.top.TopSideController;
 
 /**
  * The graphical part of the top side of the side menu.
  */
 public class TopSideMenuView implements SecondaryView {
 
-    private static final Font FONT = Font.font("", FontWeight.BOLD, 15);
+    private static final Font FONT = Font.font("", FontWeight.BOLD, HEIGHT_FONT_REDUCER);
     private static final String TURN_BUTTON = "End turn";
     private static final double INSETS_DIMENSION = 8;
     private static final double SPACING_DIMENSION = 16;
@@ -36,12 +35,14 @@ public class TopSideMenuView implements SecondaryView {
     public TopSideMenuView() {
         this.top.setPadding(new Insets(INSETS_DIMENSION));
         this.top.setSpacing(SPACING_DIMENSION);
+        this.top.setAlignment(Pos.CENTER);
 
         this.info.setFont(FONT);
         this.info.setEditable(false);
         this.info.setMouseTransparent(true);
         this.info.setFocusTraversable(false);
         this.turn.setFocusTraversable(false);
+
         this.top.getChildren().add(this.info);
         this.top.getChildren().add(this.turn);
     }

@@ -17,6 +17,7 @@ import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
+import model.resources.Resource;
 import model.selection.BasicGameObjectSelection;
 import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
@@ -43,6 +44,9 @@ public class ModelControllerImpl implements ModelController {
     private final int mapSize;
     private final TurnManager turnManager;
     private final List<Player> players = new LinkedList<>();
+    private boolean firstTurn = true;
+    private Player oldPlayer;
+    private boolean beginning = true;
 
     /**
      * the Game constructor.
@@ -66,6 +70,7 @@ public class ModelControllerImpl implements ModelController {
         this.map = mapFactory.gameMapWithIslands(this.mapSize, new HashSet<>(players));
         this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
+        this.oldPlayer = this.turnManager.getTurnPlayer();
     }
 
     /**
@@ -89,6 +94,20 @@ public class ModelControllerImpl implements ModelController {
                                 this.turnManager.getTurnPlayer().addResource(
                                         ((ResourceProducerScalable) struct).getResource(),
                                         ((ResourceProducerScalable) struct).getQuantity());
+                            }
+                        }
+                        if (struct instanceof City) {
+                            if (this.oldPlayer.equals(this.turnManager.getTurnPlayer())) {
+                                if (beginning) {
+                                    this.turnManager.getTurnPlayer().decreaseResource(((City) struct).getResource(),
+                                            this.turnManager.getTurnPlayer()
+                                                    .getResource(((City) struct).getResource()));
+                                    beginning = false;
+                                }
+                                this.turnManager.getTurnPlayer().addResource(((City) struct).getResource(),
+                                        ((City) struct).getQuantity());
+                            } else {
+                                this.oldPlayer = this.turnManager.getTurnPlayer();
                             }
                         }
                     } else if (struct.getConqueror().isPresent()
@@ -122,9 +141,12 @@ public class ModelControllerImpl implements ModelController {
                 CoordinatesImpl coords = new CoordinatesImpl(i, j);
                 if (map.getStructure(coords).isPresent()) {
                     Structure struct = map.getStructure(coords).get();
-                    if (struct.getOwner().isPresent()
-                            && struct.getOwner().get().equals(player)) {
-                        struct.removeOwner();
+                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(player)) {
+                        if (struct instanceof Capital) {
+                            struct.removeOwner();
+                        } else {
+                            struct.setOwner(this.turnManager.getTurnPlayer());
+                        }
                     }
                 }
                 if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get().equals(player)) {
@@ -132,13 +154,27 @@ public class ModelControllerImpl implements ModelController {
                 }
             }
         }
+        for (final Resource res : this.turnManager.getTurnPlayer().getResourceMap().keySet()) {
+            if (!res.getName().equals("Population")) {
+                this.turnManager.getTurnPlayer().addResource(res, player.getResource(res));
+            }
+        }
     }
 
     @Override
     public void nextTurn() {
-        this.turnManager.nextTurn();
-        this.beginningOfTurn();
-        this.actualSelection = Optional.empty();
+        if (this.firstTurn) {
+            this.beginningOfTurn();
+            this.actualSelection = Optional.empty();
+            this.firstTurn = false;
+        } else if (this.turnManager.nextTurn()) {
+            System.out.println(this.turnManager.getTurnPlayer().getName() + " won!");
+        } else {
+            this.oldPlayer = this.turnManager.getTurnPlayer();
+            this.beginning = true;
+            this.beginningOfTurn();
+            this.actualSelection = Optional.empty();
+        }
     }
 
     @Override
