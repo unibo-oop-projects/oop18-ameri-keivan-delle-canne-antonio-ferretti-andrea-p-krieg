@@ -40,15 +40,12 @@ public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implem
 
     @Override
     public boolean canCreate() {
-        return (getActualSelection().isPresent() && getActualSelection().get().getOwner().isPresent())
-                ? (getActualSelection().get().hasComplexDescription()
-                        && model.getCurrentPlayer().equals(getActualSelection().get().getOwner().get())) // SISTEMA
-                : false;
+        return model.canCreate();
     }
 
     @Override
     public List<Unit> getPossibleUnit() {
-        if(!getActualSelection().isPresent() || !getActualSelection().get().getOwner().isPresent()) {
+        if (!getActualSelection().isPresent() || !getActualSelection().get().getOwner().isPresent()) {
             throw new IllegalStateException();
         }
         return getActualSelection().get().getOwner().get().getSkillTree().getPossibleUnit();

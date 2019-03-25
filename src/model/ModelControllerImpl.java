@@ -314,6 +314,13 @@ public class ModelControllerImpl implements ModelController {
         // and will show the winner
     }
 
+    /*
+     * AMERI.
+     * 
+     * probabilemente da aggiungere nell'interaccia.
+     * - fai lo scalaggio delle risorse.
+     */
+    @Override
     public void createUnitFromSelectedCity(final int unitLevel) {
         if (this.actualSelection.get().getValue() instanceof City) {
             final City selectedCity = (City) this.actualSelection.get().getValue();
@@ -325,6 +332,18 @@ public class ModelControllerImpl implements ModelController {
         } else {
             throw new IllegalArgumentException();
         }
+    }
+    
+    /**
+     * AMERI.
+     * usato dal side menù
+     */
+    @Override
+    public boolean canCreate() {
+        return (actualSelection.isPresent() && getActualSelection().get().getOwner().isPresent() && !getUnit(actualSelection.get().getKey()).isPresent())
+                ? (getActualSelection().get().hasComplexDescription()
+                        && getCurrentPlayer().equals(getActualSelection().get().getOwner().get()))                      // SISTEMA
+                : false;
     }
 
     @Override
