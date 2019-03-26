@@ -3,6 +3,7 @@ package model;
 import javafx.util.Pair;
 import model.objects.structures.Capital;
 import model.objects.structures.City;
+import model.objects.structures.CityImpl;
 import model.objects.structures.ResourceProducerScalable;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
@@ -52,8 +53,6 @@ public class ModelControllerImpl implements ModelController {
      * the Game constructor.
      */
     public ModelControllerImpl() {
-        int maxUnit = 100;
-        int actual = 0;
         this.rules = new LastAliveGameMode();
         this.mapSize = this.rules.getMapSize();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
@@ -104,21 +103,25 @@ public class ModelControllerImpl implements ModelController {
                                                     .getResource(((City) struct).getResource()));
                                     beginning = false;
                                 }
-                                this.turnManager.getTurnPlayer().addResource(((City) struct).getResource(),
-                                        ((City) struct).getQuantity());
                             } else {
                                 this.oldPlayer = this.turnManager.getTurnPlayer();
                             }
                         }
                     } else if (struct.getConqueror().isPresent()
                             && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
-                        if (struct instanceof Capital) {
-                            Player defeated = struct.getOwner().get();
-                            this.changeOwner(defeated);
-                            this.turnManager.removePlayer(defeated);
+                        if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get().equals(struct.getConqueror().get())) {
+                            if (struct instanceof Capital) {
+                                Player defeated = struct.getOwner().get();
+                                this.changeOwner(defeated);
+                                this.turnManager.removePlayer(defeated);
+                                struct.endConquer();
+                            } else {
+                                struct.setOwner(this.turnManager.getTurnPlayer());
+                            }
+                        } else if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get().equals(this.turnManager.getTurnPlayer())){
                             struct.endConquer();
                         } else {
-                            struct.setOwner(this.turnManager.getTurnPlayer());
+                            struct.initiateConquer(this.turnManager.getTurnPlayer());
                         }
                     }
                 }
@@ -126,6 +129,12 @@ public class ModelControllerImpl implements ModelController {
                     Unit unit = map.getUnit(coords).get();
                     if (unit.getOwner().isPresent() && unit.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
                         unit.reset();
+                        if (beginning) {
+                            this.turnManager.getTurnPlayer().decreaseResource(this.turnManager.getTurnPlayer().getResourceMap().keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get(),
+                                    this.turnManager.getTurnPlayer().getResource(this.turnManager.getTurnPlayer().getResourceMap().keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get()));
+                            beginning = false;
+                        }
+                        this.turnManager.getTurnPlayer().addResource(this.turnManager.getTurnPlayer().getResourceMap().keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get(), 1);
                     }
                 }
             }
