@@ -23,9 +23,17 @@ public interface BottomSideMenuController extends SecondaryController {
 
     /**
      * 
-     * @return true se la cosa selezionata è complessa e se è del giocatore attuale e che non ci sia già un altra unità sopra.
+     * @return true se la cosa selezionata è complessa e se è del giocatore attuale
+     *         e che non ci sia già un altra unità sopra.
      */
     boolean canCreate();
+
+    /**
+     * 
+     * @param unit to create.
+     * @return true if you can create the unit.
+     */
+    boolean hasEnoughResourcesToCreate(Unit unit);
 
     /**
      * 

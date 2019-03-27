@@ -1,8 +1,10 @@
 package sidemenu.top;
 
+import java.util.List;
 import java.util.Map;
 
 import controller.MainController;
+import model.player.SkillTreeAttribute;
 import model.resources.Resource;
 
 /**
@@ -26,9 +28,36 @@ public interface TopSideController {
     void setCurrentPlayer();
 
     /**
-     * @return the name of the current player
+     * @return the name of the current player.
      */
     String getPlayerName();
+
+    /**
+     * AMERI.
+     * 
+     * @return a list of skilltree attributes.
+     */
+    List<SkillTreeAttribute> getSkillTreeAttributes();
+
+    /**
+     * AMERI.
+     * 
+     * @return size of list of skilltree attributes.
+     */
+    int getRowsNumber();
+    
+    /**
+     * AMERI.
+     * @param attribute to upgrade.
+     */
+    void upgradeAttribute(SkillTreeAttribute attribute);
+    
+    /**
+     * AMERI.
+     * @param attribute to verify if can be upgrade.
+     * @return true if there are enough resource.
+     */
+    boolean hasEnoughResourcesToUpgradeAttribute(SkillTreeAttribute attribute);
 
     /**
      * @return the map to get from the resource and its quantity to be shown

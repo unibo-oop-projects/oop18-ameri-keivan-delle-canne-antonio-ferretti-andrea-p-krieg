@@ -16,8 +16,7 @@ public class RaceImpl implements Race {
     private static final int HP_INDEX = 1;
     private static final int MOV_RANGE_INDEX = 2;
     private static final int ATT_RANGE_INDEX = 3;
-    private static final int POSSIBLE_MOV_INDEX = 4;
-    private static final int POSSIBLE_ATT_INDEX = 5;
+    private static final int POSSIBLE_ATT_INDEX = 4;
     private final String name;
     private final Map<UnitType, List<Optional<Integer>>> boostMap;
 
@@ -34,7 +33,7 @@ public class RaceImpl implements Race {
         this.boostMap = boostMap;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getRaceName() {
         return this.name;
     }
@@ -43,32 +42,27 @@ public class RaceImpl implements Race {
         return boostMap.get(unitType).get(index).isPresent() ? boostMap.get(unitType).get(index).get() : 0;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getStrBoost(final UnitType unitType) {
         return getBoost(unitType, STR_INDEX);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getHpBoost(final UnitType unitType) {
         return getBoost(unitType, HP_INDEX);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getMovRangeBoost(final UnitType unitType) {
         return getBoost(unitType, MOV_RANGE_INDEX);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getAttRangeBoost(final UnitType unitType) {
         return getBoost(unitType, ATT_RANGE_INDEX);
     }
 
-    @Override
-    public int getPossibleMovBoost(final UnitType unitType) {
-        return getBoost(unitType, POSSIBLE_MOV_INDEX);
-    }
-
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getPossibleAttBoost(final UnitType unitType) {
         return getBoost(unitType, POSSIBLE_ATT_INDEX);
     }

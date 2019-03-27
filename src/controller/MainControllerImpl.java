@@ -53,7 +53,7 @@ public class MainControllerImpl implements MainController {
         this.topSideMenu.addObserver(this);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void startGame() {
         drawInitialGameMap();
     }
@@ -70,15 +70,15 @@ public class MainControllerImpl implements MainController {
         updateInGameView();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setRules(final GameRules gameRules) {
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setPlayers(final List<Player> gamePlayers) {
     }
     
-    @Override //AMERI: AGGIUNTA.
+    /**{@inheritDoc}**/@Override //AMERI: AGGIUNTA.
     public void createUnit(final int unitLevel) {
         model.createUnitFromSelectedCity(unitLevel);
     } 
@@ -121,13 +121,13 @@ public class MainControllerImpl implements MainController {
         return builder.build();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void cellHit(final Coordinates cords) {
         model.selectCell(cords);
         updateInGameView();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void update() {
         updateInGameView();
         this.topSideMenu.setCurrentPlayer();

@@ -27,27 +27,52 @@ public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implem
         this.model = model;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void createUnit(final int unitLevel) {
         model.createUnitFromSelectedCity(unitLevel);
         super.notifyObserver();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Optional<GameObject> getActualSelection() {
         return model.getActualSelection();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean canCreate() {
         return model.canCreate();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean hasEnoughResourcesToCreate(final Unit unit) {
+        if (!unit.getOwner().isPresent()) {
+            throw new IllegalStateException();
+        } else {
+            if (unit.getUnitCost().isPresent()) {
+                return model.hasEnoughResources(unit.getUnitCost().get());
+            }
+            return true;
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Unit> getPossibleUnit() {
-        if (!getActualSelection().isPresent() || !getActualSelection().get().getOwner().isPresent()) {
-            throw new IllegalStateException();
-        }
-        return getActualSelection().get().getOwner().get().getSkillTree().getPossibleUnit();
+        return model.getPossibleUnit();
     }
+
 }

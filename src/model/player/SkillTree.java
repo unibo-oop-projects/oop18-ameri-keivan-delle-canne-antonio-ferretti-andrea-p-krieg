@@ -12,39 +12,41 @@ import model.resources.Resource;
  */
 public interface SkillTree {
 
-    /**
-     * se posso aumentare il livello delle possibili unità, allora il bottone
-     * diventerà abilitato.
-     * 
-     * @param gold oro per l'upergrade
-     * @param wood legna per l'upergrade
-     * @return se si può
-     */
-    boolean canIncreaseUnitLevel(Map<Resource, Integer> boostMap);
-
-    /**
-     * aumento il livello delle unità. devorò scalare poi l'oro e la legna al
-     * giocatore.
-     */
-    void increaseUnitLevel();
-
-    /**
-     * 
-     * @return le unità creabili in base al livello dello skill tree.
-     */
-    List<Unit> getPossibleUnit();
-
-    boolean canIncreaseCapitalPopBoost(Map<Resource, Integer> boostMap);
-
-    //va sommato alla popolazione della capitale.
-    void increaseCapitalPopulation();
-
-    double getCapitalPopBoost();
+    List<SkillTreeAttribute> getAttributes();
     
-//    boolean canIncreaseCapitalDefBoost(Map<Resource, Integer> boostMap);
+//    /**
+//     * se posso aumentare il livello delle possibili unità, allora il bottone
+//     * diventerà abilitato.
+//     * 
+//     * @param gold oro per l'upergrade
+//     * @param wood legna per l'upergrade
+//     * @return se si può
+//     */
+//    boolean canIncreaseUnitLevel(Map<Resource, Integer> boostMap);
 //
-//    //va moltiplicato ai danni subiti dell'unità che si trova sopra alla capitale
-//    void increaseCapitalDefense();
+//    /**
+//     * aumento il livello delle unità. devorò scalare poi l'oro e la legna al
+//     * giocatore.
+//     */
+//    void increaseUnitLevel();
 //
-//    double getCapitalPopDefense();
+//    /**
+//     * 
+//     * @return le unità creabili in base al livello dello skill tree.
+//     */
+//    List<Unit> getPossibleUnit();
+//
+//    boolean canIncreaseCapitalPopBoost(Map<Resource, Integer> boostMap);
+//
+//    //va sommato alla popolazione della capitale.
+//    void increaseCapitalPopulation();
+//
+//    double getCapitalPopBoost();
+//    
+////    boolean canIncreaseCapitalDefBoost(Map<Resource, Integer> boostMap);
+////
+////    //va moltiplicato ai danni subiti dell'unità che si trova sopra alla capitale
+////    void increaseCapitalDefense();
+////
+////    double getCapitalPopDefense();
 }

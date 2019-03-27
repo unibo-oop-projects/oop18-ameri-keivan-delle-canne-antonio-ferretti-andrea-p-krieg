@@ -35,22 +35,22 @@ import static util.Coordinates.sum;
  */
 public class GameMapFactoryImpl implements GameMapFactory {
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public GameMapWithCommands getBasicGameMap(final int size) {
         return new AbstractGameMapWithCommands(size) {
 
-            @Override
+            /**{@inheritDoc}**/@Override
             protected Map<Coordinates, Case> generateGameMap() {
                 return new RectangleImpl<Case>(size, size, (p) -> new CaseImpl(new BasicTerrain())).toMap();
             }
         };
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public GameMapWithCommands gameMapWithIslands(final int size, final Set<Player> players) {
         return new AbstractGameMapWithCommands(size) {
 
-            @Override
+            /**{@inheritDoc}**/@Override
             protected Map<Coordinates, Case> generateGameMap() {
                 final CaseFactory caseFactory = new CaseFactoryImpl();
                 new RectangleFactoryImpl<>();

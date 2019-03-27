@@ -19,22 +19,22 @@ public class LastAliveGameMode implements GameRules {
         return SINGLETON;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getMapSize() {
         return this.mapSize;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int numberOfPlayers() {
         return this.nOfPlayers;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Objective generateObjective() {
         return new LastStandingObjective();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getInitialValues() {
         return 100;
     }

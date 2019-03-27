@@ -55,7 +55,7 @@ public class ViewControllerImpl implements ViewController {
         this.stage = stage;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setController(final MainController controller) {
         if (this.mainSet) {
             throw new IllegalStateException();
@@ -156,7 +156,7 @@ public class ViewControllerImpl implements ViewController {
         }
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void draw() {
         currentItem = 0;
         Scene scene = new Scene(createContent());
@@ -184,12 +184,12 @@ public class ViewControllerImpl implements ViewController {
         this.stage.show();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void newGame() {
         this.main.callGameMenu();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void credits() {
         final Scene credScene;
         final FlowPane cred = new FlowPane();
@@ -219,7 +219,7 @@ public class ViewControllerImpl implements ViewController {
 
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Stage getPrimaryStage() {
         return this.stage;
     }

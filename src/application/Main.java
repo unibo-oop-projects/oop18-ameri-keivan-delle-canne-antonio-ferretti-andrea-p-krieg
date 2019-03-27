@@ -15,15 +15,13 @@ import sidemenu.bottom.BottomSideMenuViewImpl;
 import view.MainViewImpl;
 import view.MapView;
 import view.TopSideMenuView;
-import view.ViewControllerImpl;
-import view.objects.ImageFactoryWithCache;
 
 /**
  * Class that starts the application.
  */
 public class Main extends Application {
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void start(final Stage primaryStage) throws Exception {
 //        final MainController mainC = new MainControllerImpl(
 //                new ViewControllerImpl(primaryStage, new ImageFactoryWithCache()), new ModelControllerImpl());

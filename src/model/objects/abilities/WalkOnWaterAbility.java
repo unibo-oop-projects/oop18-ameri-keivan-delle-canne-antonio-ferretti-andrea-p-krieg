@@ -17,7 +17,7 @@ public class WalkOnWaterAbility implements Ability {
         return SINGLETON;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getId() {
         return ID;
     }

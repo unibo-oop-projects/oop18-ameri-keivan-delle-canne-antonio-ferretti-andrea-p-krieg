@@ -19,7 +19,7 @@ public class CapitalImpl extends CityImpl implements Capital {
         super(Optional.of(player));
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getDefenseBoost() {
         // TODO Auto-generated method stub
         return 0;

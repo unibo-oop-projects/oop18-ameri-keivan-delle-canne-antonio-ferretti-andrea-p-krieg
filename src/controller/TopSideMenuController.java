@@ -37,7 +37,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
         return this.gameModel.getCurrentPlayer().getName();
     }
     
-    @Override
+    /**{@inheritDoc}**/@Override
     public void notifyObserver() {
         this.gameModel.nextTurn();
         super.notifyObserver();

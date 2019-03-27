@@ -16,17 +16,17 @@ public class Harbor extends AbstractGameObject implements VehicleProducer {
 
     private static final String TERRAIN = "Water";
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Vehicle getVehicle(final Unit unit) {
-        return new Level1Ship(unit.getOwner().get(), unit);
+        return new Level1Ship(unit);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean canBeBuilt(final Terrain terrain) {
         return terrain.getId().equals(TERRAIN);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getDescription() {
         return "Harbor\n" + super.getOwnerName();
     }
@@ -34,16 +34,16 @@ public class Harbor extends AbstractGameObject implements VehicleProducer {
     // TODO: to be removed (harbor doesn't have to extend AbstractGameObject but has
     // to implements a new Interface Neutral (prob.))
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void initiateConquer(final Player player) {
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void endConquer() {
 
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Optional<Player> getConqueror() {
         return Optional.empty();
     }

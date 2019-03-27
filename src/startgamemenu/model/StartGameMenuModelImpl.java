@@ -66,7 +66,7 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         return racesList;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setCurrentPlayers(final int currentPlayers) {
         if (this.numberOfPlayers > currentPlayers) {
             players.stream().filter(p -> p.getId() > currentPlayers).forEach(p -> players.remove(p));
@@ -77,37 +77,37 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         this.numberOfPlayers = currentPlayers;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getPlayerNumber() {
         return this.numberOfPlayers;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getMinimumPlayers() {
         return MINIMUM_PLAYERS;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getMaximumPlayers() {
         return MAXIMUM_PLAYERS;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public List<Player> getPlayers() {
         return this.players;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public List<String> getRaceNameList() {
         return races.stream().map(r -> r.getRaceName()).collect(Collectors.toList());
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean canStart() {
         return this.players.size() == numberOfPlayers;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean canAddThePlayer(final int id, final String name, final String raceName) {
         if (players.stream().map(p -> p.getName()).anyMatch(n -> n.equals(name))
                 || players.stream().map(p -> p.getRace().getRaceName()).anyMatch(n -> n.equals(raceName))) {
@@ -121,7 +121,7 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         return true;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void startGame() {
         if (this.canStart()) {
             try {

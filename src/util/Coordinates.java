@@ -46,12 +46,12 @@ public interface Coordinates {
         }
         return new Coordinates() {
 
-            @Override
+            /**{@inheritDoc}**/@Override
             public int getY() {
                 return c1.getY() - c2.getY();
             }
 
-            @Override
+            /**{@inheritDoc}**/@Override
             public int getX() {
                 return c1.getX() - c2.getX();
             }

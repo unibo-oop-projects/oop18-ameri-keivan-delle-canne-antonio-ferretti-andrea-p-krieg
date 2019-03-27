@@ -10,6 +10,7 @@ import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 import model.ModelController;
 import model.player.Player;
+import model.player.SkillTreeAttribute;
 import model.resources.Resource;
 
 /**
@@ -18,7 +19,7 @@ import model.resources.Resource;
 public class TopSideControllerImpl implements TopSideController {
 
     private Player currentPlayer;
-    private final ModelController gameModel;
+    private final ModelController model;
     private final TopSide topView;
     private MainController observer;
 
@@ -31,27 +32,31 @@ public class TopSideControllerImpl implements TopSideController {
      * @param view  the top side view
      */
     public TopSideControllerImpl(final ModelController model, final TopSide view) {
-        this.gameModel = model;
+        this.model = model;
         this.topView = view;
         this.topView.setController(this);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void nextTurn() {
         this.notifyObserver();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void setCurrentPlayer() {
-        this.currentPlayer = this.gameModel.getCurrentPlayer();
+        this.currentPlayer = this.model.getCurrentPlayer();
         this.topView.update(this.currentPlayer);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public String getPlayerName() {
         return this.currentPlayer.getName();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void updateInfo() {
         this.setCurrentPlayer();
@@ -61,6 +66,7 @@ public class TopSideControllerImpl implements TopSideController {
     /**
      * @return the map initialized with every Resource implemented
      */
+    @Override
     public Map<Resource, Integer> getResourceInfo() {
         final Map<Resource, Integer> resourcesMap = new HashMap<>();
         try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.resources").scan()) {
@@ -82,15 +88,45 @@ public class TopSideControllerImpl implements TopSideController {
         return resourcesMap;
     }
 
+    /** {@inheritDoc} **/
+    @Override
+    public List<SkillTreeAttribute> getSkillTreeAttributes() {
+        return model.getSkillTreeAttribute();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public int getRowsNumber() {
+        return model.getSkillTreeAttributeSize();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public void upgradeAttribute(final SkillTreeAttribute attribute) {
+        model.upgradeAttribute(attribute);
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public boolean hasEnoughResourcesToUpgradeAttribute(final SkillTreeAttribute attribute) {
+        if (attribute.getCost().isPresent()) {
+            return model.hasEnoughResources(attribute.getCost().get());
+        }
+        return true;
+    }
+
+    /** {@inheritDoc} **/
     @Override
     public void addObserver(final MainController obs) {
         this.observer = obs;
         System.out.println("Observer added");
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void notifyObserver() {
         System.out.println(this.observer.toString() + " notified");
         this.observer.update();
     }
+
 }

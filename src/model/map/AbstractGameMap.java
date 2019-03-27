@@ -29,49 +29,49 @@ public abstract class AbstractGameMap implements GameMap {
      */
     protected abstract Map<Coordinates, Case> generateGameMap();
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getMapSize() {
         return this.size;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
 
     public Optional<Unit> getUnit(Coordinates cords) {
         return this.map.get(cords).getUnit();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean canStep(Coordinates cords, Unit unit) {
         return this.map.get(cords).canStep(unit);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Terrain getTerrain(final Coordinates cords) {
         return this.map.get(cords).getTerrain();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setStructure(final Coordinates cords, final Structure structure) {
         this.map.get(cords).setStructure(structure);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Optional<Structure> getStructure(final Coordinates cords) {
         return this.map.get(cords).getStructure();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void removeStructure(final Coordinates cords) {
         this.map.get(cords).removeStructure();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
 
     public void setUnit(final Coordinates cords, final Unit unit) {
         this.map.get(cords).setUnit(unit);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void removeUnit(final Coordinates cords) {
         this.map.get(cords).removeUnit();
     }

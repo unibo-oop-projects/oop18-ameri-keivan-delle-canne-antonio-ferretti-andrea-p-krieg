@@ -25,7 +25,7 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         super(size);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void moveUnit(final Coordinates from, final Coordinates to) {
         if (!getUnitValidMovements(from).contains(to)) {
             throw new IllegalArgumentException();
@@ -43,7 +43,7 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         super.removeUnit(from);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Optional<Coordinates> makeUnitFight(final Coordinates attackerCords, final Coordinates defenderCords) {
         if (!super.getUnit(attackerCords).isPresent() || !super.getUnit(defenderCords).isPresent()
                 || !getUnitValidAttacks(attackerCords).contains(defenderCords)) {
@@ -69,7 +69,7 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         return Optional.of(attackerCords);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Set<Coordinates> getUnitValidAttacks(final Coordinates unitCords) {
         if (!super.getUnit(unitCords).isPresent()) {
             throw new IllegalArgumentException();
@@ -90,7 +90,7 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
                 .collect(Collectors.toSet());
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Set<Coordinates> getUnitValidMovements(final Coordinates unitCords) {
         if (!super.getUnit(unitCords).isPresent()) {
             throw new IllegalArgumentException();

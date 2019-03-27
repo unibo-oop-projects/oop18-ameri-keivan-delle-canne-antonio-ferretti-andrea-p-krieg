@@ -16,12 +16,12 @@ public class LastStandingObjective implements Objective {
 
     private final String description = "Remain the only one";
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getDescription() {
         return this.description;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean isCompleted(final GameMap actualGameMap, final Player player) {
         for (int i = 0; i < actualGameMap.getMapSize(); i++) {
             for (int j = 0; j < actualGameMap.getMapSize(); j++) {

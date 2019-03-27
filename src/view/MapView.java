@@ -54,7 +54,7 @@ public class MapView implements SecondaryView {
         this.controllerSet = true;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void update() {
         if (!this.mapBuilt) {
             this.gameMapBuilderFactory = new GameMapBuilderFactoryFromBackground(this.controller.getTerrains());
@@ -77,7 +77,7 @@ public class MapView implements SecondaryView {
         });
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Region get() {
         GridPane grid = this.gameMapToDraw.build();
         grid.setBorder(new Border(

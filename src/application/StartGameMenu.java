@@ -14,7 +14,7 @@ import startmenu.model.ModelController;
  */
 public class StartGameMenu extends Application {
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void start(final Stage stage) throws Exception {
         final StartGameMenuController menu = new StartGameMenuControllerImpl(new StartGameMenuViewImpl(stage),
                 new StartGameMenuModelImpl(2));

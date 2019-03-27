@@ -4,7 +4,6 @@ import java.awt.Toolkit;
 import java.util.List;
 import java.util.Optional;
 
-import controller.MainController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
@@ -15,7 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -23,8 +22,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import model.objects.GameObject;
-import model.objects.structures.Capital;
-import model.objects.structures.City;
 import model.objects.unit.Unit;
 
 /**
@@ -33,16 +30,17 @@ import model.objects.unit.Unit;
  */
 public class BottomSideMenuViewImpl implements BottomSideMenuView {
 
+    private static final int DIALOG_COLUMNS = 3;
     private static final int FONT_REDUCER = 70;
     private static final Font FONT = Font.font("", FontWeight.BOLD,
             Toolkit.getDefaultToolkit().getScreenSize().getHeight() / FONT_REDUCER);
-    private static final double CHILDREN_SPACING = 20;
-    private static final double DIALOG_BUTTON_SPACING = 9;
-    private static final double DIALOG_PADDING = 30;
+    private static final double GRID_CHILDREN_MARGIN = 30;
+    private static final double GRID_PADDING = 25;
     private static final double MENU_PADDING = 8;
-
+    private static final double MENU_SPACING = 8;
     private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
+    private static final String GRID_BUTTON_TEXT = "Create";
 
     private BottomSideMenuController controller;
     private boolean controllerSet;
@@ -54,9 +52,11 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
     public BottomSideMenuViewImpl() {
         this.bottomSideMenu = new VBox();
         this.bottomSideMenu.setPadding(new Insets(MENU_PADDING));
+        this.bottomSideMenu.setSpacing(MENU_SPACING);
 
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void setMenuController(final BottomSideMenuController controller) {
         if (this.controllerSet) {
@@ -77,50 +77,47 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
         alert.showAndWait();
     }
 
-    private HBox complexDescriptionMenuContent(final GameObject gameObject, final Alert alert) { //GUARDA MENUITEM
-        final HBox hBox = new HBox();
-        final VBox names = new VBox();
-        final VBox costs = new VBox();
-        final VBox buttons = new VBox();
-        if (gameObject instanceof City || gameObject instanceof Capital) {
-            final List<Unit> unitList = controller.getPossibleUnit();
-            unitList.forEach(unit -> {
-                final Label nameLabel = new Label(unit.getName());
-                final Label costLabel = new Label(unit.getUnitCostToString());
-                nameLabel.setFont(FONT);
-                nameLabel.setTextFill(Color.BLACK);
-                final Button button = new Button("Create"); // ESTERNO
-                button.setOnAction(e -> {
-                    controller.createUnit(unitList.indexOf(unit)); // forse da prendere dal controller
-                    alert.close(); // vedi se si può fare meglio, senza passare alert.
-                });
-                names.getChildren().add(nameLabel);
-                costs.getChildren().add(costLabel);
-                buttons.getChildren().add(button);
+    private GridPane complexDescriptionMenuContent(final GameObject gameObject, final Alert alert) { // TODO FARE CHE
+                                                                                                      // ANZICHE'
+                                                                                                      // complex
+                                                                                                      // ho altro
+        final GridPane gridPane = new GridPane();
+        final List<Unit> unitList = controller.getPossibleUnit();
+        gridPane.setHgap(DIALOG_COLUMNS);
+        gridPane.setVgap(unitList.size());
+        unitList.forEach(unit -> {
+            final Label nameLabel = new Label(unit.getName());
+            final Label costLabel = new Label(unit.getUnitCostToString());
+            nameLabel.setFont(FONT);
+            nameLabel.setTextFill(Color.BLACK);
+            final Button button = new Button(GRID_BUTTON_TEXT);
+            button.setOnAction(e -> {
+                controller.createUnit(unitList.indexOf(unit)); // TODO forse da prendere dal controller
+                alert.close(); // TODO  vedi se si può fare meglio, senza passare alert.
             });
-
-        }
-
-        names.setPadding(new Insets(DIALOG_PADDING));
-        names.setSpacing(CHILDREN_SPACING);
-        costs.setPadding(new Insets(DIALOG_PADDING));
-        costs.setSpacing(CHILDREN_SPACING);
-        buttons.setPadding(new Insets(DIALOG_PADDING));
-        buttons.setSpacing(DIALOG_BUTTON_SPACING); // da SISTEMARE
-        hBox.getChildren().addAll(names, costs, buttons);
-        return hBox;
+            if (!controller.hasEnoughResourcesToCreate(unit)) {
+                button.setDisable(true);
+            }
+            gridPane.add(nameLabel, 0, unitList.indexOf(unit));
+            gridPane.add(costLabel, 1, unitList.indexOf(unit));
+            gridPane.add(button, 2, unitList.indexOf(unit));
+        });
+        gridPane.getChildren().forEach(child -> GridPane.setMargin(child, new Insets(0, GRID_CHILDREN_MARGIN, 0, GRID_CHILDREN_MARGIN)));
+        gridPane.setPadding(new Insets(GRID_PADDING, GRID_PADDING, GRID_PADDING, GRID_PADDING));
+        return gridPane;
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void update() {
         Optional<GameObject> gameObject = controller.getActualSelection();
         bottomSideMenu.getChildren().clear();
         final TextArea textArea = new TextArea();
-        final Button create = new Button("Create");// FORSE DA METTERE ESTERNO
+        final Button create = new Button("Create"); // TODO FORSE DA METTERE ESTERNO
         create.setVisible(false);
 
         if (!gameObject.isPresent()) {
-            textArea.setText("Nothing selected");// FORSE DA METTERE ESTERNO
+            textArea.setText("Nothing selected"); // TOFORSE DA METTERE ESTERNO
         } else {
             textArea.setText(gameObject.get().getDescription());
             if (controller.canCreate()) {
@@ -135,6 +132,7 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
         bottomSideMenu.setAlignment(Pos.CENTER);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public Region get() {
         return this.bottomSideMenu;

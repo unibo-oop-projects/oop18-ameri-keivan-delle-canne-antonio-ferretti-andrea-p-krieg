@@ -31,33 +31,35 @@ public class VehicleImpl extends UnitImpl implements Vehicle {
      * @param initialHp            vehicle's initial life.
      * @param moveRange            vehicle's movement range.
      * @param attackRange          vehicle's attack range.
-     * @param possibleMove         vehicle's possible movement in a turn.
      * @param possibleAttack       vehicle's possible attack in a turn.
+     * @param canMoveAfterAttack   if the unit can move after he has attacked
+     *                             someone.
      * @param moveOnKill           if the unit kills the opponent, he moves in the
      *                             opponent's cell.
      * @param vehicleCost          vehicle's cost.
-     * @param vehicleUnlockCost    vehicle's unlock cost. If empty is already unlock.
+     * @param vehicleUnlockCost    vehicle's unlock cost. If empty is already
+     *                             unlock.
      * @param passenger            vehicle's passenger.
      * @param passengerTypesAccept list of UnitTypes that represent who can ride
      *                             that vehicle.
      */
     public VehicleImpl(final Player owner, final String name, final int strength, final int initialHp,
-            final int moveRange, final int attackRange, final int possibleMove, final int possibleAttack,
+            final int moveRange, final int attackRange, final int possibleAttack, final boolean canMoveAfterAttack,
             final boolean moveOnKill, final Optional<Map<Resource, Integer>> vehicleCost,
             final Optional<Map<Resource, Integer>> vehicleUnlockCost, final Unit passenger,
             final List<UnitType> passengerTypesAccept) {
-        super(owner, name, strength, initialHp, moveRange, attackRange, possibleMove, possibleAttack, moveOnKill,
+        super(owner, name, strength, initialHp, moveRange, attackRange, possibleAttack, canMoveAfterAttack, moveOnKill,
                 vehicleCost, vehicleUnlockCost);
         this.passenger = passenger;
         this.passengerTypesAccept = passengerTypesAccept;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Unit getPassenger() {
         return this.passenger;
     }
 
-    @Override       //POI DA VERIFICARE SE UN'UNITA' PUO' DIVENTARE PASSEGGERO.
+    /**{@inheritDoc}**/@Override
     public List<UnitType> getPassengerTypesAccept() {
         return this.passengerTypesAccept;
     }

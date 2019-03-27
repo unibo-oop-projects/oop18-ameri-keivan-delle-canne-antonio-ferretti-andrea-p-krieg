@@ -4,7 +4,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
 
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
@@ -56,7 +55,7 @@ public class PlayerImpl implements Player {
         final Map<Resource, Integer> resourcesMap = new HashMap<>();
         try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.resources").scan()) {
             ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.resources.Resource").filter(c -> !c.getSimpleName().equals("AbstractResource"));
-            List<String> widgetClassNames = widgetClasses.getNames();
+            final List<String> widgetClassNames = widgetClasses.getNames();
 
             widgetClassNames.forEach(i -> {
                 try {
@@ -77,32 +76,32 @@ public class PlayerImpl implements Player {
         return resourcesMap;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getName() {
         return this.name;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getId() {
         return this.id;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Race getRace() {
         return this.race;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getResource(final Resource resource) {
         return this.resources.get(resource);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void addResource(final Resource resource, final int quantity) {
         this.resources.put(resource, this.resources.get(resource) + quantity);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void decreaseResource(final Resource resource, final int quantity) {
         if (this.resources.get(resource) - quantity < 0) {
             throw new IllegalArgumentException();
@@ -111,7 +110,7 @@ public class PlayerImpl implements Player {
         }
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Objective getObjective() {
         final Objective returnObjective = this.objective;
         return returnObjective;
@@ -138,12 +137,12 @@ public class PlayerImpl implements Player {
         return this.id == other.getId();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public SkillTree getSkillTree() {
         return this.skillTree;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Map<Resource, Integer> getResourceMap() {
         return Collections.unmodifiableMap(this.resources);
     }

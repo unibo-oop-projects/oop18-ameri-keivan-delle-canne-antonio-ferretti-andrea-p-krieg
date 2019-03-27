@@ -23,12 +23,12 @@ class CaseImpl implements Case {
         this.terrain = terrain;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Optional<Unit> getUnit() {
         return this.unit;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean canStep(final Unit unit) {
         if (this.getUnit().isPresent()) {
             return false;
@@ -41,12 +41,12 @@ class CaseImpl implements Case {
         return true;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Terrain getTerrain() {
         return this.terrain;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setStructure(final Structure structure) {
         if (this.structure.isPresent()) {
             throw new IllegalStateException("Structure " + structure.getDescription() + " already present");
@@ -58,12 +58,12 @@ class CaseImpl implements Case {
         this.structure = Optional.of(structure);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Optional<Structure> getStructure() {
         return this.structure;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void removeStructure() {
         this.structure = Optional.empty();
     }
@@ -93,7 +93,7 @@ class CaseImpl implements Case {
         }
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setUnit(final Unit unit) {
         if (this.unit.isPresent()) {
             throw new IllegalStateException();
@@ -110,7 +110,7 @@ class CaseImpl implements Case {
         onStep(validUnit);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void removeUnit() {
         this.unit = Optional.empty();
     }

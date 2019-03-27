@@ -59,7 +59,7 @@ public class TopSideMenuView implements SecondaryView {
         this.turn.setOnAction(e -> this.controller.notifyObserver());
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void update() {
         this.draw();
     }
@@ -74,7 +74,7 @@ public class TopSideMenuView implements SecondaryView {
         }
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Region get() {
         return this.top;
     }

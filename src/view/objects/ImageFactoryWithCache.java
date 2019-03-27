@@ -21,7 +21,7 @@ public class ImageFactoryWithCache implements ImageFactory {
                 }
             });
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Image getImageFromRelativePath(final String path) {
         return cache.getUnchecked(path);
     }

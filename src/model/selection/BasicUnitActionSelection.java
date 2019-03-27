@@ -12,7 +12,7 @@ public enum BasicUnitActionSelection implements Selection {
      */
     ATTACK;
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getId() {
         return this.toString().toLowerCase() + "_selection";
     }
