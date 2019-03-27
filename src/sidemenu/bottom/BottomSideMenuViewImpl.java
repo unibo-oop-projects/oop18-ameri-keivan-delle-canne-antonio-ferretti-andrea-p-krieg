@@ -40,7 +40,7 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
     private static final double MENU_SPACING = 8;
     private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
-    private static final String GRID_BUTTON_TEXT = "Create";
+    private static final String GRID_BUTTON_TEXT = "Creates";
 
     private BottomSideMenuController controller;
     private boolean controllerSet;
