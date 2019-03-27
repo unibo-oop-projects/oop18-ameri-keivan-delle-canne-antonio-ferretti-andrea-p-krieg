@@ -58,10 +58,21 @@ public interface ModelController {
      */
     void nextTurn();
 
+    /**
+     * AMERI.
+     * 
+     * @param unitLevel to create
+     */
     void createUnitFromSelectedCity(int unitLevel);
+    
+    /**
+     * AMERI.
+     * @return se può creare l'unità.
+     */
+    public boolean canCreate();
 
     void endGame(Player winner);
-    
+
     Player getCurrentPlayer();
 
 }

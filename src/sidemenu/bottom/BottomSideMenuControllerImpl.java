@@ -3,14 +3,11 @@ package sidemenu.bottom;
 import java.util.List;
 import java.util.Optional;
 
-import controller.MainController;
 import controller.SecondaryControllerImpl;
-import controller.Updater;
 import model.ModelController;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
 import view.UpdatableView;
-import view.ViewController;
 
 /**
  * AMERI.
@@ -18,11 +15,11 @@ import view.ViewController;
 public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implements BottomSideMenuController {
 
     private final ModelController model;
-    private MainController observer;
 
     /**
      * a.
-     * @param view .
+     * 
+     * @param view  .
      * @param model .
      */
     public BottomSideMenuControllerImpl(final UpdatableView view, final ModelController model) {
@@ -33,20 +30,24 @@ public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implem
     @Override
     public void createUnit(final int unitLevel) {
         model.createUnitFromSelectedCity(unitLevel);
-    }
-
-    @Override
-    public void addObserver(final MainController observer) {
-        this.observer = observer;
-    }
-
-    @Override
-    public void notifyObserver() {
-        this.observer.update();
+        super.notifyObserver();
     }
 
     @Override
     public Optional<GameObject> getActualSelection() {
         return model.getActualSelection();
+    }
+
+    @Override
+    public boolean canCreate() {
+        return model.canCreate();
+    }
+
+    @Override
+    public List<Unit> getPossibleUnit() {
+        if (!getActualSelection().isPresent() || !getActualSelection().get().getOwner().isPresent()) {
+            throw new IllegalStateException();
+        }
+        return getActualSelection().get().getOwner().get().getSkillTree().getPossibleUnit();
     }
 }

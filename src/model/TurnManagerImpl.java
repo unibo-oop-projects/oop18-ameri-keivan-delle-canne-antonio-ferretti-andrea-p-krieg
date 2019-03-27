@@ -67,4 +67,13 @@ public class TurnManagerImpl implements TurnManager {
         return returnPlayer;
     }
 
+    @Override
+    public void removePlayer(final Player player) {
+        this.inGamePlayers.remove(player);
+        this.playerIterator = this.inGamePlayers.iterator();
+        while (this.playerIterator.hasNext() && !this.playerIterator.next().equals(this.actualTurnPlayer)) {
+
+        }
+    }
+
 }

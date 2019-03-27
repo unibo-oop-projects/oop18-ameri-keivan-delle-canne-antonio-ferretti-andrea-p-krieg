@@ -1,7 +1,9 @@
 package model;
 
 import javafx.util.Pair;
+import model.objects.structures.Capital;
 import model.objects.structures.City;
+import model.objects.structures.CityImpl;
 import model.objects.structures.ResourceProducerScalable;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
@@ -16,6 +18,7 @@ import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
+import model.resources.Resource;
 import model.selection.BasicGameObjectSelection;
 import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
@@ -42,13 +45,14 @@ public class ModelControllerImpl implements ModelController {
     private final int mapSize;
     private final TurnManager turnManager;
     private final List<Player> players = new LinkedList<>();
+    private boolean firstTurn = true;
+    private Player oldPlayer;
+    private boolean beginning = true;
 
     /**
      * the Game constructor.
      */
     public ModelControllerImpl() {
-        int maxUnit = 100;
-        int actual = 0;
         this.rules = new LastAliveGameMode();
         this.mapSize = this.rules.getMapSize();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
@@ -65,6 +69,7 @@ public class ModelControllerImpl implements ModelController {
         this.map = mapFactory.gameMapWithIslands(this.mapSize, new HashSet<>(players));
         this.turnManager = new TurnManagerImpl(this.players, this.map);
         this.actualSelection = Optional.empty();
+        this.oldPlayer = this.turnManager.getTurnPlayer();
     }
 
     /**
@@ -79,33 +84,106 @@ public class ModelControllerImpl implements ModelController {
                 CoordinatesImpl coords = new CoordinatesImpl(i, j);
                 if (map.getStructure(coords).isPresent()) {
                     Structure struct = map.getStructure(coords).get();
-                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
+                    if (struct.getOwner().isPresent()
+                            && struct.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
                         if (struct instanceof ResourceProducerScalable) {
                             if (((ResourceProducerScalable) struct).isOver()) {
                                 map.removeStructure(coords);
                             } else {
-                                this.turnManager.getTurnPlayer().addResource(((ResourceProducerScalable) struct).getResource(), ((ResourceProducerScalable) struct).getQuantity());
+                                this.turnManager.getTurnPlayer().addResource(
+                                        ((ResourceProducerScalable) struct).getResource(),
+                                        ((ResourceProducerScalable) struct).getQuantity());
                             }
                         }
-                    } else if (struct.getConqueror().isPresent() && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
-                        struct.setOwner(this.turnManager.getTurnPlayer());
+                        if (struct instanceof City) {
+                            if (this.oldPlayer.equals(this.turnManager.getTurnPlayer())) {
+                                if (beginning) {
+                                    this.turnManager.getTurnPlayer().decreaseResource(((City) struct).getResource(),
+                                            this.turnManager.getTurnPlayer()
+                                                    .getResource(((City) struct).getResource()));
+                                    beginning = false;
+                                }
+                            } else {
+                                this.oldPlayer = this.turnManager.getTurnPlayer();
+                            }
+                        }
+                    } else if (struct.getConqueror().isPresent()
+                            && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
+                        if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get().equals(struct.getConqueror().get())) {
+                            if (struct instanceof Capital) {
+                                Player defeated = struct.getOwner().get();
+                                this.changeOwner(defeated);
+                                this.turnManager.removePlayer(defeated);
+                                struct.endConquer();
+                            } else {
+                                struct.setOwner(this.turnManager.getTurnPlayer());
+                            }
+                        } else if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get().equals(this.turnManager.getTurnPlayer())){
+                            struct.endConquer();
+                        } else {
+                            struct.initiateConquer(this.turnManager.getTurnPlayer());
+                        }
                     }
                 }
                 if (map.getUnit(coords).isPresent()) {
                     Unit unit = map.getUnit(coords).get();
                     if (unit.getOwner().isPresent() && unit.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
                         unit.reset();
+                        if (beginning) {
+                            this.turnManager.getTurnPlayer().decreaseResource(this.turnManager.getTurnPlayer().getResourceMap().keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get(),
+                                    this.turnManager.getTurnPlayer().getResource(this.turnManager.getTurnPlayer().getResourceMap().keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get()));
+                            beginning = false;
+                        }
+                        this.turnManager.getTurnPlayer().addResource(this.turnManager.getTurnPlayer().getResourceMap().keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get(), 1);
                     }
                 }
             }
         }
     }
 
+    /**
+     * @param player the player defeated from which remove the units
+     */
+    private void changeOwner(final Player player) {
+        for (int i = 0; i < map.getMapSize(); i++) {
+            for (int j = 0; j < map.getMapSize(); j++) {
+                CoordinatesImpl coords = new CoordinatesImpl(i, j);
+                if (map.getStructure(coords).isPresent()) {
+                    Structure struct = map.getStructure(coords).get();
+                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(player)) {
+                        if (struct instanceof Capital) {
+                            struct.removeOwner();
+                        } else {
+                            struct.setOwner(this.turnManager.getTurnPlayer());
+                        }
+                    }
+                }
+                if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get().equals(player)) {
+                    map.removeUnit(coords);
+                }
+            }
+        }
+        for (final Resource res : this.turnManager.getTurnPlayer().getResourceMap().keySet()) {
+            if (!res.getName().equals("Population")) {
+                this.turnManager.getTurnPlayer().addResource(res, player.getResource(res));
+            }
+        }
+    }
+
     @Override
     public void nextTurn() {
-        this.turnManager.nextTurn();
-        this.beginningOfTurn();
-        this.actualSelection = Optional.empty();
+        if (this.firstTurn) {
+            this.beginningOfTurn();
+            this.actualSelection = Optional.empty();
+            this.firstTurn = false;
+        } else if (this.turnManager.nextTurn()) {
+            System.out.println(this.turnManager.getTurnPlayer().getName() + " won!");
+        } else {
+            this.oldPlayer = this.turnManager.getTurnPlayer();
+            this.beginning = true;
+            this.beginningOfTurn();
+            this.actualSelection = Optional.empty();
+        }
     }
 
     @Override
@@ -245,6 +323,13 @@ public class ModelControllerImpl implements ModelController {
         // and will show the winner
     }
 
+    /*
+     * AMERI.
+     * 
+     * probabilemente da aggiungere nell'interaccia.
+     * - fai lo scalaggio delle risorse.
+     */
+    @Override
     public void createUnitFromSelectedCity(final int unitLevel) {
         if (this.actualSelection.get().getValue() instanceof City) {
             final City selectedCity = (City) this.actualSelection.get().getValue();
@@ -256,6 +341,18 @@ public class ModelControllerImpl implements ModelController {
         } else {
             throw new IllegalArgumentException();
         }
+    }
+    
+    /**
+     * AMERI.
+     * usato dal side menù
+     */
+    @Override
+    public boolean canCreate() {
+        return (actualSelection.isPresent() && getActualSelection().get().getOwner().isPresent() && !getUnit(actualSelection.get().getKey()).isPresent())
+                ? (getActualSelection().get().hasComplexDescription()
+                        && getCurrentPlayer().equals(getActualSelection().get().getOwner().get()))                      // SISTEMA
+                : false;
     }
 
     @Override

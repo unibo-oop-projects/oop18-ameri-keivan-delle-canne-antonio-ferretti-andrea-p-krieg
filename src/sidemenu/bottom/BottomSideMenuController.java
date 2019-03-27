@@ -9,8 +9,8 @@ import model.objects.GameObject;
 import model.objects.unit.Unit;
 
 /**
- * AMERI gameMap side menu.
- * FARE UN INTERFACCIA COMUNE PER TOP E BOTTOM CON addObserver e notifyObserver
+ * AMERI gameMap side menu. FARE UN INTERFACCIA COMUNE PER TOP E BOTTOM CON
+ * addObserver e notifyObserver
  *
  */
 public interface BottomSideMenuController extends SecondaryController {
@@ -19,15 +19,17 @@ public interface BottomSideMenuController extends SecondaryController {
 
     public void update();
 
-    /**
-     * @param obs the observer for this controller
-     */
-    void addObserver(MainController obs);
+    Optional<GameObject> getActualSelection();
 
     /**
-     * Notifies the observer.
+     * 
+     * @return true se la cosa selezionata è complessa e se è del giocatore attuale e che non ci sia già un altra unità sopra.
      */
-    void notifyObserver();
-    
-    Optional<GameObject> getActualSelection();
+    boolean canCreate();
+
+    /**
+     * 
+     * @return la lista di unità creabile
+     */
+    List<Unit> getPossibleUnit();
 }

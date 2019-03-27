@@ -92,6 +92,11 @@ public class CityImpl extends AbstractGameObject implements City {
     }
 
     @Override
+    public void endConquer() {
+        this.conqueror = Optional.empty();
+    }
+
+    @Override
     public Optional<Player> getConqueror() {
         return this.conqueror;
     }
