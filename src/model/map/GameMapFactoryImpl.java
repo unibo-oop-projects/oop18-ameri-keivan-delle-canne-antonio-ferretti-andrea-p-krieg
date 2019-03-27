@@ -10,7 +10,6 @@ import java.util.Random;
 import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import io.github.classgraph.ClassGraph;
@@ -20,7 +19,6 @@ import model.objects.abilities.WalkOnLandAbility;
 import model.objects.abilities.WalkOnWaterAbility;
 import model.objects.structures.Capital;
 import model.objects.structures.CapitalImpl;
-import model.objects.structures.Carpentry;
 import model.objects.structures.CityImpl;
 import model.objects.structures.Harbor;
 import model.objects.structures.Structure;
@@ -29,7 +27,6 @@ import model.objects.terrains.Terrain;
 import model.objects.terrains.WaterTerrain;
 import model.player.Player;
 import util.Coordinates;
-import util.CoordinatesImpl;
 import util.Rectangle;
 import util.RectangleFactory;
 import util.RectangleFactoryImpl;
@@ -140,7 +137,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                         int width = min(randomBetween(minIslandWidth, maxIslandWidth), remainingWidth);
                         int terrainsToGenerate = randomBetween(minTerrains, maxTerrains);
                         final int structuresToGenerate = randomBetween(minStructures, maxStructures);
-                        final Coordinates edge = new CoordinatesImpl(i + sideOffset, j + heightOffset);
+                        final Coordinates edge = new Coordinates(i + sideOffset, j + heightOffset);
 
                         // generate the island
                         Rectangle<Case> island = cellFactory.getFromElement(height, width,
@@ -149,7 +146,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                         // put capitals on the island
                         // TODO change
                         for (int k = 0; k < 2 && !capitals.isEmpty(); k++) {
-                            island.get(new CoordinatesImpl((island.width() * ((1 + (k * 2))) / 4), island.height() / 2))
+                            island.get(new Coordinates((island.width() * ((1 + (k * 2))) / 4), island.height() / 2))
                                     .setStructure(capitals.remove(0));
                         }
 
@@ -166,7 +163,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                         background.setSubrectangle(edge, island);
                         // setting ports, 2 to 3
                         // TODO make port position random
-                        background.get(sum(edge, new CoordinatesImpl(island.width(), island.height())))
+                        background.get(sum(edge, new Coordinates(island.width(), island.height())))
                                 .setStructure(new Harbor());
 
                         topWidth = max(topWidth, width);
@@ -192,7 +189,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
             final int structuresToGenerate) {
         if (island.toMap().values().stream().map(v -> v.getTerrain())
                 .anyMatch(t -> structureSupplier.get().canBeBuilt(t))) {
-            Stream.generate(() -> new CoordinatesImpl(randomBetween(0, island.width() - 1),
+            Stream.generate(() -> new Coordinates(randomBetween(0, island.width() - 1),
                     randomBetween(0, island.height() - 1))).distinct()
                     .filter(c -> !island.get(c).getStructure().isPresent())
                     .filter(c -> structureSupplier.get().canBeBuilt(island.get(c).getTerrain()))
@@ -206,7 +203,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
             final int terrainsToGenerate) {
         CaseFactory caseFactory = new CaseFactoryImpl();
         Stream.generate(
-                () -> new CoordinatesImpl(randomBetween(0, island.width() - 1), randomBetween(0, island.height() - 1)))
+                () -> new Coordinates(randomBetween(0, island.width() - 1), randomBetween(0, island.height() - 1)))
                 .distinct().filter(c -> !island.get(c).getStructure().isPresent()).limit(terrainsToGenerate)
                 .filter(c -> island.get(c).getTerrain() instanceof BasicTerrain).forEach(c -> {
                     island.set(c, caseFactory.getEmptyCase(terrainSupplier.get()));

@@ -23,7 +23,7 @@ import model.selection.BasicGameObjectSelection;
 import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
 import util.Coordinates;
-import util.CoordinatesImpl;
+import util.Coordinates;
 
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -81,7 +81,7 @@ public class ModelControllerImpl implements ModelController {
     private void beginningOfTurn() {
         for (int i = 0; i < map.getMapSize(); i++) {
             for (int j = 0; j < map.getMapSize(); j++) {
-                CoordinatesImpl coords = new CoordinatesImpl(i, j);
+                Coordinates coords = new Coordinates(i, j);
                 if (map.getStructure(coords).isPresent()) {
                     Structure struct = map.getStructure(coords).get();
                     if (struct.getOwner().isPresent()
@@ -147,7 +147,7 @@ public class ModelControllerImpl implements ModelController {
     private void changeOwner(final Player player) {
         for (int i = 0; i < map.getMapSize(); i++) {
             for (int j = 0; j < map.getMapSize(); j++) {
-                CoordinatesImpl coords = new CoordinatesImpl(i, j);
+                Coordinates coords = new Coordinates(i, j);
                 if (map.getStructure(coords).isPresent()) {
                     Structure struct = map.getStructure(coords).get();
                     if (struct.getOwner().isPresent() && struct.getOwner().get().equals(player)) {

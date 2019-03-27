@@ -40,7 +40,7 @@ import model.objects.structures.Capital;
 import model.objects.structures.City;
 import model.objects.unit.Unit;
 import util.Coordinates;
-import util.CoordinatesImpl;
+import util.Coordinates;
 import view.map.GameMapBuilder;
 import view.map.GameMapBuilderFactory;
 import view.map.GameMapBuilderFactoryFromBackground;
@@ -132,7 +132,7 @@ public class ViewControllerImpl implements ViewController {
         grid.prefWidthProperty().bind(grid.widthProperty());
         grid.getChildren().forEach(c -> {
             c.setOnMouseClicked(
-                    e -> this.main.cellHit(new CoordinatesImpl(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
+                    e -> this.main.cellHit(new Coordinates(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
         });
 
         StackPane side = getSideMenu();

@@ -16,7 +16,7 @@ import sidemenu.top.TopSide;
 import sidemenu.top.TopSideController;
 import sidemenu.top.TopSideControllerImpl;
 import util.Coordinates;
-import util.CoordinatesImpl;
+import util.Coordinates;
 import view.ViewController;
 import view.map.VariableCasePart;
 import view.map.VariableCasePartBuilder;
@@ -62,7 +62,7 @@ public class MainControllerImpl implements MainController {
         Map<Coordinates, String> mapBase = new HashMap<>();
         for (int i = 0; i < this.model.getMapSize(); i++) {
             for (int j = 0; j < this.model.getMapSize(); j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
+                Coordinates cords = new Coordinates(i, j);
                 mapBase.put(cords, modelObjectToViewId(this.model.getTerrain(cords)));
             }
         }
@@ -96,7 +96,7 @@ public class MainControllerImpl implements MainController {
         int mapSize = this.model.getMapSize();
         for (int i = 0; i < mapSize; i++) {
             for (int j = 0; j < mapSize; j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
+                Coordinates cords = new Coordinates(i, j);
                 grid.put(cords, getCase(cords));
             }
         }

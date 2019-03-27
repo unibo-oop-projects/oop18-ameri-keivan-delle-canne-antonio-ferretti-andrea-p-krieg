@@ -16,7 +16,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
         this.width = width;
         for (int i = 0; i < width; i++) {
             for (int j = 0; j < height; j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
+                Coordinates cords = new Coordinates(i, j);
                 this.grid.put(cords, base.apply(cords));
             }
         }
@@ -48,7 +48,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
     @Override
     public void setSubrectangle(final Coordinates edgePosition, final Rectangle<X> subrectangle) {
         if (coordiantesOutOfRange(edgePosition)
-                || coordiantesOutOfRange(new CoordinatesImpl(edgePosition.getX() + subrectangle.width(),
+                || coordiantesOutOfRange(new Coordinates(edgePosition.getX() + subrectangle.width(),
                         edgePosition.getY() + subrectangle.height()))) {
             throw new IllegalArgumentException();
         }
@@ -75,7 +75,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
         Rectangle<X> result = new RectangleImpl<X>(height, width, (p) -> this.get(p));
         for (int i = 0; i < width; i++) {
             for (int j = 0; j < width; j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
+                Coordinates cords = new Coordinates(i, j);
                 result.set(cords, this.get(Coordinates.sum(cords, edge)));
             }
         }
