@@ -60,10 +60,10 @@ public interface Coordinates {
 
     /**
      * 
-     * @param cords
-     * @param distance
-     * @param limitX
-     * @param limitY
+     * @param cords the coordinates to start with
+     * @param distance the distance from the initial coordinates
+     * @param limitX the x limit (min is 0)
+     * @param limitY the y limit (min is 0)
      * @return the set of coordinates in the given range from cords, excluding cords
      */
     static Set<Coordinates> getCoordinatesRange(final Coordinates cords, final int distance, final int limitX,

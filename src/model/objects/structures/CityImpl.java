@@ -25,13 +25,20 @@ public class CityImpl extends AbstractGameObject implements City {
     /**
      * constructor.
      * 
-     * @param player giocatore.
+     * @param player the player.
      */
     public CityImpl(final Optional<Player> player) {
         this.resource = new Population();
         if (player.isPresent()) {
             setOwner(player.get());
         }
+    }
+
+    /**
+     * constructor.
+     */
+    public CityImpl() {
+        this(Optional.empty());
     }
 
     @Override
@@ -75,9 +82,8 @@ public class CityImpl extends AbstractGameObject implements City {
     }
 
     @Override
-    public boolean canCreateThisUnit(final int unitLevel) { //DA MODIFICARE
-        return getOwner().isPresent() ? (getOwner().get().getSkillTree().getPossibleUnit().size() < unitLevel)
-                : false;
+    public boolean canCreateThisUnit(final int unitLevel) { // DA MODIFICARE
+        return getOwner().isPresent() ? (getOwner().get().getSkillTree().getPossibleUnit().size() < unitLevel) : false;
     }
 
     @Override
