@@ -65,7 +65,7 @@ public class StartGameMenuViewImpl implements StartGameMenuView {
         this.playersBox = new HBox(SPACING);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setController(final StartGameMenuController controller) {
         if (this.controllerSet) {
             throw new IllegalStateException();
@@ -74,7 +74,7 @@ public class StartGameMenuViewImpl implements StartGameMenuView {
         this.controller = controller;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void draw() {
         final Scene scene = new Scene(this.createContent());
         viewUpdate();

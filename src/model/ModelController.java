@@ -1,14 +1,15 @@
 package model;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import model.map.GameMapWithCommands;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
+import model.player.skilltree.SkillTreeAttribute;
 import model.resources.Resource;
 import model.selection.Selection;
 import util.Coordinates;
@@ -63,15 +64,52 @@ public interface ModelController {
     /**
      * AMERI.
      * 
+     * @return a list of all possible unit that a player can create
+     */
+    List<Unit> getPossibleUnit();
+
+    /**
+     * AMERI.
+     * 
      * @param unitLevel to create
      */
     void createUnitFromSelectedCity(int unitLevel);
-    
+
     /**
      * AMERI.
+     * 
      * @return se può creare l'unità.
      */
-    public boolean canCreate();
+    boolean canCreate();
+
+    /**
+     * AMERI.
+     * 
+     * @param cost costo della cosa da creare.
+     * @return true se si può creare.
+     */
+    boolean hasEnoughResources(Cost cost);
+
+    /**
+     * AMERI.
+     * 
+     * @return a list of skill attributes.
+     */
+    List<SkillTreeAttribute> getSkillTreeAttribute();
+
+    /**
+     * AMERI.
+     * 
+     * @return size of list of skill attributes.
+     */
+    int getSkillTreeAttributeSize();
+
+    /**
+     * AMERI.
+     * 
+     * @param attribute to ugrade.
+     */
+    void upgradeAttribute(SkillTreeAttribute attribute);
 
     void endGame(Player winner);
 

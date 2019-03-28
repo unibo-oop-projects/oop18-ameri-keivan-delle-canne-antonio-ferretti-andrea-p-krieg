@@ -2,6 +2,7 @@ package view;
 
 import java.util.Map;
 
+import controller.BottomSideMenuController;
 import controller.MapController;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderStroke;
@@ -11,9 +12,8 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
-import sidemenu.bottom.BottomSideMenuController;
 import util.Coordinates;
-import util.CoordinatesImpl;
+import util.Coordinates;
 import view.map.GameMapBuilder;
 import view.map.GameMapBuilderFactory;
 import view.map.GameMapBuilderFactoryFromBackground;
@@ -54,7 +54,7 @@ public class MapView implements SecondaryView {
         this.controllerSet = true;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void update() {
         if (!this.mapBuilt) {
             this.gameMapBuilderFactory = new GameMapBuilderFactoryFromBackground(this.controller.getTerrains());
@@ -77,7 +77,7 @@ public class MapView implements SecondaryView {
         });
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Region get() {
         GridPane grid = this.gameMapToDraw.build();
         grid.setBorder(new Border(
@@ -86,7 +86,7 @@ public class MapView implements SecondaryView {
         grid.prefWidthProperty().bind(grid.widthProperty());
         grid.getChildren().forEach(c -> {
             c.setOnMouseClicked(e -> this.controller
-                    .cellHit(new CoordinatesImpl(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
+                    .cellHit(new Coordinates(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
         });
         return grid;
     }

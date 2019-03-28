@@ -23,12 +23,12 @@ public class MainControllerImpl implements MainController {
         this.view.setController(this);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void callGameMenu() {
         this.model.callGameMenu();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void showMenu() {
         this.view.draw();
     }

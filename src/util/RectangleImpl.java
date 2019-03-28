@@ -16,7 +16,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
         this.width = width;
         for (int i = 0; i < width; i++) {
             for (int j = 0; j < height; j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
+                Coordinates cords = new Coordinates(i, j);
                 this.grid.put(cords, base.apply(cords));
             }
         }
@@ -29,7 +29,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
         return false;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public X get(Coordinates position) {
         if (coordiantesOutOfRange(position)) {
             throw new IllegalArgumentException();
@@ -37,7 +37,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
         return this.grid.get(position);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void set(Coordinates position, X element) {
         if (coordiantesOutOfRange(position)) {
             throw new IllegalArgumentException();
@@ -45,37 +45,37 @@ public class RectangleImpl<X> implements Rectangle<X> {
         this.grid.put(position, element);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setSubrectangle(final Coordinates edgePosition, final Rectangle<X> subrectangle) {
         if (coordiantesOutOfRange(edgePosition)
-                || coordiantesOutOfRange(new CoordinatesImpl(edgePosition.getX() + subrectangle.width(),
+                || coordiantesOutOfRange(new Coordinates(edgePosition.getX() + subrectangle.width(),
                         edgePosition.getY() + subrectangle.height()))) {
             throw new IllegalArgumentException();
         }
         subrectangle.toMap().entrySet().forEach(e -> this.set(Coordinates.sum(e.getKey(), edgePosition), e.getValue()));
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int height() {
         return this.height;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int width() {
         return this.width;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Map<Coordinates, X> toMap() {
         return new HashMap<>(this.grid);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Rectangle<X> getSubrectangle(final Coordinates edge, final int height, final int width) {
         Rectangle<X> result = new RectangleImpl<X>(height, width, (p) -> this.get(p));
         for (int i = 0; i < width; i++) {
             for (int j = 0; j < width; j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
+                Coordinates cords = new Coordinates(i, j);
                 result.set(cords, this.get(Coordinates.sum(cords, edge)));
             }
         }

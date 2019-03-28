@@ -2,6 +2,7 @@ package view;
 
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
@@ -15,6 +16,8 @@ import javafx.stage.Stage;
 public class MainViewImpl implements MainView {
 
     private static final double REDUCTION_OF_SIDE_MENU = 5;
+    private static final String SEPARATOR = System.getProperty("file.separator");
+    private static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
 
     private final Stage stage;
     private final ViewElement topLeft;
@@ -38,6 +41,7 @@ public class MainViewImpl implements MainView {
         this.bottomLeft = downLeft;
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void update() {
         final BorderPane root = new BorderPane();
@@ -58,6 +62,7 @@ public class MainViewImpl implements MainView {
         root.setCenter(this.center.get());
         root.setLeft(getSide());
         Scene scene = new Scene(root);
+        stage.getIcons().add(new Image(MENU_ICON));
         this.stage.setScene(scene);
         this.stage.show();
     }

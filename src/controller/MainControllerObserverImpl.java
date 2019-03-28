@@ -14,13 +14,13 @@ public class MainControllerObserverImpl implements MainControllerObserver {
         this.mainView = mainView;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void update() {
         secondaryControllers.forEach(c -> c.update());
         mainView.update();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void addController(SecondaryController controller) {
         this.secondaryControllers.add(controller);
     }

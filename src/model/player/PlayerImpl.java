@@ -4,12 +4,13 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
 
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 import model.Objective;
+import model.player.skilltree.SkillTree;
+import model.player.skilltree.SkillTreeImpl;
 import model.races.Race;
 import model.resources.Resource;
 
@@ -44,23 +45,23 @@ public class PlayerImpl implements Player {
         this.objective = objective;
         this.skillTree = new SkillTreeImpl(this);
     }
-
-    @Override
+    
+    /**{@inheritDoc}**/@Override
     public String getName() {
         return this.name;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getId() {
         return this.id;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Race getRace() {
         return this.race;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Objective getObjective() {
         final Objective returnObjective = this.objective;
         return returnObjective;
@@ -83,9 +84,8 @@ public class PlayerImpl implements Player {
         return this.id == other.getId();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public SkillTree getSkillTree() {
         return this.skillTree;
     }
-    
 }

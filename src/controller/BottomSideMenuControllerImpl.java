@@ -1,9 +1,8 @@
-package sidemenu.bottom;
+package controller;
 
 import java.util.List;
 import java.util.Optional;
 
-import controller.SecondaryControllerImpl;
 import model.ModelController;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
@@ -27,27 +26,49 @@ public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implem
         this.model = model;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void createUnit(final int unitLevel) {
         model.createUnitFromSelectedCity(unitLevel);
         super.notifyObserver();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Optional<GameObject> getActualSelection() {
         return model.getActualSelection();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean canCreate() {
         return model.canCreate();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean hasEnoughResourcesToCreate(final Unit unit) {
+        if (!unit.getOwner().isPresent()) {
+            throw new IllegalStateException();
+        } else {
+            return model.hasEnoughResources(unit.getCost());
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Unit> getPossibleUnit() {
-        if (!getActualSelection().isPresent() || !getActualSelection().get().getOwner().isPresent()) {
-            throw new IllegalStateException();
-        }
-        return getActualSelection().get().getOwner().get().getSkillTree().getPossibleUnit();
+        return model.getPossibleUnit();
     }
+
 }

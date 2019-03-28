@@ -25,7 +25,7 @@ public class CityImpl extends AbstractGameObject implements City {
     /**
      * constructor.
      * 
-     * @param player giocatore.
+     * @param player the player.
      */
     public CityImpl(final Optional<Player> player) {
         this.resource = new Population();
@@ -34,62 +34,63 @@ public class CityImpl extends AbstractGameObject implements City {
         }
     }
 
-    @Override
     public int getQuantity() {
         return POPULATION;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Resource getResource() {
         return this.resource;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean canBeBuilt(final Terrain terrain) {
         return true;
     }
 
-    @Override // Poi prenderle dallo skillTree
-    public Unit createUnit(final int unitLevel) {
-        final List<Unit> possibleUnit;
-        if (getOwner().isPresent()) {
-            possibleUnit = getOwner().get().getSkillTree().getPossibleUnit();
-            if (possibleUnit.size() > unitLevel) {
-                return possibleUnit.get(unitLevel);
-            } else {
-                throw new IndexOutOfBoundsException();
-            }
-        } else {
-            throw new IllegalStateException();
-        }
-    }
+    //TOLTO E LO FACCIO NEL MODEL. VEDI SE CONCETUALEMENTE è GIUSTO ( nel model cambio solo il pezzetto nel setUnit)
+//    /**{@inheritDoc}**/@Override // Poi prenderle dallo skillTree
+//    public Unit createUnit(final int unitLevel) {
+//        final List<Unit> possibleUnit;
+//        if (getOwner().isPresent()) {
+//            possibleUnit = getOwner().get().getSkillTree().getPossibleUnit();
+//            if (possibleUnit.size() > unitLevel) {
+//                return possibleUnit.get(unitLevel);
+//            } else {
+//                throw new IndexOutOfBoundsException();
+//            }
+//        } else {
+//            throw new IllegalStateException();
+//        }
+//    }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getDescription() {
         return "City" + "\nOwner: " + getOwnerName();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean hasComplexDescription() {
         return true;
     }
 
-    @Override
-    public boolean canCreateThisUnit(final int unitLevel) { // DA MODIFICARE
-        return getOwner().isPresent() ? (getOwner().get().getSkillTree().getPossibleUnit().size() < unitLevel) : false;
-    }
+    //TOLTO COME createUnit ( non so comunque se già lo usavo prima)
+//    /**{@inheritDoc}**/@Override
+//    public boolean canCreateThisUnit(final int unitLevel) { // DA MODIFICARE
+//        return getOwner().isPresent() && (getOwner().get().getSkillTree().getPossibleUnit().size() < unitLevel);
+//    }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void initiateConquer(final Player player) {
         this.conqueror = Optional.of(player);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void endConquer() {
         this.conqueror = Optional.empty();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Optional<Player> getConqueror() {
         return this.conqueror;
     }

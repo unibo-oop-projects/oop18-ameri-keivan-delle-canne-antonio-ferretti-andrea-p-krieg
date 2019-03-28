@@ -35,7 +35,7 @@ public class ImageViewPane extends Region {
 		this(new ImageView());
 	}
 
-	@Override
+	/**{@inheritDoc}**/@Override
 	protected void layoutChildren() {
 		ImageView imageView = imageViewProperty.get();
 		if (imageView != null) {
@@ -49,7 +49,7 @@ public class ImageViewPane extends Region {
 	public ImageViewPane(ImageView imageView) {
 		imageViewProperty.addListener(new ChangeListener<ImageView>() {
 
-			@Override
+			/**{@inheritDoc}**/@Override
 			public void changed(ObservableValue<? extends ImageView> arg0, ImageView oldIV, ImageView newIV) {
 				if (oldIV != null) {
 					getChildren().remove(oldIV);

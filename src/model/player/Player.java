@@ -3,6 +3,7 @@ package model.player;
 import java.util.Map;
 
 import model.Objective;
+import model.player.skilltree.SkillTree;
 import model.races.Race;
 import model.resources.Resource;
 

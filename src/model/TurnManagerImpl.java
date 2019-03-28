@@ -51,7 +51,7 @@ public class TurnManagerImpl implements TurnManager {
         }
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean nextTurn() {
         if (this.isWinner(this.actualTurnPlayer)) {
             return true;
@@ -61,13 +61,13 @@ public class TurnManagerImpl implements TurnManager {
         }
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Player getTurnPlayer() {
         final Player returnPlayer = this.actualTurnPlayer;
         return returnPlayer;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void removePlayer(final Player player) {
         this.inGamePlayers.remove(player);
         this.playerIterator = this.inGamePlayers.iterator();

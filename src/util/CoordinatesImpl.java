@@ -19,7 +19,7 @@ public class CoordinatesImpl implements Coordinates {
 		return y;
 	}
 
-	@Override
+	/**{@inheritDoc}**/@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
@@ -28,7 +28,7 @@ public class CoordinatesImpl implements Coordinates {
 		return result;
 	}
 
-	@Override
+	/**{@inheritDoc}**/@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
 			return true;
@@ -44,7 +44,7 @@ public class CoordinatesImpl implements Coordinates {
 		return true;
 	}
 
-	@Override
+	/**{@inheritDoc}**/@Override
 	public String toString() {
 		return "CoordinatesImpl [x=" + x + ", y=" + y + "]";
 	}

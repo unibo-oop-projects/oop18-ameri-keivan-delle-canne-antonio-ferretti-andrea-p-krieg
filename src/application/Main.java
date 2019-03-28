@@ -1,5 +1,7 @@
 package application;
 
+import controller.BottomSideMenuController;
+import controller.BottomSideMenuControllerImpl;
 import controller.MainControllerObserver;
 import controller.MainControllerObserverImpl;
 import controller.MapController;
@@ -8,22 +10,18 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 import model.ModelController;
 import model.ModelControllerImpl;
-import sidemenu.bottom.BottomSideMenuController;
-import sidemenu.bottom.BottomSideMenuControllerImpl;
-import sidemenu.bottom.BottomSideMenuView;
-import sidemenu.bottom.BottomSideMenuViewImpl;
+import view.BottomSideMenuView;
+import view.BottomSideMenuViewImpl;
 import view.MainViewImpl;
 import view.MapView;
 import view.TopSideMenuView;
-import view.ViewControllerImpl;
-import view.objects.ImageFactoryWithCache;
 
 /**
  * Class that starts the application.
  */
 public class Main extends Application {
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void start(final Stage primaryStage) throws Exception {
 //        final MainController mainC = new MainControllerImpl(
 //                new ViewControllerImpl(primaryStage, new ImageFactoryWithCache()), new ModelControllerImpl());

@@ -31,42 +31,42 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
         this.view.setController(this);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void showMenu() {
         this.view.draw();
     }
 
-    @Override// DEVO PASSARE UNA COPIA DIFENSIVA DEI GIOCATORI
+    /**{@inheritDoc}**/@Override// DEVO PASSARE UNA COPIA DIFENSIVA DEI GIOCATORI
     public void startGame() {
         this.model.startGame();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getMinimumPlayers() {
         return model.getMinimumPlayers();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getMaximumPlayers() {
         return model.getMaximumPlayers();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void setCurrentPlayers(final int currentPlayers) {
         model.setCurrentPlayers(currentPlayers);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getCurrentPlayers() {
         return model.getPlayerNumber();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public List<String> getRaceNameList() {
         return model.getRaceNameList();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean verify(final int id, final String name, final String raceName) {
         return (!checkEmptyOrNullStr(name) && !checkEmptyOrNullStr(raceName))
                 ? model.canAddThePlayer(id, name, raceName)
@@ -77,7 +77,7 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
         return string == null || string.isEmpty();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean canStartGame() {
         return model.canStart();
     } 
