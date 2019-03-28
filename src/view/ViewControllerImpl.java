@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 //package view;
 //
 //import javafx.scene.text.Font;
@@ -194,6 +195,7 @@
 //        Text player = new Text("Race: \nGold: \nPopulation: \nWood: \n");
 //        text.setFont(Font.font("Verdana", FontWeight.BOLD, 20));
 //        player.setFont(Font.font("Verdana", 15));
+
 //        split.setTop(top);
 //        top.getChildren().add(text);
 //        top.getChildren().add(player);

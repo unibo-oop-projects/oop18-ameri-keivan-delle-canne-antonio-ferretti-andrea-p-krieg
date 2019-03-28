@@ -25,7 +25,7 @@ public class CityImpl extends AbstractGameObject implements City {
     /**
      * constructor.
      * 
-     * @param player giocatore.
+     * @param player the player.
      */
     public CityImpl(final Optional<Player> player) {
         this.resource = new Population();
@@ -34,7 +34,6 @@ public class CityImpl extends AbstractGameObject implements City {
         }
     }
 
-    /**{@inheritDoc}**/@Override
     public int getQuantity() {
         return POPULATION;
     }

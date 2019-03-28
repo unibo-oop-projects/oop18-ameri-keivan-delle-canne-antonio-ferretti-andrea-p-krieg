@@ -46,27 +46,26 @@ final class ModelToViewConverterUtils {
     // classi come Unit che estendono e non implementano interfaccie direttamente
     static String modelObjectToViewId(final GameObject from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
-        if (from.getOwner().isPresent()) {
-            result.append(getSpacedFromCamelCase(from.getOwner().get().getRace().getClass().getSimpleName()));
-        } else if (from instanceof Terrain) {
+        if (from instanceof Terrain) {
             result.append("terrain");
         } else {
-            result.append("neutral");
-        }
-        result.append(System.getProperty("file.separator"));
-
-        if (from instanceof Unit) {
-            result.append(getSpacedFromCamelCase(Unit.class.getSimpleName()));
+            if (from.getOwner().isPresent()) {
+                result.append(getSpacedFromCamelCase(from.getOwner().get().getRace().getClass().getSimpleName()));
+            } else {
+                result.append("neutral");
+            }
             result.append(System.getProperty("file.separator"));
-        } else if (from instanceof Structure) {
-            result.append(getSpacedFromCamelCase(Structure.class.getSimpleName()));
-            result.append(System.getProperty("file.separator"));
+            if (from instanceof Unit) {
+                result.append(getSpacedFromCamelCase(Unit.class.getSimpleName()));
+            } else if (from instanceof Structure) {
+                result.append(getSpacedFromCamelCase(Structure.class.getSimpleName()));
+            }
         }
-
 //        else {
 //            result.append(getSpacedFromCamelCase(
 //                    from.getClass().getInterfaces()[GAME_OBJECT_INTERFACE_POSITION].getSimpleName()));
 //        }
+        result.append(System.getProperty("file.separator"));
         result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
         result.append(SPRITES_EXTENSION);
 

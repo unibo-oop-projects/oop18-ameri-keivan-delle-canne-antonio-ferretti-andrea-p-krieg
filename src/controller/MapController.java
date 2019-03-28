@@ -12,7 +12,7 @@ import model.objects.structures.Structure;
 import model.objects.unit.Unit;
 import model.selection.Selection;
 import util.Coordinates;
-import util.CoordinatesImpl;
+import util.Coordinates;
 import view.UpdatableView;
 import view.map.VariableCasePart;
 import view.map.VariableCasePartBuilder;
@@ -43,7 +43,7 @@ public class MapController extends SecondaryControllerImpl {
 		Map<Coordinates, String> mapBase = new HashMap<>();
         for (int i = 0; i < this.model.getMapSize(); i++) {
             for (int j = 0; j < this.model.getMapSize(); j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
+                Coordinates cords = new Coordinates(i, j);
                 mapBase.put(cords, modelObjectToViewId(this.model.getTerrain(cords)));
             }
         }
@@ -58,7 +58,7 @@ public class MapController extends SecondaryControllerImpl {
 		int mapSize = this.model.getMapSize();
 		for (int i = 0; i < mapSize; i++) {
 			for (int j = 0; j < mapSize; j++) {
-				Coordinates cords = new CoordinatesImpl(i, j);
+				Coordinates cords = new Coordinates(i, j);
 				grid.put(cords, getCase(cords));
 			}
 		}
@@ -88,7 +88,7 @@ public class MapController extends SecondaryControllerImpl {
 	 * 
 	 * @param cords The cords in which the user hit
 	 */
-	public void cellHit(final CoordinatesImpl cords) {
+	public void cellHit(final Coordinates cords) {
 		model.selectCell(cords);
 		super.notifyObserver();
 	}

@@ -8,7 +8,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import util.Coordinates;
-import util.CoordinatesImpl;
+import util.Coordinates;
 import view.objects.ImageFactory;
 import view.objects.ImageFactoryWithCache;
 
@@ -29,7 +29,7 @@ class GameMapBuilderImpl implements GameMapBuilder {
         this.size = (int) Math.sqrt(base.size());
         for (int i = 0; i < this.size; i++) {
             for (int j = 0; j < this.size; j++) {
-                Coordinates cords = new CoordinatesImpl(i, j);
+                Coordinates cords = new Coordinates(i, j);
                 this.map.put(cords, new CaseBuilderImpl(base.get(cords), imageFactory));
             }
         }
@@ -64,7 +64,7 @@ class GameMapBuilderImpl implements GameMapBuilder {
             for (int j = 0; j < size; j++) {
                 final int x = i;
                 final int y = j;
-                Coordinates cords = new CoordinatesImpl(x, y);
+                Coordinates cords = new Coordinates(x, y);
                 StackPane cell = this.map.get(cords).get();
                 cell.prefHeightProperty().bind(result.heightProperty().divide(size));
                 cell.prefWidthProperty().bind(result.widthProperty().divide(size));

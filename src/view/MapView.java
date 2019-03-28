@@ -13,7 +13,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import util.Coordinates;
-import util.CoordinatesImpl;
+import util.Coordinates;
 import view.map.GameMapBuilder;
 import view.map.GameMapBuilderFactory;
 import view.map.GameMapBuilderFactoryFromBackground;
@@ -86,7 +86,7 @@ public class MapView implements SecondaryView {
         grid.prefWidthProperty().bind(grid.widthProperty());
         grid.getChildren().forEach(c -> {
             c.setOnMouseClicked(e -> this.controller
-                    .cellHit(new CoordinatesImpl(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
+                    .cellHit(new Coordinates(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
         });
         return grid;
     }
