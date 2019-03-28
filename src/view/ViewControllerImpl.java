@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 //package view;
 //
 //import javafx.scene.text.Font;
