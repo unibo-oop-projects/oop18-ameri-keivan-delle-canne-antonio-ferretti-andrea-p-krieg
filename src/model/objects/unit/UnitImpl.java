@@ -1,36 +1,32 @@
 package model.objects.unit;
 
 import java.util.HashSet;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
+import model.Cost;
 import model.objects.AbstractGameObject;
 import model.objects.abilities.Ability;
 import model.objects.abilities.WalkOnLandAbility;
 import model.player.Player;
-import model.resources.Resource;
 
 /**
  * 
- * classe che viene usata per gestire le unità.
+ * classe che rappresenta le unità del gioco.
  * 
- * SCRIVER DI COME FUNZIONA IL MOVIEMENTO ovvero il primo movimento e
- * eventualmente quello dopo l'attacco. dire che il primo movimento nel
- * costruttore è settato a true perchè inizialmente non si deve muovere.
+ * DA RIGUARDARE:
+ *  - i due campi Cost, ovvero unitCost e unlockUnitCost. Vedere se estendere la classe cost come faccio in SkillTreeAttribute;
+ *  - togliere il fatto che un'unità può anche non avere un owner.
  * 
- * Spiegare come funziona move() nella documentazione
- * 
- * e dire che quando si muove dopo l'attacco se potesse non può più attaccare
- * 
- * il primo movimento lo fa solo se non ha ancora attaccato.
+ * PER LA DOCUMENTAZIONE:
+ *  - scrivere come funziona il movimento, ovvero il primo movimento e  eventualmente quello dopo l'attacco.
+ *  - dire che il primo movimento nel costruttore è settato a true perchè inizialmente non si deve muovere.
+ *  - spiagere il funzionamento di move().
+ *  - dire che quando si muove dopo l'attacco, anche se potesse, non potrà più attaccare.
+ *  - firstMovement lo fa solo se non ha ancora attaccato.
  *
  */
 public class UnitImpl extends AbstractGameObject implements Unit {
 
-    private static final String FREE = "Free";
     private final String name;
     private final int strength;
     private final int initialHp;
@@ -44,8 +40,8 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     private final boolean canMoveAfterAttack;
     private final boolean moveOnKill;
     private final Set<Ability> abilities;
-    private final Optional<Map<Resource, Integer>> unitCost;
-    private final Optional<Map<Resource, Integer>> unitUnlockCost;
+    private final Cost unitCost;
+    private final Cost unitUnlockCost;
 
     /**
      * UnitImpl constructor.
@@ -65,8 +61,8 @@ public class UnitImpl extends AbstractGameObject implements Unit {
      */
     public UnitImpl(final Player owner, final String name, final int strength, final int initialHp,
             final int movementRange, final int attackRange, final int possibleAttack, final boolean canMoveAfterAttack,
-            final boolean moveOnKill, final Optional<Map<Resource, Integer>> unitCost,
-            final Optional<Map<Resource, Integer>> unitUnlockCost) {
+            final boolean moveOnKill, final Cost unitCost,
+            final Cost unitUnlockCost) {
         setOwner(owner);
         this.name = name;
         this.strength = strength;
@@ -131,7 +127,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
         if (canMove()) {
             if (!this.didFirstMovement) {
                 this.didFirstMovement = true;
-            } else if (this.canMoveAfterAttack){
+            } else if (this.canMoveAfterAttack) {
                 this.movedAfterAttack = true;
                 this.attackCount = this.possibleAttack;
             }
@@ -208,43 +204,23 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     }
 
     /**{@inheritDoc}**/@Override
-    public Optional<Map<Resource, Integer>> getUnitCost() {
+    public Cost getCost() {
         return this.unitCost;
     }
 
     /**{@inheritDoc}**/@Override
-    public String getUnitCostToString() {
-        return getCostToString(this.unitCost);
+    public String getCostToString() {
+        return this.unitCost.toString();
 
     }
 
     /**{@inheritDoc}**/@Override
-    public Optional<Map<Resource, Integer>> getUnlockUnitCost() {
+    public Cost getUnlockCost() {
         return this.unitUnlockCost;
     }
 
     /**{@inheritDoc}**/@Override
-    public String getUnitUnlockCostToString() {
-        return getCostToString(this.unitUnlockCost);
-    }
-
-    private String getCostToString(final Optional<Map<Resource, Integer>> map) {
-        if (!map.isPresent()) {
-            return FREE;
-        } else {
-            String result = "";
-            boolean first = true;
-            for (Entry<Resource, Integer> e : map.get().entrySet().stream()
-                    .sorted((e1, e2) -> e1.getKey().getName().compareTo(e2.getKey().getName()))
-                    .collect(Collectors.toList())) {
-                if (first) {
-                    result += (e.getValue() + " " + e.getKey().getName());
-                    first = false;
-                } else {
-                    result += (", " + e.getValue() + " " + e.getKey().getName());
-                }
-            }
-            return result;
-        }
+    public String getUnlockCostToString() {
+        return this.unitUnlockCost.toString();
     }
 }

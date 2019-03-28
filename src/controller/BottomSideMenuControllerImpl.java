@@ -1,9 +1,8 @@
-package sidemenu.bottom;
+package controller;
 
 import java.util.List;
 import java.util.Optional;
 
-import controller.SecondaryControllerImpl;
 import model.ModelController;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
@@ -60,10 +59,7 @@ public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implem
         if (!unit.getOwner().isPresent()) {
             throw new IllegalStateException();
         } else {
-            if (unit.getUnitCost().isPresent()) {
-                return model.hasEnoughResources(unit.getUnitCost().get());
-            }
-            return true;
+            return model.hasEnoughResources(unit.getCost());
         }
     }
 

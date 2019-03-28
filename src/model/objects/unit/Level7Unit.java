@@ -2,8 +2,8 @@ package model.objects.unit;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
+import model.CostImpl;
 import model.player.Player;
 import model.resources.Gold;
 import model.resources.Population;
@@ -26,6 +26,8 @@ public class Level7Unit extends UnitImpl {
     private static final int GOLD_COST = 600;
     private static final int WOOD_COST = 550;
     private static final int POPULATION_COST = 5;
+    private static final int UNLOCK_GOLD_COST = 1000;
+    private static final int UNLOCK_WOOD_COST = 1000;
     private static final boolean CAN_MOVE_AFTER_ATTACK = false;
     private static final boolean MOVE_ON_KILL = false;
 
@@ -38,7 +40,7 @@ public class Level7Unit extends UnitImpl {
         super(owner, NAME, STRENGTH + owner.getRace().getStrBoost(TYPE), HP + owner.getRace().getHpBoost(TYPE),
                 MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
-                Optional.of(mapOfCost()), Optional.empty());
+                new CostImpl(mapOfCost()),  new CostImpl(mapOfUnlockCost()));
     }
 
     private static Map<Resource, Integer> mapOfCost() {
@@ -48,4 +50,12 @@ public class Level7Unit extends UnitImpl {
         map.put(new Population(), POPULATION_COST);
         return map;
     }
+
+    private static Map<Resource, Integer> mapOfUnlockCost() {
+        final Map<Resource, Integer> map = new HashMap<>();
+        map.put(new Gold(), UNLOCK_GOLD_COST);
+        map.put(new Wood(), UNLOCK_WOOD_COST);
+        return map;
+    }
+    
 }

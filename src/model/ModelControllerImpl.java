@@ -14,8 +14,8 @@ import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
-import model.player.SkillTreeAttribute;
-import model.player.UnitLevel;
+import model.player.skilltree.SkillTreeAttribute;
+import model.player.skilltree.UnitLevel;
 import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
@@ -113,7 +113,8 @@ public class ModelControllerImpl implements ModelController {
                         }
                     } else if (struct.getConqueror().isPresent()
                             && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
-                        if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get().equals(struct.getConqueror().get())) {
+                        if (map.getUnit(coords).isPresent()
+                                && map.getUnit(coords).get().getOwner().get().equals(struct.getConqueror().get())) {
                             if (struct instanceof Capital) {
                                 Player defeated = struct.getOwner().get();
                                 this.changeOwner(defeated);
@@ -122,7 +123,8 @@ public class ModelControllerImpl implements ModelController {
                             } else {
                                 struct.setOwner(this.turnManager.getTurnPlayer());
                             }
-                        } else if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get().equals(this.turnManager.getTurnPlayer())){
+                        } else if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get()
+                                .equals(this.turnManager.getTurnPlayer())) {
                             struct.endConquer();
                         } else {
                             struct.initiateConquer(this.turnManager.getTurnPlayer());
@@ -134,11 +136,17 @@ public class ModelControllerImpl implements ModelController {
                     if (unit.getOwner().isPresent() && unit.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
                         unit.reset();
                         if (beginning) {
-                            this.turnManager.getTurnPlayer().decreaseResource(this.turnManager.getTurnPlayer().getResourceMap().keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get(),
-                                    this.turnManager.getTurnPlayer().getResource(this.turnManager.getTurnPlayer().getResourceMap().keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get()));
+                            this.turnManager.getTurnPlayer().decreaseResource(
+                                    this.turnManager.getTurnPlayer().getResourceMap().keySet().stream()
+                                            .filter(r -> r.getName().equals("Population")).findFirst().get(),
+                                    this.turnManager.getTurnPlayer()
+                                            .getResource(this.turnManager.getTurnPlayer().getResourceMap().keySet()
+                                                    .stream().filter(r -> r.getName().equals("Population")).findFirst()
+                                                    .get()));
                             beginning = false;
                         }
-                        this.turnManager.getTurnPlayer().addResource(this.turnManager.getTurnPlayer().getResourceMap().keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get(), 1);
+                        this.turnManager.getTurnPlayer().addResource(this.turnManager.getTurnPlayer().getResourceMap()
+                                .keySet().stream().filter(r -> r.getName().equals("Population")).findFirst().get(), 1);
                     }
                 }
             }
@@ -371,22 +379,21 @@ public class ModelControllerImpl implements ModelController {
 
     /** {@inheritDoc} **/
     @Override
-    public boolean canCreate() {
-        return (actualSelection.isPresent() && getActualSelection().get().getOwner().isPresent()
-                && !getUnit(actualSelection.get().getKey()).isPresent())
-                        ? (getActualSelection().get().hasComplexDescription()
-                                && getCurrentPlayer().equals(getActualSelection().get().getOwner().get())) // TODO:
-                                                                                                           // SISTEMA
-                        : false;
+    public boolean canCreate() { // TODO Ameri : SISTEMA
+        return (actualSelection.isPresent()
+                && getActualSelection().get().getOwner().isPresent()
+                && !getUnit(actualSelection.get().getKey()).isPresent()
+                && (getActualSelection().get().hasComplexDescription()
+                        && getCurrentPlayer().equals(getActualSelection().get().getOwner().get())));
     }
 
     /** {@inheritDoc} **/
     @Override
-    public boolean hasEnoughResources(final Map<Resource, Integer> cost) {
-        return (cost.entrySet().stream()
+    public boolean hasEnoughResources(final Cost cost) { // TODO Ameri: riguarda.
+        return (!cost.getCost().isPresent() || (cost.getCost().isPresent() && cost.getCost().get().entrySet().stream()
                 .filter(e -> getCurrentPlayer().getResourceMap().containsKey(e.getKey())
                         && getCurrentPlayer().getResourceMap().get(e.getKey()) >= e.getValue())
-                .collect(Collectors.toList()).size() == cost.size());
+                .collect(Collectors.toList()).size() == cost.getCost().get().size()));
     }
 
     /** {@inheritDoc} **/

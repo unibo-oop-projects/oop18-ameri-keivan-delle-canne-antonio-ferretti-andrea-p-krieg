@@ -9,6 +9,8 @@ import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 import model.Objective;
+import model.player.skilltree.SkillTree;
+import model.player.skilltree.SkillTreeImpl;
 import model.races.Race;
 import model.resources.Resource;
 

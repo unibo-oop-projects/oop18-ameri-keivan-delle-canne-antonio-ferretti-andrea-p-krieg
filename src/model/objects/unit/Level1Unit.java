@@ -2,8 +2,8 @@ package model.objects.unit;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
+import model.CostImpl;
 import model.player.Player;
 import model.resources.Gold;
 import model.resources.Population;
@@ -28,12 +28,12 @@ public class Level1Unit extends UnitImpl {
     private static final String NAME = "Basic Soldier";
     private static final int STRENGTH = 20;
     private static final int HP = 20;
-    private static final int MOV_RANGE = 1;
+    private static final int MOV_RANGE = 4;             //TODO rimetti a 1
     private static final int ATT_RANGE = 1;
     private static final int POSSIBLE_ATT = 1;
     private static final int GOLD_COST = 100;
     private static final int WOOD_COST = 100;
-    private static final int POPULATION_COST = 1;
+    private static final int POPULATION_COST = 0;       //TODO rimetti a 1
     private static final boolean CAN_MOVE_AFTER_ATTACK = false;
     private static final boolean MOVE_ON_KILL = true;
 
@@ -46,7 +46,7 @@ public class Level1Unit extends UnitImpl {
         super(owner, NAME, STRENGTH + owner.getRace().getStrBoost(TYPE), HP + owner.getRace().getHpBoost(TYPE),
                 MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
-                Optional.of(mapOfCost()), Optional.empty());
+                new CostImpl(mapOfCost()),  new CostImpl());
     }
 
     private static Map<Resource, Integer> mapOfCost() {

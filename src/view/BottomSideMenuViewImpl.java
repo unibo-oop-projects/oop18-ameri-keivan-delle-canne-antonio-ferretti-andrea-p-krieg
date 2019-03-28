@@ -1,9 +1,10 @@
-package sidemenu.bottom;
+package view;
 
 import java.awt.Toolkit;
 import java.util.List;
 import java.util.Optional;
 
+import controller.BottomSideMenuController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
@@ -40,7 +41,9 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
     private static final double MENU_SPACING = 8;
     private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
-    private static final String GRID_BUTTON_TEXT = "Creates";
+
+    private static final String ACTION_BUTTON_TEXT = "Create";
+    private static final String GRID_BUTTON_TEXT = "Create";
 
     private BottomSideMenuController controller;
     private boolean controllerSet;
@@ -84,15 +87,15 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
         final GridPane gridPane = new GridPane();
         final List<Unit> unitList = controller.getPossibleUnit();
         gridPane.setHgap(DIALOG_COLUMNS);
-        gridPane.setVgap(unitList.size());
+        gridPane.setVgap(unitList.size());                      //TODO nello skilltree dialog uso un metodo per prendere la grandezza.
         unitList.forEach(unit -> {
             final Label nameLabel = new Label(unit.getName());
-            final Label costLabel = new Label(unit.getUnitCostToString());
+            final Label costLabel = new Label(unit.getCostToString());
             nameLabel.setFont(FONT);
             nameLabel.setTextFill(Color.BLACK);
             final Button button = new Button(GRID_BUTTON_TEXT);
             button.setOnAction(e -> {
-                controller.createUnit(unitList.indexOf(unit)); // TODO forse da prendere dal controller
+                controller.createUnit(unitList.indexOf(unit)); // TODO forse da prendere dal controller. Lo uso poi anche dopo.
                 alert.close(); // TODO  vedi se si può fare meglio, senza passare alert.
             });
             if (!controller.hasEnoughResourcesToCreate(unit)) {
@@ -113,22 +116,25 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
         Optional<GameObject> gameObject = controller.getActualSelection();
         bottomSideMenu.getChildren().clear();
         final TextArea textArea = new TextArea();
-        final Button create = new Button("Create"); // TODO FORSE DA METTERE ESTERNO
-        create.setVisible(false);
+        final Button action = new Button(ACTION_BUTTON_TEXT);
+        action.setVisible(false);
 
         if (!gameObject.isPresent()) {
-            textArea.setText("Nothing selected"); // TOFORSE DA METTERE ESTERNO
+            textArea.setText("Nothing selected"); // TODO FORSE DA METTERE ESTERNO
         } else {
             textArea.setText(gameObject.get().getDescription());
             if (controller.canCreate()) {
-                create.setVisible(true);
-                create.setOnAction(e -> complexDescriptionMenuDialog(gameObject.get()));
+                action.setVisible(true);
+                action.setOnAction(e -> complexDescriptionMenuDialog(gameObject.get()));
             }
         }
         textArea.setFont(FONT);
         textArea.setEditable(false);
-        textArea.setStyle("-fx-opacity: 2.0;");
-        bottomSideMenu.getChildren().addAll(textArea, create);
+        textArea.setMouseTransparent(true);
+        textArea.setFocusTraversable(false);
+        textArea.setStyle("-fx-opacity: 2.0;"); //TODO penso inutile
+        action.setFocusTraversable(false);
+        bottomSideMenu.getChildren().addAll(textArea, action);
         bottomSideMenu.setAlignment(Pos.CENTER);
     }
 

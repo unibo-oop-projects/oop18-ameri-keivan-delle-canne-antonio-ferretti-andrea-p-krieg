@@ -2,8 +2,8 @@ package model.objects.unit;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
+import model.CostImpl;
 import model.player.Player;
 import model.resources.Gold;
 import model.resources.Population;
@@ -37,7 +37,7 @@ public class Level2Unit extends UnitImpl {
         super(owner, NAME, STRENGTH + owner.getRace().getStrBoost(TYPE), HP + owner.getRace().getHpBoost(TYPE),
                 MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
-                Optional.of(mapOfCost()), Optional.empty());
+                new CostImpl(mapOfCost()),  new CostImpl());
     }
 
     private static Map<Resource, Integer> mapOfCost() {

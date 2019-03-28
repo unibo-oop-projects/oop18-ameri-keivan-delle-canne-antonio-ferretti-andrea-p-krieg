@@ -10,7 +10,7 @@ import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
-import model.player.SkillTreeAttribute;
+import model.player.skilltree.SkillTreeAttribute;
 import model.resources.Resource;
 import model.selection.Selection;
 import util.Coordinates;
@@ -86,10 +86,10 @@ public interface ModelController {
     /**
      * AMERI.
      * 
-     * @param cost            costo della cosa da creare.
+     * @param cost costo della cosa da creare.
      * @return true se si può creare.
      */
-    boolean hasEnoughResources(Map<Resource, Integer> cost);
+    boolean hasEnoughResources(Cost cost);
 
     /**
      * AMERI.
@@ -107,6 +107,7 @@ public interface ModelController {
 
     /**
      * AMERI.
+     * 
      * @param attribute to ugrade.
      */
     void upgradeAttribute(SkillTreeAttribute attribute);

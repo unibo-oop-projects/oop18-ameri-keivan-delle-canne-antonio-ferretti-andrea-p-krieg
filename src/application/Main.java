@@ -1,5 +1,7 @@
 package application;
 
+import controller.BottomSideMenuController;
+import controller.BottomSideMenuControllerImpl;
 import controller.MainControllerObserver;
 import controller.MainControllerObserverImpl;
 import controller.MapController;
@@ -8,10 +10,8 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 import model.ModelController;
 import model.ModelControllerImpl;
-import sidemenu.bottom.BottomSideMenuController;
-import sidemenu.bottom.BottomSideMenuControllerImpl;
-import sidemenu.bottom.BottomSideMenuView;
-import sidemenu.bottom.BottomSideMenuViewImpl;
+import view.BottomSideMenuView;
+import view.BottomSideMenuViewImpl;
 import view.MainViewImpl;
 import view.MapView;
 import view.TopSideMenuView;

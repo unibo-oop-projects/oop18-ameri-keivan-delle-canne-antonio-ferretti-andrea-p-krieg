@@ -36,7 +36,7 @@ public class LastAliveGameMode implements GameRules {
 
     /**{@inheritDoc}**/@Override
     public int getInitialValues() {
-        return 100;
+        return 10000;
     }
 
 }
