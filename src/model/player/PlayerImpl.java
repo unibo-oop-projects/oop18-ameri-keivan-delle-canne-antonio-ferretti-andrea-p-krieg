@@ -21,7 +21,6 @@ public class PlayerImpl implements Player {
     private final String name;
     private final int id;
     private final Race race;
-    private final Map<Resource, Integer> resources;
     private final Objective objective;
     private final SkillTree skillTree;
 
@@ -38,43 +37,12 @@ public class PlayerImpl implements Player {
      * 
      * @param initialValues the initial values of each resource
      */
-    public PlayerImpl(final String name, final int id, final Race race, final Objective objective,
-            final int initialValues) {
+    public PlayerImpl(final String name, final int id, final Race race, final Objective objective) {
         this.name = name;
         this.id = id;
         this.race = race;
         this.objective = objective;
-        // TODO Get the initial value from the current GameMode selected
-        this.resources = getResource(initialValues);
         this.skillTree = new SkillTreeImpl(this);
-    }
-
-    /**
-     * @return the map initialized with every Resource implemented
-     */
-    private Map<Resource, Integer> getResource(final int value) {
-        final Map<Resource, Integer> resourcesMap = new HashMap<>();
-        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.resources").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.resources.Resource").filter(c -> !c.getSimpleName().equals("AbstractResource"));
-            List<String> widgetClassNames = widgetClasses.getNames();
-
-            widgetClassNames.forEach(i -> {
-                try {
-                    final Class<?> clazz = Class.forName(i);
-                    final Object object = clazz.newInstance();
-                    if (clazz.getSimpleName().equals("Population")) {
-                        resourcesMap.put((Resource) object, 0);
-                    } else {
-                        resourcesMap.put((Resource) object, value);
-                    }
-                } catch (ClassNotFoundException e) {
-                    throw new IllegalAccessError();
-                } catch (InstantiationException | IllegalAccessException e) {
-                    e.printStackTrace();
-                }
-            });
-        }
-        return resourcesMap;
     }
 
     @Override
@@ -93,25 +61,6 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public int getResource(final Resource resource) {
-        return this.resources.get(resource);
-    }
-
-    @Override
-    public void addResource(final Resource resource, final int quantity) {
-        this.resources.put(resource, this.resources.get(resource) + quantity);
-    }
-
-    @Override
-    public void decreaseResource(final Resource resource, final int quantity) {
-        if (this.resources.get(resource) - quantity < 0) {
-            throw new IllegalArgumentException();
-        } else {
-            this.resources.put(resource, this.resources.get(resource) - quantity);
-        }
-    }
-
-    @Override
     public Objective getObjective() {
         final Objective returnObjective = this.objective;
         return returnObjective;
@@ -121,12 +70,8 @@ public class PlayerImpl implements Player {
      * @return the description of the Player
      */
     public String toString() {
-        String returnString = "Player " + this.id + "\nName: " + this.name + ", Race: " + this.race.getRaceName()
+        return "Player " + this.id + "\nName: " + this.name + ", Race: " + this.race.getRaceName()
                 + ", Resources:\n";
-        for (Resource r : this.resources.keySet()) {
-            returnString += "\t" + r.getName() + ": " + this.resources.get(r) + "\n";
-        }
-        return returnString;
     }
 
     /**
@@ -142,10 +87,5 @@ public class PlayerImpl implements Player {
     public SkillTree getSkillTree() {
         return this.skillTree;
     }
-
-    @Override
-    public Map<Resource, Integer> getResourceMap() {
-        return Collections.unmodifiableMap(this.resources);
-    }
-
+    
 }

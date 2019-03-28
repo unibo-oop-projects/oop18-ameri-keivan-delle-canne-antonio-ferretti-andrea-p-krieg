@@ -12,9 +12,6 @@ import model.objects.unit.Unit;
 import model.objects.structures.Structure;
 import model.player.Player;
 import model.selection.Selection;
-import sidemenu.top.TopSide;
-import sidemenu.top.TopSideController;
-import sidemenu.top.TopSideControllerImpl;
 import util.Coordinates;
 import util.CoordinatesImpl;
 import view.ViewController;
@@ -32,7 +29,7 @@ public class MainControllerImpl implements MainController {
 
     private final ViewController view;
     private final ModelController model;
-    private TopSideController topSideMenu;
+//    private TopSideController topSideMenu;
 
     /**
      * @param view  The view to be attached
@@ -49,8 +46,8 @@ public class MainControllerImpl implements MainController {
      * Initialize the top side menu.
      */
     private void createSideMenu() {
-        this.topSideMenu = new TopSideControllerImpl(this.model, new TopSide());
-        this.topSideMenu.addObserver(this);
+//        this.topSideMenu = new TopSideControllerImpl(this.model, new TopSide());
+//        this.topSideMenu.addObserver(this);
     }
 
     @Override
@@ -130,6 +127,6 @@ public class MainControllerImpl implements MainController {
     @Override
     public void update() {
         updateInGameView();
-        this.topSideMenu.setCurrentPlayer();
+//        this.topSideMenu.setCurrentPlayer();
     }
 }

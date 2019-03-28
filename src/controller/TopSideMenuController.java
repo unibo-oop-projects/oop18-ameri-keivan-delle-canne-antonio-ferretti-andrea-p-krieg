@@ -28,7 +28,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      *         player
      */
     public Map<Resource, Integer> getResourceInfo() {
-        return this.gameModel.getCurrentPlayer().getResourceMap();
+        return this.gameModel.getCurrentPlayerResources();
     }
 
     /**

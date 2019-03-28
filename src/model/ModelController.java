@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Map;
 import java.util.Optional;
 
 import model.map.GameMapWithCommands;
@@ -8,6 +9,7 @@ import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
+import model.resources.Resource;
 import model.selection.Selection;
 import util.Coordinates;
 
@@ -74,5 +76,7 @@ public interface ModelController {
     void endGame(Player winner);
 
     Player getCurrentPlayer();
+    
+    Map<Resource, Integer> getCurrentPlayerResources();
 
 }
