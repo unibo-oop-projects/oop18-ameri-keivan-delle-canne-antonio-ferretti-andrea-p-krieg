@@ -41,6 +41,8 @@ public class TopSideMenuView implements SecondaryView {
         this.info.setEditable(false);
         this.info.setMouseTransparent(true);
         this.info.setFocusTraversable(false);
+        this.info.prefHeightProperty().bind(this.top.heightProperty());
+        this.info.prefWidthProperty().bind(this.top.widthProperty());
         this.turn.setFocusTraversable(false);
 
         this.top.getChildren().add(this.info);

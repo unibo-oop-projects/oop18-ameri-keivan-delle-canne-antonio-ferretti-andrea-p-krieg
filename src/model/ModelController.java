@@ -50,6 +50,7 @@ public interface ModelController {
     /**
      * 
      * @return the actually selected entity if any
+     * TODO add coordinates
      */
     Optional<GameObject> getActualSelection();
 
@@ -64,7 +65,7 @@ public interface ModelController {
      * @param unitLevel to create
      */
     void createUnitFromSelectedCity(int unitLevel);
-    
+
     /**
      * AMERI.
      * @return se può creare l'unità.

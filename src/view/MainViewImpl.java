@@ -20,7 +20,8 @@ public class MainViewImpl implements MainView {
     private final ViewElement topLeft;
     private final ViewElement bottomLeft;
     private final ViewElement center;
-    private boolean firstDraw = true;
+    private final BorderPane root;
+    private final BorderPane side;
 
     /**
      * 
@@ -31,53 +32,54 @@ public class MainViewImpl implements MainView {
      */
     public MainViewImpl(final Stage stage, final ViewElement upLeft, final ViewElement downLeft,
             final ViewElement center) {
-//        this.root = new BorderPane();
+        this.root = new BorderPane();
+        this.side = new BorderPane();
         this.stage = stage;
         this.center = center;
         this.topLeft = upLeft;
         this.bottomLeft = downLeft;
+
+        root.prefHeightProperty().bind(stage.heightProperty());
+        root.prefWidthProperty().bind(stage.widthProperty());
+
+        side.prefWidthProperty().bind(this.stage.widthProperty().divide(REDUCTION_OF_SIDE_MENU));
+        side.prefHeightProperty().bind(this.stage.heightProperty());
+
+        Rectangle2D primaryScreenBounds = Screen.getPrimary().getVisualBounds();
+        stage.setX(primaryScreenBounds.getMinX() / 2);
+        stage.setY(primaryScreenBounds.getMinY() / 2);
+        stage.setWidth(primaryScreenBounds.getWidth() / 2);
+        stage.setHeight(primaryScreenBounds.getHeight() / 2);
+
+        Scene scene = new Scene(root);
+        this.stage.setScene(scene);
     }
 
     @Override
     public void update() {
-        final BorderPane root = new BorderPane();
-        if (!firstDraw) {
-            // dimension set in function of the actual scene dimensions
-            root.setPrefSize(stage.getScene().getWidth(), stage.getScene().getHeight());
-        } else {
-            // dimension set in function of the screen
-            Rectangle2D primaryScreenBounds = Screen.getPrimary().getVisualBounds();
-            stage.setX(primaryScreenBounds.getMinX() / 2);
-            stage.setY(primaryScreenBounds.getMinY() / 2);
-            stage.setWidth(primaryScreenBounds.getWidth() / 2);
-            stage.setHeight(primaryScreenBounds.getHeight() / 2);
-            firstDraw = false;
-        }
-        root.prefHeightProperty().bind(stage.heightProperty());
-        root.prefWidthProperty().bind(stage.widthProperty());
-        root.setCenter(this.center.get());
-        root.setLeft(getSide());
-        Scene scene = new Scene(root);
-        this.stage.setScene(scene);
+
+        updateSide();
+        final Region center = this.center.get();
+        center.prefHeightProperty().bind(stage.heightProperty());
+        center.prefWidthProperty().bind(stage.widthProperty().divide(1 - REDUCTION_OF_SIDE_MENU));
+
+        root.setCenter(center);
+        root.setLeft(this.side);
         this.stage.show();
     }
 
-    private Region getSide() {
-        final BorderPane split = new BorderPane();
-        split.prefHeightProperty().bind(this.stage.heightProperty());
-        split.prefWidthProperty().bind(this.stage.widthProperty().divide(REDUCTION_OF_SIDE_MENU));
+    private void updateSide() {
         final VBox top = (VBox) this.topLeft.get();
         final VBox bottom = (VBox) this.bottomLeft.get();
-        split.setTop(top);
-        split.setBottom(bottom);
 
-        top.prefHeightProperty().bind(split.heightProperty().divide(2));
-        top.prefWidthProperty().bind(split.widthProperty());
+        top.prefHeightProperty().bind(side.heightProperty().divide(2));
+        top.prefWidthProperty().bind(side.widthProperty());
 
-        bottom.prefHeightProperty().bind(split.heightProperty().divide(2));
-        bottom.prefWidthProperty().bind(split.widthProperty());
+        bottom.prefHeightProperty().bind(side.heightProperty().divide(2));
+        bottom.prefWidthProperty().bind(side.widthProperty());
 
-        return split;
+        side.setTop(top);
+        side.setBottom(bottom);
     }
 
 }
