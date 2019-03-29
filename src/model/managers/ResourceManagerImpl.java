@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
@@ -17,21 +18,28 @@ import model.resources.Resource;
 public class ResourceManagerImpl implements ResourceManager {
 
     private final Map<Player, Map<Resource, Integer>> globalResources;
+    private final Map<Player, Map<Resource, Integer>> maxResources;
 
     /**
      * @param players       the players in game
      * 
      * @param initialValues the initial values of each resource
      */
-    public ResourceManagerImpl(final List<Player> players, final int initialValues) {
+    public ResourceManagerImpl(final List<Player> players, final int initialValues, final int maxValues) {
         this.globalResources = new HashMap<>();
+        this.maxResources = new HashMap<>();
         players.forEach(p -> this.globalResources.put(p, this.getResource(initialValues)));
+        players.forEach(p -> this.maxResources.put(p, this.getResource(maxValues)));
     }
 
     @Override
     public void increaseResource(final Player player, final Resource resource, final int quantity) {
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
-        provisory.put(resource, provisory.get(resource) + quantity);
+        if (provisory.get(resource) + quantity > this.maxResources.get(player).get(resource)) {
+            provisory.put(resource, maxResources.get(player).get(resource));
+        } else {
+            provisory.put(resource, provisory.get(resource) + quantity);
+        }
     }
 
     @Override
@@ -83,18 +91,28 @@ public class ResourceManagerImpl implements ResourceManager {
         return resourcesMap;
     }
 
-    /**
-     * @param player the player from which get the resource map
-     * 
-     * @return the string representation of the player's resources
-     */
+    @Override
     public String toString(final Player player) {
         String returnString = "";
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
+        final Map<Resource, Integer> prov = this.maxResources.get(player);
         for (Resource r : provisory.keySet()) {
-            returnString += "\t" + r.getName() + ": " + provisory.get(r) + "\n";
+            returnString += r.getName() + ": " + provisory.get(r) + " / " + prov.get(r) + "\n";
         }
         return returnString;
+    }
+
+    @Override
+    public void setMax(final int quantity) {
+        for (Entry<Player, Map<Resource, Integer>> entry : this.maxResources.entrySet()) {
+            for (Entry<Resource, Integer> e : entry.getValue().entrySet()) {
+                if (e.getKey().getModifier().isPresent()) {
+                    e.setValue(quantity / e.getKey().getModifier().get());
+                } else {
+                    e.setValue(quantity);
+                }
+            }
+        }
     }
 
 }

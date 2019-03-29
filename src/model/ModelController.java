@@ -115,6 +115,6 @@ public interface ModelController {
 
     Player getCurrentPlayer();
     
-    Map<Resource, Integer> getCurrentPlayerResources();
+    String getPlayerInfo();
 
 }

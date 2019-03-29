@@ -59,9 +59,14 @@ public class MainViewImpl implements MainView {
         }
         root.prefHeightProperty().bind(stage.heightProperty());
         root.prefWidthProperty().bind(stage.widthProperty());
-        root.setCenter(this.center.get());
+        Region cent = this.center.get();
+        cent.prefHeightProperty().bind(stage.heightProperty());
+        cent.prefWidthProperty().bind(stage.widthProperty());
+        root.setCenter(cent);
         root.setLeft(getSide());
         Scene scene = new Scene(root);
+//        root.prefHeightProperty().bind(scene.heightProperty());
+//        root.prefWidthProperty().bind(scene.widthProperty());
         stage.getIcons().add(new Image(MENU_ICON));
         this.stage.setScene(scene);
         this.stage.show();

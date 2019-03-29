@@ -51,11 +51,8 @@ public class ModelControllerImpl implements ModelController {
     private final GameRules rules;
     private final int mapSize;
     private final TurnManager turnManager;
-    private final List<Player> players = new LinkedList<>();
     private final ResourceManager resources;
     private boolean firstTurn = true;
-    private Player oldPlayer;
-    private boolean beginning = true;
 
     /**
      * the Game constructor.
@@ -65,16 +62,16 @@ public class ModelControllerImpl implements ModelController {
         this.mapSize = this.rules.getMapSize();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         // this.players = TODO will be retrieved from the selection menu
-        this.players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
-        this.players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
-        this.players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
-        this.players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
-        this.resources = new ResourceManagerImpl(this.players, this.rules.getInitialValues());
+        final List<Player> players = new LinkedList<>();
+        players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
+        players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
+        players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
+        players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
+        this.resources = new ResourceManagerImpl(players, this.rules.getInitialValues(), this.rules.getMaxValues());
 
         this.map = mapFactory.gameMapWithIslands(this.mapSize, new HashSet<>(players));
-        this.turnManager = new TurnManagerImpl(this.players, this.map);
+        this.turnManager = new TurnManagerImpl(players, this.map);
         this.actualSelection = Optional.empty();
-        this.oldPlayer = this.turnManager.getTurnPlayer();
     }
 
     /**
@@ -84,6 +81,7 @@ public class ModelControllerImpl implements ModelController {
      * it has to be owned by him.
      */
     private void beginningOfTurn() {
+        int cities = 0;
         final Player current = this.turnManager.getTurnPlayer();
         for (int i = 0; i < map.getMapSize(); i++) {
             for (int j = 0; j < map.getMapSize(); j++) {
@@ -102,15 +100,7 @@ public class ModelControllerImpl implements ModelController {
                             }
                         }
                         if (struct instanceof City) {
-                            if (this.oldPlayer.equals(this.turnManager.getTurnPlayer())) {
-                                if (beginning) {
-                                    this.resources.decreaseResource(current, new Population(),
-                                            this.resources.getResource(current, new Population()));
-                                    beginning = false;
-                                }
-                            } else {
-                                this.oldPlayer = this.turnManager.getTurnPlayer();
-                            }
+                            cities++;
                         }
                     } else if (struct.getConqueror().isPresent()
                             && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
@@ -122,6 +112,9 @@ public class ModelControllerImpl implements ModelController {
                                 this.turnManager.removePlayer(defeated);
                                 struct.endConquer();
                             } else {
+                                if (struct instanceof City) {
+                                    cities++;
+                                }
                                 struct.setOwner(this.turnManager.getTurnPlayer());
                             }
                         } else if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get()
@@ -136,15 +129,11 @@ public class ModelControllerImpl implements ModelController {
                     Unit unit = map.getUnit(coords).get();
                     if (unit.getOwner().isPresent() && unit.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
                         unit.reset();
-                        if (beginning) {
-                            this.resources.decreaseResource(current, new Population(),
-                                    this.resources.getResource(current, new Population()));
-                            beginning = false;
-                        }
                     }
                 }
             }
         }
+        this.resources.setMax(cities * this.rules.getMaxValues());
     }
 
     /**
@@ -172,7 +161,7 @@ public class ModelControllerImpl implements ModelController {
         for (final Resource res : this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).keySet()) {
             if (!res.getName().equals("Population")) {
                 this.resources.increaseResource(this.turnManager.getTurnPlayer(), res,
-                        this.resources.getResource(this.turnManager.getTurnPlayer(), res));
+                        this.resources.getResource(player, res));
             }
         }
     }
@@ -187,8 +176,6 @@ public class ModelControllerImpl implements ModelController {
         } else if (this.turnManager.nextTurn()) {
             System.out.println(this.turnManager.getTurnPlayer().getName() + " won!");
         } else {
-            this.oldPlayer = this.turnManager.getTurnPlayer();
-            this.beginning = true;
             this.beginningOfTurn();
             this.actualSelection = Optional.empty();
         }
@@ -372,6 +359,8 @@ public class ModelControllerImpl implements ModelController {
             final List<Unit> possibleUnit = getPossibleUnit();
             if (actualSelection.isPresent() && possibleUnit.size() > unitLevel) {
                 this.map.setUnit(this.actualSelection.get().getKey(), possibleUnit.get(unitLevel));
+                possibleUnit.get(unitLevel).getCost().getCost().get().entrySet().forEach(m -> resources.decreaseResource(getCurrentPlayer(), m.getKey(), m.getValue()));
+                resources.increaseResource(getCurrentPlayer(), new Population(), 1);
             } else {
                 throw new IllegalStateException();
             }
@@ -424,8 +413,8 @@ public class ModelControllerImpl implements ModelController {
     }
 
     @Override
-    public Map<Resource, Integer> getCurrentPlayerResources() {
-        return this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer());
+    public String getPlayerInfo() {
+        return this.getCurrentPlayer().getName() + "\n" + this.resources.toString(this.getCurrentPlayer());
     }
 
 }

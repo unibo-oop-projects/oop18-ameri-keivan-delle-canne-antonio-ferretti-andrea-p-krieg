@@ -7,8 +7,10 @@ package model;
 public class LastAliveGameMode implements GameRules {
 
     private static final LastAliveGameMode SINGLETON = new LastAliveGameMode();
+    
+    private static final int INITIAL_VALUES = 100;
+    private static final int MAX_VALUES = 1000;
 
-    // TODO define the initial values based on the players' selection menu
     private final int nOfPlayers = 2;
     private final int mapSize = 15;
 
@@ -36,7 +38,12 @@ public class LastAliveGameMode implements GameRules {
 
     /**{@inheritDoc}**/@Override
     public int getInitialValues() {
-        return 10000;
+        return INITIAL_VALUES;
+    }
+
+    @Override   // Works?
+    public int getMaxValues() {
+        return MAX_VALUES;
     }
 
 }

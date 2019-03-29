@@ -1,7 +1,7 @@
 package model;
 
 /**
- *Establish the Rules for the Game in order to set up the map.
+ * Establish the Rules for the Game in order to set up the map.
  */
 public interface GameRules {
     /**
@@ -27,5 +27,10 @@ public interface GameRules {
      * @return the initial values for the resources that depends on the game mode
      */
     int getInitialValues();
+
+    /**
+     * @return the max values for each resource
+     */
+    int getMaxValues();
 
 }
