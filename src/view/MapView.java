@@ -2,7 +2,6 @@ package view;
 
 import java.util.Map;
 
-import controller.BottomSideMenuController;
 import controller.MapController;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderStroke;
@@ -12,7 +11,6 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
-import util.Coordinates;
 import util.Coordinates;
 import view.map.GameMapBuilder;
 import view.map.GameMapBuilderFactory;

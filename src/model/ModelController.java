@@ -53,6 +53,7 @@ public interface ModelController {
     /**
      * 
      * @return the actually selected entity if any
+     * TODO add coordinates
      */
     Optional<GameObject> getActualSelection();
 

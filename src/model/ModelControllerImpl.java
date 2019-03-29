@@ -3,7 +3,6 @@ package model;
 import javafx.util.Pair;
 import model.objects.structures.Capital;
 import model.objects.structures.City;
-import model.objects.structures.CityImpl;
 import model.objects.structures.ResourceProducerScalable;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
@@ -27,7 +26,6 @@ import model.resources.Resource;
 import model.selection.BasicGameObjectSelection;
 import model.selection.BasicUnitActionSelection;
 import model.selection.Selection;
-import util.Coordinates;
 import util.Coordinates;
 
 import java.util.HashSet;

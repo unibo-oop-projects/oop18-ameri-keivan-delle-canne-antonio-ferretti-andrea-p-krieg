@@ -7,7 +7,7 @@ package model;
 public class LastAliveGameMode implements GameRules {
 
     private static final LastAliveGameMode SINGLETON = new LastAliveGameMode();
-    
+
     private static final int INITIAL_VALUES = 100;
     private static final int MAX_VALUES = 1000;
 
@@ -21,27 +21,31 @@ public class LastAliveGameMode implements GameRules {
         return SINGLETON;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int getMapSize() {
         return this.mapSize;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int numberOfPlayers() {
         return this.nOfPlayers;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Objective generateObjective() {
         return new LastStandingObjective();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int getInitialValues() {
         return INITIAL_VALUES;
     }
 
-    @Override   // Works?
+    /** @inheritDoc} **/ @Override
     public int getMaxValues() {
         return MAX_VALUES;
     }
