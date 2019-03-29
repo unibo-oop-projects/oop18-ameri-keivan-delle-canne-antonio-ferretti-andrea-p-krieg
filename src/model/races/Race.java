@@ -3,9 +3,9 @@ package model.races;
 import model.objects.unit.UnitType;
 
 /**
- * interfaccia delle razze. ogni razza ha un nome e può: 
- * - creare le proprie particolari unità
- * - ha dei propri boost delle risorse in base a quanto è potenziato lo skill tree ( VERRA' IMPLEMENTATO QUANDO AVREMO LE RISORSE )
+ * interfaccia delle razze. ogni razza ha un nome e può: - creare le proprie
+ * particolari unità - ha dei propri boost delle risorse in base a quanto è
+ * potenziato lo skill tree ( VERRA' IMPLEMENTATO QUANDO AVREMO LE RISORSE )
  */
 
 public interface Race {
@@ -57,14 +57,6 @@ public interface Race {
      * @return il boost.
      */
     int getAttRangeBoost(UnitType unitType);
-
-    /**
-     * ritorna il boost dei movimenti possibili a turno in base alla razza.
-     * 
-     * @param unitType tipo di unità.
-     * @return il boost.
-     */
-    int getPossibleMovBoost(UnitType unitType);
 
     /**
      * ritorna il boost dei possibili attacchi a turno in base alla razza.

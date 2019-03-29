@@ -36,7 +36,7 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
         this.correctTerrains.addAll(list);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean canBeBuilt(final Terrain terrain) {
         return this.correctTerrains.contains(terrain.getId());
     }
@@ -46,37 +46,37 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
      */
     public abstract int produce();
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getLifeTime() {
         return this.lifeTime++;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int getQuantity() {
         return this.produce();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Resource getResource() {
         return this.resource;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public boolean isOver() {
         return this.lifeTime == TURNS_DURATION;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void initiateConquer(final Player player) {
         this.conqueror = Optional.of(player);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void endConquer() {
         this.conqueror = Optional.empty();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Optional<Player> getConqueror() {
         return this.conqueror;
     }

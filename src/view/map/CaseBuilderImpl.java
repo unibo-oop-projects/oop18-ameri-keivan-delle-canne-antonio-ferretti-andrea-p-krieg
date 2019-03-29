@@ -35,7 +35,7 @@ class CaseBuilderImpl implements CaseBuilder {
 		this.imageFactory = imageFactory;
 	}
 
-	@Override
+	/**{@inheritDoc}**/@Override
 	public StackPane get() {
 		if (this.built) {
 			throw new IllegalStateException();
@@ -67,19 +67,19 @@ class CaseBuilderImpl implements CaseBuilder {
 		return result;
 	}
 
-	@Override
+	/**{@inheritDoc}**/@Override
 	public CaseBuilder setTopLayer(final String topLayerPath) {
 		this.topLayerPath = Optional.of(topLayerPath);
 		return this;
 	}
 
-	@Override
+	/**{@inheritDoc}**/@Override
 	public CaseBuilder setBorder(final String border) {
 		this.borderPath = Optional.of(border);
 		return this;
 	}
 
-	@Override
+	/**{@inheritDoc}**/@Override
 	public CaseBuilder setBottomLayer(final String bottom) {
 		this.bottomLayerPath = Optional.of(bottom);
 		return this;

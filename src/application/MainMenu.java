@@ -13,7 +13,7 @@ import startmenu.view.ViewControllerImpl;
  */
 public class MainMenu extends Application {
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void start(final Stage stage) throws Exception {
         MainController main = new MainControllerImpl(new ViewControllerImpl(stage), new ModelControllerImpl());
         main.showMenu();

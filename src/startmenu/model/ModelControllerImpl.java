@@ -17,13 +17,13 @@ public class ModelControllerImpl implements ModelController {
         this.gameMenu = new StartGameMenu();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void callGameMenu() {
         try {
             gameMenu.start(new Stage());
         } catch (Exception e) {
             e.printStackTrace();
-        };
+        }
     }
 
 }

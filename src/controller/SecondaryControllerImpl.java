@@ -23,17 +23,17 @@ public abstract class SecondaryControllerImpl implements SecondaryController {
         this.view = view;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void update() {
         this.view.update();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void addObserver(final Updater observer) {
         this.observers.add(observer);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public void notifyObserver() {
         this.observers.forEach(o -> o.update());
     }

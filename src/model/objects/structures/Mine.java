@@ -27,13 +27,13 @@ public class Mine extends AbstractResourceProducer {
         this.currentValue = START_VALUE;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int produce() {
         super.checkOwner();
         return this.currentValue - (getLifeTime() * DECADING_PER_TURN);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getDescription() {
         return "Mine\n" + super.getOwnerName();
     }

@@ -11,7 +11,7 @@ public enum BasicGameObjectSelection implements Selection {
     /** the structure on this case is selected. */
     STRUCTURE;
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getId() {
         return this.toString().toLowerCase() + "_selection";
     }

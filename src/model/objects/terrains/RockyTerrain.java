@@ -13,17 +13,17 @@ public class RockyTerrain extends AbstractGameObject implements Terrain {
 
     private static final String ID = "Rock";
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Optional<Set<Ability>> getRequiredAbilities() {
         return Optional.empty();
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getId() {
         return ID;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getDescription() {
         return ID;
     }

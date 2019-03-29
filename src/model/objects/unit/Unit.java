@@ -1,12 +1,10 @@
 package model.objects.unit;
 
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
+import model.Cost;
 import model.objects.GameObject;
 import model.objects.abilities.Ability;
-import model.resources.Resource;
 
 /**
  * unit's interface.
@@ -134,23 +132,23 @@ public interface Unit extends GameObject {
     /**
      * @return the cost of the unit.
      */
-    Optional<Map<Resource, Integer>> getUnitCost();
+    Cost getCost();
 
     /**
      * 
      * @return unit's cost STRINGA.
      */
-    String getUnitCostToString();
+    String getCostToString();
 
     /**
      * @return costo per sbloccare l'unità.
      * 
      */
-    Optional<Map<Resource, Integer>> getUnlockUnitCost();
+    Cost getUnlockCost();
 
     /**
      * 
      * @return unit's cost STRINGA.
      */
-    String getUnitUnlockCostToString();
+    String getUnlockCostToString();
 }

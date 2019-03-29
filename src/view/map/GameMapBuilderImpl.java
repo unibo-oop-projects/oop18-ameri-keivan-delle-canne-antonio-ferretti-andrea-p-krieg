@@ -35,25 +35,25 @@ class GameMapBuilderImpl implements GameMapBuilder {
         }
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public GameMapBuilderImpl setTop(Coordinates cords, String id) {
         this.map.get(cords).setTopLayer(id);
         return this;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public GameMapBuilderImpl setBottom(Coordinates cords, String id) {
         this.map.get(cords).setBottomLayer(id);
         return this;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public GameMapBuilderImpl setBorder(Coordinates cords, String id) {
         this.map.get(cords).setBorder(id);
         return this;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public GridPane build() {
         if (this.built) {
             throw new IllegalSelectorException();

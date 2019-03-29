@@ -1,5 +1,5 @@
-package sidemenu.bottom;
-import view.SecondaryView;
+package view;
+import controller.BottomSideMenuController;
 
 /**
  * AMERI.

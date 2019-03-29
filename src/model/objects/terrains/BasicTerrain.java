@@ -15,19 +15,19 @@ public class BasicTerrain extends AbstractGameObject implements Terrain {
 
     private static final String ID = "Base";
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Optional<Set<Ability>> getRequiredAbilities() {
         final Set<Ability> required = new HashSet<>();
         required.add(WalkOnLandAbility.getWalkOnLandAbility());
         return Optional.of(required);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getId() {
         return ID;
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getDescription() {
         return ID; //GRASS
     }

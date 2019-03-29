@@ -26,13 +26,13 @@ public class Carpentry extends AbstractResourceProducer {
         super.addBuildableTerrain(correctTerrains);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public int produce() {
         super.checkOwner();
         return START_VALUE - (getLifeTime() * DECADING_PER_TURN);
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public String getDescription() {
         return "Carpentry\n" + super.getOwnerName();
     }

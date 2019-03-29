@@ -2,8 +2,8 @@ package model.objects.unit;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
+import model.CostImpl;
 import model.player.Player;
 import model.resources.Gold;
 import model.resources.Population;
@@ -21,12 +21,15 @@ public class Level4Unit extends UnitImpl {
     private static final int STRENGTH = 10;
     private static final int HP = 20;
     private static final int MOV_RANGE = 1;
-    private static final int ATT_RANGE = 5;
-    private static final int POSSIBLE_MOV = 1;
+    private static final int ATT_RANGE = 4;
     private static final int POSSIBLE_ATT = 1;
     private static final int GOLD_COST = 400;
     private static final int WOOD_COST = 400;
     private static final int POPULATION_COST = 3;
+    private static final int UNLOCK_GOLD_COST = 400;
+    private static final int UNLOCK_WOOD_COST = 500;
+    private static final boolean CAN_MOVE_AFTER_ATTACK = false;
+    private static final boolean MOVE_ON_KILL = false;
 
     /**
      * class's constructor.
@@ -34,11 +37,10 @@ public class Level4Unit extends UnitImpl {
      * @param owner is the unit's owner.
      */
     public Level4Unit(final Player owner) {
-        super(owner, NAME, STRENGTH + owner.getRace().getAttRangeBoost(TYPE), HP + owner.getRace().getHpBoost(TYPE),
+        super(owner, NAME, STRENGTH + owner.getRace().getStrBoost(TYPE), HP + owner.getRace().getHpBoost(TYPE),
                 MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
-                POSSIBLE_MOV + owner.getRace().getPossibleMovBoost(TYPE),
-                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), true, Optional.of(mapOfCost()),
-                Optional.empty());
+                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
+                new CostImpl(mapOfCost()),  new CostImpl(mapOfUnlockCost()));
     }
 
     private static Map<Resource, Integer> mapOfCost() {
@@ -46,6 +48,13 @@ public class Level4Unit extends UnitImpl {
         map.put(new Gold(), GOLD_COST);
         map.put(new Wood(), WOOD_COST);
         map.put(new Population(), POPULATION_COST);
+        return map;
+    }
+
+    private static Map<Resource, Integer> mapOfUnlockCost() {
+        final Map<Resource, Integer> map = new HashMap<>();
+        map.put(new Gold(), UNLOCK_GOLD_COST);
+        map.put(new Wood(), UNLOCK_WOOD_COST);
         return map;
     }
 }

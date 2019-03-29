@@ -24,7 +24,7 @@ public class GameMapBuilderFactoryFromBackground implements GameMapBuilderFactor
 
     }
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public GameMapBuilder get() {
         return new GameMapBuilderImpl(this.base);
     }

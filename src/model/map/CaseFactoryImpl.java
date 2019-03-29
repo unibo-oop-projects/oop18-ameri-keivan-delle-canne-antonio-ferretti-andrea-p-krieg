@@ -8,7 +8,7 @@ import model.objects.terrains.Terrain;
  */
 class CaseFactoryImpl implements CaseFactory {
 
-    @Override
+    /**{@inheritDoc}**/@Override
     public Case getEmptyCase(final Terrain caseTerrain) {
         return new CaseImpl(caseTerrain);
     }

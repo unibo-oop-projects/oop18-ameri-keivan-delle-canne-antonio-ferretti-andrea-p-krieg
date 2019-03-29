@@ -106,6 +106,7 @@ public class Coordinates {
      * @return the first minus the second coordinate
      * @throws IllegalArgumentException if c1 < c2
      */
+
     public static Coordinates subtract(final Coordinates c1, final Coordinates c2) {
         return sum(c1, new Coordinates(-c2.getX(), -c2.getY()));
     }

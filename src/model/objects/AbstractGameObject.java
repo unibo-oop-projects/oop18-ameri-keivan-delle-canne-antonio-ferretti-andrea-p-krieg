@@ -5,33 +5,38 @@ import java.util.Optional;
 import model.player.Player;
 
 /**
- * implements the way the object id is retrieved.
+ * implements the way the object id is retrieved. (NOTA: non ha metodi astratti)
  */
 public abstract class AbstractGameObject implements GameObject {
 
     private static final String NEUTRAL = "Neutral";
     private Optional<Player> owner = Optional.empty();
 
+    /** {@inheritDoc} **/
     @Override
     public Optional<Player> getOwner() {
         return this.owner;
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void setOwner(final Player player) {
         this.owner = Optional.of(player);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void removeOwner() {
         this.owner = Optional.empty();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public boolean hasComplexDescription() {
         return false;
     }
-    
+
+    /** {@inheritDoc} **/
     @Override
     public String getOwnerName() {
         return this.owner.isPresent() ? owner.get().getName() : NEUTRAL;
