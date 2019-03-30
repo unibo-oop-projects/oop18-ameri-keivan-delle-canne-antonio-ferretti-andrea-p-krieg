@@ -55,6 +55,8 @@ public class MainViewImpl implements MainView {
         stage.setHeight(primaryScreenBounds.getHeight() / 2);
 
         Scene scene = new Scene(root);
+//        root.prefHeightProperty().bind(scene.heightProperty());
+//        root.prefWidthProperty().bind(scene.widthProperty());
         stage.getIcons().add(new Image(MENU_ICON));
         this.stage.setScene(scene);
     }

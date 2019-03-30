@@ -26,11 +26,11 @@ public class TopSideMenuController extends SecondaryControllerImpl {
     }
 
     /**
-     * @return the map of the resources and their quantities of the current turn
+     * @return the string representation of the current turn
      *         player
      */
-    public Map<Resource, Integer> getResourceInfo() {
-        return this.model.getCurrentPlayerResources();
+    public String getPlayerInfo() {
+        return this.model.getPlayerInfo();
     }
 
     /**
