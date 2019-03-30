@@ -21,6 +21,7 @@ import model.objects.structures.Capital;
 import model.objects.structures.CapitalImpl;
 import model.objects.structures.CityImpl;
 import model.objects.structures.Harbor;
+import model.objects.structures.Level1Capital;
 import model.objects.structures.Structure;
 import model.objects.terrains.BasicTerrain;
 import model.objects.terrains.Terrain;
@@ -96,7 +97,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 final RectangleFactory<Case> cellFactory = new RectangleFactoryImpl<>();
 
                 // creating a capital for each player
-                final List<Capital> capitals = players.stream().map(p -> new CapitalImpl(p))
+                final List<Capital> capitals = players.stream().map(p -> new Level1Capital(p))
                         .collect(Collectors.toList());
                 // safe to generate, all units can cross
                 List<Supplier<Terrain>> base = terrains.stream()
