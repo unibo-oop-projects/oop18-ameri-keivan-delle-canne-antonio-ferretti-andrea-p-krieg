@@ -8,7 +8,9 @@ public class LastAliveGameMode implements GameRules {
 
     private static final LastAliveGameMode SINGLETON = new LastAliveGameMode();
 
-    // TODO define the initial values based on the players' selection menu
+    private static final int INITIAL_VALUES = 100;
+    private static final int MAX_VALUES = 1000;
+
     private final int nOfPlayers = 2;
     private final int mapSize = 15;
 
@@ -19,24 +21,33 @@ public class LastAliveGameMode implements GameRules {
         return SINGLETON;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int getMapSize() {
         return this.mapSize;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int numberOfPlayers() {
         return this.nOfPlayers;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Objective generateObjective() {
         return new LastStandingObjective();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int getInitialValues() {
-        return 10000;
+        return INITIAL_VALUES;
+    }
+
+    /** @inheritDoc} **/ @Override
+    public int getMaxValues() {
+        return MAX_VALUES;
     }
 
 }

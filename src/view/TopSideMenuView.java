@@ -65,8 +65,10 @@ public class TopSideMenuView implements SecondaryView {
 
         this.info.setFont(FONT);
         this.info.setEditable(false);
-        this.info.setMouseTransparent(true);
+//        this.info.setMouseTransparent(true);
         this.info.setFocusTraversable(false);
+        this.info.prefHeightProperty().bind(this.top.heightProperty());
+        this.info.prefWidthProperty().bind(this.top.widthProperty());
         this.turn.setFocusTraversable(false);
         skillTree.setFocusTraversable(false);
 
@@ -100,10 +102,7 @@ public class TopSideMenuView implements SecondaryView {
      * Draws the menu with the actual player's info.
      */
     private void draw() {
-        info.setText(this.controller.getPlayerName());
-        for (final Entry<Resource, Integer> entryset : this.controller.getResourceInfo().entrySet()) {
-            info.setText(info.getText() + "\n" + entryset.getKey().getName() + ": " + entryset.getValue().toString());
-        }
+        info.setText(this.controller.getPlayerInfo());
     }
 
     /** {@inheritDoc} **/

@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import model.map.GameMapWithCommands;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
@@ -54,6 +53,7 @@ public interface ModelController {
     /**
      * 
      * @return the actually selected entity if any
+     * TODO add coordinates
      */
     Optional<GameObject> getActualSelection();
 
@@ -115,5 +115,7 @@ public interface ModelController {
     void endGame(Player winner);
 
     Player getCurrentPlayer();
+    
+    String getPlayerInfo();
 
 }

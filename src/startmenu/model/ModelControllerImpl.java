@@ -23,7 +23,7 @@ public class ModelControllerImpl implements ModelController {
             gameMenu.start(new Stage());
         } catch (Exception e) {
             e.printStackTrace();
-        };
+        }
     }
 
 }
