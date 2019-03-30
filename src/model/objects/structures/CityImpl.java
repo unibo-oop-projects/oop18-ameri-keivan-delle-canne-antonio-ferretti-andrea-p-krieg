@@ -34,21 +34,28 @@ public class CityImpl extends AbstractGameObject implements City {
         }
     }
 
+    public CityImpl() {
+        this(Optional.empty());
+    }
+
     public int getQuantity() {
         return POPULATION;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Resource getResource() {
         return this.resource;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public boolean canBeBuilt(final Terrain terrain) {
         return true;
     }
 
-    //TOLTO E LO FACCIO NEL MODEL. VEDI SE CONCETUALEMENTE è GIUSTO ( nel model cambio solo il pezzetto nel setUnit)
+    // TOLTO E LO FACCIO NEL MODEL. VEDI SE CONCETUALEMENTE è GIUSTO ( nel model
+    // cambio solo il pezzetto nel setUnit)
 //    /**{@inheritDoc}**/@Override // Poi prenderle dallo skillTree
 //    public Unit createUnit(final int unitLevel) {
 //        final List<Unit> possibleUnit;
@@ -64,33 +71,38 @@ public class CityImpl extends AbstractGameObject implements City {
 //        }
 //    }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public String getDescription() {
         return "City" + "\nOwner: " + getOwnerName();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public boolean hasComplexDescription() {
         return true;
     }
 
-    //TOLTO COME createUnit ( non so comunque se già lo usavo prima)
+    // TOLTO COME createUnit ( non so comunque se già lo usavo prima)
 //    /**{@inheritDoc}**/@Override
 //    public boolean canCreateThisUnit(final int unitLevel) { // DA MODIFICARE
 //        return getOwner().isPresent() && (getOwner().get().getSkillTree().getPossibleUnit().size() < unitLevel);
 //    }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void initiateConquer(final Player player) {
         this.conqueror = Optional.of(player);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void endConquer() {
         this.conqueror = Optional.empty();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Optional<Player> getConqueror() {
         return this.conqueror;
     }
