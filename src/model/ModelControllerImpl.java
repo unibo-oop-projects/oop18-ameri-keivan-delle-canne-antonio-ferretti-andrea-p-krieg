@@ -94,7 +94,7 @@ public class ModelControllerImpl implements ModelController {
                             } else {
                                 this.resources.increaseResource(current,
                                         ((ResourceProducerScalable) struct).getResource(),
-                                        ((ResourceProducerScalable) struct).getQuantity());
+                                        ((ResourceProducerScalable) struct).getQuantity(), 1); // TODO KEIVAN: Set the modifier based on Skilltree
                             }
                         }
                         if (struct instanceof City) {
@@ -131,7 +131,7 @@ public class ModelControllerImpl implements ModelController {
                 }
             }
         }
-        this.resources.setMax(cities * this.rules.getMaxValues());
+        this.resources.setMax(current, cities * this.rules.getMaxValues());
     }
 
     /**
@@ -159,7 +159,7 @@ public class ModelControllerImpl implements ModelController {
         for (final Resource res : this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).keySet()) {
             if (!res.getName().equals("Population")) {
                 this.resources.increaseResource(this.turnManager.getTurnPlayer(), res,
-                        this.resources.getResource(player, res));
+                        this.resources.getResource(player, res), 1);
             }
         }
     }
@@ -358,7 +358,7 @@ public class ModelControllerImpl implements ModelController {
             if (actualSelection.isPresent() && possibleUnit.size() > unitLevel) {
                 this.map.setUnit(this.actualSelection.get().getKey(), possibleUnit.get(unitLevel));
                 possibleUnit.get(unitLevel).getCost().getCost().get().entrySet().forEach(m -> resources.decreaseResource(getCurrentPlayer(), m.getKey(), m.getValue()));
-                resources.increaseResource(getCurrentPlayer(), new Population(), 1);
+                resources.increaseResource(getCurrentPlayer(), new Population(), 1, 1);
             } else {
                 throw new IllegalStateException();
             }

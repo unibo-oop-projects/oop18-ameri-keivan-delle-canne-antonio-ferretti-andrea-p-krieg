@@ -11,9 +11,11 @@ import model.resources.Wood;
 public class Carpentry extends AbstractResourceProducer {
 
     private static final String TERRAIN = "Base";
-    private static final int START_VALUE = 100;
-    private static final int DECADING_PER_TURN = 3;
+    private static final int PRODUCED_VALUE = 100;
 
+    private int total = 0;
+    private int produced = 0;
+    private int left = 0;
     private final List<String> correctTerrains;
 
     /**
@@ -24,17 +26,23 @@ public class Carpentry extends AbstractResourceProducer {
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add(TERRAIN);
         super.addBuildableTerrain(correctTerrains);
+        total = PRODUCED_VALUE * super.getTurnDuration();
+        left = total;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int produce() {
         super.checkOwner();
-        return START_VALUE - (getLifeTime() * DECADING_PER_TURN);
+        produced = PRODUCED_VALUE;
+        left = total - produced * (super.getLifeTime() + 1);
+        return produced;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public String getDescription() {
-        return "Carpentry\n" + super.getOwnerName();
+        return "Carpentry\n" + super.getOwnerName() + "\nLeft: " + this.left + " / " + this.total;
     }
 
 }
