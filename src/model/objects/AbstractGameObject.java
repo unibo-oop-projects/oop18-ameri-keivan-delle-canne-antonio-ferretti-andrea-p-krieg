@@ -20,14 +20,20 @@ public abstract class AbstractGameObject implements GameObject {
 
     /** {@inheritDoc} **/
     @Override
+    public void set(final Optional<Player> player) {
+        this.owner = player;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
     public void setOwner(final Player player) {
-        this.owner = Optional.of(player);
+        set(Optional.of(player));
     }
 
     /** {@inheritDoc} **/
     @Override
     public void removeOwner() {
-        this.owner = Optional.empty();
+        set(Optional.empty());
     }
 
     /** {@inheritDoc} **/

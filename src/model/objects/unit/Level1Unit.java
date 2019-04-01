@@ -2,6 +2,7 @@ package model.objects.unit;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import model.CostImpl;
 import model.player.Player;
@@ -28,12 +29,12 @@ public class Level1Unit extends UnitImpl {
     private static final String NAME = "Basic Soldier";
     private static final int STRENGTH = 20;
     private static final int HP = 20;
-    private static final int MOV_RANGE = 4;             //TODO rimetti a 1
+    private static final int MOV_RANGE = 4; // TODO: rimetti a 1
     private static final int ATT_RANGE = 1;
     private static final int POSSIBLE_ATT = 1;
     private static final int GOLD_COST = 100;
     private static final int WOOD_COST = 100;
-    private static final int POPULATION_COST = 0;       //TODO rimetti a 1
+    private static final int POPULATION_COST = 1;
     private static final boolean CAN_MOVE_AFTER_ATTACK = false;
     private static final boolean MOVE_ON_KILL = true;
 
@@ -43,10 +44,21 @@ public class Level1Unit extends UnitImpl {
      * @param owner is the unit's owner.
      */
     public Level1Unit(final Player owner) {
-        super(owner, NAME, STRENGTH + owner.getRace().getStrBoost(TYPE), HP + owner.getRace().getHpBoost(TYPE),
-                MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
+        super(Optional.of(owner), NAME, STRENGTH + owner.getRace().getStrBoost(TYPE),
+                HP + owner.getRace().getHpBoost(TYPE), MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
+                ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
-                new CostImpl(mapOfCost()),  new CostImpl());
+                new CostImpl(mapOfCost()), new CostImpl());
+    }
+
+    /**
+     * class's constructor. It's use to create an neutral unit.
+     * A neutral unit doesn't have a creation cost and a unlock cost.
+     * 
+     */
+    public Level1Unit() {
+        super(Optional.empty(), NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
+                MOVE_ON_KILL, new CostImpl(), new CostImpl());
     }
 
     private static Map<Resource, Integer> mapOfCost() {

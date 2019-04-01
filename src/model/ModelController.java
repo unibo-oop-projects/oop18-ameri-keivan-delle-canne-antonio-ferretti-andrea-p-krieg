@@ -96,14 +96,14 @@ public interface ModelController {
      * 
      * @return a list of skill attributes.
      */
-    List<SkillTreeAttribute> getSkillTreeAttribute();
+    List<SkillTreeAttribute> getSkillTreeUpgradableAttribute();
 
     /**
      * AMERI.
      * 
      * @return size of list of skill attributes.
      */
-    int getSkillTreeAttributeSize();
+    int getSkillTreeUpgradableAttributeSize();
 
     /**
      * AMERI.

@@ -61,6 +61,11 @@ public class ResourceManagerImpl implements ResourceManager {
     public Map<Resource, Integer> getPlayerResourceMap(final Player player) {
         return Collections.unmodifiableMap(this.globalResources.get(player));
     }
+    
+    @Override
+    public Map<Resource, Integer> getPlayerMaxResourceMap(final Player player) {
+        return Collections.unmodifiableMap(this.maxResources.get(player));
+    }
 
     /**
      * @return the map initialized with every Resource implemented

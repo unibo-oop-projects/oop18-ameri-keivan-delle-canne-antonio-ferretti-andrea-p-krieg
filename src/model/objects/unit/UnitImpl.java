@@ -1,6 +1,7 @@
 package model.objects.unit;
 
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 import model.Cost;
@@ -44,9 +45,9 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     private final Cost unitUnlockCost;
 
     /**
-     * UnitImpl constructor.
+     * UnitImpl constructor with owner.
      * 
-     * @param owner              unit's owner.
+     * @param owner              unit's owner. It the Optional is empty it means that the unit doesn't have an owner.
      * @param name               unit's name.
      * @param strength           unit's strength.
      * @param initialHp          unit's initial life.
@@ -59,11 +60,10 @@ public class UnitImpl extends AbstractGameObject implements Unit {
      * @param unitCost           unit's cost.
      * @param unitUnlockCost     unit's unlock cost.
      */
-    public UnitImpl(final Player owner, final String name, final int strength, final int initialHp,
+    public UnitImpl(final Optional<Player> owner, final String name, final int strength, final int initialHp,
             final int movementRange, final int attackRange, final int possibleAttack, final boolean canMoveAfterAttack,
-            final boolean moveOnKill, final Cost unitCost,
-            final Cost unitUnlockCost) {
-        setOwner(owner);
+            final boolean moveOnKill, final Cost unitCost, final Cost unitUnlockCost) {
+        set(owner);
         this.name = name;
         this.strength = strength;
         this.initialHp = initialHp;

@@ -21,17 +21,14 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
     private static final String ATTRIBUTE_NAME = "Resourse boost increase: unlock ";
     private static final int INITIAL_VALUE = 0;
     private static final int COST_VALUE = 200;
-    private final Player owner;
     private final List<Double> boost = Arrays.asList(1.0, 1.25, 1.50, 1.75, 2.00);
     private final List<Cost> costList;
 
-    /**
-     * @param owner NON SERvE owner.
+    /**TODO;
      */
-    public WoodGoldBoost(final Player owner) {
+    public WoodGoldBoost() {
         super(INITIAL_VALUE);
         this.costList = createCostList();
-        this.owner = owner;
     }
 
     private List<Cost> createCostList() {
@@ -66,7 +63,7 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
     public Cost getCost() {
         return this.costList.get(currentValue + 1);
     }
-    
+
     public double getBoost() {
         return this.boost.get(currentValue);
     }

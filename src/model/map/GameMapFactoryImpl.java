@@ -97,7 +97,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 final RectangleFactory<Case> cellFactory = new RectangleFactoryImpl<>();
 
                 // creating a capital for each player
-                final List<Capital> capitals = players.stream().map(p -> new Level1Capital(p))
+                final List<Capital> capitals = players.stream().map(p -> new Level1Capital(Optional.of(p)))
                         .collect(Collectors.toList());
                 // safe to generate, all units can cross
                 List<Supplier<Terrain>> base = terrains.stream()

@@ -22,7 +22,7 @@ public class SkillTreeImpl implements SkillTree {
 
     private List<SkillTreeAttribute> attributes; // TODO può essere meno pasante tenere questo campo, ma ci sono
                                                  // ripetizioni.
-    private final Player owner;
+    private final Player owner;     //TODO: TOGLIERE
 
     /**
      * skilltree constructor.
@@ -31,10 +31,10 @@ public class SkillTreeImpl implements SkillTree {
      */
     public SkillTreeImpl(final Player owner) {
         this.owner = owner;
-        this.attributes = getAllAttributes();
+        this.attributes = getAttributes();
     }
 
-    private List<SkillTreeAttribute> getAllAttributes() {
+    private List<SkillTreeAttribute> getAttributes() {
         try (ScanResult scanResult = new ClassGraph().enableAllInfo()
                 .whitelistPackages(this.getClass().getPackage().getName()).scan()) {
             ClassInfoList widgetClasses = scanResult
@@ -45,7 +45,7 @@ public class SkillTreeImpl implements SkillTree {
                 try {
                     if (!Modifier.isAbstract(Class.forName(s).getModifiers())) {
                         attributes.add(
-                                (SkillTreeAttribute) Class.forName(s).getConstructor(Player.class).newInstance(owner));
+                                (SkillTreeAttribute) Class.forName(s).getConstructor().newInstance());
                     }
                 } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                         | InvocationTargetException | NoSuchMethodException | SecurityException
@@ -58,8 +58,14 @@ public class SkillTreeImpl implements SkillTree {
     }
 
     /** {@inheritDoc} **/
-    @Override
-    public List<SkillTreeAttribute> getAttributes() {
+    @Override //TODO COPIA DIFENSIVA
+    public List<SkillTreeAttribute> getAllAttributes() {
+        return this.attributes;
+    }
+
+    /** {@inheritDoc} **/
+    @Override //TODO COPIA DIFENSIVA
+    public List<SkillTreeAttribute> getUpgradableAttributes() {
         return this.attributes.stream().filter(attribute -> attribute.canUpgrade()).collect(Collectors.toList());
     }
 

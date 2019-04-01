@@ -2,6 +2,7 @@ package model.objects.unit;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import model.CostImpl;
 import model.player.Player;
@@ -11,13 +12,13 @@ import model.resources.Resource;
 import model.resources.Wood;
 
 /**
- * level 6 unit.    NON POTRO' AVERE PIU' DI UN EROE NELLA PARTITA
+ * level 6 unit. NON POTRO' AVERE PIU' DI UN EROE NELLA PARTITA
  *
  */
 public class Level6Unit extends UnitImpl {
 
     private static final UnitType TYPE = UnitType.CloseHero;
-    private static final String NAME = "General";          //poi potrei mettere nomi casuali per gli eroi
+    private static final String NAME = "General"; // poi potrei mettere nomi casuali per gli eroi
     private static final int STRENGTH = 30;
     private static final int HP = 25;
     private static final int MOV_RANGE = 2;
@@ -37,10 +38,21 @@ public class Level6Unit extends UnitImpl {
      * @param owner is the unit's owner.
      */
     public Level6Unit(final Player owner) {
-        super(owner, NAME, STRENGTH + owner.getRace().getStrBoost(TYPE), HP + owner.getRace().getHpBoost(TYPE),
-                MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
+        super(Optional.of(owner), NAME, STRENGTH + owner.getRace().getStrBoost(TYPE),
+                HP + owner.getRace().getHpBoost(TYPE), MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
+                ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
-                new CostImpl(mapOfCost()),  new CostImpl(mapOfUnlockCost()));
+                new CostImpl(mapOfCost()), new CostImpl(mapOfUnlockCost()));
+    }
+
+    /**
+     * class's constructor. It's use to create an neutral unit. A neutral unit
+     * doesn't have a creation cost and a unlock cost.
+     * 
+     */
+    public Level6Unit() {
+        super(Optional.empty(), NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
+                MOVE_ON_KILL, new CostImpl(mapOfCost()), new CostImpl(mapOfUnlockCost()));
     }
 
     private static Map<Resource, Integer> mapOfCost() {
@@ -57,6 +69,5 @@ public class Level6Unit extends UnitImpl {
         map.put(new Wood(), UNLOCK_WOOD_COST);
         return map;
     }
-    
-}
 
+}

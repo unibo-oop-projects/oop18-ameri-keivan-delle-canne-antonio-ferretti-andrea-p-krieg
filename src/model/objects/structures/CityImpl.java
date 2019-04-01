@@ -29,9 +29,7 @@ public class CityImpl extends AbstractGameObject implements City {
      */
     public CityImpl(final Optional<Player> player) {
         this.resource = new Population();
-        if (player.isPresent()) {
-            setOwner(player.get());
-        }
+        set(player);
     }
 
     public int getQuantity() {

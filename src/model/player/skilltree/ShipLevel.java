@@ -21,28 +21,29 @@ public class ShipLevel extends LevelAttribute<Vehicle> {
     private static final String FILTER_START = "model.objects.unit.vehicle.Level";
     private static final String FILTER_END = "Ship";
     private static final int INITIAL_LEVEL = 0;
-    private final Player owner;
 
     /**
      * ShipLevel constructor.
      * 
-     * @param owner of the skillTree;
      */
-    public ShipLevel(final Player owner) {
+    public ShipLevel() {
         super(INITIAL_LEVEL, WHITELIST_PACKAGE, CLASSES_IMPLEMENTING, FILTER_START, FILTER_END);
-        this.owner = owner;
     }
 
-    /**TODO
-     * .
+    /**
+     * TODO; .
      * 
-     * @param level .
-     * @return .
+     * @param 
+     * @return 
      */
     protected Optional<Vehicle> getObject(final int level) {
+        return getShipWithPassenger(level, Optional.empty());
+    }
+
+    private Optional<Vehicle> getShipWithPassenger(final int level, final Optional<Unit> passenger) {
         try {
-            return Optional.of((Vehicle) Class.forName(objectClasses.get(level)).getConstructor(Unit.class)
-                    .newInstance(new Level1Unit(owner))); // TODO SISTEMARE questo level1Unit
+            return Optional.of((Vehicle) Class.forName(objectClasses.get(level)).getConstructor(Optional.class)
+                    .newInstance(passenger));
         } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
                 | NoSuchMethodException | SecurityException | ClassNotFoundException | IndexOutOfBoundsException e) {
             return Optional.empty();
@@ -62,10 +63,12 @@ public class ShipLevel extends LevelAttribute<Vehicle> {
     }
 
     /**
-     * @return actual ship.
+     * 
+     * @param passenger
+     * @return
      */
-    public Vehicle getActualShip() {
-        return getObject(currentValue).get();
+    public Vehicle getActualShip(final Unit passenger) {
+        return getShipWithPassenger(currentValue, Optional.of(passenger)).get();
     }
 
 }

@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import model.CostImpl;
@@ -16,7 +17,8 @@ import model.resources.Resource;
 import model.resources.Wood;
 
 /**
- * The level2Ship, is a ship and it is similar to Level1Ship, but it has more movement range, more hp and it has an upgrade cost.
+ * The level2Ship, is a ship and it is similar to Level1Ship, but it has more
+ * movement range, more hp and it has an upgrade cost.
  */
 public class Level2Ship extends VehicleImpl {
 
@@ -36,9 +38,9 @@ public class Level2Ship extends VehicleImpl {
      * 
      * @param passenger is the unit that ride the vehicle.
      */
-    public Level2Ship(final Unit passenger) {
-        super(passenger.getOwner().get(), NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
-                MOVE_ON_KILL, new CostImpl(), new CostImpl(mapOfUnlockCost()), passenger, Arrays.asList(UnitType.values()));
+    public Level2Ship(final Optional<Unit> passenger) {
+        super(NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
+                new CostImpl(), new CostImpl(mapOfUnlockCost()), passenger, Arrays.asList(UnitType.values()));
     }
 
     private static Map<Resource, Integer> mapOfUnlockCost() {

@@ -49,7 +49,7 @@ public abstract class LevelAttribute<X> extends SkillTreeAttributeAbstract {
     @Override
     public abstract String getAttributeName();
 
-    abstract Optional<X> getObject(int level);
+    abstract Optional<X> getObject(int level); 
 
     /**
      * @return un optional che indice, sa è empty() che non c'è abbiamo raggiunto il

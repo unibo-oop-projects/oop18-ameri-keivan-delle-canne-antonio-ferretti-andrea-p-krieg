@@ -50,6 +50,13 @@ public interface ResourceManager {
      * @return the resources of this player in form of a map
      */
     Map<Resource, Integer> getPlayerResourceMap(Player player);
+    
+    /**
+     * @param player the player from which get the resources 
+     * 
+     * @return the max quantity of the resources of this player in form of a map
+     */
+    Map<Resource, Integer> getPlayerMaxResourceMap(Player player);
 
     /**
      * @param player the player from which get the resource map
@@ -57,4 +64,5 @@ public interface ResourceManager {
      * @return the string representation of the player's resources
      */
     String toString(Player player);
+  
 }
