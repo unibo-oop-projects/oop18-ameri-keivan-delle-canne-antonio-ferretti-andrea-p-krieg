@@ -16,8 +16,10 @@ public interface ResourceManager {
      * @param resource the resource to be increased
      * 
      * @param quantity the quantity to be added
+     * 
+     * @param modifier the possible increase productivity
      */
-    void increaseResource(Player player, Resource resource, int quantity);
+    void increaseResource(Player player, Resource resource, int quantity, int modifier);
 
     /**
      * @param player   the player from which decrease
@@ -40,9 +42,11 @@ public interface ResourceManager {
     /**
      * Sets the max for each quantity depending on the number of cities conquered.
      * 
+     * @param player the player owning the resources
+     * 
      * @param quantity the limit for each resource
      */
-    void setMax(int quantity);
+    void setMax(Player player, int quantity);
 
     /**
      * @param player the player from which get the resources

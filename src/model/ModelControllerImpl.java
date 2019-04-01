@@ -94,7 +94,7 @@ public class ModelControllerImpl implements ModelController {
                             } else {
                                 this.resources.increaseResource(current,
                                         ((ResourceProducerScalable) struct).getResource(),
-                                        ((ResourceProducerScalable) struct).getQuantity());
+                                        ((ResourceProducerScalable) struct).getQuantity(), 1); // TODO KEIVAN: Set the modifier based on Skilltree
                             }
                         }
                         if (struct instanceof City) {
@@ -131,7 +131,7 @@ public class ModelControllerImpl implements ModelController {
                 }
             }
         }
-        this.resources.setMax(cities * this.rules.getMaxValues());
+        this.resources.setMax(current, cities * this.rules.getMaxValues());
     }
 
     /**
@@ -159,7 +159,7 @@ public class ModelControllerImpl implements ModelController {
         for (final Resource res : this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).keySet()) {
             if (!res.getName().equals("Population")) {
                 this.resources.increaseResource(this.turnManager.getTurnPlayer(), res,
-                        this.resources.getResource(player, res));
+                        this.resources.getResource(player, res), 1);
             }
         }
     }
@@ -371,7 +371,7 @@ public class ModelControllerImpl implements ModelController {
         if (cost.getCost().isPresent()) {
             cost.getCost().get().entrySet().forEach(e -> {
                 if (e.getKey() instanceof Population) {
-                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
+                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue(), 0);
                 } else {
                     resources.decreaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
                 }
@@ -390,7 +390,7 @@ public class ModelControllerImpl implements ModelController {
 
     /** {@inheritDoc} **/
     @Override
-    public boolean hasEnoughResources(final Cost cost) { // TODO Ameri: riguarda: crea un unico tra canCreate e hasENoughtResource.
+    public boolean hasEnoughResources(final Cost cost) {
         return (!cost.getCost().isPresent()
                 || (cost.getCost().isPresent() 
                         && cost.getCost()
@@ -429,6 +429,7 @@ public class ModelControllerImpl implements ModelController {
     @Override
     public void upgradeAttribute(final SkillTreeAttribute attribute) {
         attribute.upgrade();
+        applyCost(attribute.getCost());
     }
 
     /** {@inheritDoc} **/

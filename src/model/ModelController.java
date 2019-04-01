@@ -77,9 +77,11 @@ public interface ModelController {
     void createUnitFromSelectedCity(int unitLevel);
 
     /**
-     * AMERI.
+     * TODO: AMERI.
      * 
-     * @return se può creare l'unità.
+     * @return true if is the turn of the player that own the selected things, 
+     * if the selected thing is a structure that can create and if there isn't any 
+     * unit over the structure.
      */
     boolean canCreate();
 
