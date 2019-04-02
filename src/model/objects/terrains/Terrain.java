@@ -1,6 +1,5 @@
 package model.objects.terrains;
 
-import java.util.Optional;
 import java.util.Set;
 
 import model.objects.GameObject;
@@ -15,7 +14,7 @@ public interface Terrain extends GameObject {
     /**
      * @return the abilities required to step on this terrain
      */
-    Optional<Set<Ability>> getRequiredAbilities();
+    Set<Ability> getRequiredAbilities();
 
     /**
      * @return the unique name identifier of this terrain

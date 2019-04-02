@@ -5,10 +5,8 @@ import java.util.Map;
 
 import model.CostImpl;
 import model.player.Player;
-import model.resources.Gold;
-import model.resources.Population;
 import model.resources.Resource;
-import model.resources.Wood;
+import model.resources.Resources;
 
 /**
  * level two unit is an mid distance soldier, like archer.
@@ -42,9 +40,9 @@ public class Level2Unit extends UnitImpl {
 
     private static Map<Resource, Integer> mapOfCost() {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(new Gold(), GOLD_COST);
-        map.put(new Wood(), WOOD_COST);
-        map.put(new Population(), POPULATION_COST);
+        map.put(Resources.GOLD, GOLD_COST);
+        map.put(Resources.WOOD, WOOD_COST);
+        map.put(Resources.POPULATION, POPULATION_COST);
         return map;
     }
 

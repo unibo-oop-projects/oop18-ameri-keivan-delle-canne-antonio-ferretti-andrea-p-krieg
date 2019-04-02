@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import model.objects.AbstractGameObject;
 import model.objects.structures.ResourceProducer;
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.structures.VehicleProducer;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
@@ -17,7 +17,7 @@ class CaseImpl implements Case {
 
     private final Terrain terrain;
     private Optional<Unit> unit = Optional.empty();
-    private Optional<Structure> structure = Optional.empty();
+    private Optional<OwnableStructure> structure = Optional.empty();
 
     CaseImpl(final Terrain terrain) {
         this.terrain = terrain;
@@ -34,8 +34,7 @@ class CaseImpl implements Case {
             return false;
         }
         if (!(this.getStructure().isPresent() && this.getStructure().get() instanceof VehicleProducer)
-                && (this.getTerrain().getRequiredAbilities().isPresent()
-                        && !unit.getAbilities().containsAll(this.getTerrain().getRequiredAbilities().get()))) {
+                && (!unit.getAbilities().containsAll(this.getTerrain().getRequiredAbilities()))) {
             return false;
         }
         return true;
@@ -47,7 +46,7 @@ class CaseImpl implements Case {
     }
 
     /**{@inheritDoc}**/@Override
-    public void setStructure(final Structure structure) {
+    public void setStructure(final OwnableStructure structure) {
         if (this.structure.isPresent()) {
             throw new IllegalStateException("Structure " + structure.getDescription() + " already present");
         }
@@ -59,7 +58,7 @@ class CaseImpl implements Case {
     }
 
     /**{@inheritDoc}**/@Override
-    public Optional<Structure> getStructure() {
+    public Optional<OwnableStructure> getStructure() {
         return this.structure;
     }
 

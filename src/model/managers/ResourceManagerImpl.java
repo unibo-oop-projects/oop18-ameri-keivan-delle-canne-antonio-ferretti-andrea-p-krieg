@@ -11,6 +11,7 @@ import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 import model.player.Player;
 import model.resources.Resource;
+import model.resources.Resources;
 
 /**
  * The manager of the resources.
@@ -25,7 +26,7 @@ public class ResourceManagerImpl implements ResourceManager {
      * 
      * @param initialValues the initial values for each resource
      * 
-     * @param maxValues the max values for each resource
+     * @param maxValues     the max values for each resource
      */
     public ResourceManagerImpl(final List<Player> players, final int initialValues, final int maxValues) {
         this.globalResources = new HashMap<>();
@@ -34,7 +35,8 @@ public class ResourceManagerImpl implements ResourceManager {
         players.forEach(p -> this.maxResources.put(p, this.getResource(maxValues)));
     }
 
-    /** @{inheritDoc} **/ @Override
+    /** @{inheritDoc} **/
+    @Override
     public void increaseResource(final Player player, final Resource resource, final int quantity, final int modifier) {
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
         if (provisory.get(resource) + quantity > this.maxResources.get(player).get(resource)) {
@@ -44,7 +46,8 @@ public class ResourceManagerImpl implements ResourceManager {
         }
     }
 
-    /** @{inheritDoc} **/ @Override
+    /** @{inheritDoc} **/
+    @Override
     public void decreaseResource(final Player player, final Resource resource, final int quantity) {
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
         if (provisory.get(resource) - quantity < 0) {
@@ -54,12 +57,8 @@ public class ResourceManagerImpl implements ResourceManager {
         }
     }
 
-    /** @{inheritDoc} **/ @Override
-    public int getResource(final Player player, final Resource resource) {
-        return this.globalResources.get(player).get(resource);
-    }
-
-    /** @{inheritDoc} **/ @Override
+    /** @{inheritDoc} **/
+    @Override
     public Map<Resource, Integer> getPlayerResourceMap(final Player player) {
         return Collections.unmodifiableMap(this.globalResources.get(player));
     }
@@ -69,31 +68,18 @@ public class ResourceManagerImpl implements ResourceManager {
      */
     private Map<Resource, Integer> getResource(final int value) {
         final Map<Resource, Integer> resourcesMap = new HashMap<>();
-        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.resources").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.resources.Resource")
-                    .filter(c -> !c.getSimpleName().equals("AbstractResource"));
-            List<String> widgetClassNames = widgetClasses.getNames();
-
-            widgetClassNames.forEach(i -> {
-                try {
-                    final Class<?> clazz = Class.forName(i);
-                    final Object object = clazz.newInstance();
-                    if (clazz.getSimpleName().equals("Population")) {
-                        resourcesMap.put((Resource) object, 0);
-                    } else {
-                        resourcesMap.put((Resource) object, value);
-                    }
-                } catch (ClassNotFoundException e) {
-                    throw new IllegalAccessError();
-                } catch (InstantiationException | IllegalAccessException e) {
-                    e.printStackTrace();
-                }
-            });
+        for (Resource r : Resources.values()) {
+            if (r.getName().equals("Population")) {
+                resourcesMap.put(r, 0);
+            } else {
+                resourcesMap.put(r, value);
+            }
         }
         return resourcesMap;
     }
 
-    /** @{inheritDoc} **/ @Override
+    /** @{inheritDoc} **/
+    @Override
     public String toString(final Player player) {
         String returnString = "";
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
@@ -104,7 +90,8 @@ public class ResourceManagerImpl implements ResourceManager {
         return returnString;
     }
 
-    /** @{inheritDoc} **/ @Override
+    /** @{inheritDoc} **/
+    @Override
     public void setMax(final Player player, final int quantity) {
         for (Entry<Resource, Integer> e : this.maxResources.get(player).entrySet()) {
             if (e.getKey().getModifier().isPresent()) {
@@ -112,10 +99,16 @@ public class ResourceManagerImpl implements ResourceManager {
             } else {
                 e.setValue(quantity);
             }
-            if (this.globalResources.get(player).get(e.getKey()) > this.maxResources.get(player).get(e.getKey())) {
+            if (this.globalResources.get(player).get(e.getKey()) > this.maxResources.get(player).get(e.getKey()) && !e.getKey().getName().equals("Population")) {
                 this.globalResources.get(player).put(e.getKey(), this.maxResources.get(player).get(e.getKey()));
             }
         }
+    }
+
+    /** @{inheritDoc} **/
+    @Override
+    public Map<Resource, Integer> getPlayerMaxResourceMap(final Player player) {
+        return Collections.unmodifiableMap(this.maxResources.get(player));
     }
 
 }

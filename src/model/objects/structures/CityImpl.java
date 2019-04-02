@@ -1,14 +1,12 @@
 package model.objects.structures;
 
-import java.util.List;
 import java.util.Optional;
 
 import model.objects.AbstractGameObject;
 import model.objects.terrains.Terrain;
-import model.objects.unit.Unit;
 import model.player.Player;
-import model.resources.Population;
 import model.resources.Resource;
+import model.resources.Resources;
 
 /**
  * NOTA: SISTEMARE TUTTI QUEI METODI COME GETRESOURCE CON UN CLASSE ASTRATTA
@@ -28,7 +26,7 @@ public class CityImpl extends AbstractGameObject implements City {
      * @param player the player.
      */
     public CityImpl(final Optional<Player> player) {
-        this.resource = new Population();
+        this.resource = Resources.POPULATION;
         if (player.isPresent()) {
             setOwner(player.get());
         }

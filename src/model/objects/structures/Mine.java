@@ -3,15 +3,16 @@ package model.objects.structures;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.resources.Gold;
+import model.resources.Resources;
 
 /**
  * ResourceProducer that produces Gold as a Resource.
  */
 public class Mine extends AbstractResourceProducer {
 
-    private static final String TERRAIN = "Rock";
-    private static final int PRODUCED_VALUE = 100;
+    private static final String TERRAIN = "Base";
+    private static final int INITIAL_VALUE = 5000;
+    private static final int PRODUCED_VALUE = 200;
 
     private int total = 0;
     private int produced = 0;
@@ -22,23 +23,37 @@ public class Mine extends AbstractResourceProducer {
      * Initiate the Structure.
      */
     public Mine() {
-        super(new Gold());
+        super(Resources.GOLD);
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add(TERRAIN);
-        super.addBuildableTerrain(this.correctTerrains);
-        total = PRODUCED_VALUE * super.getTurnDuration();
+        super.addBuildableTerrain(correctTerrains);
+        total = INITIAL_VALUE;
         left = total;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int produce() {
         super.checkOwner();
         produced = PRODUCED_VALUE;
-        left = total - produced * (super.getLifeTime() + 1);
         return produced;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
+    public int getQuantity() {
+        left = left - produced;
+        return this.produced;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public boolean isOver() {
+        return this.left == 0;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
     public String getDescription() {
         return "Mine\n" + super.getOwnerName() + "\nLeft: " + this.left + " / " + this.total;
     }

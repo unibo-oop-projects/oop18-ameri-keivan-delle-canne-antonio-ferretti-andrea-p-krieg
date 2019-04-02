@@ -1,5 +1,9 @@
 package startmenu.controller;
 
+import java.util.List;
+
+import model.GameRules;
+
 /**
  * Handles the interactions between the user's choice and the GUI response.
  */
@@ -14,5 +18,10 @@ public interface MainController {
      * Calls the second menu for the choice of the players.
      */
     void callGameMenu();
+
+    /**
+     * @return the list of game modes
+     */
+    List<GameRules> getGameModes();
 
 }

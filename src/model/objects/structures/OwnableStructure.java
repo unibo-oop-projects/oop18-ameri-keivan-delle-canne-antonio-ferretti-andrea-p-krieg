@@ -2,22 +2,13 @@ package model.objects.structures;
 
 import java.util.Optional;
 
-import model.objects.GameObject;
-import model.objects.terrains.Terrain;
 import model.player.Player;
 
 /**
  * 
- * Stuffs that can be built on the terrain.
+ * Stuffs that can be built on the terrain and has a owner.
  */
-public interface Structure extends GameObject {
-
-    /**
-     * @param terrain the terrain on which the structure has to be built
-     * 
-     * @return whether the structure can be built on the passed terrain
-     */
-    boolean canBeBuilt(Terrain terrain);
+public interface OwnableStructure extends NeutralStructure {
 
     /**
      * This method tells that a player just step on this structure and is not its

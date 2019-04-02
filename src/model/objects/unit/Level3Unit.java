@@ -5,10 +5,8 @@ import java.util.Map;
 
 import model.CostImpl;
 import model.player.Player;
-import model.resources.Gold;
-import model.resources.Population;
 import model.resources.Resource;
-import model.resources.Wood;
+import model.resources.Resources;
 
 /**
  * level 3 unit.
@@ -39,21 +37,22 @@ public class Level3Unit extends UnitImpl {
         super(owner, NAME, STRENGTH + owner.getRace().getStrBoost(TYPE), HP + owner.getRace().getHpBoost(TYPE),
                 MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
-                new CostImpl(mapOfCost()),  new CostImpl(mapOfUnlockCost()));
+                new CostImpl(mapOfCost()), new CostImpl(mapOfUnlockCost()));
     }
 
     private static Map<Resource, Integer> mapOfCost() {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(new Gold(), GOLD_COST);
-        map.put(new Wood(), WOOD_COST);
-        map.put(new Population(), POPULATION_COST);
+        map.put(Resources.GOLD, GOLD_COST);
+        map.put(Resources.WOOD, WOOD_COST);
+        map.put(Resources.POPULATION, POPULATION_COST);
         return map;
     }
 
     private static Map<Resource, Integer> mapOfUnlockCost() {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(new Gold(), UNLOCK_GOLD_COST);
-        map.put(new Wood(), UNLOCK_WOOD_COST);
+        map.put(Resources.GOLD, GOLD_COST);
+        map.put(Resources.WOOD, WOOD_COST);
         return map;
     }
+
 }

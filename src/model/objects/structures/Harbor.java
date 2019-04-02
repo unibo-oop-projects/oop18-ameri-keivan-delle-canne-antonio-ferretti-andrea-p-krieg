@@ -1,13 +1,11 @@
 package model.objects.structures;
 
 import java.util.List;
-import java.util.Optional;
 
 import model.objects.AbstractGameObject;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
-import model.player.Player;
 import model.player.skilltree.ShipLevel;
 import model.player.skilltree.SkillTreeAttribute;
 
@@ -40,26 +38,6 @@ public class Harbor extends AbstractGameObject implements VehicleProducer {
     @Override
     public String getDescription() {
         return "Harbor\n" + super.getOwnerName();
-    }
-
-    // TODO: to be removed (harbor doesn't have to extend AbstractGameObject but has
-    // to implements a new Interface Neutral (prob.))
-
-    /** {@inheritDoc} **/
-    @Override
-    public void initiateConquer(final Player player) {
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public void endConquer() {
-
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public Optional<Player> getConqueror() {
-        return Optional.empty();
     }
 
 }

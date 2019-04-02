@@ -4,7 +4,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import model.objects.GameObject;
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.selection.Selection;
@@ -57,8 +57,8 @@ final class ModelToViewConverterUtils {
             result.append(System.getProperty("file.separator"));
             if (from instanceof Unit) {
                 result.append(getSpacedFromCamelCase(Unit.class.getSimpleName()));
-            } else if (from instanceof Structure) {
-                result.append(getSpacedFromCamelCase(Structure.class.getSimpleName()));
+            } else if (from instanceof OwnableStructure) {
+                result.append(getSpacedFromCamelCase(OwnableStructure.class.getSimpleName()));
             }
         }
 //        else {

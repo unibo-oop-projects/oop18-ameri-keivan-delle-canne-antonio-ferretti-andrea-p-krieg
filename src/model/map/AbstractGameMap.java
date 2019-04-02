@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import model.map.Case;
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import util.Coordinates;
@@ -51,12 +51,12 @@ public abstract class AbstractGameMap implements GameMap {
     }
 
     /**{@inheritDoc}**/@Override
-    public void setStructure(final Coordinates cords, final Structure structure) {
+    public void setStructure(final Coordinates cords, final OwnableStructure structure) {
         this.map.get(cords).setStructure(structure);
     }
 
     /**{@inheritDoc}**/@Override
-    public Optional<Structure> getStructure(final Coordinates cords) {
+    public Optional<OwnableStructure> getStructure(final Coordinates cords) {
         return this.map.get(cords).getStructure();
     }
 

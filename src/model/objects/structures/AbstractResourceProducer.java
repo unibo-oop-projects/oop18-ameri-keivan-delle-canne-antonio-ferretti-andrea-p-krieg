@@ -15,10 +15,7 @@ import model.resources.Resource;
  */
 public abstract class AbstractResourceProducer extends AbstractGameObject implements ResourceProducerScalable {
 
-    private static final int TURNS_DURATION = 10;
-
     private final Resource resource;
-    private int lifeTime = 0;
     private final List<String> correctTerrains = new LinkedList<>();
     private Optional<Player> conqueror = Optional.empty();
 
@@ -42,28 +39,13 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
         return this.correctTerrains.contains(terrain.getId());
     }
 
-    /**
-     * @return the quantity produced by the ResourceProducer
-     */
+    /** {@inheritDoc} **/
+    @Override
     public abstract int produce();
 
     /** {@inheritDoc} **/
     @Override
-    public int getLifeTime() {
-        return this.lifeTime++;
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public int getTurnDuration() {
-        return TURNS_DURATION;
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public int getQuantity() {
-        return this.produce();
-    }
+    public abstract int getQuantity();
 
     /** {@inheritDoc} **/
     @Override
@@ -73,9 +55,7 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
 
     /** {@inheritDoc} **/
     @Override
-    public boolean isOver() {
-        return this.lifeTime == TURNS_DURATION;
-    }
+    public abstract boolean isOver();
 
     /** {@inheritDoc} **/
     @Override

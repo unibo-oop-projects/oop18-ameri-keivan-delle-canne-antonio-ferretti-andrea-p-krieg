@@ -6,10 +6,12 @@ package model;
  */
 public class LastAliveGameMode implements GameRules {
 
+    private static final String DESCRIPTION = "Last Alive";
+    private static final String LONG_DESCRIPTION = "The last Player surviving wins the game";
     private static final LastAliveGameMode SINGLETON = new LastAliveGameMode();
 
     private static final int INITIAL_VALUES = 100;
-    private static final int MAX_VALUES = 1000;
+    private static final int MAX_VALUES = 5000;
 
     private final int nOfPlayers = 2;
     private final int mapSize = 15;
@@ -48,6 +50,11 @@ public class LastAliveGameMode implements GameRules {
     /** @inheritDoc} **/ @Override
     public int getMaxValues() {
         return MAX_VALUES;
+    }
+
+    /** @inheritDoc} **/ @Override
+    public String getDescription() {
+        return DESCRIPTION + "\n" + LONG_DESCRIPTION;
     }
 
 }

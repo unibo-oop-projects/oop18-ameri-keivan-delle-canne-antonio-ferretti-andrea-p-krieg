@@ -12,13 +12,8 @@ public interface ResourceProducerScalable extends ResourceProducer {
     boolean isOver();
 
     /**
-     * @return the turns this structure has been producing for
+     * @return the produced quantity
      */
-    int getLifeTime();
-
-    /**
-     * @return the turn this rp will produce for
-     */
-    int getTurnDuration();
+    int produce();
 
 }

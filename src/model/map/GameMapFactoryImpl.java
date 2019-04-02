@@ -15,14 +15,13 @@ import java.util.stream.Stream;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import model.objects.abilities.WalkOnLandAbility;
-import model.objects.abilities.WalkOnWaterAbility;
+import model.objects.abilities.Abilities;
 import model.objects.structures.Capital;
 import model.objects.structures.CapitalImpl;
 import model.objects.structures.CityImpl;
 import model.objects.structures.Harbor;
 import model.objects.structures.Level1Capital;
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.terrains.BasicTerrain;
 import model.objects.terrains.Terrain;
 import model.objects.terrains.WaterTerrain;
@@ -58,13 +57,13 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 .stream()
                 .filter(c -> Arrays.asList(c.getConstructors()).stream().anyMatch(ic -> ic.getParameterCount() == 0))
                 .collect(Collectors.toList());
-        List<Class<? extends Structure>> structureClasses = getClassesFromPackage(Structure.class,
+        List<Class<? extends OwnableStructure>> structureClasses = getClassesFromPackage(OwnableStructure.class,
                 "model.objects.structures").stream().filter(
                         c -> Arrays.asList(c.getConstructors()).stream().anyMatch(ic -> ic.getParameterCount() == 0))
                         .collect(Collectors.toList());
-        List<Supplier<Structure>> structures = structureClasses.stream().map(c -> (Supplier<Structure>) (() -> {
+        List<Supplier<OwnableStructure>> structures = structureClasses.stream().map(c -> (Supplier<OwnableStructure>) (() -> {
             try {
-                return (Structure) c.newInstance();
+                return (OwnableStructure) c.newInstance();
             } catch (InstantiationException | IllegalAccessException e) {
                 e.printStackTrace();
             }
@@ -83,7 +82,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
 
     @Override
     public GameMapWithCommands gameMapWithIslandsFromElements(final int size, final Set<Player> players,
-            final List<Supplier<Terrain>> terrains, final List<Supplier<Structure>> structures) {
+            final List<Supplier<Terrain>> terrains, final List<Supplier<OwnableStructure>> structures) {
         terrains.removeIf(s -> s.get() instanceof BasicTerrain);
         terrains.removeIf(s -> s.get() instanceof WaterTerrain);
         structures.removeIf(s -> s.get() instanceof Harbor);
@@ -101,9 +100,9 @@ public class GameMapFactoryImpl implements GameMapFactory {
                         .collect(Collectors.toList());
                 // safe to generate, all units can cross
                 List<Supplier<Terrain>> base = terrains.stream()
-                        .filter(s -> new ArrayList<>(Arrays.asList(WalkOnLandAbility.getWalkOnLandAbility()))
+                        .filter(s -> new ArrayList<>(Arrays.asList(Abilities.WALKONLAND))
                                 .containsAll(s.get().getRequiredAbilities().orElse(
-                                        new HashSet<>(Arrays.asList(WalkOnWaterAbility.getWalkOnWaterAbility())))))
+                                        new HashSet<>(Arrays.asList(Abilities.WALKONWATER)))))
                         .collect(Collectors.toList());
                 final int maxIslandHeight = 6;
                 final int minIslandHeight = 5;
@@ -186,7 +185,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
         }
     }
 
-    private void generateStructuresOnSquare(final Rectangle<Case> island, final Supplier<Structure> structureSupplier,
+    private void generateStructuresOnSquare(final Rectangle<Case> island, final Supplier<OwnableStructure> structureSupplier,
             final int structuresToGenerate) {
         if (island.toMap().values().stream().map(v -> v.getTerrain())
                 .anyMatch(t -> structureSupplier.get().canBeBuilt(t))) {

@@ -5,7 +5,7 @@ import model.resources.Resource;
 /**
  * Models every Structure that can produce a specific Resource.
  */
-public interface ResourceProducer extends Structure {
+public interface ResourceProducer extends OwnableStructure {
     /**
      * @return the quantity produced
      */

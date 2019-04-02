@@ -3,7 +3,7 @@ package model.map;
 import java.util.Optional;
 
 import model.objects.GameObject;
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 
@@ -34,12 +34,12 @@ interface Case {
      * 
      * @param structure the structure to be built
      */
-    void setStructure(Structure structure);
+    void setStructure(OwnableStructure structure);
 
     /**
      * @return the structure associated with this terrain if present
      */
-    Optional<Structure> getStructure();
+    Optional<OwnableStructure> getStructure();
 
     /**
      * Removes the structure associated with the terrain.

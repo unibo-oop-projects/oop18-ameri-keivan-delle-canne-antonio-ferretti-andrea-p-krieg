@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Optional;import com.sun.xml.internal.bind.v2.runtime.FilterTransducer;
 
 import model.ModelController;
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.unit.Unit;
 import model.selection.Selection;
 import util.Coordinates;
@@ -68,7 +68,7 @@ public class MapController extends SecondaryControllerImpl {
 	// gets the case
 	private VariableCasePart getCase(final Coordinates cords) {
 		final Optional<Unit> unit = this.model.getUnit(cords);
-		final Optional<Structure> structure = this.model.getStructure(cords);
+		final Optional<OwnableStructure> structure = this.model.getStructure(cords);
 		final Optional<Selection> selection = this.model.getCaseSelection(cords);
 		final VariableCasePartBuilder builder = new VariableCasePartBuilderImpl();
 		if (structure.isPresent()) {
