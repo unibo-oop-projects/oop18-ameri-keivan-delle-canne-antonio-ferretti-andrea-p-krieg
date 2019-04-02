@@ -241,7 +241,8 @@ public class ModelControllerImpl implements ModelController {
                 setActualSelection(cords, this.map.getTerrain(cords));
             } else if (actualGo instanceof Unit) {
                 if (actualGo instanceof Vehicle) {
-                    setActualSelection(cords, ((Vehicle) actualGo).getPassenger());
+                    setActualSelection(cords, ((Vehicle) actualGo).getPassenger().get()); // TODO controllare che non
+                                                                                          // sia empty
                 } else {
                     setActualSelection(cords,
                             this.map.getStructure(cords).isPresent() ? this.map.getStructure(cords).get()
@@ -345,10 +346,10 @@ public class ModelControllerImpl implements ModelController {
             throw new IllegalStateException();
         } else {
             final List<SkillTreeAttribute> attributes = getActualSelection().get().getOwner().get().getSkillTree()
-                    .getAttributes();
+                    .getAllAttributes();
             if (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().isPresent()) {
                 return ((UnitLevel) (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().get()))
-                        .getPossibleUnit();
+                        .getPossibleUnit(getActualSelection().get().getOwner().get());
             } else {
                 throw new IllegalStateException();
             }
@@ -364,14 +365,24 @@ public class ModelControllerImpl implements ModelController {
             final List<Unit> possibleUnit = getPossibleUnit();
             if (actualSelection.isPresent() && possibleUnit.size() > unitLevel) {
                 this.map.setUnit(this.actualSelection.get().getKey(), possibleUnit.get(unitLevel));
-                possibleUnit.get(unitLevel).getCost().getCost().get().entrySet()
-                        .forEach(m -> resources.decreaseResource(getCurrentPlayer(), m.getKey(), m.getValue()));
-                resources.increaseResource(getCurrentPlayer(), Resources.POPULATION, 1, 1);
+                applyCost(possibleUnit.get(unitLevel).getCost());
             } else {
                 throw new IllegalStateException();
             }
         } else {
             throw new IllegalArgumentException();
+        }
+    }
+
+    private void applyCost(final Cost cost) {
+        if (cost.getCost().isPresent()) {
+            cost.getCost().get().entrySet().forEach(e -> {
+                if (e.getKey().getName().equals("Population")) {
+                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue(), 0);
+                } else {
+                    resources.decreaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
+                }
+            });
         }
     }
 
@@ -386,31 +397,46 @@ public class ModelControllerImpl implements ModelController {
 
     /** {@inheritDoc} **/
     @Override
-    public boolean hasEnoughResources(final Cost cost) { // TODO Ameri: riguarda.
-        return (!cost.getCost().isPresent() || (cost.getCost().isPresent() && cost.getCost().get().entrySet().stream()
-                .filter(e -> this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
-                        .containsKey(e.getKey())
-                        && this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).get(e.getKey()) >= e
-                                .getValue())
-                .collect(Collectors.toList()).size() == cost.getCost().get().size()));
+    public boolean hasEnoughResources(final Cost cost) {
+        return (!cost.getCost().isPresent()
+                || (cost.getCost().isPresent() 
+                        && cost.getCost()
+                               .get()
+                               .entrySet()
+                               .stream()
+                               .filter(e -> (this.resources
+                                                 .getPlayerResourceMap(this.turnManager.getTurnPlayer())
+                                                 .containsKey(e.getKey())) 
+                                       && ((e.getKey().getName().equals("Population"))
+                                               && (this.resources
+                                                       .getPlayerMaxResourceMap(this.turnManager.getTurnPlayer()).get(e.getKey())
+                                                   - this.resources
+                                                       .getPlayerResourceMap(this.turnManager.getTurnPlayer()).get(e.getKey())) 
+                                               >= e.getValue()) 
+                                           || (!(e.getKey().getName().equals("Population"))
+                                               && this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).get(e.getKey()) 
+                                               >= e.getValue()))
+                               .collect(Collectors.toList())
+                               .size() == cost.getCost().get().size()));
     }
 
     /** {@inheritDoc} **/
     @Override
-    public List<SkillTreeAttribute> getSkillTreeAttribute() {
-        return getCurrentPlayer().getSkillTree().getAttributes();
+    public List<SkillTreeAttribute> getSkillTreeUpgradableAttribute() {
+        return getCurrentPlayer().getSkillTree().getUpgradableAttributes();
     }
 
     /** {@inheritDoc} **/
     @Override
-    public int getSkillTreeAttributeSize() {
-        return getSkillTreeAttribute().size();
+    public int getSkillTreeUpgradableAttributeSize() {
+        return getSkillTreeUpgradableAttribute().size();
     }
 
     /** {@inheritDoc} **/
     @Override
     public void upgradeAttribute(final SkillTreeAttribute attribute) {
         attribute.upgrade();
+        applyCost(attribute.getCost());
     }
 
     /** {@inheritDoc} **/

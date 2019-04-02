@@ -11,7 +11,7 @@ import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
 
 /**
- *package protected.
+ * package protected.
  */
 class CaseImpl implements Case {
 
@@ -23,12 +23,14 @@ class CaseImpl implements Case {
         this.terrain = terrain;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Optional<Unit> getUnit() {
         return this.unit;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public boolean canStep(final Unit unit) {
         if (this.getUnit().isPresent()) {
             return false;
@@ -40,7 +42,8 @@ class CaseImpl implements Case {
         return true;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Terrain getTerrain() {
         return this.terrain;
     }
@@ -62,7 +65,8 @@ class CaseImpl implements Case {
         return this.structure;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void removeStructure() {
         this.structure = Optional.empty();
     }
@@ -80,8 +84,13 @@ class CaseImpl implements Case {
         if (this.structure.isPresent()) {
             if (this.structure.get() instanceof VehicleProducer) {
                 if (unit instanceof Vehicle) {
-                    this.unit = Optional
-                            .of(((VehicleProducer) this.structure.get()).getVehicle(((Vehicle) unit).getPassenger()));
+                    this.unit = Optional.of(
+                            ((VehicleProducer) this.structure.get()).getVehicle(((Vehicle) unit).getPassenger().get())); // TODO
+                                                                                                                         // controllare
+                                                                                                                         // che
+                                                                                                                         // non
+                                                                                                                         // sia
+                                                                                                                         // empty
                 } else {
                     this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
                 }
@@ -92,15 +101,16 @@ class CaseImpl implements Case {
         }
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void setUnit(final Unit unit) {
         if (this.unit.isPresent()) {
             throw new IllegalStateException();
         }
         Unit validUnit = unit;
         if (!canStep(unit)) {
-            if (unit instanceof Vehicle && canStep(((Vehicle) unit).getPassenger())) {
-                validUnit = ((Vehicle) unit).getPassenger();
+            if (unit instanceof Vehicle && canStep(((Vehicle) unit).getPassenger().get())) { //TODO controllare che non sia empty
+                validUnit = ((Vehicle) unit).getPassenger().get(); //TODO controllare che non sia empty
             } else {
                 throw new IllegalArgumentException();
             }
@@ -109,7 +119,8 @@ class CaseImpl implements Case {
         onStep(validUnit);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void removeUnit() {
         this.unit = Optional.empty();
     }

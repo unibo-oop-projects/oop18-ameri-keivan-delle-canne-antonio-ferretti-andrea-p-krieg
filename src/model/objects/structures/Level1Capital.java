@@ -1,5 +1,7 @@
 package model.objects.structures;
 
+import java.util.Optional;
+
 import model.CostImpl;
 import model.player.Player;
 
@@ -16,7 +18,7 @@ public class Level1Capital extends CapitalImpl {
      * Level1Capital constructor.
      * @param player that own the capital.
      */
-    public Level1Capital(final Player player) {
+    public Level1Capital(final Optional<Player> player) {
         super(player, NAME, DEFENSE_BOOST, POPULATION_BOOST, new CostImpl());
     }
 }

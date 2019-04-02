@@ -8,6 +8,7 @@ import model.objects.unit.UnitType;
 
 /**
  * Classe generica per le razze.
+ * TODO aggiungere boost per la creazione e non per lo sblocco.
  */
 public class RaceImpl implements Race {
 

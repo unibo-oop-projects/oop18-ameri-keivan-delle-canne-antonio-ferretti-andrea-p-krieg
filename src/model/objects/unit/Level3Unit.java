@@ -2,6 +2,7 @@ package model.objects.unit;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import model.CostImpl;
 import model.player.Player;
@@ -34,10 +35,21 @@ public class Level3Unit extends UnitImpl {
      * @param owner is the unit's owner.
      */
     public Level3Unit(final Player owner) {
-        super(owner, NAME, STRENGTH + owner.getRace().getStrBoost(TYPE), HP + owner.getRace().getHpBoost(TYPE),
-                MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE), ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
+        super(Optional.of(owner), NAME, STRENGTH + owner.getRace().getStrBoost(TYPE),
+                HP + owner.getRace().getHpBoost(TYPE), MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
+                ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
                 new CostImpl(mapOfCost()), new CostImpl(mapOfUnlockCost()));
+    }
+
+    /**
+     * class's constructor. It's use to create an neutral unit. A neutral unit
+     * doesn't have a creation cost and a unlock cost.
+     * 
+     */
+    public Level3Unit() {
+        super(Optional.empty(), NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
+                MOVE_ON_KILL, new CostImpl(mapOfCost()), new CostImpl(mapOfUnlockCost()));
     }
 
     private static Map<Resource, Integer> mapOfCost() {

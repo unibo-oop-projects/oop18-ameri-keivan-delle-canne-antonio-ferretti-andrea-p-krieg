@@ -43,15 +43,15 @@ public class TopSideMenuController extends SecondaryControllerImpl {
     /**Ameri.
      * @return a list of skilltree attributes.
      */
-    public List<SkillTreeAttribute> getSkillTreeAttributes() {
-        return model.getSkillTreeAttribute();
+    public List<SkillTreeAttribute> getSkillTreeUpgradableAttributes() {
+        return model.getSkillTreeUpgradableAttribute();
     }
 
     /**Ameri.
      * @return the Skilltree attributes list size.
      */
-    public int getSkillTreeAttributesSize() {
-        return model.getSkillTreeAttributeSize();
+    public int getSkillTreeUpgradableAttributesSize() {
+        return model.getSkillTreeUpgradableAttributeSize();
     }
 
     /**Ameri.

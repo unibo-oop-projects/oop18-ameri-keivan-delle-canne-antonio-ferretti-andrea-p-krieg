@@ -2,6 +2,7 @@ package model.objects.unit.vehicle;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 import model.CostImpl;
@@ -30,8 +31,8 @@ public class Level1Ship extends VehicleImpl {
      * 
      * @param passenger is the unit that ride the vehicle.
      */
-    public Level1Ship(final Unit passenger) {
-        super(passenger.getOwner().get(), NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
+    public Level1Ship(final Optional<Unit> passenger) {
+        super(NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
                 MOVE_ON_KILL, new CostImpl(), new CostImpl(), passenger, Arrays.asList(UnitType.values()));
     }
 

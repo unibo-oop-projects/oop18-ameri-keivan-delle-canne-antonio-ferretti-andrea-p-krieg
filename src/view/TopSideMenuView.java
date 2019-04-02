@@ -125,9 +125,9 @@ public class TopSideMenuView implements SecondaryView {
     private GridPane skillTreeDialogContent(final Alert alert) {
         final GridPane gridPane = new GridPane();
         gridPane.setHgap(DIALOG_COLUMNS);
-        gridPane.setVgap(controller.getSkillTreeAttributesSize());
-        controller.getSkillTreeAttributes().forEach(attribute -> {
-            final int currentColumns = controller.getSkillTreeAttributes().indexOf(attribute);
+        gridPane.setVgap(controller.getSkillTreeUpgradableAttributesSize());
+        controller.getSkillTreeUpgradableAttributes().forEach(attribute -> {
+            final int currentColumns = controller.getSkillTreeUpgradableAttributes().indexOf(attribute);
             final Label nameLabel = new Label(attribute.getAttributeName());        //TODO devo prenderli tramite controller??
             final Label costLabel = new Label(attribute.getCostToString());
             nameLabel.setFont(FONT);

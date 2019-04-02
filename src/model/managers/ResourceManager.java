@@ -59,4 +59,5 @@ public interface ResourceManager {
      * @return the string representation of the player's resources
      */
     String toString(Player player);
+
 }

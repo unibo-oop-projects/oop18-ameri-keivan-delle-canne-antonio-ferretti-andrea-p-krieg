@@ -17,6 +17,13 @@ public interface GameObject {
     Optional<Player> getOwner();
 
     /**
+     * sets the owner of the object.
+     * 
+     * @param player indicate if the object has an owner or not.
+     */
+    void set(Optional<Player> player);
+
+    /**
      * sets the owner of the object as player.
      * 
      * @param player the new owner.
@@ -44,7 +51,8 @@ public interface GameObject {
 
     /**
      * 
-     * @return il nome del possessore. se non esiste ritorna che il possessore è neutrale.
+     * @return il nome del possessore. se non esiste ritorna che il possessore è
+     *         neutrale.
      */
     String getOwnerName();
 }

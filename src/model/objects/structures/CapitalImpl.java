@@ -29,9 +29,9 @@ public class CapitalImpl extends CityImpl implements Capital {
      *                        by the capital;
      * @param unlockCost      is the cost to unlock a new capital level.
      */
-    public CapitalImpl(final Player player, final String name, final double defenseBoost, final int populationBoost,
+    public CapitalImpl(final Optional<Player> player, final String name, final double defenseBoost, final int populationBoost,
             final Cost unlockCost) {
-        super(Optional.of(player));
+        super(player);
         this.name = name;
         this.defenseBoost = defenseBoost;
         this.populationBoost = populationBoost;

@@ -1,6 +1,7 @@
 package model.objects.unit.vehicle;
 
 import java.util.List;
+import java.util.Optional;
 
 import model.objects.unit.Unit;
 import model.objects.unit.UnitType;
@@ -20,7 +21,7 @@ public interface Vehicle extends Unit {
     /**
      * @return il passeggero.
      */
-    Unit getPassenger();
+    Optional<Unit> getPassenger();
 
     /**
      * 

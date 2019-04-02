@@ -19,10 +19,10 @@ public class Harbor extends AbstractGameObject implements VehicleProducer {
     /** {@inheritDoc} **/
     @Override
     public Vehicle getVehicle(final Unit unit) {
-        final List<SkillTreeAttribute> attributes = unit.getOwner().get().getSkillTree().getAttributes();
+        final List<SkillTreeAttribute> attributes = unit.getOwner().get().getSkillTree().getAllAttributes();
         if (attributes.stream().filter(a -> a instanceof ShipLevel).findFirst().isPresent()) {
             return ((ShipLevel) (attributes.stream().filter(a -> a instanceof ShipLevel).findFirst().get()))
-                    .getActualShip();
+                    .getActualShip(unit);
         } else {
             throw new IllegalStateException();
         }

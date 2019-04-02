@@ -2,6 +2,7 @@ package model.objects.structures;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import model.CostImpl;
 import model.player.Player;
@@ -24,7 +25,7 @@ public class Level2Capital extends CapitalImpl {
      * 
      * @param player that own the capital.
      */
-    public Level2Capital(final Player player) {
+    public Level2Capital(final Optional<Player> player) {
         super(player, NAME, DEFENSE_BOOST, POPULATION_BOOST, new CostImpl(mapOfCost()));
     }
 

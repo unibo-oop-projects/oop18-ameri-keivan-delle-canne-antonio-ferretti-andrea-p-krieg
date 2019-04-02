@@ -17,7 +17,7 @@ import static util.Coordinates.getCoordinatesRange;
 import static util.AlgorithmsUtils.breadthFirstSearch;
 
 /**
- *package protected.
+ * package protected.
  */
 abstract class AbstractGameMapWithCommands extends AbstractGameMap implements GameMapWithCommands {
 
@@ -25,7 +25,8 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         super(size);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void moveUnit(final Coordinates from, final Coordinates to) {
         if (!getUnitValidMovements(from).contains(to)) {
             throw new IllegalArgumentException();
@@ -43,7 +44,8 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         super.removeUnit(from);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Optional<Coordinates> makeUnitFight(final Coordinates attackerCords, final Coordinates defenderCords) {
         if (!super.getUnit(attackerCords).isPresent() || !super.getUnit(defenderCords).isPresent()
                 || !getUnitValidAttacks(attackerCords).contains(defenderCords)) {
@@ -69,7 +71,8 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         return Optional.of(attackerCords);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Set<Coordinates> getUnitValidAttacks(final Coordinates unitCords) {
         if (!super.getUnit(unitCords).isPresent()) {
             throw new IllegalArgumentException();
@@ -90,7 +93,8 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
                 .collect(Collectors.toSet());
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Set<Coordinates> getUnitValidMovements(final Coordinates unitCords) {
         if (!super.getUnit(unitCords).isPresent()) {
             throw new IllegalArgumentException();
@@ -105,7 +109,12 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
     private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords) {
         Unit unit = super.getUnit(unitCords).get();
         Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), super.getMapSize(),
-                super.getMapSize()).stream().filter(c -> unit instanceof Vehicle ? (super.canStep(c, unit) || super.canStep(c, ((Vehicle) unit).getPassenger())) : super.canStep(c, unit)).collect(Collectors.toSet());
+                super.getMapSize())
+                        .stream()
+                        .filter(c -> unit instanceof Vehicle
+                                ? (super.canStep(c, unit) || super.canStep(c, ((Vehicle) unit).getPassenger().get()))
+                                : super.canStep(c, unit))
+                        .collect(Collectors.toSet()); //TODO (Vehicle) unit).getPassenger().get() controllare che non sia empty
         // costruire grafo basandosi su terreni calpestabili e adiacenti
         // sono coordinate adiacenti(distanza 1) e poi chiamare successors
         // partendo da strat aggiungi coorinates a distance 1 dove pg can step su mappa

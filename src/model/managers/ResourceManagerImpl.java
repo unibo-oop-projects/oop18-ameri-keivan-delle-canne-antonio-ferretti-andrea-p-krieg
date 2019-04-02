@@ -99,7 +99,8 @@ public class ResourceManagerImpl implements ResourceManager {
             } else {
                 e.setValue(quantity);
             }
-            if (this.globalResources.get(player).get(e.getKey()) > this.maxResources.get(player).get(e.getKey()) && !e.getKey().getName().equals("Population")) {
+            if (this.globalResources.get(player).get(e.getKey()) > this.maxResources.get(player).get(e.getKey())
+                    && !e.getKey().getName().equals("Population")) {
                 this.globalResources.get(player).put(e.getKey(), this.maxResources.get(player).get(e.getKey()));
             }
         }
