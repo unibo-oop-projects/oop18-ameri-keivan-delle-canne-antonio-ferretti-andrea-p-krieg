@@ -10,6 +10,8 @@ import java.util.stream.Collectors;
 import com.google.common.graph.GraphBuilder;
 import com.google.common.graph.MutableGraph;
 
+import model.objects.structures.Capital;
+import model.objects.structures.Structure;
 import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
 import util.Coordinates;
@@ -17,7 +19,7 @@ import static util.Coordinates.getCoordinatesRange;
 import static util.AlgorithmsUtils.breadthFirstSearch;
 
 /**
- *package protected.
+ * package protected.
  */
 abstract class AbstractGameMapWithCommands extends AbstractGameMap implements GameMapWithCommands {
 
@@ -25,9 +27,10 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         super(size);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void moveUnit(final Coordinates from, final Coordinates to) {
-        if (!getUnitValidMovements(from).contains(to)) {
+        if (!getValidUnitMovements(from).contains(to)) {
             throw new IllegalArgumentException();
         }
         Unit movingUnit = (Unit) super.getUnit(from).get();
@@ -43,16 +46,17 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         super.removeUnit(from);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Optional<Coordinates> makeUnitFight(final Coordinates attackerCords, final Coordinates defenderCords) {
         if (!super.getUnit(attackerCords).isPresent() || !super.getUnit(defenderCords).isPresent()
-                || !getUnitValidAttacks(attackerCords).contains(defenderCords)) {
+                || !getValidUnitAttacks(attackerCords).contains(defenderCords)) {
             throw new IllegalArgumentException();
         }
         Unit attackerUnit = super.getUnit(attackerCords).get();
         Unit defenderUnit = super.getUnit(defenderCords).get();
         attackerUnit.attack();
-        defenderUnit.takeDamage(attackerUnit.getStrength());
+        defenderUnit.takeDamage(calculateDamage(attackerCords, defenderCords));
         if (defenderUnit.isDead()) {
             super.removeUnit(defenderCords);
             if (attackerUnit.movesAfterKill() && getInUnitMovementReachCases(attackerCords).contains(defenderCords)) {
@@ -60,7 +64,7 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
                 return Optional.of(defenderCords);
             }
         } else if (getInUnitAttackReachCases(defenderCords).contains(attackerCords)) {
-            attackerUnit.takeDamage(defenderUnit.getStrength());
+            attackerUnit.takeDamage(calculateDamage(defenderCords, attackerCords));
             if (attackerUnit.isDead()) {
                 super.removeUnit(attackerCords);
                 return Optional.empty();
@@ -69,8 +73,18 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         return Optional.of(attackerCords);
     }
 
-    /**{@inheritDoc}**/@Override
-    public Set<Coordinates> getUnitValidAttacks(final Coordinates unitCords) {
+    private int calculateDamage(final Coordinates damagerUnitPosition, final Coordinates damagedUnitPosition) {
+        Optional<Structure> structure = super.getStructure(damagedUnitPosition);
+        int damage = super.getUnit(damagerUnitPosition).get().getStrength();
+        if (structure.isPresent() && structure.get() instanceof Capital) {
+            damage -= ((Capital) structure.get()).getDefenseBoost();
+        }
+        return damage;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public Set<Coordinates> getValidUnitAttacks(final Coordinates unitCords) {
         if (!super.getUnit(unitCords).isPresent()) {
             throw new IllegalArgumentException();
         }
@@ -90,8 +104,9 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
                 .collect(Collectors.toSet());
     }
 
-    /**{@inheritDoc}**/@Override
-    public Set<Coordinates> getUnitValidMovements(final Coordinates unitCords) {
+    /** {@inheritDoc} **/
+    @Override
+    public Set<Coordinates> getValidUnitMovements(final Coordinates unitCords) {
         if (!super.getUnit(unitCords).isPresent()) {
             throw new IllegalArgumentException();
         }
@@ -105,7 +120,12 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
     private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords) {
         Unit unit = super.getUnit(unitCords).get();
         Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), super.getMapSize(),
-                super.getMapSize()).stream().filter(c -> unit instanceof Vehicle ? (super.canStep(c, unit) || super.canStep(c, ((Vehicle) unit).getPassenger())) : super.canStep(c, unit)).collect(Collectors.toSet());
+                super.getMapSize())
+                        .stream()
+                        .filter(c -> unit instanceof Vehicle
+                                ? (super.canStep(c, unit) || super.canStep(c, ((Vehicle) unit).getPassenger()))
+                                : super.canStep(c, unit))
+                        .collect(Collectors.toSet());
         // costruire grafo basandosi su terreni calpestabili e adiacenti
         // sono coordinate adiacenti(distanza 1) e poi chiamare successors
         // partendo da strat aggiungi coorinates a distance 1 dove pg can step su mappa

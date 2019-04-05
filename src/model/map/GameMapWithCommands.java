@@ -36,12 +36,12 @@ public interface GameMapWithCommands extends GameMap {
      * @param unitCords the unit position
      * @return the coordinates the unit can move to
      */
-    Set<Coordinates> getUnitValidMovements(Coordinates unitCords);
+    Set<Coordinates> getValidUnitMovements(Coordinates unitCords);
 
     /**
      * @param unitCords the unit position
      * @return the coordinates the unit can attack
      */
-    Set<Coordinates> getUnitValidAttacks(Coordinates unitCords);
+    Set<Coordinates> getValidUnitAttacks(Coordinates unitCords);
 
 }

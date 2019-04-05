@@ -23,9 +23,9 @@ import model.races.OrcsRace;
 import model.races.SkeletonsRace;
 import model.resources.Population;
 import model.resources.Resource;
-import model.selection.BasicGameObjectSelection;
-import model.selection.BasicUnitActionSelection;
-import model.selection.Selection;
+import controller.selection.GameObjectSelection;
+import controller.selection.BasicUnitActionSelection;
+import controller.selection.Selection;
 import util.Coordinates;
 
 import java.util.HashSet;
@@ -33,6 +33,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -45,19 +46,17 @@ public class ModelControllerImpl implements ModelController {
     // si muove scende, rifare move con grafo, rifattorizzare metodi sotto per no
     // ripetizioni
     private Optional<Pair<Coordinates, GameObject>> actualSelection;
-    private final GameMapWithCommands map;
     private final GameRules rules;
-    private final int mapSize;
     private final TurnManager turnManager;
     private final ResourceManager resources;
     private boolean firstTurn = true;
+    private final GameMapWithCommands map;
 
     /**
      * the Game constructor.
      */
     public ModelControllerImpl() {
         this.rules = new LastAliveGameMode();
-        this.mapSize = this.rules.getMapSize();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         // this.players = TODO will be retrieved from the selection menu
         final List<Player> players = new LinkedList<>();
@@ -67,7 +66,7 @@ public class ModelControllerImpl implements ModelController {
         players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
         this.resources = new ResourceManagerImpl(players, this.rules.getInitialValues(), this.rules.getMaxValues());
 
-        this.map = mapFactory.gameMapWithIslands(this.mapSize, new HashSet<>(players));
+        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players));
         this.turnManager = new TurnManagerImpl(players, this.map);
         this.actualSelection = Optional.empty();
     }
@@ -131,7 +130,7 @@ public class ModelControllerImpl implements ModelController {
                 }
             }
         }
-        this.resources.setMax(cities * this.rules.getMaxValues());
+        this.resources.setMax(current, cities * this.rules.getMaxValues());
     }
 
     /**
@@ -189,7 +188,7 @@ public class ModelControllerImpl implements ModelController {
             selectNext(cords);
         } else {
             Selection selection = newSelection.get();
-            if (selection instanceof BasicGameObjectSelection) {
+            if (selection instanceof GameObjectSelection) {
                 selectNext(cords);
             } else if (selection instanceof BasicUnitActionSelection) {
                 BasicUnitActionSelection action = (BasicUnitActionSelection) selection;
@@ -250,7 +249,7 @@ public class ModelControllerImpl implements ModelController {
         if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Unit)) {
             throw new IllegalStateException();
         }
-        if (this.map.getUnitValidMovements(cords).isEmpty() && this.map.getUnitValidAttacks(cords).isEmpty()) {
+        if (this.map.getValidUnitMovements(cords).isEmpty() && this.map.getValidUnitAttacks(cords).isEmpty()) {
             this.actualSelection = Optional.empty();
         } else {
             setActualSelection(cords, this.map.getUnit(cords).get());
@@ -290,24 +289,24 @@ public class ModelControllerImpl implements ModelController {
             if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit
                     && ((Unit) this.actualSelection.get().getValue()).getOwner().get()
                             .equals(this.turnManager.getTurnPlayer()))) {
-                if (this.map.getUnitValidAttacks(this.actualSelection.get().getKey()).contains(cords)) {
+                if (this.map.getValidUnitAttacks(this.actualSelection.get().getKey()).contains(cords)) {
                     return Optional.of(BasicUnitActionSelection.ATTACK);
-                } else if (this.map.getUnitValidMovements(this.actualSelection.get().getKey()).contains(cords)) {
+                } else if (this.map.getValidUnitMovements(this.actualSelection.get().getKey()).contains(cords)) {
                     return Optional.of(BasicUnitActionSelection.MOVEMENT);
                 }
             }
             return Optional.empty();
         } else {
-            return Optional.of(this.actualSelection.get().getValue() instanceof Unit ? BasicGameObjectSelection.UNIT
-                    : (this.actualSelection.get().getValue() instanceof Structure ? BasicGameObjectSelection.STRUCTURE
-                            : BasicGameObjectSelection.TERRAIN));
+            return Optional.of(this.actualSelection.get().getValue() instanceof Unit ? GameObjectSelection.UNIT
+                    : (this.actualSelection.get().getValue() instanceof Structure ? GameObjectSelection.STRUCTURE
+                            : GameObjectSelection.TERRAIN));
         }
     }
 
     /** {@inheritDoc} **/
     @Override
     public int getMapSize() {
-        return this.mapSize;
+        return this.rules.getMapSize();
     }
 
     /** {@inheritDoc} **/
@@ -357,7 +356,8 @@ public class ModelControllerImpl implements ModelController {
             final List<Unit> possibleUnit = getPossibleUnit();
             if (actualSelection.isPresent() && possibleUnit.size() > unitLevel) {
                 this.map.setUnit(this.actualSelection.get().getKey(), possibleUnit.get(unitLevel));
-                possibleUnit.get(unitLevel).getCost().getCost().get().entrySet().forEach(m -> resources.decreaseResource(getCurrentPlayer(), m.getKey(), m.getValue()));
+                possibleUnit.get(unitLevel).getCost().getCost().get().entrySet()
+                        .forEach(m -> resources.decreaseResource(getCurrentPlayer(), m.getKey(), m.getValue()));
                 resources.increaseResource(getCurrentPlayer(), new Population(), 1);
             } else {
                 throw new IllegalStateException();
@@ -380,8 +380,10 @@ public class ModelControllerImpl implements ModelController {
     @Override
     public boolean hasEnoughResources(final Cost cost) { // TODO Ameri: riguarda.
         return (!cost.getCost().isPresent() || (cost.getCost().isPresent() && cost.getCost().get().entrySet().stream()
-                .filter(e -> this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).containsKey(e.getKey())
-                        && this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).get(e.getKey()) >= e.getValue())
+                .filter(e -> this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
+                        .containsKey(e.getKey())
+                        && this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).get(e.getKey()) >= e
+                                .getValue())
                 .collect(Collectors.toList()).size() == cost.getCost().get().size()));
     }
 
@@ -412,7 +414,45 @@ public class ModelControllerImpl implements ModelController {
 
     @Override
     public String getPlayerInfo() {
-        return this.getCurrentPlayer().getName() + "\n" + this.resources.toString(this.getCurrentPlayer());
+        return this.getCurrentPlayer().getName() + "\n"
+                + this.resources.getPlayerResourcesInfo(this.getCurrentPlayer());
     }
 
+    @Override
+    public Set<Coordinates> getValidUnitMovements(final Coordinates unitPosition) {
+        if (!this.map.getUnit(unitPosition).isPresent()) {
+            throw new IllegalArgumentException();
+        }
+        return this.map.getUnit(unitPosition).get().getOwner().get().equals(this.turnManager.getTurnPlayer())
+                ? this.map.getValidUnitAttacks(unitPosition)
+                : new HashSet<>();
+    }
+
+    @Override
+    public Set<Coordinates> getValidUnitAttacks(final Coordinates unitPosition) {
+        if (!this.map.getUnit(unitPosition).isPresent()) {
+            throw new IllegalArgumentException();
+        }
+        return this.map.getUnit(unitPosition).get().getOwner().get().equals(this.turnManager.getTurnPlayer())
+                ? this.map.getValidUnitMovements(unitPosition)
+                : new HashSet<>();
+    }
+
+    @Override
+    public void moveUnit(Coordinates from, Coordinates to) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public Optional<Coordinates> makeUnitFight(Coordinates attackerPosition, Coordinates defenderPosition) {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public Map<Coordinates, List<GameObject>> getMapState() {
+        // TODO Auto-generated method stub
+        return null;
+    }
 }

@@ -5,7 +5,9 @@ import controller.BottomSideMenuControllerImpl;
 import controller.MainControllerObserver;
 import controller.MainControllerObserverImpl;
 import controller.MapController;
+import controller.SelectionControllerImpl;
 import controller.TopSideMenuController;
+import controller.selection.SelectionController;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import model.ModelController;
@@ -27,6 +29,7 @@ public class Main extends Application {
 //                new ViewControllerImpl(primaryStage, new ImageFactoryWithCache()), new ModelControllerImpl());
 //        mainC.startGame();
         ModelController model = new ModelControllerImpl();
+        SelectionController selectionController = new SelectionControllerImpl(model);
         TopSideMenuView topSideMenuView = new TopSideMenuView();
         BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
         MapView mapView = new MapView();
@@ -34,7 +37,7 @@ public class Main extends Application {
         topSideMenuView.setMenuController(topSideMenuController);
         BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView, model);
         bottomSideMenuView.setMenuController(bottomSideMenuController);
-        MapController mapController = new MapController(mapView, model);
+        MapController mapController = new MapController(mapView, model, selectionController);
         mapView.setController(mapController);
 
         final MainControllerObserver main = new MainControllerObserverImpl(

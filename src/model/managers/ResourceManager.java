@@ -40,9 +40,11 @@ public interface ResourceManager {
     /**
      * Sets the max for each quantity depending on the number of cities conquered.
      * 
+     * @param player the player to set the max to
+     * 
      * @param quantity the limit for each resource
      */
-    void setMax(int quantity);
+    void setMax(Player player, int quantity);
 
     /**
      * @param player the player from which get the resources
@@ -56,5 +58,5 @@ public interface ResourceManager {
      * 
      * @return the string representation of the player's resources
      */
-    String toString(Player player);
+    String getPlayerResourcesInfo(Player player);
 }

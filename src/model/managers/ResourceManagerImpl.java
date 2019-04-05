@@ -92,7 +92,7 @@ public class ResourceManagerImpl implements ResourceManager {
     }
 
     @Override
-    public String toString(final Player player) {
+    public String getPlayerResourcesInfo(final Player player) {
         String returnString = "";
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
         final Map<Resource, Integer> prov = this.maxResources.get(player);
@@ -103,7 +103,7 @@ public class ResourceManagerImpl implements ResourceManager {
     }
 
     @Override
-    public void setMax(final int quantity) {
+    public void setMax(final Player player,final int quantity) {
         for (Entry<Player, Map<Resource, Integer>> entry : this.maxResources.entrySet()) {
             for (Entry<Resource, Integer> e : entry.getValue().entrySet()) {
                 if (e.getKey().getModifier().isPresent()) {

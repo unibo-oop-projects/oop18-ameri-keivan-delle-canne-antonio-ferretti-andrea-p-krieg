@@ -13,7 +13,7 @@ import model.resources.Resource;
  * Class that defines the standard behavior for the ResourceProducers.
  * Implemented using Template Method pattern.
  */
-public abstract class AbstractResourceProducer extends AbstractGameObject implements ResourceProducerScalable {
+public abstract class AbstractResourceProducer <X> extends AbstractGameObject implements ResourceProducerScalable {
 
     private static final int TURNS_DURATION = 10;
 

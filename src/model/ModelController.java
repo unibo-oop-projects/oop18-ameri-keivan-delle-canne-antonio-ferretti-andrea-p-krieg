@@ -3,15 +3,15 @@ package model;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
+import controller.selection.Selection;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.player.skilltree.SkillTreeAttribute;
-import model.resources.Resource;
-import model.selection.Selection;
 import util.Coordinates;
 
 /**
@@ -52,8 +52,7 @@ public interface ModelController {
 
     /**
      * 
-     * @return the actually selected entity if any
-     * TODO add coordinates
+     * @return the actually selected entity if any TODO add coordinates
      */
     Optional<GameObject> getActualSelection();
 
@@ -84,7 +83,7 @@ public interface ModelController {
     boolean canCreate();
 
     /**
-     * AMERI.
+     * AMERI. TODO farlo interno a can create.
      * 
      * @param cost costo della cosa da creare.
      * @return true se si può creare.
@@ -92,14 +91,14 @@ public interface ModelController {
     boolean hasEnoughResources(Cost cost);
 
     /**
-     * AMERI.
+     * AMERI. TODO rename skillTreeAttribute in skill.
      * 
      * @return a list of skill attributes.
      */
     List<SkillTreeAttribute> getSkillTreeAttribute();
 
     /**
-     * AMERI.
+     * AMERI. TODO togliere, ricavabile dalla lista
      * 
      * @return size of list of skill attributes.
      */
@@ -115,7 +114,17 @@ public interface ModelController {
     void endGame(Player winner);
 
     Player getCurrentPlayer();
-    
+
     String getPlayerInfo();
+
+    Set<Coordinates> getValidUnitMovements(Coordinates unitPosition);
+
+    Set<Coordinates> getValidUnitAttacks(Coordinates unitPosition);
+
+    void moveUnit(Coordinates from, Coordinates to);
+
+    Optional<Coordinates> makeUnitFight(Coordinates attackerPosition, Coordinates defenderPosition);
+
+    Map<Coordinates, List<GameObject>> getMapState();
 
 }
