@@ -15,7 +15,7 @@ import model.races.Race;
 import model.resources.Resource;
 
 /**
- * The player for the current game.     FORNIRE DOC DI CLASSGRAPH
+ * The player for the current game. FORNIRE DOC DI CLASSGRAPH
  */
 public class PlayerImpl implements Player {
 
@@ -23,7 +23,6 @@ public class PlayerImpl implements Player {
     private final int id;
     private final Race race;
     private final Objective objective;
-    private final SkillTree skillTree;
 
     /**
      * Initialize the player with its informations.
@@ -36,32 +35,34 @@ public class PlayerImpl implements Player {
      * 
      * @param objective     the objective of the player
      * 
-     * @param initialValues the initial values of each resource
      */
     public PlayerImpl(final String name, final int id, final Race race, final Objective objective) {
         this.name = name;
         this.id = id;
         this.race = race;
         this.objective = objective;
-        this.skillTree = new SkillTreeImpl(this);
     }
-    
-    /**{@inheritDoc}**/@Override
+
+    /** {@inheritDoc} **/
+    @Override
     public String getName() {
         return this.name;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int getId() {
         return this.id;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Race getRace() {
         return this.race;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Objective getObjective() {
         final Objective returnObjective = this.objective;
         return returnObjective;
@@ -71,8 +72,7 @@ public class PlayerImpl implements Player {
      * @return the description of the Player
      */
     public String toString() {
-        return "Player " + this.id + "\nName: " + this.name + ", Race: " + this.race.getRaceName()
-                + ", Resources:\n";
+        return "Player " + this.id + "\nName: " + this.name + ", Race: " + this.race.getRaceName() + ", Resources:\n";
     }
 
     /**
@@ -84,8 +84,4 @@ public class PlayerImpl implements Player {
         return this.id == other.getId();
     }
 
-    /**{@inheritDoc}**/@Override
-    public SkillTree getSkillTree() {
-        return this.skillTree;
-    }
 }

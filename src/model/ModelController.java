@@ -8,6 +8,7 @@ import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
+import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.skilltree.SkillTreeAttribute;
 import model.resources.Resource;

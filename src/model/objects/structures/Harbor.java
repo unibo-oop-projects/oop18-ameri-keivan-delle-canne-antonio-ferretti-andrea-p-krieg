@@ -53,7 +53,7 @@ public class Harbor extends AbstractGameObject implements VehicleProducer {
     /** {@inheritDoc} **/
     @Override
     public void endConquer() {
-
+//TODO: VUOTO.
     }
 
     /** {@inheritDoc} **/

@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import model.Cost;
 import model.CostImpl;
 import model.player.Player;
 import model.resources.Gold;
@@ -18,14 +19,14 @@ import model.resources.Wood;
 public class Level3Unit extends UnitImpl {
     private static final UnitType TYPE = UnitType.CloseFighter;
     private static final String NAME = "Spare Soldier";
-    private static final int STRENGTH = 10;
-    private static final int HP = 10;
+    private static final int STRENGTH = 20;
+    private static final int HP = 25;
     private static final int MOV_RANGE = 1;
     private static final int ATT_RANGE = 1;
     private static final int POSSIBLE_ATT = 2;
-    private static final int GOLD_COST = 225;
-    private static final int WOOD_COST = 250;
-    private static final int POPULATION_COST = 1;
+    private static final int GOLD_COST = 120;
+    private static final int WOOD_COST = 120;
+    private static final int POPULATION_COST = 2;
     private static final int UNLOCK_GOLD_COST = 300;
     private static final int UNLOCK_WOOD_COST = 300;
     private static final boolean CAN_MOVE_AFTER_ATTACK = true;
@@ -41,7 +42,7 @@ public class Level3Unit extends UnitImpl {
                 HP + owner.getRace().getHpBoost(TYPE), MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
                 ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
-                new CostImpl(mapOfCost()), new CostImpl(mapOfUnlockCost()));
+                new CostImpl(mapOfCost(owner.getRace().getCost(TYPE))), new CostImpl(mapOfUnlockCost()));
     }
 
     /**
@@ -51,14 +52,23 @@ public class Level3Unit extends UnitImpl {
      */
     public Level3Unit() {
         super(Optional.empty(), NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
-                MOVE_ON_KILL, new CostImpl(mapOfCost()), new CostImpl(mapOfUnlockCost()));
+                MOVE_ON_KILL, new CostImpl(), new CostImpl(mapOfUnlockCost()));
     }
 
-    private static Map<Resource, Integer> mapOfCost() {
+    private static Map<Resource, Integer> mapOfCost(final Cost cost) {
         final Map<Resource, Integer> map = new HashMap<>();
         map.put(new Gold(), GOLD_COST);
         map.put(new Wood(), WOOD_COST);
         map.put(new Population(), POPULATION_COST);
+        if (cost.getCost().isPresent()) {
+            cost.getCost().get().entrySet().stream().forEach(e -> {
+                if (map.containsKey(e.getKey())) {
+                    map.put(e.getKey(), map.get(e.getKey()) + e.getValue());
+                } else {
+                    map.put(e.getKey(), e.getValue());
+                }
+            });
+        }
         return map;
     }
 

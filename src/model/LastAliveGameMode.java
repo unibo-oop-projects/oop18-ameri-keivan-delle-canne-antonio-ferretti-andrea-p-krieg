@@ -8,8 +8,8 @@ public class LastAliveGameMode implements GameRules {
 
     private static final LastAliveGameMode SINGLETON = new LastAliveGameMode();
 
-    private static final int INITIAL_VALUES = 100;
-    private static final int MAX_VALUES = 1000;
+    private static final int INITIAL_VALUES = 10000;
+    private static final int MAX_VALUES = 10000;
 
     private final int nOfPlayers = 2;
     private final int mapSize = 15;

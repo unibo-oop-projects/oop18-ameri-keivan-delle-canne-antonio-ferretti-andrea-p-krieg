@@ -24,7 +24,8 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
     private final List<Double> boost = Arrays.asList(1.0, 1.25, 1.50, 1.75, 2.00);
     private final List<Cost> costList;
 
-    /**TODO;
+    /**
+     * TODO;
      */
     public WoodGoldBoost() {
         super(INITIAL_VALUE);
@@ -36,8 +37,8 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
         boost.forEach(d -> {
             if (d != 0) {
                 final Map<Resource, Integer> map = new HashMap<>();
-                map.put(new Gold(), (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d)/2)));
-                map.put(new Wood(), (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d)/2)));
+                map.put(new Gold(), (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d) / 2)));
+                map.put(new Wood(), (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d) / 2)));
                 costList.add(new CostImpl(map));
             } else {
                 costList.add(new CostImpl());
@@ -46,10 +47,14 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
         return costList;
     }
 
+    private int getPercentualValue(final Double value) {
+        return (int) Math.round((value - 1) * 100);
+    }
+
     /** {@inheritDoc} **/
     @Override
     public String getAttributeName() {
-        return ATTRIBUTE_NAME + boost.get(currentValue + 1) * 100 + "%";
+        return ATTRIBUTE_NAME + getPercentualValue(boost.get(currentValue + 1)) + "%";
     }
 
     /** {@inheritDoc} **/

@@ -75,7 +75,7 @@ public class ViewControllerImpl implements ViewController {
     private Node createMidContent() {
         final ImageView title = new ImageView();
         // TODO this has to be in the controller.
-        title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR + "title.png"));
+        //title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR + "title.png"));
 
         final FadeTransition fade = new FadeTransition(Duration.seconds(5), title);
         fade.setDelay(Duration.millis(SPACING));

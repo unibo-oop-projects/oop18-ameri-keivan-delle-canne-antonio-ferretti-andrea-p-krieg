@@ -223,4 +223,5 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     public String getUnlockCostToString() {
         return this.unitUnlockCost.toString();
     }
+    
 }

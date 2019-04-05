@@ -14,24 +14,21 @@ import model.player.Player;
 /**
  * skillTree, gestirà: unità creabili. boost risorse. incremento popolazione e
  * difesa della capitale. FORNIRE DOC DI CLASSGRAPH
- * 
- * - upergrade unit; - aumento livello capitale ( defesa e popolazione ); -
- * aumento livello barca. - sblocco barca(opzionale); - boost estrazione;
  */
 public class SkillTreeImpl implements SkillTree {
 
     private List<SkillTreeAttribute> attributes; // TODO può essere meno pasante tenere questo campo, ma ci sono
                                                  // ripetizioni.
-    private final Player owner;     //TODO: TOGLIERE
 
     /**
-     * skilltree constructor.
-     * 
-     * @param owner of the skilltree.
+     * Constructor.
      */
-    public SkillTreeImpl(final Player owner) {
-        this.owner = owner;
+    public SkillTreeImpl() {
         this.attributes = getAttributes();
+    }
+
+    private static <X> List<X> defend(final List<X> list) {
+        return new LinkedList<X>(list);
     }
 
     private List<SkillTreeAttribute> getAttributes() {
@@ -44,8 +41,7 @@ public class SkillTreeImpl implements SkillTree {
             widgetClassNames.forEach(s -> {
                 try {
                     if (!Modifier.isAbstract(Class.forName(s).getModifiers())) {
-                        attributes.add(
-                                (SkillTreeAttribute) Class.forName(s).getConstructor().newInstance());
+                        attributes.add((SkillTreeAttribute) Class.forName(s).getConstructor().newInstance());
                     }
                 } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                         | InvocationTargetException | NoSuchMethodException | SecurityException
@@ -58,15 +54,24 @@ public class SkillTreeImpl implements SkillTree {
     }
 
     /** {@inheritDoc} **/
-    @Override //TODO COPIA DIFENSIVA
+    @Override
     public List<SkillTreeAttribute> getAllAttributes() {
-        return this.attributes;
+        return defend(this.attributes);
     }
 
     /** {@inheritDoc} **/
-    @Override //TODO COPIA DIFENSIVA
-    public List<SkillTreeAttribute> getUpgradableAttributes() {
-        return this.attributes.stream().filter(attribute -> attribute.canUpgrade()).collect(Collectors.toList());
+    @Override
+    public List<SkillTreeAttribute> getUpgradebleAttributes() {
+        return defend(this.attributes.stream().filter(attribute -> attribute.canUpgrade()).collect(Collectors.toList()));
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public void upgradeAttribute(final SkillTreeAttribute attribute) {
+        final List<SkillTreeAttribute> upgradeble = getUpgradebleAttributes();
+        if (upgradeble.contains(attribute)) {
+            upgradeble.get(upgradeble.indexOf(attribute)).upgrade();
+        }
     }
 
 }

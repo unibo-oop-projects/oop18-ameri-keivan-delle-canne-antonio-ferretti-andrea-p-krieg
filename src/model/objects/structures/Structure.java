@@ -36,4 +36,5 @@ public interface Structure extends GameObject {
      * Resets the conqueror.
      */
     void endConquer();
+
 }

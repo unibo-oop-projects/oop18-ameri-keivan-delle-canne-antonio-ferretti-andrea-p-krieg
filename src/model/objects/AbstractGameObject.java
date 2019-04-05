@@ -38,14 +38,14 @@ public abstract class AbstractGameObject implements GameObject {
 
     /** {@inheritDoc} **/
     @Override
-    public boolean hasComplexDescription() {
-        return false;
+    public String getOwnerName() {
+        return this.owner.isPresent() ? owner.get().getName() : NEUTRAL;
     }
 
     /** {@inheritDoc} **/
     @Override
-    public String getOwnerName() {
-        return this.owner.isPresent() ? owner.get().getName() : NEUTRAL;
+    public boolean hasComplexDescription() {
+        return false;
     }
 
 }
