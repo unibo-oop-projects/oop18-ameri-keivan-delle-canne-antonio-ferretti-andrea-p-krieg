@@ -33,4 +33,9 @@ public interface GameRules {
      */
     int getMaxValues();
 
+    /**
+     * @return the description of this GameRule
+     */
+    String getDescription();
+
 }

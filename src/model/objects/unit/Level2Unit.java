@@ -7,10 +7,8 @@ import java.util.Optional;
 import model.Cost;
 import model.CostImpl;
 import model.player.Player;
-import model.resources.Gold;
-import model.resources.Population;
 import model.resources.Resource;
-import model.resources.Wood;
+import model.resources.Resources;
 
 /**
  * The Level2Unit class represents the second level unit. That unit is a
@@ -58,9 +56,9 @@ public class Level2Unit extends UnitImpl {
 
     private static Map<Resource, Integer> mapOfCost(final Cost cost) {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(new Gold(), GOLD_COST);
-        map.put(new Wood(), WOOD_COST);
-        map.put(new Population(), POPULATION_COST);
+        map.put(Resources.GOLD, GOLD_COST);
+        map.put(Resources.WOOD, WOOD_COST);
+        map.put(Resources.POPULATION, POPULATION_COST);
         if (cost.getCost().isPresent()) {
             System.out.println("ccc");
             cost.getCost().get().entrySet().stream().forEach(e -> {
@@ -71,7 +69,6 @@ public class Level2Unit extends UnitImpl {
                 }
             });
         }
-        System.out.println(map.get(new Gold()));
         return map;
     }
 

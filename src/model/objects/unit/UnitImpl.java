@@ -6,8 +6,8 @@ import java.util.Set;
 
 import model.Cost;
 import model.objects.AbstractGameObject;
+import model.objects.abilities.Abilities;
 import model.objects.abilities.Ability;
-import model.objects.abilities.WalkOnLandAbility;
 import model.player.Player;
 
 /**
@@ -79,7 +79,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
         this.didFirstMovement = true;
         this.attackCount = possibleAttack;
         this.abilities = new HashSet<>();
-        this.abilities.add(WalkOnLandAbility.getWalkOnLandAbility());
+        this.abilities.add(Abilities.WALKONLAND);
     }
 
     /**{@inheritDoc}**/@Override

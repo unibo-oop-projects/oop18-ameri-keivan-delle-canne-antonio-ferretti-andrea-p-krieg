@@ -8,13 +8,12 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.CostImpl;
+import model.objects.abilities.Abilities;
 import model.objects.abilities.Ability;
-import model.objects.abilities.WalkOnWaterAbility;
 import model.objects.unit.Unit;
 import model.objects.unit.UnitType;
-import model.resources.Gold;
 import model.resources.Resource;
-import model.resources.Wood;
+import model.resources.Resources;
 
 /**
  * The level2Ship, is a ship and it is similar to Level3Ship, but it has more
@@ -45,15 +44,15 @@ public class Level3Ship extends VehicleImpl {
 
     private static Map<Resource, Integer> mapOfUnlockCost() {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(new Gold(), UNLOCK_GOLD_COST);
-        map.put(new Wood(), UNLOCK_WOOD_COST);
+        map.put(Resources.GOLD, UNLOCK_GOLD_COST);
+        map.put(Resources.WOOD, UNLOCK_WOOD_COST);
         return map;
     }
 
     /** {@inheritDoc} **/
     @Override
     public Set<Ability> getAbilities() {
-        return new HashSet<Ability>(Arrays.asList(WalkOnWaterAbility.getWalkOnWaterAbility()));
+        return new HashSet<Ability>(Arrays.asList(Abilities.WALKONWATER));
     }
 
 }

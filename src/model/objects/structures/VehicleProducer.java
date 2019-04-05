@@ -5,7 +5,7 @@ import model.objects.unit.vehicle.Vehicle;
 /**
  * Models a Structure responsible of the production of vehicles.
  */
-public interface VehicleProducer extends Structure {
+public interface VehicleProducer extends NeutralStructure {
     /**
      * @param unit the unit to put in the vehicle
      * 

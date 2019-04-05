@@ -3,7 +3,7 @@ package model;
 import java.util.Optional;
 
 import model.map.GameMap;
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.unit.Unit;
 import model.player.Player;
 import util.Coordinates;
@@ -14,7 +14,9 @@ import util.Coordinates;
  */
 public class LastStandingObjective implements Objective {
 
-    private final String description = "Remain the only one";
+    private static final String DESCRIPTION = "Remain the only one";
+
+    private final String description = DESCRIPTION;
 
     /**{@inheritDoc}**/@Override
     public String getDescription() {
@@ -26,7 +28,7 @@ public class LastStandingObjective implements Objective {
         for (int i = 0; i < actualGameMap.getMapSize(); i++) {
             for (int j = 0; j < actualGameMap.getMapSize(); j++) {
                 final Optional<Unit> unit = actualGameMap.getUnit(new Coordinates(i, j));
-                final Optional<Structure> structure = actualGameMap.getStructure(new Coordinates(i, j));
+                final Optional<OwnableStructure> structure = actualGameMap.getStructure(new Coordinates(i, j));
                 if (unit.isPresent()) {
                     if (unit.get().getOwner().isPresent() && !unit.get().getOwner().get().equals(player)) {
                         return false;

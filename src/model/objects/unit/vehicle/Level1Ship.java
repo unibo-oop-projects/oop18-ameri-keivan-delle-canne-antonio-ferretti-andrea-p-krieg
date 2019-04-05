@@ -6,8 +6,8 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.CostImpl;
+import model.objects.abilities.Abilities;
 import model.objects.abilities.Ability;
-import model.objects.abilities.WalkOnWaterAbility;
 import model.objects.unit.Unit;
 import model.objects.unit.UnitType;
 
@@ -39,7 +39,7 @@ public class Level1Ship extends VehicleImpl {
     /** {@inheritDoc} **/
     @Override
     public Set<Ability> getAbilities() {
-        return new HashSet<Ability>(Arrays.asList(WalkOnWaterAbility.getWalkOnWaterAbility()));
+        return new HashSet<Ability>(Arrays.asList(Abilities.WALKONWATER));
     }
 
 }

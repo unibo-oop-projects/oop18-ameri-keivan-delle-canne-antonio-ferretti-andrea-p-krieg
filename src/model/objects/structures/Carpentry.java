@@ -3,7 +3,7 @@ package model.objects.structures;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.resources.Wood;
+import model.resources.Resources;
 
 /**
  * Produces Wood.
@@ -11,7 +11,8 @@ import model.resources.Wood;
 public class Carpentry extends AbstractResourceProducer {
 
     private static final String TERRAIN = "Base";
-    private static final int PRODUCED_VALUE = 100;
+    private static final int INITIAL_VALUE = 5000;
+    private static final int PRODUCED_VALUE = 200;
 
     private int total = 0;
     private int produced = 0;
@@ -22,11 +23,11 @@ public class Carpentry extends AbstractResourceProducer {
      * Initialize the Structure.
      */
     public Carpentry() {
-        super(new Wood());
+        super(Resources.WOOD);
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add(TERRAIN);
         super.addBuildableTerrain(correctTerrains);
-        total = PRODUCED_VALUE * super.getTurnDuration();
+        total = INITIAL_VALUE;
         left = total;
     }
 
@@ -35,8 +36,20 @@ public class Carpentry extends AbstractResourceProducer {
     public int produce() {
         super.checkOwner();
         produced = PRODUCED_VALUE;
-        left = total - produced * (super.getLifeTime() + 1);
         return produced;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public int getQuantity() {
+        left = left - produced;
+        return this.produced;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public boolean isOver() {
+        return this.left == 0;
     }
 
     /** {@inheritDoc} **/

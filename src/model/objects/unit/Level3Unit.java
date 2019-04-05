@@ -7,10 +7,8 @@ import java.util.Optional;
 import model.Cost;
 import model.CostImpl;
 import model.player.Player;
-import model.resources.Gold;
-import model.resources.Population;
 import model.resources.Resource;
-import model.resources.Wood;
+import model.resources.Resources;
 
 /**
  * level 3 unit.
@@ -57,9 +55,9 @@ public class Level3Unit extends UnitImpl {
 
     private static Map<Resource, Integer> mapOfCost(final Cost cost) {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(new Gold(), GOLD_COST);
-        map.put(new Wood(), WOOD_COST);
-        map.put(new Population(), POPULATION_COST);
+        map.put(Resources.GOLD, GOLD_COST);
+        map.put(Resources.WOOD, WOOD_COST);
+        map.put(Resources.POPULATION, POPULATION_COST);
         if (cost.getCost().isPresent()) {
             cost.getCost().get().entrySet().stream().forEach(e -> {
                 if (map.containsKey(e.getKey())) {
@@ -74,8 +72,9 @@ public class Level3Unit extends UnitImpl {
 
     private static Map<Resource, Integer> mapOfUnlockCost() {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(new Gold(), UNLOCK_GOLD_COST);
-        map.put(new Wood(), UNLOCK_WOOD_COST);
+        map.put(Resources.GOLD, GOLD_COST);
+        map.put(Resources.WOOD, WOOD_COST);
         return map;
     }
+
 }

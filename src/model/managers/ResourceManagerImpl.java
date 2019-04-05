@@ -11,6 +11,7 @@ import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 import model.player.Player;
 import model.resources.Resource;
+import model.resources.Resources;
 
 /**
  * The manager of the resources.
@@ -58,12 +59,6 @@ public class ResourceManagerImpl implements ResourceManager {
 
     /** @{inheritDoc} **/
     @Override
-    public int getResource(final Player player, final Resource resource) {
-        return this.globalResources.get(player).get(resource);
-    }
-
-    /** @{inheritDoc} **/
-    @Override
     public Map<Resource, Integer> getPlayerResourceMap(final Player player) {
         return Collections.unmodifiableMap(this.globalResources.get(player));
     }
@@ -79,26 +74,12 @@ public class ResourceManagerImpl implements ResourceManager {
      */
     private Map<Resource, Integer> getResource(final int value) {
         final Map<Resource, Integer> resourcesMap = new HashMap<>();
-        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.resources").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.resources.Resource")
-                    .filter(c -> !c.getSimpleName().equals("AbstractResource"));
-            List<String> widgetClassNames = widgetClasses.getNames();
-
-            widgetClassNames.forEach(i -> {
-                try {
-                    final Class<?> clazz = Class.forName(i);
-                    final Object object = clazz.newInstance();
-                    if (clazz.getSimpleName().equals("Population")) {
-                        resourcesMap.put((Resource) object, 0);
-                    } else {
-                        resourcesMap.put((Resource) object, value);
-                    }
-                } catch (ClassNotFoundException e) {
-                    throw new IllegalAccessError();
-                } catch (InstantiationException | IllegalAccessException e) {
-                    e.printStackTrace();
-                }
-            });
+        for (Resource r : Resources.values()) {
+            if (r.getName().equals("Population")) {
+                resourcesMap.put(r, 0);
+            } else {
+                resourcesMap.put(r, value);
+            }
         }
         return resourcesMap;
     }
@@ -124,7 +105,8 @@ public class ResourceManagerImpl implements ResourceManager {
             } else {
                 e.setValue(quantity);
             }
-            if (this.globalResources.get(player).get(e.getKey()) > this.maxResources.get(player).get(e.getKey())) {
+            if (this.globalResources.get(player).get(e.getKey()) > this.maxResources.get(player).get(e.getKey())
+                    && !e.getKey().getName().equals("Population")) {
                 this.globalResources.get(player).put(e.getKey(), this.maxResources.get(player).get(e.getKey()));
             }
         }

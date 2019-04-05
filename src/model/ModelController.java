@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import model.objects.GameObject;
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
@@ -39,7 +39,7 @@ public interface ModelController {
      */
     Optional<Unit> getUnit(Coordinates cords);
 
-    Optional<Structure> getStructure(Coordinates cords);
+    Optional<OwnableStructure> getStructure(Coordinates cords);
 
     Terrain getTerrain(Coordinates cords);
 

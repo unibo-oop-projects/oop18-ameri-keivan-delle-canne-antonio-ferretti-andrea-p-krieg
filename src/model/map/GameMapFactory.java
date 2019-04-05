@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Supplier;
 
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.terrains.Terrain;
 import model.player.Player;
 
@@ -38,5 +38,5 @@ public interface GameMapFactory {
      *                                  built in any of the passed terrains
      */
     GameMapWithCommands gameMapWithIslandsFromElements(int size, Set<Player> players, List<Supplier<Terrain>> terrains,
-            List<Supplier<Structure>> structures);
+            List<Supplier<OwnableStructure>> structures);
 }

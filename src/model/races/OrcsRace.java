@@ -9,9 +9,8 @@ import java.util.Optional;
 import model.Cost;
 import model.CostImpl;
 import model.objects.unit.UnitType;
-import model.resources.Gold;
 import model.resources.Resource;
-import model.resources.Wood;
+import model.resources.Resources;
 
 /**
  * Orcs race.
@@ -70,18 +69,18 @@ public class OrcsRace extends RaceImpl {
     private static Map<UnitType, Cost> getBoostCostMap() {
         final Map<UnitType, Cost> costMap = new HashMap<>();
         final Map<Resource, Integer> cost = new HashMap<>();
-        cost.put(new Gold(), BASIC_CLOSE_FIGHTER_GOLD); // TODO: SISTEMA
+        cost.put(Resources.GOLD, BASIC_CLOSE_FIGHTER_GOLD); // TODO: SISTEMA
         costMap.put(UnitType.BasicCloseFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
-        cost.put(new Gold(), BASIC_CLOSE_FIGHTER_GOLD);
-        cost.put(new Wood(), BASIC_DISTANCE_FIGHTER_WOOD);
+        cost.put(Resources.GOLD, BASIC_CLOSE_FIGHTER_GOLD);
+        cost.put(Resources.WOOD, BASIC_DISTANCE_FIGHTER_WOOD);
         costMap.put(UnitType.BasicDistanceFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
-        cost.put(new Gold(), CLOSE_FIGHTER_GOLD);
-        cost.put(new Wood(), CLOSE_FIGHTER_WOOD);
+        cost.put(Resources.GOLD, CLOSE_FIGHTER_GOLD);
+        cost.put(Resources.WOOD, CLOSE_FIGHTER_WOOD);
         costMap.put(UnitType.CloseFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
-        cost.put(new Gold(), DISTANCE_FIGHTER_GOLD);
+        cost.put(Resources.GOLD, DISTANCE_FIGHTER_GOLD);
         costMap.put(UnitType.DistanceFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
         costMap.put(UnitType.CloseHero, new CostImpl());

@@ -2,7 +2,7 @@ package model.map;
 
 import java.util.Optional;
 
-import model.objects.structures.Structure;
+import model.objects.structures.OwnableStructure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import util.Coordinates;
@@ -49,7 +49,7 @@ public interface GameMap {
      * 
      * @param structure the structure to be built
      */
-    void setStructure(Coordinates cords, Structure structure);
+    void setStructure(Coordinates cords, OwnableStructure structure);
 
     /**
      * @param cords the cords of the case to be checked for the structure
@@ -57,7 +57,7 @@ public interface GameMap {
      * @return the structure associated with this terrain if present, Optional.Empty
      *         otherwise
      */
-    Optional<Structure> getStructure(Coordinates cords);
+    Optional<OwnableStructure> getStructure(Coordinates cords);
 
     /**
      * Removes the structure specific for the terrain.
