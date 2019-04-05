@@ -1,5 +1,6 @@
 package model.races;
 
+import model.Cost;
 import model.objects.unit.UnitType;
 
 /**
@@ -65,5 +66,12 @@ public interface Race {
      * @return il boost.
      */
     int getPossibleAttBoost(UnitType unitType);
+    
+    /**
+     * 
+     * @param unitType
+     * @return
+     */
+    Cost getCost(UnitType unitType);
 
 }

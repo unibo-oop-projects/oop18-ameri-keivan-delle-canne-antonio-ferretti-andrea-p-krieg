@@ -112,7 +112,7 @@ public class SelectionControllerImpl implements SelectionController {
      */
     @Override
     public Optional<Selection> getCaseSelection(final Coordinates cords) {
-        if (!this.model.getActualSelection().isPresent()) {
+        if (!this.getActualSelection().isPresent()) {
             return Optional.empty();
         } else {
             Pair<Coordinates, GameObject> selection = this.actualSelection.get();

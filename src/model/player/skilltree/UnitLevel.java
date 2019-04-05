@@ -1,14 +1,11 @@
 package model.player.skilltree;
 
 import java.lang.reflect.InvocationTargetException;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
-import io.github.classgraph.ClassGraph;
-import io.github.classgraph.ClassInfoList;
-import io.github.classgraph.ScanResult;
 import model.Cost;
 import model.objects.unit.Unit;
 import model.player.Player;
@@ -17,56 +14,62 @@ import model.player.Player;
  * unit level.
  *
  */
-public class UnitLevel extends LevelAttribute<Unit> implements SkillTreeAttribute{
+public class UnitLevel extends LevelAttribute<Unit> {
 
     private static final String ATTRIBUTE_NAME = "Unit level increase: unlock ";
-    private final Player owner;
+    private static final String WHITELIST_PACKAGE = "model.objects.unit";
+    private static final String CLASSES_IMPLEMENTING = "model.objects.unit.Unit";
+    private static final String FILTER_START = "model.objects.unit.Level";
+    private static final String FILTER_END = "Unit";
+    private static final int INITIAL_LEVEL = 1; // TODO da sistemare
 
     /**
-     * UnitLevel constructor.
-     * 
-     * @param owner of the skillTree;
+     * ShipLevel constructor.
      */
-    public UnitLevel(final Player owner) {
-        super(ATTRIBUTE_NAME, 2);       //TODO current level dinamico: in base alle unità.
-        this.owner = owner;
-//        while(getUnit(currentLevel++).isPresent() && !getUnit(currentLevel).get().getUnlockUnitCost().getCost().isPresent()) {
-//            currentLevel++;
-//        }
+    public UnitLevel() {
+        super(INITIAL_LEVEL, WHITELIST_PACKAGE, CLASSES_IMPLEMENTING, FILTER_START, FILTER_END);
     }
 
-    protected List<String> getObjectClasses() {
-        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.objects.unit").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.objects.unit.Unit");
-            List<String> widgetClassNames = widgetClasses.getNames().stream()
-                    .filter(s -> s.contains("model.objects.unit.Level")).collect(Collectors.toList());
-            return widgetClassNames;
-        }
-    }
-
+    /**
+     * 
+     */
     protected Optional<Unit> getObject(final int level) {
+        return getUnitWithOwner(level, Optional.empty());
+    }
+
+    private Optional<Unit> getUnitWithOwner(final int level, final Optional<Player> owner) {
         try {
-            return Optional.of(
-                    (Unit) Class.forName(getObjectClasses().get(level)).getConstructor(Player.class).newInstance(owner));
+            if (owner.isPresent()) {
+                return Optional.of((Unit) Class.forName(objectClasses.get(level)).getConstructor(Player.class)
+                        .newInstance(owner.get()));
+            } else {
+                return Optional.of((Unit) Class.forName(objectClasses.get(level)).getConstructor().newInstance());
+            }
         } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
                 | NoSuchMethodException | SecurityException | ClassNotFoundException | IndexOutOfBoundsException e) {
             return Optional.empty();
         }
     }
 
+    /** {@inheritDoc} **/
+    @Override
+    public String getAttributeName() {
+        return ATTRIBUTE_NAME + getNewObject().get().getName();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public Cost getCost() {
+        verify();
+        return getNewObject().get().getUnlockCost();
+    }
+
     /**
      * @return all possible unit that the player can create.
      */
-    public List<Unit> getPossibleUnit() {
-        final List<Unit> unitList = new LinkedList<>();
-        for (int i = 0; i <= getCurrentLevel(); i++) {
-            if (getObject(i).isPresent()) {
-                unitList.add(getObject(i).get());
-            } else {
-                throw new IllegalStateException();
-            }
-        }
-        return unitList;
+    public List<Unit> getPossibleUnit(final Player player) {
+        return IntStream.range(0, currentValue+1).mapToObj(i -> getUnitWithOwner(i, Optional.of(player)).get())
+                .collect(Collectors.toList());
     }
 
 }

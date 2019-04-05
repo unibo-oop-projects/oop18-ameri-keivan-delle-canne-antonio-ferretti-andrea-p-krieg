@@ -15,10 +15,7 @@ import model.resources.Resource;
  */
 public abstract class AbstractResourceProducer <X> extends AbstractGameObject implements ResourceProducerScalable {
 
-    private static final int TURNS_DURATION = 10;
-
     private final Resource resource;
-    private int lifeTime = 0;
     private final List<String> correctTerrains = new LinkedList<>();
     private Optional<Player> conqueror = Optional.empty();
 
@@ -36,47 +33,44 @@ public abstract class AbstractResourceProducer <X> extends AbstractGameObject im
         this.correctTerrains.addAll(list);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public boolean canBeBuilt(final Terrain terrain) {
         return this.correctTerrains.contains(terrain.getId());
     }
 
-    /**
-     * @return the quantity produced by the ResourceProducer
-     */
+    /** {@inheritDoc} **/
+    @Override
     public abstract int produce();
 
-    /**{@inheritDoc}**/@Override
-    public int getLifeTime() {
-        return this.lifeTime++;
-    }
+    /** {@inheritDoc} **/
+    @Override
+    public abstract int getQuantity();
 
-    /**{@inheritDoc}**/@Override
-    public int getQuantity() {
-        return this.produce();
-    }
-
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Resource getResource() {
         return this.resource;
     }
 
-    /**{@inheritDoc}**/@Override
-    public boolean isOver() {
-        return this.lifeTime == TURNS_DURATION;
-    }
+    /** {@inheritDoc} **/
+    @Override
+    public abstract boolean isOver();
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void initiateConquer(final Player player) {
         this.conqueror = Optional.of(player);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void endConquer() {
         this.conqueror = Optional.empty();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Optional<Player> getConqueror() {
         return this.conqueror;
     }

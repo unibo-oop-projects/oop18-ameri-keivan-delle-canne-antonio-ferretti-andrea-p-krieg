@@ -9,7 +9,12 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -17,6 +22,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
@@ -55,7 +61,8 @@ public class ViewControllerImpl implements ViewController {
         this.stage = stage;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void setController(final MainController controller) {
         if (this.mainSet) {
             throw new IllegalStateException();
@@ -75,7 +82,7 @@ public class ViewControllerImpl implements ViewController {
     private Node createMidContent() {
         final ImageView title = new ImageView();
         // TODO this has to be in the controller.
-        title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR + "title.png"));
+        //title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR + "title.png"));
 
         final FadeTransition fade = new FadeTransition(Duration.seconds(5), title);
         fade.setDelay(Duration.millis(SPACING));
@@ -109,7 +116,10 @@ public class ViewControllerImpl implements ViewController {
         final MenuItem exit = new MenuItem("Exit");
         exit.setOnActivate(() -> System.exit(0));
 
-        this.menuBox = new VBox(10, startGame, credits, exit);
+        final MenuItem mode = new MenuItem("Game Mode");
+        mode.setOnActivate(() -> this.chooseGameMode());
+
+        this.menuBox = new VBox(10, startGame, mode, credits, exit);
         this.menuBox.prefHeightProperty().bind(frame.heightProperty().multiply(2));
         this.menuBox.prefWidthProperty().bind(root.widthProperty());
         this.menuBox.setAlignment(Pos.CENTER);
@@ -156,7 +166,8 @@ public class ViewControllerImpl implements ViewController {
         }
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void draw() {
         currentItem = 0;
         Scene scene = new Scene(createContent());
@@ -184,13 +195,49 @@ public class ViewControllerImpl implements ViewController {
         this.stage.show();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void newGame() {
         this.main.callGameMenu();
         this.stage.close();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
+    public void chooseGameMode() {
+        this.gameModeDialog();
+    }
+
+    private void gameModeDialog() {
+        final Alert alert = new Alert(AlertType.NONE);
+        alert.setTitle("Choose Game Mode");
+        alert.setHeaderText(null);
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.getButtonTypes().add(ButtonType.CANCEL);
+        dialogPane.setContent(gameModeDialogContent(alert));
+        alert.showAndWait();
+    }
+
+    private GridPane gameModeDialogContent(final Alert alert) {
+        final GridPane gridPane = new GridPane();
+        gridPane.setHgap(10);
+        gridPane.setVgap(SPACING);
+        main.getGameModes().forEach(mode -> {
+            final int col = this.main.getGameModes().indexOf(mode);
+            final Label text = new Label(mode.getDescription());
+            text.setFont(FONT);
+            final Button button = new Button("Choose");
+            button.setOnAction(e -> {
+                alert.close();
+            });
+            gridPane.add(text, 0, col);
+            gridPane.add(button, 1, col);
+        });
+        return gridPane;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
     public void credits() {
         final Scene credScene;
         final FlowPane cred = new FlowPane();
@@ -220,7 +267,8 @@ public class ViewControllerImpl implements ViewController {
 
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Stage getPrimaryStage() {
         return this.stage;
     }

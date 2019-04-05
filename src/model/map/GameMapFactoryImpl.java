@@ -2,7 +2,6 @@ package model.map;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -12,18 +11,15 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import com.google.common.base.Objects;
-
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 import javafx.util.Pair;
-import model.objects.abilities.WalkOnLandAbility;
-import model.objects.abilities.WalkOnWaterAbility;
+import model.managers.SkillTreeManager;
 import model.objects.structures.Capital;
-import model.objects.structures.CapitalImpl;
 import model.objects.structures.CityImpl;
 import model.objects.structures.Harbor;
+import model.objects.structures.Level1Capital;
 import model.objects.structures.Structure;
 import model.objects.terrains.BasicTerrain;
 import model.objects.terrains.Terrain;
@@ -58,7 +54,9 @@ public class GameMapFactoryImpl implements GameMapFactory {
 
     /** {@inheritDoc} **/
     @Override
-    public GameMapWithCommands gameMapWithIslands(final int size, final Set<Player> players) {//passare skilltree manager
+    public GameMapWithCommands gameMapWithIslands(final int size, final Set<Player> players,
+            final SkillTreeManager skillTreeManager) {
+        // manager
         List<Class<? extends Terrain>> terrainClasses = getClassesFromPackage(Terrain.class, "model.objects.terrains")
                 .stream()
                 .filter(c -> Arrays.asList(c.getConstructors()).stream().anyMatch(ic -> ic.getParameterCount() == 0))
@@ -83,12 +81,13 @@ public class GameMapFactoryImpl implements GameMapFactory {
             }
             return new BasicTerrain();
         })).collect(Collectors.toList());
-        return gameMapWithIslandsFromElements(size, players, terrains, structures);
+        return gameMapWithIslandsFromElements(size, players, terrains, structures, skillTreeManager);
     }
 
     @Override
     public GameMapWithCommands gameMapWithIslandsFromElements(final int size, final Set<Player> players,
-            final List<Supplier<Terrain>> terrains, final List<Supplier<Structure>> structures) {
+            final List<Supplier<Terrain>> terrains, final List<Supplier<Structure>> structures,
+            final SkillTreeManager skillTreeManager) {
         terrains.removeIf(s -> s.get() instanceof BasicTerrain);
         terrains.removeIf(s -> s.get() instanceof WaterTerrain);
         structures.removeIf(s -> s.get() instanceof Harbor);
@@ -105,9 +104,8 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 final List<Pair<Coordinates, Coordinates>> islandsEdges = randomMap.getValue();
 
                 // creating a capital for each player
-                final List<Capital> capitals = players.stream().map(p -> new CapitalImpl(p))
+                final List<Capital> capitals = players.stream().map(p -> new Level1Capital(Optional.of(p)))
                         .collect(Collectors.toList());
-
                 islandsEdges.forEach(i -> {
                     Coordinates size = Coordinates.subtract(i.getValue(), i.getKey());
                     final Rectangle<Case> island = background.getSubrectangle(i.getKey(), size.getY(), size.getX());
@@ -124,10 +122,11 @@ public class GameMapFactoryImpl implements GameMapFactory {
                     // setting ports, 2 to 3
                     // TODO make port position random
                     background.get(sum(i.getKey(), new Coordinates(island.width(), island.height())))
-                            .setStructure(new Harbor());
+                            .setStructure(new Harbor(skillTreeManager));
 
                     // put capitals on the island
-                    // TODO change, in function of the number of islands, generate structures in capital zone
+                    // TODO change, in function of the number of islands, generate structures in
+                    // capital zone
                     for (int k = 0; k < 2 && !capitals.isEmpty(); k++) {
                         island.get(new Coordinates((island.width() * ((1 + (k * 2))) / 4), island.height() / 2))
                                 .setStructure(capitals.remove(0));
@@ -149,7 +148,8 @@ public class GameMapFactoryImpl implements GameMapFactory {
         };
     }
 
-    private Pair<Rectangle<Case>, List<Pair<Coordinates, Coordinates>>> getRandomMapWithIslands(final int h, final int w) {
+    private Pair<Rectangle<Case>, List<Pair<Coordinates, Coordinates>>> getRandomMapWithIslands(final int h,
+            final int w) {
         final CaseFactory caseFactory = new CaseFactoryImpl();
         final RectangleFactory<Case> zoneFactory = new RectangleFactoryImpl<>();
         final List<Pair<Coordinates, Coordinates>> islandsEdges = new ArrayList<>();

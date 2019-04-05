@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import model.ModelController;
+import model.objects.structures.OwnableStructure;
 import model.objects.structures.Structure;
 import model.objects.unit.Unit;
 import controller.selection.Selection;
@@ -44,8 +45,8 @@ public class MapController extends SecondaryControllerImpl {
      */
     public Map<Coordinates, String> getTerrains() {
         Map<Coordinates, String> mapBase = new HashMap<>();
-        for (int i = 0; i < this.model.getMapSize(); i++) {
-            for (int j = 0; j < this.model.getMapSize(); j++) {
+        for (int i = 0; i < this.model.getMapSize().getKey(); i++) {
+            for (int j = 0; j < this.model.getMapSize().getValue(); j++) {
                 Coordinates cords = new Coordinates(i, j);
                 mapBase.put(cords, modelObjectToViewId(this.model.getTerrain(cords)));
             }
@@ -58,9 +59,8 @@ public class MapController extends SecondaryControllerImpl {
      */
     public Map<Coordinates, VariableCasePart> getActualMapState() {
         Map<Coordinates, VariableCasePart> grid = new HashMap<>();
-        int mapSize = this.model.getMapSize();
-        for (int i = 0; i < mapSize; i++) {
-            for (int j = 0; j < mapSize; j++) {
+        for (int i = 0; i < this.model.getMapSize().getKey(); i++) {
+            for (int j = 0; j < this.model.getMapSize().getValue(); j++) {
                 Coordinates cords = new Coordinates(i, j);
                 grid.put(cords, getCase(cords));
             }

@@ -1,7 +1,11 @@
 package model.map;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
+import model.objects.GameObject;
+import model.objects.structures.OwnableStructure;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
@@ -49,7 +53,7 @@ public interface GameMap {
      * 
      * @param structure the structure to be built
      */
-    void setStructure(Coordinates cords, Structure structure);
+    void setStructure(Coordinates cords, OwnableStructure structure);
 
     /**
      * @param cords the cords of the case to be checked for the structure
@@ -90,4 +94,10 @@ public interface GameMap {
      * @throws IllegalStateException if there is no Unit in the case
      */
     void removeUnit(Coordinates cords);
+    
+    /**
+     * 
+     * @return
+     */
+    Map<Coordinates, List<GameObject>> toMap();
 }

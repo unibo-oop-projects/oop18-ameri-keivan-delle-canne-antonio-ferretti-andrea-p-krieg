@@ -14,27 +14,24 @@ import model.player.Player;
 /**
  * skillTree, gestirà: unità creabili. boost risorse. incremento popolazione e
  * difesa della capitale. FORNIRE DOC DI CLASSGRAPH
- * 
- * - upergrade unit; - aumento livello capitale ( defesa e popolazione ); -
- * aumento livello barca. - sblocco barca(opzionale); - boost estrazione;
  */
 public class SkillTreeImpl implements SkillTree {
 
     private List<SkillTreeAttribute> attributes; // TODO può essere meno pasante tenere questo campo, ma ci sono
                                                  // ripetizioni.
-    private final Player owner;
 
     /**
-     * skilltree constructor.
-     * 
-     * @param owner of the skilltree.
+     * Constructor.
      */
-    public SkillTreeImpl(final Player owner) {
-        this.owner = owner;
-        this.attributes = getAllAttributes();
+    public SkillTreeImpl() {
+        this.attributes = getAttributes();
     }
 
-    private List<SkillTreeAttribute> getAllAttributes() {
+    private static <X> List<X> defend(final List<X> list) {
+        return new LinkedList<X>(list);
+    }
+
+    private List<SkillTreeAttribute> getAttributes() {
         try (ScanResult scanResult = new ClassGraph().enableAllInfo()
                 .whitelistPackages(this.getClass().getPackage().getName()).scan()) {
             ClassInfoList widgetClasses = scanResult
@@ -44,8 +41,7 @@ public class SkillTreeImpl implements SkillTree {
             widgetClassNames.forEach(s -> {
                 try {
                     if (!Modifier.isAbstract(Class.forName(s).getModifiers())) {
-                        attributes.add(
-                                (SkillTreeAttribute) Class.forName(s).getConstructor(Player.class).newInstance(owner));
+                        attributes.add((SkillTreeAttribute) Class.forName(s).getConstructor().newInstance());
                     }
                 } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                         | InvocationTargetException | NoSuchMethodException | SecurityException
@@ -59,8 +55,23 @@ public class SkillTreeImpl implements SkillTree {
 
     /** {@inheritDoc} **/
     @Override
-    public List<SkillTreeAttribute> getAttributes() {
-        return this.attributes.stream().filter(attribute -> attribute.canUpgrade()).collect(Collectors.toList());
+    public List<SkillTreeAttribute> getAllAttributes() {
+        return defend(this.attributes);
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public List<SkillTreeAttribute> getUpgradebleAttributes() {
+        return defend(this.attributes.stream().filter(attribute -> attribute.canUpgrade()).collect(Collectors.toList()));
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public void upgradeAttribute(final SkillTreeAttribute attribute) {
+        final List<SkillTreeAttribute> upgradeble = getUpgradebleAttributes();
+        if (upgradeble.contains(attribute)) {
+            upgradeble.get(upgradeble.indexOf(attribute)).upgrade();
+        }
     }
 
 }

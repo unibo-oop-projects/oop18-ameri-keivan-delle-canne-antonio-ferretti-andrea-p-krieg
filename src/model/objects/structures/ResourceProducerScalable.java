@@ -1,7 +1,8 @@
 package model.objects.structures;
 
 /**
- * Models every Structure that can produce a specific Resource and has a life duration.
+ * Models every Structure that can produce a specific Resource and has a life
+ * duration.
  */
 public interface ResourceProducerScalable extends ResourceProducer {
 
@@ -11,7 +12,8 @@ public interface ResourceProducerScalable extends ResourceProducer {
     boolean isOver();
 
     /**
-     * @return the turns this structure has been producing for
+     * @return the produced quantity
      */
-    int getLifeTime();
+    int produce();
+
 }

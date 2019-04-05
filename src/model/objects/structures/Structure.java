@@ -1,14 +1,10 @@
 package model.objects.structures;
 
-import java.util.Optional;
-
 import model.objects.GameObject;
 import model.objects.terrains.Terrain;
-import model.player.Player;
 
 /**
- * 
- * Stuffs that can be built on the terrain.
+ * Stuffs that can be built on the terrain and can be used from everyone.
  */
 public interface Structure extends GameObject {
 
@@ -18,22 +14,4 @@ public interface Structure extends GameObject {
      * @return whether the structure can be built on the passed terrain
      */
     boolean canBeBuilt(Terrain terrain);
-
-    /**
-     * This method tells that a player just step on this structure and is not its
-     * owner.
-     * 
-     * @param player the player of the unit that step on the structure
-     */
-    void initiateConquer(Player player);
-
-    /**
-     * @return the player that is trying to conquer the structure
-     */
-    Optional<Player> getConqueror();
-
-    /**
-     * Resets the conqueror.
-     */
-    void endConquer();
 }

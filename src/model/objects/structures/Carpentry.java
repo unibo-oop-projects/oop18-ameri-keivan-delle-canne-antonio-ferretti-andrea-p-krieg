@@ -3,7 +3,7 @@ package model.objects.structures;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.resources.Wood;
+import model.resources.Resources;
 
 /**
  * Produces Wood.
@@ -11,30 +11,51 @@ import model.resources.Wood;
 public class Carpentry extends AbstractResourceProducer {
 
     private static final String TERRAIN = "Base";
-    private static final int START_VALUE = 100;
-    private static final int DECADING_PER_TURN = 3;
+    private static final int INITIAL_VALUE = 5000;
+    private static final int PRODUCED_VALUE = 200;
 
+    private int total = 0;
+    private int produced = 0;
+    private int left = 0;
     private final List<String> correctTerrains;
 
     /**
      * Initialize the Structure.
      */
     public Carpentry() {
-        super(new Wood());
+        super(Resources.WOOD);
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add(TERRAIN);
         super.addBuildableTerrain(correctTerrains);
+        total = INITIAL_VALUE;
+        left = total;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public int produce() {
         super.checkOwner();
-        return START_VALUE - (getLifeTime() * DECADING_PER_TURN);
+        produced = PRODUCED_VALUE;
+        return produced;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
+    public int getQuantity() {
+        left = left - produced;
+        return this.produced;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public boolean isOver() {
+        return this.left == 0;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
     public String getDescription() {
-        return "Carpentry\n" + super.getOwnerName();
+        return "Carpentry\n" + super.getOwnerName() + "\nLeft: " + this.left + " / " + this.total;
     }
 
 }

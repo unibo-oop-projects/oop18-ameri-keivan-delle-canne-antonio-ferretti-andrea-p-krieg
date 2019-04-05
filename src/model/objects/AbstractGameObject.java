@@ -20,26 +20,32 @@ public abstract class AbstractGameObject implements GameObject {
 
     /** {@inheritDoc} **/
     @Override
+    public void set(final Optional<Player> player) {
+        this.owner = player;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
     public void setOwner(final Player player) {
-        this.owner = Optional.of(player);
+        set(Optional.of(player));
     }
 
     /** {@inheritDoc} **/
     @Override
     public void removeOwner() {
-        this.owner = Optional.empty();
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public boolean hasComplexDescription() {
-        return false;
+        set(Optional.empty());
     }
 
     /** {@inheritDoc} **/
     @Override
     public String getOwnerName() {
         return this.owner.isPresent() ? owner.get().getName() : NEUTRAL;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public boolean hasComplexDescription() {
+        return false;
     }
 
 }

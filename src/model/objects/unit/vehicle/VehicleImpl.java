@@ -1,12 +1,12 @@
 package model.objects.unit.vehicle;
 
 import java.util.List;
+import java.util.Optional;
 
 import model.Cost;
 import model.objects.unit.Unit;
 import model.objects.unit.UnitImpl;
 import model.objects.unit.UnitType;
-import model.player.Player;
 
 /**
  * Vehicle interface implementation.
@@ -14,13 +14,12 @@ import model.player.Player;
  */
 public class VehicleImpl extends UnitImpl implements Vehicle {
 
-    private final Unit passenger;
+    private final Optional<Unit> passenger;
     private final List<UnitType> passengerTypesAccept;
 
     /**
      * VehicleImpl constructor.
      * 
-     * @param owner                vehicle's owner.
      * @param name                 vehicle's name.
      * @param strength             vehicle's strength.
      * @param initialHp            vehicle's initial life.
@@ -38,23 +37,24 @@ public class VehicleImpl extends UnitImpl implements Vehicle {
      * @param passengerTypesAccept list of UnitTypes that represent who can ride
      *                             that vehicle.
      */
-    public VehicleImpl(final Player owner, final String name, final int strength, final int initialHp,
-            final int moveRange, final int attackRange, final int possibleAttack, final boolean canMoveAfterAttack,
-            final boolean moveOnKill, final Cost vehicleCost,
-            final Cost vehicleUnlockCost, final Unit passenger,
+    public VehicleImpl(final String name, final int strength, final int initialHp, final int moveRange,
+            final int attackRange, final int possibleAttack, final boolean canMoveAfterAttack, final boolean moveOnKill,
+            final Cost vehicleCost, final Cost vehicleUnlockCost, final Optional<Unit> passenger,
             final List<UnitType> passengerTypesAccept) {
-        super(owner, name, strength, initialHp, moveRange, attackRange, possibleAttack, canMoveAfterAttack, moveOnKill,
-                vehicleCost, vehicleUnlockCost);
+        super(passenger.isPresent() ? passenger.get().getOwner() : Optional.empty(), name, strength, initialHp,
+                moveRange, attackRange, possibleAttack, canMoveAfterAttack, moveOnKill, vehicleCost, vehicleUnlockCost);
         this.passenger = passenger;
         this.passengerTypesAccept = passengerTypesAccept;
     }
 
-    /**{@inheritDoc}**/@Override
-    public Unit getPassenger() {
+    /** {@inheritDoc} **/
+    @Override
+    public Optional<Unit> getPassenger() {
         return this.passenger;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public List<UnitType> getPassengerTypesAccept() {
         return this.passengerTypesAccept;
     }

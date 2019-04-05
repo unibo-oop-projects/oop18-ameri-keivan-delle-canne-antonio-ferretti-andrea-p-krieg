@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import controller.selection.Selection;
+import javafx.util.Pair;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
@@ -15,6 +15,8 @@ import model.player.skilltree.SkillTreeAttribute;
 import util.Coordinates;
 
 /**
+ * TODO funzionalità fornite, come usare, vincoli
+ * 
  * Used by the main controller to get information about the map status and to
  * give model commands. questa classe è quella della mappa, il nome per ora è
  * questo perche è l'unica cosa che comunica con il controller, però quando
@@ -22,14 +24,6 @@ import util.Coordinates;
  * regole la roba che è qui dentro si sposta in un altra classe.
  */
 public interface ModelController {
-
-    /**
-     * tells the model a cell has been selected and to arragne itself in funciton of
-     * it.
-     * 
-     * @param cords
-     */
-    void selectCell(Coordinates cords);
 
     /**
      * used by the controller to draw the view.
@@ -42,24 +36,24 @@ public interface ModelController {
 
     Terrain getTerrain(Coordinates cords);
 
-    /**
-     * @param cords .
-     * @return the selection of the case
-     */
-    Optional<Selection> getCaseSelection(Coordinates cords);
-
-    int getMapSize();
+    Map<Coordinates, List<GameObject>> getMapState();
 
     /**
      * 
-     * @return the actually selected entity if any TODO add coordinates
+     * @return Pair<width, height>
      */
-    Optional<GameObject> getActualSelection();
+    Pair<Integer, Integer> getMapSize();
 
-    /**
-     * Initiate a new turn changing the current player.
-     */
-    void nextTurn();
+    // ------------------------------------------------------------------------------
+
+    Set<Coordinates> getValidUnitMovements(Coordinates unitPosition);
+
+    Set<Coordinates> getValidUnitAttacks(Coordinates unitPosition);
+
+    void moveUnit(Coordinates from, Coordinates to);
+
+    Optional<Coordinates> makeUnitFight(Coordinates attackerPosition, Coordinates defenderPosition);
+    // ------------------------------------------------------------------------------
 
     /**
      * AMERI.
@@ -71,16 +65,25 @@ public interface ModelController {
     /**
      * AMERI.
      * 
-     * @param unitLevel to create
+     * @param cityPosition the position of the city to create the unit to
+     * @param unitLevel    to create
+     * 
+     * @throws IllegalArgumentException if canCreateUnitFromCity returns false
      */
-    void createUnitFromSelectedCity(int unitLevel);
+    void createUnitFromCity(int unitLevel, Coordinates cityPosition);
 
     /**
      * AMERI.
      * 
-     * @return se può creare l'unità.
+     * @param unitLevel    to create
+     * 
+     * @param cityPosition the position of the city to create the unit to
+     * 
+     * @return true if is the turn of the player that own the selected things, if
+     *         the selected thing is a structure that can create and if there isn't
+     *         any unit over the structure.
      */
-    boolean canCreate();
+    boolean canCreateUnitFromCity(int unitLevel, Coordinates cityPosition);
 
     /**
      * AMERI. TODO farlo interno a can create.
@@ -88,43 +91,45 @@ public interface ModelController {
      * @param cost costo della cosa da creare.
      * @return true se si può creare.
      */
-    boolean hasEnoughResources(Cost cost);
+    // boolean hasEnoughResources(Cost cost);
+
+    // ------------------------------------------------------------------------------
 
     /**
      * AMERI. TODO rename skillTreeAttribute in skill.
      * 
      * @return a list of skill attributes.
      */
-    List<SkillTreeAttribute> getSkillTreeAttribute();
+    List<SkillTreeAttribute> getSkillTreeUpgradableAttribute();
 
     /**
-     * AMERI. TODO togliere, ricavabile dalla lista
      * 
-     * @return size of list of skill attributes.
+     * @param attrbuteToUpgrade
+     * @return
      */
-    int getSkillTreeAttributeSize();
+    boolean canUpgrade(SkillTreeAttribute attrbuteToUpgrade);
 
     /**
      * AMERI.
      * 
      * @param attribute to ugrade.
+     * @throws IllegalArgumentException if canUpgrade returns false
      */
     void upgradeAttribute(SkillTreeAttribute attribute);
 
+    // ------------------------------------------------------------------------------
+
+    /**
+     * Initiate a new turn changing the current player.
+     */
+    void nextTurn();
+
     void endGame(Player winner);
+
+    // ------------------------------------------------------------------------------
 
     Player getCurrentPlayer();
 
     String getPlayerInfo();
-
-    Set<Coordinates> getValidUnitMovements(Coordinates unitPosition);
-
-    Set<Coordinates> getValidUnitAttacks(Coordinates unitPosition);
-
-    void moveUnit(Coordinates from, Coordinates to);
-
-    Optional<Coordinates> makeUnitFight(Coordinates attackerPosition, Coordinates defenderPosition);
-
-    Map<Coordinates, List<GameObject>> getMapState();
 
 }

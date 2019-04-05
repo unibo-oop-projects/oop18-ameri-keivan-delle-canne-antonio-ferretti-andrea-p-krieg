@@ -11,6 +11,13 @@ public interface SkillTree {
     /**
      * @return la lista degli attributi.
      */
-    List<SkillTreeAttribute> getAttributes();
+    List<SkillTreeAttribute> getAllAttributes();
+
+    /**
+     * @return la lista degli attributi upgradabili.
+     */
+    List<SkillTreeAttribute> getUpgradebleAttributes();
+    
+    void upgradeAttribute(SkillTreeAttribute attribute);
 
 }

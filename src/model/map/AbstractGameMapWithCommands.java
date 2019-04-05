@@ -123,7 +123,7 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
                 super.getMapSize())
                         .stream()
                         .filter(c -> unit instanceof Vehicle
-                                ? (super.canStep(c, unit) || super.canStep(c, ((Vehicle) unit).getPassenger()))
+                                ? (super.canStep(c, unit) || super.canStep(c, ((Vehicle) unit).getPassenger().get()))
                                 : super.canStep(c, unit))
                         .collect(Collectors.toSet());
         // costruire grafo basandosi su terreni calpestabili e adiacenti

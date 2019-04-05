@@ -1,5 +1,8 @@
 package startmenu.controller;
 
+import java.util.List;
+
+import model.GameRules;
 import startmenu.model.ModelController;
 import startmenu.view.ViewController;
 
@@ -31,6 +34,11 @@ public class MainControllerImpl implements MainController {
     /**{@inheritDoc}**/@Override
     public void showMenu() {
         this.view.draw();
+    }
+
+    /**{@inheritDoc}**/@Override
+    public List<GameRules> getGameModes() {
+        return this.model.getGameMode();
     }
 
 }

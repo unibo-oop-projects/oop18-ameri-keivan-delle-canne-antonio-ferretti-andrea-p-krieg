@@ -8,11 +8,12 @@ import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.managers.ResourceManager;
 import model.managers.ResourceManagerImpl;
+import model.managers.SkillTreeManager;
+import model.managers.SkillTreeMenagerImpl;
 import model.map.GameMapFactoryImpl;
 import model.map.GameMapWithCommands;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
-import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.player.skilltree.SkillTreeAttribute;
@@ -21,11 +22,7 @@ import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
-import model.resources.Population;
 import model.resources.Resource;
-import controller.selection.GameObjectSelection;
-import controller.selection.BasicUnitActionSelection;
-import controller.selection.Selection;
 import util.Coordinates;
 
 import java.util.HashSet;
@@ -49,6 +46,7 @@ public class ModelControllerImpl implements ModelController {
     private final GameRules rules;
     private final TurnManager turnManager;
     private final ResourceManager resources;
+    private final SkillTreeManager skillTreesManager;
     private boolean firstTurn = true;
     private final GameMapWithCommands map;
 
@@ -56,7 +54,7 @@ public class ModelControllerImpl implements ModelController {
      * the Game constructor.
      */
     public ModelControllerImpl() {
-        this.rules = new LastAliveGameMode();
+        this.rules = LastAliveGameMode.getLastAliveGameMode();
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         // this.players = TODO will be retrieved from the selection menu
         final List<Player> players = new LinkedList<>();
@@ -64,11 +62,16 @@ public class ModelControllerImpl implements ModelController {
         players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
-        this.resources = new ResourceManagerImpl(players, this.rules.getInitialValues(), this.rules.getMaxValues());
-
-        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players));
+        this.skillTreesManager = new SkillTreeMenagerImpl(players);
+        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
+                this.skillTreesManager);
         this.turnManager = new TurnManagerImpl(players, this.map);
+        this.resources = new ResourceManagerImpl(players, this.rules.getInitialValues(), this.rules.getMaxValues());
         this.actualSelection = Optional.empty();
+    }
+
+    private static <X> List<X> defend(final List<X> list) {
+        return new LinkedList<X>(list);
     }
 
     /**
@@ -77,30 +80,37 @@ public class ModelControllerImpl implements ModelController {
      * for him; - checks for every of his Unit if is on a Structure not owned by him
      * it has to be owned by him.
      */
-    private void beginningOfTurn() {
+    private void beginningOfTurn() {// TODO do with the conquerable structure
         int cities = 0;
-        final Player current = this.turnManager.getTurnPlayer();
+        final Player current = getCurrentPlayer();
         for (int i = 0; i < map.getMapSize(); i++) {
             for (int j = 0; j < map.getMapSize(); j++) {
-                Coordinates coords = new Coordinates(i, j);
+                final Coordinates coords = new Coordinates(i, j);
                 if (map.getStructure(coords).isPresent()) {
                     Structure struct = map.getStructure(coords).get();
-                    if (struct.getOwner().isPresent()
-                            && struct.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
+                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(getCurrentPlayer())) {
                         if (struct instanceof ResourceProducerScalable) {
-                            if (((ResourceProducerScalable) struct).isOver()) {
-                                map.removeStructure(coords);
-                            } else {
+                            if (this.resources.getPlayerResourceMap(current)
+                                    .get(((ResourceProducerScalable) struct).getResource())
+                                    + ((ResourceProducerScalable) struct).produce() <= this.resources
+                                            .getPlayerMaxResourceMap(current)
+                                            .get(((ResourceProducerScalable) struct).getResource())) {
                                 this.resources.increaseResource(current,
                                         ((ResourceProducerScalable) struct).getResource(),
-                                        ((ResourceProducerScalable) struct).getQuantity());
+                                        ((ResourceProducerScalable) struct).getQuantity(), 1); // TODO KEIVAN: Set
+                                                                                               // the
+                                                                                               // modifier based on
+                                                                                               // Skilltree
+                            }
+                            if (((ResourceProducerScalable) struct).isOver()) {
+                                map.removeStructure(coords);
                             }
                         }
                         if (struct instanceof City) {
                             cities++;
                         }
                     } else if (struct.getConqueror().isPresent()
-                            && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
+                            && struct.getConqueror().get().equals(getCurrentPlayer())) {
                         if (map.getUnit(coords).isPresent()
                                 && map.getUnit(coords).get().getOwner().get().equals(struct.getConqueror().get())) {
                             if (struct instanceof Capital) {
@@ -112,19 +122,19 @@ public class ModelControllerImpl implements ModelController {
                                 if (struct instanceof City) {
                                     cities++;
                                 }
-                                struct.setOwner(this.turnManager.getTurnPlayer());
+                                struct.setOwner(getCurrentPlayer());
                             }
-                        } else if (map.getUnit(coords).isPresent() && map.getUnit(coords).get().getOwner().get()
-                                .equals(this.turnManager.getTurnPlayer())) {
+                        } else if (map.getUnit(coords).isPresent()
+                                && map.getUnit(coords).get().getOwner().get().equals(getCurrentPlayer())) {
                             struct.endConquer();
                         } else {
-                            struct.initiateConquer(this.turnManager.getTurnPlayer());
+                            struct.initiateConquer(getCurrentPlayer());
                         }
                     }
                 }
                 if (map.getUnit(coords).isPresent()) {
                     Unit unit = map.getUnit(coords).get();
-                    if (unit.getOwner().isPresent() && unit.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
+                    if (unit.getOwner().isPresent() && unit.getOwner().get().equals(getCurrentPlayer())) {
                         unit.reset();
                     }
                 }
@@ -146,7 +156,7 @@ public class ModelControllerImpl implements ModelController {
                         if (struct instanceof Capital) {
                             struct.removeOwner();
                         } else {
-                            struct.setOwner(this.turnManager.getTurnPlayer());
+                            struct.setOwner(getCurrentPlayer());
                         }
                     }
                 }
@@ -155,10 +165,10 @@ public class ModelControllerImpl implements ModelController {
                 }
             }
         }
-        for (final Resource res : this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).keySet()) {
+        for (final Resource res : this.resources.getPlayerResourceMap(getCurrentPlayer()).keySet()) {
             if (!res.getName().equals("Population")) {
                 this.resources.increaseResource(this.turnManager.getTurnPlayer(), res,
-                        this.resources.getResource(player, res));
+                        this.resources.getPlayerResourceMap(player).get(res), 1);
             }
         }
     }
@@ -171,75 +181,10 @@ public class ModelControllerImpl implements ModelController {
             this.actualSelection = Optional.empty();
             this.firstTurn = false;
         } else if (this.turnManager.nextTurn()) {
-            System.out.println(this.turnManager.getTurnPlayer().getName() + " won!");
+            System.out.println(getCurrentPlayer().getName() + " won!");
         } else {
             this.beginningOfTurn();
             this.actualSelection = Optional.empty();
-        }
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public void selectCell(final Coordinates cords) {
-
-        Optional<Selection> newSelection = getCaseSelection(cords); // the one that also appears in the
-                                                                    // view
-        if (!newSelection.isPresent()) {
-            selectNext(cords);
-        } else {
-            Selection selection = newSelection.get();
-            if (selection instanceof GameObjectSelection) {
-                selectNext(cords);
-            } else if (selection instanceof BasicUnitActionSelection) {
-                BasicUnitActionSelection action = (BasicUnitActionSelection) selection;
-                switch (action) {
-                case MOVEMENT:
-                    this.map.moveUnit(this.actualSelection.get().getKey(), cords);
-                    updateUnitSelection(cords, (Unit) this.actualSelection.get().getValue());
-                    break;
-                case ATTACK:
-                    Optional<Coordinates> battleResult = this.map.makeUnitFight(this.actualSelection.get().getKey(),
-                            cords);
-                    if (!battleResult.isPresent()) {
-                        this.actualSelection = Optional.empty();
-                    } else {
-                        updateUnitSelection(battleResult.get(), (Unit) this.actualSelection.get().getValue());
-                    }
-                    break;
-                default:
-                    throw new IllegalStateException();
-                }
-            } else {
-                throw new IllegalStateException();
-            }
-        }
-
-    }
-
-    // selects the object under the actually selected one, if the actual one is a
-    // terrain(the bottom layer), actual selection is set to empty
-    private void selectNext(final Coordinates cords) {
-        Optional<Unit> newUnit = this.map.getUnit(cords);
-        Optional<Structure> newStruct = this.map.getStructure(cords);
-        Terrain newTerrain = this.map.getTerrain(cords);
-        if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
-            setActualSelection(cords,
-                    newUnit.isPresent() ? newUnit.get() : (newStruct.isPresent() ? newStruct.get() : newTerrain));
-        } else {
-            GameObject actualGo = this.actualSelection.get().getValue();
-            if (actualGo instanceof Terrain) {
-                this.actualSelection = Optional.empty();
-            } else if (actualGo instanceof Structure) {
-                setActualSelection(cords, this.map.getTerrain(cords));
-            } else if (actualGo instanceof Unit) {
-                if (actualGo instanceof Vehicle) {
-                    setActualSelection(cords, ((Vehicle) actualGo).getPassenger());
-                } else {
-                    setActualSelection(cords,
-                            this.map.getStructure(cords).isPresent() ? this.map.getStructure(cords).get()
-                                    : this.map.getTerrain(cords));
-                }
-            }
         }
     }
 
@@ -278,43 +223,6 @@ public class ModelControllerImpl implements ModelController {
         return this.map.getStructure(cords);
     }
 
-    // in game object fare metodo get actions, da chiamare solo se chi
-    // seleziona(giocatore attuale)è proprietario, in unità attacco, in città
-    // produzione, ecc
-    // rework selection
-    /** {@inheritDoc} **/
-    @Override
-    public Optional<Selection> getCaseSelection(final Coordinates cords) {
-        if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
-            if (this.actualSelection.isPresent() && (this.actualSelection.get().getValue() instanceof Unit
-                    && ((Unit) this.actualSelection.get().getValue()).getOwner().get()
-                            .equals(this.turnManager.getTurnPlayer()))) {
-                if (this.map.getValidUnitAttacks(this.actualSelection.get().getKey()).contains(cords)) {
-                    return Optional.of(BasicUnitActionSelection.ATTACK);
-                } else if (this.map.getValidUnitMovements(this.actualSelection.get().getKey()).contains(cords)) {
-                    return Optional.of(BasicUnitActionSelection.MOVEMENT);
-                }
-            }
-            return Optional.empty();
-        } else {
-            return Optional.of(this.actualSelection.get().getValue() instanceof Unit ? GameObjectSelection.UNIT
-                    : (this.actualSelection.get().getValue() instanceof Structure ? GameObjectSelection.STRUCTURE
-                            : GameObjectSelection.TERRAIN));
-        }
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public int getMapSize() {
-        return this.rules.getMapSize();
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public Optional<GameObject> getActualSelection() {
-        return this.actualSelection.isPresent() ? Optional.of(this.actualSelection.get().getValue()) : Optional.empty();
-    }
-
     /** {@inheritDoc} **/
     @Override
     public void endGame(final Player winner) {
@@ -333,32 +241,24 @@ public class ModelControllerImpl implements ModelController {
     /** {@inheritDoc} **/
     @Override
     public List<Unit> getPossibleUnit() {
-        if (!getActualSelection().isPresent() || !getActualSelection().get().getOwner().isPresent()) {
-            throw new IllegalStateException();
+        final List<SkillTreeAttribute> attributes = this.skillTreesManager.getAllPlayerAttributes(getCurrentPlayer());
+        if (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().isPresent()) {
+            return defend(((UnitLevel) (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().get()))
+                    .getPossibleUnit(getCurrentPlayer()));
         } else {
-            final List<SkillTreeAttribute> attributes = getActualSelection().get().getOwner().get().getSkillTree()
-                    .getAttributes();
-            if (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().isPresent()) {
-                return ((UnitLevel) (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().get()))
-                        .getPossibleUnit();
-            } else {
-                throw new IllegalStateException();
-            }
-
+            throw new IllegalStateException();
         }
+
     }
 
     /** {@inheritDoc} **/
-
     @Override
     public void createUnitFromSelectedCity(final int unitLevel) {
         if (this.actualSelection.get().getValue() instanceof City) {
             final List<Unit> possibleUnit = getPossibleUnit();
             if (actualSelection.isPresent() && possibleUnit.size() > unitLevel) {
                 this.map.setUnit(this.actualSelection.get().getKey(), possibleUnit.get(unitLevel));
-                possibleUnit.get(unitLevel).getCost().getCost().get().entrySet()
-                        .forEach(m -> resources.decreaseResource(getCurrentPlayer(), m.getKey(), m.getValue()));
-                resources.increaseResource(getCurrentPlayer(), new Population(), 1);
+                applyCost(possibleUnit.get(unitLevel).getCost());
             } else {
                 throw new IllegalStateException();
             }
@@ -367,9 +267,21 @@ public class ModelControllerImpl implements ModelController {
         }
     }
 
+    private void applyCost(final Cost cost) {
+        if (cost.getCost().isPresent()) {
+            cost.getCost().get().entrySet().forEach(e -> {
+                if (e.getKey().getName().equals("Population")) {
+                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue(), 0);
+                } else {
+                    resources.decreaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
+                }
+            });
+        }
+    }
+
     /** {@inheritDoc} **/
     @Override
-    public boolean canCreate() { // TODO Ameri : SISTEMA
+    public boolean canCreate() { // TODO Ameri : SISTEMA ... PRENDI ACTUAL SELECTION
         return (actualSelection.isPresent() && getActualSelection().get().getOwner().isPresent()
                 && !getUnit(actualSelection.get().getKey()).isPresent()
                 && (getActualSelection().get().hasComplexDescription()
@@ -378,40 +290,47 @@ public class ModelControllerImpl implements ModelController {
 
     /** {@inheritDoc} **/
     @Override
-    public boolean hasEnoughResources(final Cost cost) { // TODO Ameri: riguarda.
+    public boolean hasEnoughResources(final Cost cost) {
         return (!cost.getCost().isPresent() || (cost.getCost().isPresent() && cost.getCost().get().entrySet().stream()
-                .filter(e -> this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
-                        .containsKey(e.getKey())
-                        && this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer()).get(e.getKey()) >= e
-                                .getValue())
+                .filter(e -> (this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
+                        .containsKey(e.getKey()))
+                        && ((e.getKey().getName().equals("Population")) && (this.resources
+                                .getPlayerMaxResourceMap(this.turnManager.getTurnPlayer()).get(e.getKey())
+                                - this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
+                                        .get(e.getKey())) >= e.getValue())
+                        || (!(e.getKey().getName().equals("Population"))
+                                && this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
+                                        .get(e.getKey()) >= e.getValue()))
                 .collect(Collectors.toList()).size() == cost.getCost().get().size()));
     }
 
     /** {@inheritDoc} **/
     @Override
-    public List<SkillTreeAttribute> getSkillTreeAttribute() {
-        return getCurrentPlayer().getSkillTree().getAttributes();
+    public List<SkillTreeAttribute> getSkillTreeUpgradableAttribute() {
+        return defend(skillTreesManager.getUpgradeblePlayerAttributes(getCurrentPlayer()));
     }
 
     /** {@inheritDoc} **/
     @Override
-    public int getSkillTreeAttributeSize() {
-        return getSkillTreeAttribute().size();
+    public int getSkillTreeUpgradableAttributeSize() {
+        return getSkillTreeUpgradableAttribute().size();
     }
 
     /** {@inheritDoc} **/
     @Override
     public void upgradeAttribute(final SkillTreeAttribute attribute) {
+        applyCost(attribute.getCost());
         attribute.upgrade();
     }
 
     /** {@inheritDoc} **/
     @Override
     public Player getCurrentPlayer() {
-        Player returnPlayer = this.turnManager.getTurnPlayer();
+        final Player returnPlayer = this.turnManager.getTurnPlayer();
         return returnPlayer;
     }
 
+    /** {@inheritDoc} **/
     @Override
     public String getPlayerInfo() {
         return this.getCurrentPlayer().getName() + "\n"
@@ -440,19 +359,40 @@ public class ModelControllerImpl implements ModelController {
 
     @Override
     public void moveUnit(Coordinates from, Coordinates to) {
-        // TODO Auto-generated method stub
-        
+        this.map.moveUnit(from, to);
     }
 
     @Override
     public Optional<Coordinates> makeUnitFight(Coordinates attackerPosition, Coordinates defenderPosition) {
+        return this.map.makeUnitFight(attackerPosition, defenderPosition);
+    }
+
+    @Override
+    public Map<Coordinates, List<GameObject>> getMapState() {
+        return this.map.toMap();
+    }
+
+    @Override
+    public Pair<Integer, Integer> getMapSize() {
         // TODO Auto-generated method stub
         return null;
     }
 
     @Override
-    public Map<Coordinates, List<GameObject>> getMapState() {
+    public void createUnitFromCity(int unitLevel, Coordinates cityPosition) {
         // TODO Auto-generated method stub
-        return null;
+
+    }
+
+    @Override
+    public boolean canCreateUnitFromCity(int unitLevel, Coordinates cityPosition) {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
+    @Override
+    public boolean canUpgrade(SkillTreeAttribute attrbuteToUpgrade) {
+        // TODO Auto-generated method stub
+        return false;
     }
 }
