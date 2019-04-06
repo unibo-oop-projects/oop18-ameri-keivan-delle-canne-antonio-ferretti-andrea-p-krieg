@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import javafx.util.Pair;
+import model.map.GameCommands;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
@@ -23,67 +24,11 @@ import util.Coordinates;
  * facciamo il model controller vero e proprio(quello che unisce player, turni,
  * regole la roba che è qui dentro si sposta in un altra classe.
  */
-public interface ModelController {
+public interface ModelController extends GameCommands{
 
-    /**
-     * used by the controller to draw the view.
-     * 
-     * @param cords
-     */
-    Optional<Unit> getUnit(Coordinates cords);
+    
 
-    Optional<Structure> getStructure(Coordinates cords);
-
-    Terrain getTerrain(Coordinates cords);
-
-    Map<Coordinates, List<GameObject>> getMapState();
-
-    /**
-     * 
-     * @return Pair<width, height>
-     */
-    Pair<Integer, Integer> getMapSize();
-
-    // ------------------------------------------------------------------------------
-
-    Set<Coordinates> getValidUnitMovements(Coordinates unitPosition);
-
-    Set<Coordinates> getValidUnitAttacks(Coordinates unitPosition);
-
-    void moveUnit(Coordinates from, Coordinates to);
-
-    Optional<Coordinates> makeUnitFight(Coordinates attackerPosition, Coordinates defenderPosition);
-    // ------------------------------------------------------------------------------
-
-    /**
-     * AMERI.
-     * 
-     * @return a list of all possible unit that a player can create
-     */
-    List<Unit> getPossibleUnit();
-
-    /**
-     * AMERI.
-     * 
-     * @param cityPosition the position of the city to create the unit to
-     * @param unitLevel    to create
-     * 
-     * @throws IllegalArgumentException if canCreateUnitFromCity returns false
-     */
-    void createUnitFromCity(int unitLevel, Coordinates cityPosition);
-
-    /**
-     * AMERI.
-     * 
-     * @param unitLevel    to create
-     * 
-     * @param cityPosition the position of the city to create the unit to
-     * 
-     * @return true if is the turn of the player that own the selected things, if
-     *         the selected thing is a structure that can create and if there isn't
-     *         any unit over the structure.
-     */
-    boolean canCreateUnitFromCity(int unitLevel, Coordinates cityPosition);
+    
 
     /**
      * AMERI. TODO farlo interno a can create.

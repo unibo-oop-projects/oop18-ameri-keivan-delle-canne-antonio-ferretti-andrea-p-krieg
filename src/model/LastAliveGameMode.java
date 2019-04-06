@@ -1,5 +1,7 @@
 package model;
 
+import javafx.util.Pair;
+
 /**
  * The default game mode that is: each player starts from his own capital with
  * one soldier and wins if he's the only player left on the map.
@@ -14,7 +16,7 @@ public class LastAliveGameMode implements GameRules {
     private static final int MAX_VALUES = 10000;
 
     private final int nOfPlayers = 2;
-    private final int mapSize = 15;
+    private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(15, 15);
 
     /**
      * @return the singleton
@@ -25,7 +27,7 @@ public class LastAliveGameMode implements GameRules {
 
     /** {@inheritDoc} **/
     @Override
-    public int getMapSize() {
+    public Pair<Integer, Integer> getMapSize() {
         return this.mapSize;
     }
 

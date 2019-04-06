@@ -1,5 +1,7 @@
 package model;
 
+import javafx.util.Pair;
+
 /**
  * Game Mode that ends with a number of cities owned by a Player.
  */
@@ -12,7 +14,7 @@ public class OwnCitiesGameMode implements GameRules {
     private static final int INITIAL_VALUES = 100;
     private static final int MAX_VALUES = 5000;
 
-    private final int mapSize = 15;
+    private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(15, 15);
 
     /**
      * @return the singleton
@@ -23,7 +25,7 @@ public class OwnCitiesGameMode implements GameRules {
 
     /** {@inheritDoc} **/
     @Override
-    public int getMapSize() {
+    public Pair<Integer, Integer> getMapSize() {
         return this.mapSize;
     }
 

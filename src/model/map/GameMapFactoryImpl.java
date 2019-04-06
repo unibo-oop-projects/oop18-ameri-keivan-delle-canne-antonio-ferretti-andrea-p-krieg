@@ -41,20 +41,20 @@ public class GameMapFactoryImpl implements GameMapFactory {
 
     /** {@inheritDoc} **/
     @Override
-    public GameMapWithCommands getBasicGameMap(final int size) {
-        return new AbstractGameMapWithCommands(size) {
+    public ModifiableGameMap getBasicGameMap(final Pair<Integer, Integer> size) {
+        return new AbstractGameMap(size) {
 
             /** {@inheritDoc} **/
             @Override
             protected Map<Coordinates, Case> generateGameMap() {
-                return new RectangleImpl<Case>(size, size, (p) -> new CaseImpl(new BasicTerrain())).toMap();
+                return new RectangleImpl<Case>(size.getKey(), size.getValue(), (p) -> new CaseImpl(new BasicTerrain())).toMap();
             }
         };
     }
 
     /** {@inheritDoc} **/
     @Override
-    public GameMapWithCommands gameMapWithIslands(final int size, final Set<Player> players,
+    public ModifiableGameMap gameMapWithIslands(final Pair<Integer, Integer> size, final Set<Player> players,
             final SkillTreeManager skillTreeManager) {
         // manager
         List<Class<? extends Terrain>> terrainClasses = getClassesFromPackage(Terrain.class, "model.objects.terrains")
@@ -85,21 +85,21 @@ public class GameMapFactoryImpl implements GameMapFactory {
     }
 
     @Override
-    public GameMapWithCommands gameMapWithIslandsFromElements(final int size, final Set<Player> players,
+    public ModifiableGameMap gameMapWithIslandsFromElements(final Pair<Integer, Integer> size, final Set<Player> players,
             final List<Supplier<Terrain>> terrains, final List<Supplier<Structure>> structures,
             final SkillTreeManager skillTreeManager) {
         terrains.removeIf(s -> s.get() instanceof BasicTerrain);
         terrains.removeIf(s -> s.get() instanceof WaterTerrain);
         structures.removeIf(s -> s.get() instanceof Harbor);
 
-        return new AbstractGameMapWithCommands(size) {
+        return new AbstractGameMap(size) {
 
             /** {@inheritDoc} **/
             @Override
             protected Map<Coordinates, Case> generateGameMap() {
 
                 final Pair<Rectangle<Case>, List<Pair<Coordinates, Coordinates>>> randomMap = getRandomMapWithIslands(
-                        size, size);
+                        size.getKey(), size.getValue());
                 final Rectangle<Case> background = randomMap.getKey();
                 final List<Pair<Coordinates, Coordinates>> islandsEdges = randomMap.getValue();
 
@@ -182,7 +182,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 int width = min(randomBetween(minIslandWidth, maxIslandWidth), remainingWidth);
                 final Coordinates edge = new Coordinates(i + sideOffset, j + heightOffset);
                 islandsEdges.add(new Pair<Coordinates, Coordinates>(edge,
-                        Coordinates.sum(edge, new Coordinates(width, height))));
+                        sum(edge, new Coordinates(width, height))));
                 // generate the island
                 Rectangle<Case> island = zoneFactory.getFromElement(height, width,
                         (p) -> caseFactory.getEmptyCase(new BasicTerrain()));

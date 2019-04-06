@@ -4,7 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
+import javafx.util.Pair;
 import model.objects.GameObject;
 import model.objects.structures.OwnableStructure;
 import model.objects.structures.Structure;
@@ -13,18 +16,18 @@ import model.objects.unit.Unit;
 import util.Coordinates;
 
 /**
- * the abstract class for the game map
+ * the abstract class for the game map.
  */
-public abstract class AbstractGameMap implements GameMap {
+public abstract class AbstractGameMap implements ModifiableGameMap {
     private final Map<Coordinates, Case> map;
-    private final int size;
+    private final Pair<Integer, Integer> size;
 
     /**
      * creates a game map of size size*size.
      * 
      * @param size the size of the map will be size*size
      */
-    public AbstractGameMap(final int size) {
+    public AbstractGameMap(final Pair<Integer, Integer> size) {
         this.size = size;
         this.map = generateGameMap();
     }
@@ -37,20 +40,20 @@ public abstract class AbstractGameMap implements GameMap {
 
     /** {@inheritDoc} **/
     @Override
-    public int getMapSize() {
+    public Pair<Integer, Integer> getMapSize() {
         return this.size;
     }
 
     /** {@inheritDoc} **/
     @Override
 
-    public Optional<Unit> getUnit(Coordinates cords) {
+    public Optional<Unit> getUnit(final Coordinates cords) {
         return this.map.get(cords).getUnit();
     }
 
     /** {@inheritDoc} **/
     @Override
-    public boolean canStep(Coordinates cords, Unit unit) {
+    public boolean canStep(final Coordinates cords, final Unit unit) {
         return this.map.get(cords).canStep(unit);
     }
 
@@ -93,7 +96,8 @@ public abstract class AbstractGameMap implements GameMap {
 
     /** {@inheritDoc} **/
     @Override
-    public Map<Coordinates, List<GameObject>> toMap() {//TODO implement
-        return new HashMap<>();
+    public Map<Coordinates, List<GameObject>> toMap() {
+        return this.map.entrySet().stream().flatMap(e -> new Pair<>(e.getKey(), Stream.of(e.getValue())))
+                .collect(Collectors.groupingBy(e -> e.getKey()));
     }
 }

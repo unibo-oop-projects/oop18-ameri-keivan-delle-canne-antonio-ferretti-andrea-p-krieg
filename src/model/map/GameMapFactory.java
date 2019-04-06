@@ -20,7 +20,7 @@ public interface GameMapFactory {
      * @param size the size of the map to generate
      * @return a game map with only the basic type of terrain of the passed size
      */
-    GameMap getBasicGameMap(Pair<Integer, Integer> size);
+    ModifiableGameMap getBasicGameMap(Pair<Integer, Integer> size);
 
     /**
      * @param size    the size of the map to generate
@@ -29,7 +29,7 @@ public interface GameMapFactory {
      * @throws IllegalArgumentException if one of the passed structures can't be
      *                                  built in any of the passed terrains
      */
-    GameMapWithCommands gameMapWithIslands(int size, Set<Player> players, SkillTreeManager skillTreeManager);
+    ModifiableGameMap gameMapWithIslands(Pair<Integer, Integer> size, Set<Player> players, SkillTreeManager skillTreeManager);
 
     /**
      * @param size       the size of the map to generate
@@ -40,6 +40,6 @@ public interface GameMapFactory {
      * @throws IllegalArgumentException if one of the passed structures can't be
      *                                  built in any of the passed terrains
      */
-    GameMapWithCommands gameMapWithIslandsFromElements(int size, Set<Player> players, List<Supplier<Terrain>> terrains,
+    ModifiableGameMap gameMapWithIslandsFromElements(Pair<Integer, Integer> size, Set<Player> players, List<Supplier<Terrain>> terrains,
             List<Supplier<Structure>> structures, SkillTreeManager skillTreeManager);
 }

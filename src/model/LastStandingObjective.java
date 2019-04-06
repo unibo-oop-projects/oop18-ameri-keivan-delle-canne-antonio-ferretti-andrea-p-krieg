@@ -2,7 +2,7 @@ package model;
 
 import java.util.Optional;
 
-import model.map.GameMap;
+import model.map.ModifiableGameMap;
 import model.objects.structures.OwnableStructure;
 import model.objects.structures.Structure;
 import model.objects.unit.Unit;
@@ -25,9 +25,9 @@ public class LastStandingObjective implements Objective {
     }
 
     /**{@inheritDoc}**/@Override
-    public boolean isCompleted(final GameMap actualGameMap, final Player player) {
-        for (int i = 0; i < actualGameMap.getMapSize(); i++) {
-            for (int j = 0; j < actualGameMap.getMapSize(); j++) {
+    public boolean isCompleted(final ModifiableGameMap actualGameMap, final Player player) {
+        for (int i = 0; i < actualGameMap.getMapSize().getKey(); i++) {
+            for (int j = 0; j < actualGameMap.getMapSize().getValue(); j++) {
                 final Optional<Unit> unit = actualGameMap.getUnit(new Coordinates(i, j));
                 final Optional<Structure> structure = actualGameMap.getStructure(new Coordinates(i, j));
                 if (unit.isPresent()) {

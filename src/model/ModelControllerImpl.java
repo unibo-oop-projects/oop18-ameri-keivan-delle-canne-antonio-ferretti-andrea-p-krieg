@@ -11,7 +11,7 @@ import model.managers.ResourceManagerImpl;
 import model.managers.SkillTreeManager;
 import model.managers.SkillTreeMenagerImpl;
 import model.map.GameMapFactoryImpl;
-import model.map.GameMapWithCommands;
+import model.map.GameCommands;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
 import model.player.Player;
@@ -25,6 +25,7 @@ import model.races.SkeletonsRace;
 import model.resources.Resource;
 import util.Coordinates;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -47,8 +48,7 @@ public class ModelControllerImpl implements ModelController {
     private final TurnManager turnManager;
     private final ResourceManager resources;
     private final SkillTreeManager skillTreesManager;
-    private boolean firstTurn = true;
-    private final GameMapWithCommands map;
+    private final GameCommands map;
 
     /**
      * the Game constructor.
@@ -70,6 +70,8 @@ public class ModelControllerImpl implements ModelController {
         this.actualSelection = Optional.empty();
     }
 
+    //TODO non usare, fare con new ArrayList<>(lista da clonare);
+    @Deprecated
     private static <X> List<X> defend(final List<X> list) {
         return new LinkedList<X>(list);
     }
@@ -83,8 +85,8 @@ public class ModelControllerImpl implements ModelController {
     private void beginningOfTurn() {// TODO do with the conquerable structure
         int cities = 0;
         final Player current = getCurrentPlayer();
-        for (int i = 0; i < map.getMapSize(); i++) {
-            for (int j = 0; j < map.getMapSize(); j++) {
+        for (int i = 0; i < map.getMapSize().getKey(); i++) {
+            for (int j = 0; j < map.getMapSize().getValue(); j++) {
                 final Coordinates coords = new Coordinates(i, j);
                 if (map.getStructure(coords).isPresent()) {
                     Structure struct = map.getStructure(coords).get();
@@ -358,12 +360,12 @@ public class ModelControllerImpl implements ModelController {
     }
 
     @Override
-    public void moveUnit(Coordinates from, Coordinates to) {
+    public void moveUnit(final Coordinates from, final Coordinates to) {
         this.map.moveUnit(from, to);
     }
 
     @Override
-    public Optional<Coordinates> makeUnitFight(Coordinates attackerPosition, Coordinates defenderPosition) {
+    public Optional<Coordinates> makeUnitFight(final Coordinates attackerPosition, final Coordinates defenderPosition) {
         return this.map.makeUnitFight(attackerPosition, defenderPosition);
     }
 
@@ -374,8 +376,7 @@ public class ModelControllerImpl implements ModelController {
 
     @Override
     public Pair<Integer, Integer> getMapSize() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.map.getMapSize();
     }
 
     @Override

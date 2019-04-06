@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import com.google.common.graph.GraphBuilder;
 import com.google.common.graph.MutableGraph;
 
+import javafx.util.Pair;
 import model.objects.structures.Capital;
 import model.objects.structures.Structure;
 import model.objects.unit.Unit;
@@ -21,9 +22,9 @@ import static util.AlgorithmsUtils.breadthFirstSearch;
 /**
  * package protected.
  */
-abstract class AbstractGameMapWithCommands extends AbstractGameMap implements GameMapWithCommands {
+abstract class AbstractGameMapWithCommands extends AbstractGameMap implements GameCommands {
 
-    AbstractGameMapWithCommands(final int size) {
+    AbstractGameMapWithCommands(final Pair<Integer, Integer> size) {
         super(size);
     }
 
@@ -97,8 +98,8 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
 
     private Set<Coordinates> getInUnitAttackReachCases(final Coordinates unitCords) {
         Unit unit = super.getUnit(unitCords).get();
-        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(), super.getMapSize(),
-                super.getMapSize());
+        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(), super.getMapSize().getKey(),
+                super.getMapSize().getValue());
         return area.stream()
                 .filter(c -> super.getUnit(c).isPresent() && !super.getUnit(c).get().getOwner().equals(unit.getOwner()))
                 .collect(Collectors.toSet());
@@ -119,8 +120,8 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
 
     private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords) {
         Unit unit = super.getUnit(unitCords).get();
-        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), super.getMapSize(),
-                super.getMapSize())
+        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), super.getMapSize().getKey(),
+                super.getMapSize().getValue())
                         .stream()
                         .filter(c -> unit instanceof Vehicle
                                 ? (super.canStep(c, unit) || super.canStep(c, ((Vehicle) unit).getPassenger().get()))
