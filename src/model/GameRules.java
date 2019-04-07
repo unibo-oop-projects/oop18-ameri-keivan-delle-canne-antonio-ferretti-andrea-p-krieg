@@ -1,5 +1,7 @@
 package model;
 
+import javafx.util.Pair;
+
 /**
  * Establish the Rules for the Game in order to set up the map.
  */
@@ -8,7 +10,7 @@ public interface GameRules {
      * 
      * @return the selected size of the map for this game
      */
-    int getMapSize();
+    Pair<Integer, Integer> getMapSize();
 
     /**
      * 

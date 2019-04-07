@@ -1,4 +1,4 @@
-package model.selection;
+package controller.selection;
 
 /**
  * describes the selection in a case of the game map.

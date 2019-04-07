@@ -2,9 +2,8 @@ package model.map;
 
 import java.util.Optional;
 
-import model.objects.AbstractGameObject;
-import model.objects.structures.ResourceProducer;
 import model.objects.structures.OwnableStructure;
+import model.objects.structures.Structure;
 import model.objects.structures.VehicleProducer;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
@@ -17,7 +16,7 @@ class CaseImpl implements Case {
 
     private final Terrain terrain;
     private Optional<Unit> unit = Optional.empty();
-    private Optional<OwnableStructure> structure = Optional.empty();
+    private Optional<Structure> structure = Optional.empty();
 
     CaseImpl(final Terrain terrain) {
         this.terrain = terrain;
@@ -48,8 +47,9 @@ class CaseImpl implements Case {
         return this.terrain;
     }
 
-    /**{@inheritDoc}**/@Override
-    public void setStructure(final OwnableStructure structure) {
+    /** {@inheritDoc} **/
+    @Override
+    public void setStructure(final Structure structure) {
         if (this.structure.isPresent()) {
             throw new IllegalStateException("Structure " + structure.getDescription() + " already present");
         }
@@ -60,8 +60,9 @@ class CaseImpl implements Case {
         this.structure = Optional.of(structure);
     }
 
-    /**{@inheritDoc}**/@Override
-    public Optional<OwnableStructure> getStructure() {
+    /** {@inheritDoc} **/
+    @Override
+    public Optional<Structure> getStructure() {
         return this.structure;
     }
 
@@ -85,18 +86,16 @@ class CaseImpl implements Case {
             if (this.structure.get() instanceof VehicleProducer) {
                 if (unit instanceof Vehicle) {
                     this.unit = Optional.of(
-                            ((VehicleProducer) this.structure.get()).getVehicle(((Vehicle) unit).getPassenger().get())); // TODO
-                                                                                                                         // controllare
-                                                                                                                         // che
-                                                                                                                         // non
-                                                                                                                         // sia
-                                                                                                                         // empty
+                            ((VehicleProducer) this.structure.get()).getVehicle(((Vehicle) unit).getPassenger().get()));
                 } else {
                     this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
                 }
-            } else if (!this.structure.get().getOwner().isPresent()
-                    || !this.structure.get().getOwner().equals(unit.getOwner())) {
-                this.structure.get().initiateConquer(unit.getOwner().get());
+            } else if (this.structure.get() instanceof OwnableStructure) {
+                OwnableStructure oStructure = ((OwnableStructure) this.structure.get());
+                if (!this.structure.get().getOwner().isPresent()
+                        || !this.structure.get().getOwner().equals(unit.getOwner())) {
+                    oStructure.initiateConquer(unit.getOwner().get());
+                }
             }
         }
     }
@@ -109,8 +108,9 @@ class CaseImpl implements Case {
         }
         Unit validUnit = unit;
         if (!canStep(unit)) {
-            if (unit instanceof Vehicle && canStep(((Vehicle) unit).getPassenger().get())) { //TODO controllare che non sia empty
-                validUnit = ((Vehicle) unit).getPassenger().get(); //TODO controllare che non sia empty
+            if (unit instanceof Vehicle && canStep(((Vehicle) unit).getPassenger().get())) { // TODO controllare che non
+                                                                                             // sia empty
+                validUnit = ((Vehicle) unit).getPassenger().get(); // TODO controllare che non sia empty
             } else {
                 throw new IllegalArgumentException();
             }

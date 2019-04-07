@@ -86,7 +86,7 @@ public class ResourceManagerImpl implements ResourceManager {
 
     /** @{inheritDoc} **/
     @Override
-    public String toString(final Player player) {
+    public String getPlayerResourcesInfo(final Player player) {
         String returnString = "";
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
         final Map<Resource, Integer> prov = this.maxResources.get(player);

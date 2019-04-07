@@ -7,7 +7,7 @@ import model.objects.GameObject;
 import model.objects.structures.OwnableStructure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
-import model.selection.Selection;
+import controller.selection.Selection;
 
 /**
  * This class is package protected.

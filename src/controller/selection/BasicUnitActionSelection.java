@@ -1,4 +1,4 @@
-package model.selection;
+package controller.selection;
 
 /**
  *selection for unit's basic actions. 
