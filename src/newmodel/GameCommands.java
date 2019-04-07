@@ -1,29 +1,26 @@
-package model.map;
+package newmodel;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import model.TurnManagementCommands;
+import model.map.ObservableGameMap;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.player.skilltree.SkillTreeAttribute;
 import util.Coordinates;
 
 /**
- * this interface is used to play the game.
- * it allows the player to:
- * -create units
- * -move units around the map and make them interact with it
- * -pass the turn
- * -upgrade the skill-tree
+ * this interface is used to play the game. it allows the player to: -create
+ * units -move units around the map and make them interact with it -pass the
+ * turn -upgrade the skill-tree
  * 
- * it also allows to retriev information usefull to the game such as:
- * -player objective
- * -player resources
- * -actual state of the game map
- * -information about the objects on the game map
+ * it also allows to retriev information usefull to the game such as: -player
+ * objective -player resources -actual state of the game map -information about
+ * the objects on the game map
  */
-public interface GameCommands extends ObservableGameMap {
+public interface GameCommands extends ObservableGameMap, SkillTreeAttribute, TurnManagementCommands {
 
     // ----------------------Action----------------------------------------
 
@@ -85,49 +82,5 @@ public interface GameCommands extends ObservableGameMap {
      *         any unit over the structure.
      */
     boolean canCreateUnitFromCity(Unit unit, Coordinates cityPosition);
-
-    /**
-     * AMERI.
-     * 
-     * @return a list of all possible unit that a player can create
-     */
-    List<Unit> getPossibleUnit();
-
-    // --------------------------------------------------------------------------------
-
-    /**
-     * AMERI. TODO rename skillTreeAttribute in skill.
-     * 
-     * @return a list of skill attributes.
-     */
-    List<SkillTreeAttribute> getSkillTreeUpgradableAttribute();
-
-    /**
-     * 
-     * @param attributeToUpgrade
-     * @return
-     */
-    boolean canUpgrade(SkillTreeAttribute attributeToUpgrade);
-
-    /**
-     * AMERI.
-     * 
-     * @param attribute to ugrade.
-     * @throws IllegalArgumentException if canUpgrade returns false
-     */
-    void upgradeAttribute(SkillTreeAttribute attribute);
-
-    /**
-     * Initiate a new turn changing the current player.
-     */
-    void nextTurn();
-
-    void endGame(Player winner);
-
-    // ------------------------------------------------------------------------------
-
-    Player getCurrentPlayer();
-
-    String getPlayerInfo();
 
 }

@@ -1,4 +1,4 @@
-package model.map;
+package newmodel;
 
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -16,6 +16,8 @@ import model.managers.ResourceManager;
 import model.managers.ResourceManagerImpl;
 import model.managers.SkillTreeManager;
 import model.managers.SkillTreeMenagerImpl;
+import model.map.GameMapFactoryImpl;
+import model.map.ModifiableGameMap;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
@@ -37,6 +39,8 @@ public class GameCommandsImpl implements GameCommands {
     private final ResourceManager resources;
     private final SkillTreeManager skillTreesManager;
     private final ModifiableGameMap map;
+
+    private final ModelController
 
     /**
      * the Game constructor.

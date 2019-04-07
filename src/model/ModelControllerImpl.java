@@ -11,7 +11,6 @@ import model.managers.ResourceManagerImpl;
 import model.managers.SkillTreeManager;
 import model.managers.SkillTreeMenagerImpl;
 import model.map.GameMapFactoryImpl;
-import model.map.GameCommands;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
 import model.player.Player;
@@ -23,6 +22,7 @@ import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
 import model.resources.Resource;
+import newmodel.GameCommands;
 import util.Coordinates;
 
 import java.util.ArrayList;

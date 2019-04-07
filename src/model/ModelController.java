@@ -6,13 +6,13 @@ import java.util.Optional;
 import java.util.Set;
 
 import javafx.util.Pair;
-import model.map.GameCommands;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.player.skilltree.SkillTreeAttribute;
+import newmodel.GameCommands;
 import util.Coordinates;
 
 /**
@@ -25,10 +25,6 @@ import util.Coordinates;
  * regole la roba che è qui dentro si sposta in un altra classe.
  */
 public interface ModelController extends GameCommands{
-
-    
-
-    
 
     /**
      * AMERI. TODO farlo interno a can create.

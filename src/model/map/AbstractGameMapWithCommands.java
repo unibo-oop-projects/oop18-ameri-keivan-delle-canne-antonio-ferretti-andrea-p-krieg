@@ -15,6 +15,7 @@ import model.objects.structures.Capital;
 import model.objects.structures.Structure;
 import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
+import newmodel.GameCommands;
 import util.Coordinates;
 import static util.Coordinates.getCoordinatesRange;
 import static util.AlgorithmsUtils.breadthFirstSearch;
