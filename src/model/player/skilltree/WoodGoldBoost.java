@@ -10,7 +10,7 @@ import model.Cost;
 import model.CostImpl;
 import model.player.Player;
 import model.resources.Resource;
-import model.resources.Resources;
+import model.resources.BasicResources;
 
 /**
  * boost delle risorse.
@@ -35,8 +35,8 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
         boost.forEach(d -> {
             if (d != 0) {
                 final Map<Resource, Integer> map = new HashMap<>();
-                map.put(Resources.GOLD, (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d)/2)));
-                map.put(Resources.WOOD, (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d)/2)));
+                map.put(BasicResources.GOLD, (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d)/2)));
+                map.put(BasicResources.WOOD, (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d)/2)));
                 costList.add(new CostImpl(map));
             } else {
                 costList.add(new CostImpl());

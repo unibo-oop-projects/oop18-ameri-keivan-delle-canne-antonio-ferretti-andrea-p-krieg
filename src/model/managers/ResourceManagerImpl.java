@@ -11,7 +11,7 @@ import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 import model.player.Player;
 import model.resources.Resource;
-import model.resources.Resources;
+import model.resources.BasicResources;
 
 /**
  * The manager of the resources.
@@ -68,7 +68,7 @@ public class ResourceManagerImpl implements ResourceManager {
      */
     private Map<Resource, Integer> getResource(final int value) {
         final Map<Resource, Integer> resourcesMap = new HashMap<>();
-        for (Resource r : Resources.values()) {
+        for (Resource r : BasicResources.values()) {
             if (r.getName().equals("Population")) {
                 resourcesMap.put(r, 0);
             } else {

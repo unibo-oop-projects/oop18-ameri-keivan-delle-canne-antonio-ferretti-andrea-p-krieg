@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import model.objects.abilities.Abilities;
+import model.objects.abilities.BasicAbilities;
 import model.objects.structures.Capital;
 import model.objects.structures.CapitalImpl;
 import model.objects.structures.CityImpl;
@@ -88,21 +88,22 @@ public class GameMapFactoryImpl implements GameMapFactory {
         structures.removeIf(s -> s.get() instanceof Harbor);
 
         return new AbstractGameMapWithCommands(size) {
-
+            
             /**{@inheritDoc}**/@Override
             protected Map<Coordinates, Case> generateGameMap() {
                 final CaseFactory caseFactory = new CaseFactoryImpl();
                 new RectangleFactoryImpl<>();
                 final RectangleFactory<Case> cellFactory = new RectangleFactoryImpl<>();
 
+                Optional<Integer> mh = Optional.ofNullable(10);
                 // creating a capital for each player
                 final List<Capital> capitals = players.stream().map(p -> new Level1Capital(Optional.of(p)))
                         .collect(Collectors.toList());
                 // safe to generate, all units can cross
                 List<Supplier<Terrain>> base = terrains.stream()
-                        .filter(s -> new ArrayList<>(Arrays.asList(Abilities.WALKONLAND))
+                        .filter(s -> new ArrayList<>(Arrays.asList(BasicAbilities.WALKONLAND))
                                 .containsAll(s.get().getRequiredAbilities().orElse(
-                                        new HashSet<>(Arrays.asList(Abilities.WALKONWATER)))))
+                                        new HashSet<>(Arrays.asList(BasicAbilities.WALKONWATER)))))
                         .collect(Collectors.toList());
                 final int maxIslandHeight = 6;
                 final int minIslandHeight = 5;

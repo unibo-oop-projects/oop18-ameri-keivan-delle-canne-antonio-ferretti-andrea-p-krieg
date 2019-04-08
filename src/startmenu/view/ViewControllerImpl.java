@@ -15,6 +15,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -46,6 +47,7 @@ public class ViewControllerImpl implements ViewController {
     private static final double HEIGHT = SCREENSIZE.getHeight() / 1.2;
     private static final double SPACING = 15;
     private static final Font FONT = Font.font("", FontWeight.BOLD, 36);
+    private static final Font CREDITS_FONT = Font.font("", FontWeight.NORMAL, 20);
 
     private int currentItem = 0;
     private VBox menuBox;
@@ -255,7 +257,10 @@ public class ViewControllerImpl implements ViewController {
         bt.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
         bt.setTextFill(Color.WHITE);
 
+//        final Image creditsImage = new Image();
+
         cred.getChildren().add(bt);
+//        cred.getChildren().add(image);
         cred.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
 
         cred.setOnKeyTyped(eh);

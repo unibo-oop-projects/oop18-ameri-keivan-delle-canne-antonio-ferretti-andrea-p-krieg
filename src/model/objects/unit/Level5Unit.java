@@ -7,7 +7,7 @@ import java.util.Optional;
 import model.CostImpl;
 import model.player.Player;
 import model.resources.Resource;
-import model.resources.Resources;
+import model.resources.BasicResources;
 
 /**
  * level 5 unit.
@@ -55,16 +55,16 @@ public class Level5Unit extends UnitImpl {
 
     private static Map<Resource, Integer> mapOfCost() {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(Resources.GOLD, GOLD_COST);
-        map.put(Resources.WOOD, WOOD_COST);
-        map.put(Resources.POPULATION, POPULATION_COST);
+        map.put(BasicResources.GOLD, GOLD_COST);
+        map.put(BasicResources.WOOD, WOOD_COST);
+        map.put(BasicResources.POPULATION, POPULATION_COST);
         return map;
     }
 
     private static Map<Resource, Integer> mapOfUnlockCost() {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(Resources.GOLD, GOLD_COST);
-        map.put(Resources.WOOD, WOOD_COST);
+        map.put(BasicResources.GOLD, GOLD_COST);
+        map.put(BasicResources.WOOD, WOOD_COST);
         return map;
     }
 }

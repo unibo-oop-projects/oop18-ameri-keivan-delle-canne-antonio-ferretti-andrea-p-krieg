@@ -5,6 +5,8 @@ import controller.BottomSideMenuControllerImpl;
 import controller.MainControllerObserver;
 import controller.MainControllerObserverImpl;
 import controller.MapController;
+import controller.OverlayViewController;
+import controller.OverlayViewControllerImpl;
 import controller.TopSideMenuController;
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -14,6 +16,7 @@ import view.BottomSideMenuView;
 import view.BottomSideMenuViewImpl;
 import view.MainViewImpl;
 import view.MapView;
+import view.OverlayView;
 import view.TopSideMenuView;
 
 /**
@@ -29,8 +32,10 @@ public class Main extends Application {
         ModelController model = new ModelControllerImpl();
         TopSideMenuView topSideMenuView = new TopSideMenuView();
         BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
+        OverlayView overlayView = new OverlayView();
+        OverlayViewController overlayViewController = new OverlayViewControllerImpl(overlayView);
         MapView mapView = new MapView();
-        TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model);
+        TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model, overlayViewController);
         topSideMenuView.setMenuController(topSideMenuController);
         BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView, model);
         bottomSideMenuView.setMenuController(bottomSideMenuController);

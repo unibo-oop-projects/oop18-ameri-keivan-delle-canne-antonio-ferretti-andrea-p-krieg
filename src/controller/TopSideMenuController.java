@@ -14,15 +14,17 @@ import view.UpdatableView;
 public class TopSideMenuController extends SecondaryControllerImpl {
 
     private final ModelController model;
+    private final OverlayViewController overlayViewController;
 
     /**
      * @param view  the view related to this controller
      * 
      * @param model the model of the game
      */
-    public TopSideMenuController(final UpdatableView view, final ModelController model) {
+    public TopSideMenuController(final UpdatableView view, final ModelController model, final OverlayViewController cont) {
         super(view);
         this.model = model;
+        this.overlayViewController = cont;
     }
 
     /**

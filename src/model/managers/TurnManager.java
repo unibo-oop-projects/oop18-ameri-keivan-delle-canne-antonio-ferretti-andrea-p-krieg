@@ -1,8 +1,9 @@
-package model;
+package model.managers;
+
+import java.util.Optional;
 
 import model.player.Player;
 
-//Private methods end turn and start turn
 /**
  * Handle the turns of the match.
  */
@@ -10,10 +11,13 @@ public interface TurnManager {
 
     /**
      * Initiate a new turn for the next player.
-     * 
-     * @return whether the current player has won
      */
-    boolean nextTurn();
+    void nextTurn();
+
+    /**
+     * @return the winner player if it has win
+     */
+    Optional<Player> getWinner();
 
     /**
      * @return the player actually going through his turn

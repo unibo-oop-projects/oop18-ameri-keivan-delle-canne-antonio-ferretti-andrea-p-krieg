@@ -1,7 +1,8 @@
-package model;
+package model.managers;
 
 import java.util.Iterator;
 import java.util.List;
+import java.util.Optional;
 
 import model.map.GameMap;
 import model.player.Player;
@@ -51,28 +52,34 @@ public class TurnManagerImpl implements TurnManager {
         }
     }
 
-    /**{@inheritDoc}**/@Override
-    public boolean nextTurn() {
-        if (this.isWinner(this.actualTurnPlayer)) {
-            return true;
-        } else {
-            this.startTurn();
-            return false;
-        }
+    /** {@inheritDoc} **/
+    @Override
+    public void nextTurn() {
+        this.startTurn();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
+    public Optional<Player> getWinner() {
+        return this.isWinner(actualTurnPlayer) ? Optional.of(actualTurnPlayer) : Optional.empty();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
     public Player getTurnPlayer() {
         final Player returnPlayer = this.actualTurnPlayer;
         return returnPlayer;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void removePlayer(final Player player) {
         this.inGamePlayers.remove(player);
         this.playerIterator = this.inGamePlayers.iterator();
-        while (this.playerIterator.hasNext() && !this.playerIterator.next().equals(this.actualTurnPlayer)) {
-
+        while (this.playerIterator.hasNext()) {
+            if (this.playerIterator.next().equals(this.actualTurnPlayer)) {
+                break;
+            }
         }
     }
 

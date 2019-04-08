@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import model.objects.AbstractGameObject;
-import model.objects.abilities.Abilities;
+import model.objects.abilities.BasicAbilities;
 import model.objects.abilities.Ability;
 
 /**
@@ -20,7 +20,7 @@ public class WaterTerrain extends AbstractGameObject implements Terrain {
     @Override
     public Set<Ability> getRequiredAbilities() {
         final Set<Ability> required = new HashSet<>();
-        required.add(Abilities.WALKONWATER);
+        required.add(BasicAbilities.WALKONWATER);
         return Collections.unmodifiableSet(required);
     }
 
