@@ -63,6 +63,12 @@ public class ResourceManagerImpl implements ResourceManager {
         return Collections.unmodifiableMap(this.globalResources.get(player));
     }
 
+    /** @{inheritDoc} **/
+    @Override
+    public Map<Resource, Integer> getPlayerMaxResourceMap(final Player player) {
+        return Collections.unmodifiableMap(this.maxResources.get(player));
+    }
+
     /**
      * @return the map initialized with every Resource implemented
      */
@@ -80,7 +86,7 @@ public class ResourceManagerImpl implements ResourceManager {
 
     /** @{inheritDoc} **/
     @Override
-    public String toString(final Player player) {
+    public String getPlayerResourcesInfo(final Player player) {
         String returnString = "";
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
         final Map<Resource, Integer> prov = this.maxResources.get(player);
@@ -104,12 +110,6 @@ public class ResourceManagerImpl implements ResourceManager {
                 this.globalResources.get(player).put(e.getKey(), this.maxResources.get(player).get(e.getKey()));
             }
         }
-    }
-
-    /** @{inheritDoc} **/
-    @Override
-    public Map<Resource, Integer> getPlayerMaxResourceMap(final Player player) {
-        return Collections.unmodifiableMap(this.maxResources.get(player));
     }
 
 }

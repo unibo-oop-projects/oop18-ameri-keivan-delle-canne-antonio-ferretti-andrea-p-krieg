@@ -59,7 +59,7 @@ public class ShipLevel extends LevelAttribute<Vehicle> {
     /** {@inheritDoc} **/
     @Override
     public String getAttributeName() {
-        return ATTRIBUTE_NAME + "level " + currentValue + 2 + " ship";
+        return ATTRIBUTE_NAME + "level " + (currentValue + 2) + " ship";
     }
 
     /**

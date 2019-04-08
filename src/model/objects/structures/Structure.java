@@ -6,7 +6,7 @@ import model.objects.terrains.Terrain;
 /**
  * Stuffs that can be built on the terrain and can be used from everyone.
  */
-public interface NeutralStructure extends GameObject {
+public interface Structure extends GameObject {
 
     /**
      * @param terrain the terrain on which the structure has to be built

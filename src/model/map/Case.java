@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import model.objects.GameObject;
 import model.objects.structures.OwnableStructure;
+import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 
@@ -34,12 +35,12 @@ interface Case {
      * 
      * @param structure the structure to be built
      */
-    void setStructure(OwnableStructure structure);
+    void setStructure(Structure structure);
 
     /**
      * @return the structure associated with this terrain if present
      */
-    Optional<OwnableStructure> getStructure();
+    Optional<Structure> getStructure();
 
     /**
      * Removes the structure associated with the terrain.

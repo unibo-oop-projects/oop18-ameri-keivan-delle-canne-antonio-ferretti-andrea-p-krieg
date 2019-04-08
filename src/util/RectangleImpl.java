@@ -38,7 +38,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
     }
 
     /**{@inheritDoc}**/@Override
-    public void set(Coordinates position, X element) {
+    public void set(final Coordinates position, final X element) {
         if (coordiantesOutOfRange(position)) {
             throw new IllegalArgumentException();
         }
@@ -74,7 +74,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
     public Rectangle<X> getSubrectangle(final Coordinates edge, final int height, final int width) {
         Rectangle<X> result = new RectangleImpl<X>(height, width, (p) -> this.get(p));
         for (int i = 0; i < width; i++) {
-            for (int j = 0; j < width; j++) {
+            for (int j = 0; j < height; j++) {
                 Coordinates cords = new Coordinates(i, j);
                 result.set(cords, this.get(Coordinates.sum(cords, edge)));
             }

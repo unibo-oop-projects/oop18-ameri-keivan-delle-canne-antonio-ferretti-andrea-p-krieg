@@ -5,7 +5,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
+import model.Cost;
+import model.CostImpl;
 import model.objects.unit.UnitType;
+import model.resources.Resource;
+import model.resources.Resources;
 
 /**
  * Humans Race class.
@@ -13,22 +18,21 @@ import model.objects.unit.UnitType;
  */
 public class HumansRace extends RaceImpl {
 
-    private static final int BASIC_CLOSE_FIGHTER_STR = -5;
-    private static final int BASIC_CLOSE_FIGHTER_HP = +10;
+    private static final int BASIC_CLOSE_FIGHTER_HP = +5;
+    private static final int BASIC_CLOSE_FIGHTER_WOOD = +10;
 
-    private static final int BASIC_DISTANCE_FIGHTER_STR = +5;
-    private static final int BASIC_DISTANCE_FIGHTER_HP = -10;
-    private static final int BASIC_DISTANCE_FIGHTER_ATT_RANGE = +1;
+    private static final int BASIC_DISTANCE_FIGHTER_STR = +2;
 
-    private static final int CLOSE_FIGHTER_STR = -5;
-    private static final int CLOSE_FIGHTER_HP = +15;
-    private static final int CLOSE_FIGHTER_POSSIBLE_ATT = +1;
+    private static final int CLOSE_FIGHTER_STR = +5;
+    private static final int CLOSE_FIGHTER_POSSIBLE_ATT = -1;
+
+    private static final int DISTANCE_FIGHTER_HP = +10;
 
     /**
      * Elves race constructor.
      */
     public HumansRace() {
-        super("Humans", getBoostMap());
+        super("Humans", getBoostMap(), getBoostCostMap());
     }
 
     /**
@@ -38,21 +42,33 @@ public class HumansRace extends RaceImpl {
      */
     private static Map<UnitType, List<Optional<Integer>>> getBoostMap() {
         final Map<UnitType, List<Optional<Integer>>> boostMap = new HashMap<>();
-        boostMap.put(UnitType.BasicCloseFighter,
-                Arrays.asList(Optional.of(BASIC_CLOSE_FIGHTER_STR), Optional.of(BASIC_CLOSE_FIGHTER_HP),
-                        Optional.empty(), Optional.empty(), Optional.empty()));
-        boostMap.put(UnitType.BasicDistanceFighter,
-                Arrays.asList(Optional.of(BASIC_DISTANCE_FIGHTER_STR), Optional.of(BASIC_DISTANCE_FIGHTER_HP),
-                        Optional.empty(), Optional.of(BASIC_DISTANCE_FIGHTER_ATT_RANGE), Optional.empty()));
-        boostMap.put(UnitType.CloseFighter, Arrays.asList(Optional.of(CLOSE_FIGHTER_STR), Optional.of(CLOSE_FIGHTER_HP),
+        boostMap.put(UnitType.BasicCloseFighter, Arrays.asList(Optional.empty(), Optional.of(BASIC_CLOSE_FIGHTER_HP),
+                Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.BasicDistanceFighter, Arrays.asList(Optional.of(BASIC_DISTANCE_FIGHTER_STR),
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.CloseFighter, Arrays.asList(Optional.of(CLOSE_FIGHTER_STR), Optional.empty(),
                 Optional.empty(), Optional.empty(), Optional.of(CLOSE_FIGHTER_POSSIBLE_ATT)));
-        boostMap.put(UnitType.DistanceFighter, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.DistanceFighter, Arrays.asList(Optional.empty(), Optional.of(DISTANCE_FIGHTER_HP),
+                Optional.empty(), Optional.empty(), Optional.empty()));
         boostMap.put(UnitType.CloseHero, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
                 Optional.empty(), Optional.empty()));
         boostMap.put(UnitType.DistanceHero, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
                 Optional.empty(), Optional.empty()));
         return boostMap;
+    }
+
+    private static Map<UnitType, Cost> getBoostCostMap() {
+        final Map<UnitType, Cost> costMap = new HashMap<>();
+        final Map<Resource, Integer> cost = new HashMap<>();
+        cost.put(Resources.WOOD, BASIC_CLOSE_FIGHTER_WOOD); // TODO: SISTEMA
+        costMap.put(UnitType.BasicCloseFighter, new CostImpl(new HashMap<>(cost)));
+        cost.clear();
+        costMap.put(UnitType.BasicDistanceFighter, new CostImpl());
+        costMap.put(UnitType.CloseFighter, new CostImpl());
+        costMap.put(UnitType.DistanceFighter, new CostImpl());
+        costMap.put(UnitType.CloseHero, new CostImpl());
+        costMap.put(UnitType.DistanceHero, new CostImpl());
+        return costMap;
     }
 
 }

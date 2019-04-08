@@ -2,8 +2,6 @@ package util;
 
 import java.util.Map;
 
-import model.objects.terrains.Terrain;
-
 /**
  * this is a square with in it generic elements instead of points, it's a grid
  * on which each coordiante an associated value.

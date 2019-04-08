@@ -1,6 +1,6 @@
 package model;
 
-import model.map.GameMap;
+import model.map.ModifiableGameMap;
 import model.player.Player;
 
 /**
@@ -24,5 +24,5 @@ public interface Objective {
      * @return whether the player won the game
      * 
      */
-    boolean isCompleted(GameMap actualGameMap, Player player);
+    boolean isCompleted(ModifiableGameMap actualGameMap, Player player);
 }

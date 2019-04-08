@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
-import model.map.GameMap;
+import model.map.ModifiableGameMap;
 import model.player.Player;
 
 /**
@@ -14,7 +14,7 @@ public class TurnManagerImpl implements TurnManager {
 
     private final List<Player> inGamePlayers;
     private Player actualTurnPlayer;
-    private final GameMap actualGameMap;
+    private final ModifiableGameMap actualGameMap;
     private Iterator<Player> playerIterator;
 
     /**
@@ -23,7 +23,7 @@ public class TurnManagerImpl implements TurnManager {
      * 
      * @param map     the map of the game
      */
-    public TurnManagerImpl(final List<Player> players, final GameMap map) {
+    public TurnManagerImpl(final List<Player> players, final ModifiableGameMap map) {
         this.inGamePlayers = players;
         this.inGamePlayers.sort((x, y) -> x.getId() - y.getId());
         this.actualGameMap = map;

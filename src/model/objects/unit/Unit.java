@@ -7,7 +7,7 @@ import model.objects.GameObject;
 import model.objects.abilities.Ability;
 
 /**
- * unit's interface.
+ * The Unit interface represent .
  */
 public interface Unit extends GameObject {
 
@@ -17,35 +17,26 @@ public interface Unit extends GameObject {
     String getName();
 
     /**
-     * VEDERE SE TORNA UTILE!!!!!!!
-     * 
-     * set unit's strength.
-     * 
-     * @param strength is the amount of damage that the unit inflicts. void
-     *                 setStrength(int strength);
-     */
-
-    /**
      * @return unit's strength.
      */
     int getStrength();
 
     /**
-     * set unit's life.
+     * Set unit's life.
      * 
      * @param hp is the unit's life.
      */
     void setHp(int hp);
 
     /**
-     * get unit's life.
+     * Get unit's life.
      * 
      * @return unit's life.
      */
     int getHp();
 
     /**
-     * get initial life's value.
+     * Get initial life's value.
      * 
      * @return initialLife.
      */

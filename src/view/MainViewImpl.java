@@ -71,9 +71,10 @@ public class MainViewImpl implements MainView {
         final Region center = this.center.get();
         center.prefHeightProperty().bind(stage.heightProperty());
         center.prefWidthProperty().bind(stage.widthProperty().divide(1 - REDUCTION_OF_SIDE_MENU));
-
-        root.setCenter(center);
-        root.setLeft(this.side);
+        //stage.widthProperty.addListener
+        //stage.heightProperty.addListener
+        root.setCenter(center);//problema qui
+        root.setLeft(this.side);//problema qui
         this.stage.show();
     }
 

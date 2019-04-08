@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import model.Cost;
 import model.CostImpl;
 import model.player.Player;
 import model.resources.Resource;
@@ -40,7 +41,7 @@ public class Level6Unit extends UnitImpl {
                 HP + owner.getRace().getHpBoost(TYPE), MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
                 ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
-                new CostImpl(mapOfCost()), new CostImpl(mapOfUnlockCost()));
+                new CostImpl(mapOfCost(owner.getRace().getCost(TYPE))), new CostImpl(mapOfUnlockCost()));
     }
 
     /**
@@ -50,14 +51,24 @@ public class Level6Unit extends UnitImpl {
      */
     public Level6Unit() {
         super(Optional.empty(), NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
-                MOVE_ON_KILL, new CostImpl(mapOfCost()), new CostImpl(mapOfUnlockCost()));
+                MOVE_ON_KILL, new CostImpl(), new CostImpl(mapOfUnlockCost()));
     }
 
-    private static Map<Resource, Integer> mapOfCost() {
+    private static Map<Resource, Integer> mapOfCost(final Cost cost) {
         final Map<Resource, Integer> map = new HashMap<>();
         map.put(BasicResources.GOLD, GOLD_COST);
         map.put(BasicResources.WOOD, WOOD_COST);
         map.put(BasicResources.POPULATION, POPULATION_COST);
+        if (cost.getCost().isPresent()) {
+            System.out.println("ccc");
+            cost.getCost().get().entrySet().stream().forEach(e -> {
+                if (map.containsKey(e.getKey())) {
+                    map.put(e.getKey(), map.get(e.getKey()) + e.getValue());
+                } else {
+                    map.put(e.getKey(), e.getValue());
+                }
+            });
+        }
         return map;
     }
 

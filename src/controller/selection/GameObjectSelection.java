@@ -1,9 +1,9 @@
-package model.selection;
+package controller.selection;
 
 /**
  * selection for basic game objects.
  */
-public enum BasicGameObjectSelection implements Selection {
+public enum GameObjectSelection implements Selection {
     /** the unit on this case is selected. */
     UNIT,
     /** the terrain on this case is selected. */

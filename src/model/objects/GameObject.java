@@ -44,15 +44,15 @@ public interface GameObject {
 
     /**
      * 
-     * @return con descrizione complessa intendo che ha la necessità di avere un
-     *         bottone.
-     */
-    boolean hasComplexDescription();
-
-    /**
-     * 
      * @return il nome del possessore. se non esiste ritorna che il possessore è
      *         neutrale.
      */
     String getOwnerName();
+    
+    /**
+     * 
+     * @return con descrizione complessa intendo che ha la necessità di avere un
+     *         bottone.
+     */
+    boolean hasComplexDescription();
 }

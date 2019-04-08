@@ -8,7 +8,7 @@ import model.player.Player;
  * 
  * Stuffs that can be built on the terrain and has a owner.
  */
-public interface OwnableStructure extends NeutralStructure {
+public interface OwnableStructure extends Structure {
 
     /**
      * This method tells that a player just step on this structure and is not its
@@ -27,4 +27,5 @@ public interface OwnableStructure extends NeutralStructure {
      * Resets the conqueror.
      */
     void endConquer();
+
 }

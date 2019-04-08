@@ -61,6 +61,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      */
     public void upgradeAttribute(final SkillTreeAttribute attribute) {
         model.upgradeAttribute(attribute);
+        super.notifyObserver();
     }
 
     /**

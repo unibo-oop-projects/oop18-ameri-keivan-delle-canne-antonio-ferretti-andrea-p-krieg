@@ -15,8 +15,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -84,7 +82,7 @@ public class ViewControllerImpl implements ViewController {
     private Node createMidContent() {
         final ImageView title = new ImageView();
         // TODO this has to be in the controller.
-        title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR + "title.png"));
+        //title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR + "title.png"));
 
         final FadeTransition fade = new FadeTransition(Duration.seconds(5), title);
         fade.setDelay(Duration.millis(SPACING));

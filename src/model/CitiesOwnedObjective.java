@@ -2,7 +2,7 @@ package model;
 
 import java.util.Optional;
 
-import model.map.GameMap;
+import model.map.ModifiableGameMap;
 import model.objects.structures.City;
 import model.objects.structures.OwnableStructure;
 import model.player.Player;
@@ -25,7 +25,7 @@ public class CitiesOwnedObjective implements Objective {
 
     /** {@inheritDoc} **/
     @Override
-    public boolean isCompleted(final GameMap actualGameMap, final Player player) {
+    public boolean isCompleted(final ModifiableGameMap actualGameMap, final Player player) {
         int cities = 0;
         for (int i = 0; i < actualGameMap.getMapSize(); i++) {
             for (int j = 0; j < actualGameMap.getMapSize(); j++) {

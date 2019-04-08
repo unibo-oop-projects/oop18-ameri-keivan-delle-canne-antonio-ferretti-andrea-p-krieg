@@ -1,24 +1,33 @@
 package model.map;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
-import model.map.Case;
+import javafx.util.Pair;
+import model.objects.GameObject;
 import model.objects.structures.OwnableStructure;
+import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import util.Coordinates;
 
-public abstract class AbstractGameMap implements GameMap {
+/**
+ * the abstract class for the game map.
+ */
+public abstract class AbstractGameMap implements ModifiableGameMap {
     private final Map<Coordinates, Case> map;
-    private final int size;
+    private final Pair<Integer, Integer> size;
 
     /**
      * creates a game map of size size*size.
      * 
      * @param size the size of the map will be size*size
      */
-    public AbstractGameMap(final int size) {
+    public AbstractGameMap(final Pair<Integer, Integer> size) {
         this.size = size;
         this.map = generateGameMap();
     }
@@ -29,50 +38,66 @@ public abstract class AbstractGameMap implements GameMap {
      */
     protected abstract Map<Coordinates, Case> generateGameMap();
 
-    /**{@inheritDoc}**/@Override
-    public int getMapSize() {
+    /** {@inheritDoc} **/
+    @Override
+    public Pair<Integer, Integer> getMapSize() {
         return this.size;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
 
-    public Optional<Unit> getUnit(Coordinates cords) {
+    public Optional<Unit> getUnit(final Coordinates cords) {
         return this.map.get(cords).getUnit();
     }
 
-    /**{@inheritDoc}**/@Override
-    public boolean canStep(Coordinates cords, Unit unit) {
+    /** {@inheritDoc} **/
+    @Override
+    public boolean canStep(final Coordinates cords, final Unit unit) {
         return this.map.get(cords).canStep(unit);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Terrain getTerrain(final Coordinates cords) {
         return this.map.get(cords).getTerrain();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void setStructure(final Coordinates cords, final OwnableStructure structure) {
         this.map.get(cords).setStructure(structure);
     }
 
-    /**{@inheritDoc}**/@Override
-    public Optional<OwnableStructure> getStructure(final Coordinates cords) {
+    /** {@inheritDoc} **/
+    @Override
+    public Optional<Structure> getStructure(final Coordinates cords) {
         return this.map.get(cords).getStructure();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void removeStructure(final Coordinates cords) {
         this.map.get(cords).removeStructure();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
 
     public void setUnit(final Coordinates cords, final Unit unit) {
         this.map.get(cords).setUnit(unit);
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void removeUnit(final Coordinates cords) {
         this.map.get(cords).removeUnit();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public Map<Coordinates, List<GameObject>> toMap() {
+        return this.map.entrySet().stream().flatMap(e -> new Pair<>(e.getKey(), Stream.of(e.getValue())))
+                .collect(Collectors.groupingBy(e -> e.getKey()));
     }
 }
