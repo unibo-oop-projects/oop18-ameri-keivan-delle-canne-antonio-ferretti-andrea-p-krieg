@@ -83,10 +83,10 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
         return this.gameCommands.getSkillTreeUpgradableAttribute();
     }
 
-    @Override
-    public boolean canUpgrade(SkillTreeAttribute attributeToUpgrade) {
-        return this.gameCommands.canUpgrade(attributeToUpgrade);
-    }
+//    @Override
+//    public boolean canUpgrade(SkillTreeAttribute attributeToUpgrade) {//TODO add to the interface
+//        return this.gameCommands.canUpgrade(attributeToUpgrade);
+//    }
 
     @Override
     public void upgradeAttribute(SkillTreeAttribute attribute) {

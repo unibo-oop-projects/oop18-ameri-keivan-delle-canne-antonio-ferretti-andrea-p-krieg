@@ -1,11 +1,9 @@
 package controller;
 
 import java.util.List;
-import java.util.Map;
 
-import model.ModelController;
 import model.player.skilltree.SkillTreeAttribute;
-import model.resources.Resource;
+import newmodel.GameCommandsUsingSelection;
 import view.UpdatableView;
 
 /**
@@ -13,7 +11,7 @@ import view.UpdatableView;
  */
 public class TopSideMenuController extends SecondaryControllerImpl {
 
-    private final ModelController model;
+    private final GameCommandsUsingSelection model;
     private final OverlayViewController overlayViewController;
 
     /**
@@ -21,7 +19,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      * 
      * @param model the model of the game
      */
-    public TopSideMenuController(final UpdatableView view, final ModelController model, final OverlayViewController cont) {
+    public TopSideMenuController(final UpdatableView view, final GameCommandsUsingSelection model, final OverlayViewController cont) {
         super(view);
         this.model = model;
         this.overlayViewController = cont;
@@ -53,7 +51,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      * @return the Skilltree attributes list size.
      */
     public int getSkillTreeUpgradableAttributesSize() {
-        return model.getSkillTreeUpgradableAttributeSize();
+        return model.getSkillTreeUpgradableAttribute().size();
     }
 
     /**Ameri.
@@ -69,8 +67,9 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      * @param attribute to verify.
      * @return true if there are enough resources to upfate the attribute.
      */
-    public boolean hasEnoughResourcesToUpgradeAttribute(final SkillTreeAttribute attribute) {
-        return model.hasEnoughResources(attribute.getCost());
+    public boolean hasEnoughResourcesToUpgradeAttribute(final SkillTreeAttribute attribute) {//TODO rinominare in can upgrade
+//        return model.up(attribute);
+        return true;
     }
 
     /** {@inheritDoc} **/

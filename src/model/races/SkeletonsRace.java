@@ -10,7 +10,6 @@ import model.Cost;
 import model.CostImpl;
 import model.objects.unit.UnitType;
 import model.resources.Resource;
-import model.resources.Resources;
 
 /**
  * Skeletons Race.

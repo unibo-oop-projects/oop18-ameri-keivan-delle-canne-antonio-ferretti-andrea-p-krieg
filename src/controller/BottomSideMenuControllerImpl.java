@@ -3,9 +3,9 @@ package controller;
 import java.util.List;
 import java.util.Optional;
 
-import model.ModelController;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
+import newmodel.GameCommandsUsingSelection;
 import view.UpdatableView;
 
 /**
@@ -13,7 +13,7 @@ import view.UpdatableView;
  */
 public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implements BottomSideMenuController {
 
-    private final ModelController model;
+    private final GameCommandsUsingSelection model;
 
     /**
      * a.
@@ -21,7 +21,7 @@ public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implem
      * @param view  .
      * @param model .
      */
-    public BottomSideMenuControllerImpl(final UpdatableView view, final ModelController model) {
+    public BottomSideMenuControllerImpl(final UpdatableView view, final GameCommandsUsingSelection model) {
         super(view);
         this.model = model;
     }
@@ -31,7 +31,7 @@ public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implem
      */
     @Override
     public void createUnit(final int unitLevel) {
-        model.createUnitFromSelectedCity(unitLevel);
+        model.createUnitFromSelectedCity(model.getPossibleUnit().get(unitLevel));
         super.notifyObserver();
     }
 
@@ -39,27 +39,29 @@ public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implem
      * {@inheritDoc}
      */
     @Override
-    public Optional<GameObject> getActualSelection() {
-        return model.getActualSelection();
+    public Optional<GameObject> getActualSelection() {//TODO non può ritornare GameObject
+        return Optional.empty();
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public boolean canCreate() {
-        return model.canCreate();
+    public boolean canCreate() {//TODO add the unit
+        return true;
+//        return model.canCreateUnit(unit);
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public boolean hasEnoughResourcesToCreate(final Unit unit) {
+    public boolean hasEnoughResourcesToCreate(final Unit unit) { //TODO da togliere e unire a metodo sopra, in sao diventa privato
         if (!unit.getOwner().isPresent()) {
             throw new IllegalStateException();
         } else {
-            return model.hasEnoughResources(unit.getCost());
+//            return model.hasEnoughResources(unit);
+            return true;
         }
     }
 
