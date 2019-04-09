@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import model.SkillTreeCommands;
 import model.TurnManagementCommands;
 import model.map.ObservableGameMap;
 import model.objects.unit.Unit;
@@ -20,7 +21,7 @@ import util.Coordinates;
  * objective -player resources -actual state of the game map -information about
  * the objects on the game map
  */
-public interface GameCommands extends ObservableGameMap, SkillTreeAttribute, TurnManagementCommands {
+public interface GameCommands extends ObservableGameMap, SkillTreeCommands, TurnManagementCommands {
 
     // ----------------------Action----------------------------------------
 

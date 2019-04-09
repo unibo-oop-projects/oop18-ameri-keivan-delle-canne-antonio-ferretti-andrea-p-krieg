@@ -1,9 +1,11 @@
 package model.map;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -96,8 +98,28 @@ public abstract class AbstractGameMap implements ModifiableGameMap {
 
     /** {@inheritDoc} **/
     @Override
-    public Map<Coordinates, List<GameObject>> toMap() {
-        return this.map.entrySet().stream().flatMap(e -> new Pair<>(e.getKey(), Stream.of(e.getValue())))
-                .collect(Collectors.groupingBy(e -> e.getKey()));
+    public Map<Coordinates, List<GameObject>> toMap() {// TODO fare reflection con tutti getters della classe
+        return this.map.entrySet().stream().flatMap(e -> {
+            List<Pair<Coordinates, GameObject>> result = new ArrayList<>();
+            result.add(new Pair<Coordinates, GameObject>(e.getKey(), e.getValue().getTerrain()));
+            if (e.getValue().getStructure().isPresent()) {
+                result.add(new Pair<Coordinates, GameObject>(e.getKey(), e.getValue().getStructure().get()));
+            }
+            if (e.getValue().getUnit().isPresent()) {
+                result.add(new Pair<Coordinates, GameObject>(e.getKey(), e.getValue().getUnit().get()));
+
+            }
+            return result.stream();
+        }).collect(Collectors.groupingBy(e -> e.getKey(),
+                Collector.of(() -> new ArrayList<>(), (r, p) -> r.add(p.getValue()), (r1, r2) -> {
+                    r1.addAll(r2);
+                    return r1;
+                })));
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public String toString() {
+        return this.toMap().toString();
     }
 }

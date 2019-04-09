@@ -10,6 +10,7 @@ import model.ModelController;
 import model.objects.structures.OwnableStructure;
 import model.objects.structures.Structure;
 import model.objects.unit.Unit;
+import newmodel.GameCommandsUsingSelection;
 import controller.selection.Selection;
 import controller.selection.SelectionController;
 //import controller.selection.SelectionController;
@@ -25,18 +26,16 @@ import view.map.VariableCasePartBuilderImpl;
  */
 public class MapController extends SecondaryControllerImpl {
 
-    private final ModelController model;
-    private final SelectionController selectionController;
+    private final GameCommandsUsingSelection model;
 
     /**
      * @param view  the view related to this controller
      * 
      * @param model the model of the game
      */
-    public MapController(final UpdatableView view, final ModelController model, final SelectionController selectionController) {
+    public MapController(final UpdatableView view, final GameCommandsUsingSelection model) {
         super(view);
         this.model = model;
-        this.selectionController = selectionController;
     }
 
     /**
@@ -72,7 +71,7 @@ public class MapController extends SecondaryControllerImpl {
     private VariableCasePart getCase(final Coordinates cords) {
         final Optional<Unit> unit = this.model.getUnit(cords);
         final Optional<Structure> structure = this.model.getStructure(cords);
-        final Optional<Selection> selection = this.selectionController.getCaseSelection(cords);
+        final Optional<Selection> selection = this.model.getCaseSelection(cords);
         final VariableCasePartBuilder builder = new VariableCasePartBuilderImpl();
         if (structure.isPresent()) {
             builder.setBottom(modelObjectToViewId(structure.get()));
@@ -92,7 +91,7 @@ public class MapController extends SecondaryControllerImpl {
      * @param cords The cords in which the user hit
      */
     public void cellHit(final Coordinates cords) {
-        selectionController.selectPosition(cords);
+        this.model.selectPosition(cords);
         super.notifyObserver();
     }
 
