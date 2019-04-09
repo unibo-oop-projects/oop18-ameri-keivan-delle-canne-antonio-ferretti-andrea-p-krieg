@@ -1,4 +1,4 @@
-package model;
+kpackage model;
 
 import javafx.util.Pair;
 import model.objects.structures.Capital;
@@ -119,6 +119,22 @@ public class ModelControllerImpl implements ModelController {
             }
         }
         this.resources.setMax(current, cities * this.rules.getMaxValues());
+    }
+
+    private List<Unit> getAllPlayerUnit() {
+        final List<Unit> unitList = new LinkedList<>();
+        for (int i = 0; i < map.getMapSize(); i++) {
+            for (int j = 0; j < map.getMapSize(); j++) {
+                final Coordinates coords = new Coordinates(i, j);
+                if (map.getUnit(coords).isPresent()) {
+                    Unit unit = map.getUnit(coords).get();
+                    if (unit.getOwner().isPresent() && unit.getOwner().get().equals(getCurrentPlayer())) {
+                        unitList.add(unit);
+                    }
+                }
+            }
+        }
+        return defend(unitList);
     }
 
     /**

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javafx.util.Pair;
 import model.Cost;
@@ -20,16 +21,21 @@ import model.managers.SkillTreeMenagerImpl;
 import model.map.GameMapFactoryImpl;
 import model.map.ModifiableGameMap;
 import model.objects.GameObject;
+<<<<<<< HEAD
 import model.objects.structures.Capital;
 import model.objects.structures.City;
 import model.objects.structures.OwnableStructure;
 import model.objects.structures.ResourceProducerScalable;
+=======
+import model.objects.structures.City;
+>>>>>>> aee98ffb5884a05ebbc0fa4e7db2d348aacb4e96
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.player.skilltree.SkillTreeAttribute;
+import model.player.skilltree.UnitLevel;
 import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
@@ -47,7 +53,7 @@ public class GameCommandsImpl implements GameCommands {
     private final ModifiableGameMap map;
     private boolean firstTurn = true;
 
-    private final ModelController model;
+//    private final ModelController model;
 
     /**
      * the Game constructor.
@@ -121,42 +127,6 @@ public class GameCommandsImpl implements GameCommands {
     public Set<Coordinates> getValidUnitAttacks(Coordinates unitCords) {
         // TODO Auto-generated method stub
         return null;
-    }
-
-    @Override
-    public void createUnitFromCity(Unit unit, Coordinates cityPosition) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public boolean canCreateUnitFromCity(Unit unit, Coordinates cityPosition) {
-        // TODO Auto-generated method stub
-        return false;
-    }
-
-    @Override
-    public List<Unit> getPossibleUnit() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public List<SkillTreeAttribute> getSkillTreeUpgradableAttribute() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public boolean canUpgrade(SkillTreeAttribute attributeToUpgrade) {
-        // TODO Auto-generated method stub
-        return false;
-    }
-
-    @Override
-    public void upgradeAttribute(SkillTreeAttribute attribute) {
-        // TODO Auto-generated method stub
-
     }
 
     /**
@@ -320,34 +290,78 @@ public class GameCommandsImpl implements GameCommands {
                 + this.resources.getPlayerResourcesInfo(this.getCurrentPlayer());
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public String getAttributeName() {
-        // TODO Auto-generated method stub
-        return null;
+    public void createUnitFromCity(Unit unit, Coordinates cityPosition) {
+        if (canCreateUnitFromCity(unit, cityPosition)) {
+            this.map.setUnit(cityPosition, unit);
+            applyCost(unit.getCost());
+        } else {
+            throw new IllegalStateException();
+        }
     }
 
     @Override
-    public void upgrade() {
-        // TODO Auto-generated method stub
-
+    public boolean canCreateUnitFromCity(final Unit unit, final Coordinates cityPosition) {
+        return verifyCity(cityPosition) 
+                && ((!unit.getCost().getCost().isPresent()
+                        || (unit.getCost().getCost().isPresent() && unit.getCost().getCost().get().entrySet().stream()
+                        .filter(e -> (this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
+                                .containsKey(e.getKey()))
+                                && ((e.getKey().getName().equals("Population")) && (this.resources
+                                        .getPlayerMaxResourceMap(this.turnManager.getTurnPlayer()).get(e.getKey())
+                                        - this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
+                                                .get(e.getKey())) >= e.getValue())
+                                || (!(e.getKey().getName().equals("Population"))
+                                        && this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
+                                                .get(e.getKey()) >= e.getValue()))
+                        .collect(Collectors.toList()).size() == cost.getCost().get().size())));
     }
 
-    @Override
-    public boolean canUpgrade() {
-        // TODO Auto-generated method stub
-        return false;
+    private boolean verifyCity(final Coordinates cityPosition) { //TODO: VERIFICA SE VA BENE COSi'. city posistion serve veramente??
+        return this.actualSelection.get().getValue().getOwner().isPresent()
+                && this.actualSelection.get().getKey().equals(cityPosition)
+                && this.actualSelection.get().getValue().hasComplexDescription()
+                && getCurrentPlayer().equals(this.actualSelection.get().getValue().getOwner().get());
     }
 
-    @Override
-    public Cost getCost() {
-        // TODO Auto-generated method stub
-        return null;
+    private void applyCost(final Cost cost) {
+        if (cost.getCost().isPresent()) {
+            cost.getCost().get().entrySet().forEach(e -> {
+                if (e.getKey().getName().equals("Population")) {
+                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue(), 0);
+                } else {
+                    resources.decreaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
+                }
+            });
+        }
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public String getCostToString() {
-        // TODO Auto-generated method stub
-        return null;
+    public List<Unit> getPossibleUnit() {
+        final List<SkillTreeAttribute> attributes = this.skillTreesManager.getAllPlayerAttributes(getCurrentPlayer());
+        if (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().isPresent()) {
+            return defend(((UnitLevel) (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().get()))
+                    .getPossibleUnit(getCurrentPlayer()));
+        } else {
+            throw new IllegalStateException();
+        }
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public List<SkillTreeAttribute> getSkillTreeUpgradableAttribute() {
+        return defend(skillTreesManager.getUpgradeblePlayerAttributes(getCurrentPlayer()));
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public void upgradeAttribute(SkillTreeAttribute attribute) {
+        if (attribute.canUpgrade()) {
+            applyCost(attribute.getCost());
+            attribute.upgrade();
+        }
     }
 
 }
