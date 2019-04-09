@@ -9,8 +9,8 @@ import java.util.Optional;
 import model.Cost;
 import model.CostImpl;
 import model.objects.unit.UnitType;
+import model.resources.BasicResources;
 import model.resources.Resource;
-import model.resources.Resources;
 
 /**
  * Skeletons Race.
@@ -69,20 +69,20 @@ public class SkeletonsRace extends RaceImpl {
     private static Map<UnitType, Cost> getBoostCostMap() {
         final Map<UnitType, Cost> costMap = new HashMap<>();
         final Map<Resource, Integer> cost = new HashMap<>();
-        cost.put(Resources.GOLD, BASIC_CLOSE_FIGHTER_GOLD);
-        cost.put(Resources.WOOD, BASIC_CLOSE_FIGHTER_WOOD);
+        cost.put(BasicResources.GOLD, BASIC_CLOSE_FIGHTER_GOLD);
+        cost.put(BasicResources.WOOD, BASIC_CLOSE_FIGHTER_WOOD);
         costMap.put(UnitType.BasicCloseFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
-        cost.put(Resources.GOLD, BASIC_DISTANCE_FIGHTER_GOLD);
-        cost.put(Resources.WOOD, BASIC_DISTANCE_FIGHTER_WOOD);
+        cost.put(BasicResources.GOLD, BASIC_DISTANCE_FIGHTER_GOLD);
+        cost.put(BasicResources.WOOD, BASIC_DISTANCE_FIGHTER_WOOD);
         costMap.put(UnitType.BasicDistanceFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
-        cost.put(Resources.GOLD, CLOSE_FIGHTER_GOLD);
-        cost.put(Resources.WOOD, CLOSE_FIGHTER_WOOD);
-        cost.put(Resources.POPULATION, CLOSE_FIGHTER_POP);
+        cost.put(BasicResources.GOLD, CLOSE_FIGHTER_GOLD);
+        cost.put(BasicResources.WOOD, CLOSE_FIGHTER_WOOD);
+        cost.put(BasicResources.POPULATION, CLOSE_FIGHTER_POP);
         costMap.put(UnitType.CloseFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
-        cost.put(Resources.GOLD, DISTANCE_FIGHTER_GOLD);
+        cost.put(BasicResources.GOLD, DISTANCE_FIGHTER_GOLD);
         costMap.put(UnitType.DistanceFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
         costMap.put(UnitType.CloseHero, new CostImpl());

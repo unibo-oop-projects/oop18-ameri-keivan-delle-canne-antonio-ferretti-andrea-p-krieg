@@ -4,10 +4,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import controller.SelectionControllerImpl;
 import controller.selection.GameObjectSelection;
 import controller.selection.Selection;
+import controller.selection.SelectionController;
 import javafx.util.Pair;
 import model.objects.GameObject;
+import model.objects.structures.City;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
@@ -18,123 +21,112 @@ import util.Coordinates;
 public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelection {
 
     private final GameCommands gameCommands;
+    private final SelectionController selection;
 
     public GameCommandsUsingSelectionImpl() {
         this.gameCommands = new GameCommandsImpl();
+        this.selection = new SelectionControllerImpl(gameCommands);
     }
 
     @Override
     public void selectPosition(Coordinates cords) {
-        // TODO Auto-generated method stub
-
+        this.selection.selectPosition(cords);
     }
 
     @Override
     public Optional<Selection> getCaseSelection(Coordinates cords) {
-        // TODO Auto-generated method stub
-        return null;
+        return this.selection.getCaseSelection(cords);
     }
 
     @Override
     public Optional<Pair<Coordinates, GameObject>> getActualSelection() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.selection.getActualSelection();
     }
 
     @Override
     public void select(Coordinates cords, GameObjectSelection selection) {
-        // TODO Auto-generated method stub
-
+        this.selection.select(cords, selection);
     }
 
     @Override
     public Pair<Integer, Integer> getMapSize() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameCommands.getMapSize();
     }
 
     @Override
     public Terrain getTerrain(Coordinates cords) {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameCommands.getTerrain(cords);
     }
 
     @Override
     public Optional<Structure> getStructure(Coordinates cords) {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameCommands.getStructure(cords);
     }
 
     @Override
     public Optional<Unit> getUnit(Coordinates cords) {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameCommands.getUnit(cords);
     }
 
     @Override
     public Map<Coordinates, List<GameObject>> toMap() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameCommands.toMap();
     }
 
     @Override
     public List<Unit> getPossibleUnit() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameCommands.getPossibleUnit();
     }
 
     @Override
     public List<SkillTreeAttribute> getSkillTreeUpgradableAttribute() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameCommands.getSkillTreeUpgradableAttribute();
     }
 
-    @Override
-    public boolean canUpgrade(SkillTreeAttribute attributeToUpgrade) {
-        // TODO Auto-generated method stub
-        return false;
-    }
+//    @Override
+//    public boolean canUpgrade(SkillTreeAttribute attributeToUpgrade) {//TODO add to the interface
+//        return this.gameCommands.canUpgrade(attributeToUpgrade);
+//    }
 
     @Override
     public void upgradeAttribute(SkillTreeAttribute attribute) {
-        // TODO Auto-generated method stub
-
+        this.gameCommands.upgradeAttribute(attribute);
     }
 
     @Override
     public void nextTurn() {
-        // TODO Auto-generated method stub
-
+        this.gameCommands.nextTurn();
     }
 
     @Override
     public void endGame(Player winner) {
-        // TODO Auto-generated method stub
-
+        this.gameCommands.endGame(winner);
     }
 
     @Override
     public Player getCurrentPlayer() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameCommands.getCurrentPlayer();
     }
 
     @Override
     public String getPlayerInfo() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.gameCommands.getPlayerInfo();
     }
 
     @Override
     public void createUnitFromSelectedCity(Unit unit) {
-        // TODO Auto-generated method stub
-
+        if (!(this.getActualSelection().get().getValue() instanceof City)) {
+            throw new IllegalArgumentException();
+        }
+        this.gameCommands.createUnitFromCity(unit, this.getActualSelection().get().getKey());
     }
 
     @Override
     public boolean canCreateUnit(Unit unit) {
-        // TODO Auto-generated method stub
-        return false;
+        if (!(this.getActualSelection().get().getValue() instanceof City)) {
+            return false;
+        }
+        return this.gameCommands.canCreateUnitFromCity(unit, this.getActualSelection().get().getKey());
     }
 
 }

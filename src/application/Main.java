@@ -12,8 +12,9 @@ import controller.TopSideMenuController;
 import controller.selection.SelectionController;
 import javafx.application.Application;
 import javafx.stage.Stage;
-import model.ModelController;
-import model.ModelControllerImpl;
+import newmodel.GameCommandsImpl;
+import newmodel.GameCommandsUsingSelection;
+import newmodel.GameCommandsUsingSelectionImpl;
 import view.BottomSideMenuView;
 import view.BottomSideMenuViewImpl;
 import view.MainViewImpl;
@@ -29,10 +30,9 @@ public class Main extends Application {
     /**{@inheritDoc}**/@Override
     public void start(final Stage primaryStage) throws Exception {
 //        final MainController mainC = new MainControllerImpl(
-//                new ViewControllerImpl(primaryStage, new ImageFactoryWithCache()), new ModelControllerImpl());
+//                new ViewControllerImpl(primaryStage, new ImageFactoryWithCache()), new GameCommandsUsingSelectionImpl());
 //        mainC.startGame();
-        ModelController model = new ModelControllerImpl();
-        SelectionController selectionController = new SelectionControllerImpl(model);
+        GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl();
         TopSideMenuView topSideMenuView = new TopSideMenuView();
         BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
         OverlayView overlayView = new OverlayView();
@@ -42,7 +42,7 @@ public class Main extends Application {
         topSideMenuView.setMenuController(topSideMenuController);
         BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView, model);
         bottomSideMenuView.setMenuController(bottomSideMenuController);
-        MapController mapController = new MapController(mapView, model, selectionController);
+        MapController mapController = new MapController(mapView, model);
         mapView.setController(mapController);
 
         final MainControllerObserver main = new MainControllerObserverImpl(

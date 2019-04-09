@@ -9,8 +9,8 @@ import java.util.Optional;
 import model.Cost;
 import model.CostImpl;
 import model.objects.unit.UnitType;
+import model.resources.BasicResources;
 import model.resources.Resource;
-import model.resources.Resources;
 
 /**
  * Humans Race class.
@@ -60,7 +60,7 @@ public class HumansRace extends RaceImpl {
     private static Map<UnitType, Cost> getBoostCostMap() {
         final Map<UnitType, Cost> costMap = new HashMap<>();
         final Map<Resource, Integer> cost = new HashMap<>();
-        cost.put(Resources.WOOD, BASIC_CLOSE_FIGHTER_WOOD); // TODO: SISTEMA
+        cost.put(BasicResources.WOOD, BASIC_CLOSE_FIGHTER_WOOD); // TODO: SISTEMA
         costMap.put(UnitType.BasicCloseFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
         costMap.put(UnitType.BasicDistanceFighter, new CostImpl());

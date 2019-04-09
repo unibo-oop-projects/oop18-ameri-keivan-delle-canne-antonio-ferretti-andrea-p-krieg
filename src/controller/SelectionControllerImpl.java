@@ -7,11 +7,11 @@ import controller.selection.GameObjectSelection;
 import controller.selection.Selection;
 import controller.selection.SelectionController;
 import javafx.util.Pair;
-import model.ModelController;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
+import newmodel.GameCommands;
 import util.Coordinates;
 
 /**
@@ -20,13 +20,13 @@ import util.Coordinates;
 public class SelectionControllerImpl implements SelectionController {
 
     private Optional<Pair<Coordinates, GameObject>> actualSelection = Optional.empty();
-    private final ModelController model;
+    private final GameCommands model;
 
     /**
      * 
      * @param model where the selection acts
      */
-    public SelectionControllerImpl(final ModelController model) {
+    public SelectionControllerImpl(final GameCommands model) {
         this.model = model;
     }
 
