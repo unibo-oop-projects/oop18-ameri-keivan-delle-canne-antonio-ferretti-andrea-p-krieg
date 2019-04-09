@@ -3,7 +3,7 @@ package model.objects.abilities;
 /**
  * Abilities grants a bonus to the Unit that gets them.
  */
-public enum Abilities implements Ability {
+public enum BasicAbilities implements Ability {
 
     /**
      * The Ability to walk on normal terrains.
@@ -20,7 +20,7 @@ public enum Abilities implements Ability {
 
     private final String id;
 
-    Abilities(final String id) {
+    BasicAbilities(final String id) {
         this.id = id;
     }
 

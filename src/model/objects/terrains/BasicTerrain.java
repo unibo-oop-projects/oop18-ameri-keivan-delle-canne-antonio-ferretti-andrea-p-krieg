@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import model.objects.AbstractGameObject;
-import model.objects.abilities.Abilities;
+import model.objects.abilities.BasicAbilities;
 import model.objects.abilities.Ability;
 
 /**
@@ -18,7 +18,7 @@ public class BasicTerrain extends AbstractGameObject implements Terrain {
     /**{@inheritDoc}**/@Override
     public Set<Ability> getRequiredAbilities() {
         final Set<Ability> required = new HashSet<>();
-        required.add(Abilities.WALKONLAND);
+        required.add(BasicAbilities.WALKONLAND);
         return Collections.unmodifiableSet(required);
     }
 

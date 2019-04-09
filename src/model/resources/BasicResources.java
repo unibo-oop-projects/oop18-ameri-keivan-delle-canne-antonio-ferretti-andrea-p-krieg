@@ -5,7 +5,7 @@ import java.util.Optional;
 /**
  * The Resources that consists of a name and could have a modifier.
  */
-public enum Resources implements Resource {
+public enum BasicResources implements Resource {
 
     /**
      * The Resources.
@@ -15,7 +15,7 @@ public enum Resources implements Resource {
     private final String name;
     private final Optional<Integer> modifier;
 
-    Resources(final String name, final Optional<Integer> modifier) {
+    BasicResources(final String name, final Optional<Integer> modifier) {
         this.name = name;
         this.modifier = modifier;
     }

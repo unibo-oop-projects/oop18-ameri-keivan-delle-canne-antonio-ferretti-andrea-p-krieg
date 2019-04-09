@@ -3,13 +3,19 @@ kpackage model;
 import javafx.util.Pair;
 import model.objects.structures.Capital;
 import model.objects.structures.City;
+import model.objects.structures.OwnableStructure;
 import model.objects.structures.ResourceProducerScalable;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.managers.ResourceManager;
 import model.managers.ResourceManagerImpl;
+<<<<<<< HEAD
+import model.managers.TurnManager;
+import model.managers.TurnManagerImpl;
+=======
 import model.managers.SkillTreeManager;
 import model.managers.SkillTreeMenagerImpl;
+>>>>>>> 0a93b0efd3e4e71b648907fc96e64b0492ed728e
 import model.map.GameMapFactoryImpl;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
@@ -22,7 +28,14 @@ import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
 import model.resources.Resource;
+<<<<<<< HEAD
+import model.resources.BasicResources;
+import model.selection.BasicGameObjectSelection;
+import model.selection.BasicUnitActionSelection;
+import model.selection.Selection;
+=======
 import newmodel.GameCommands;
+>>>>>>> 0a93b0efd3e4e71b648907fc96e64b0492ed728e
 import util.Coordinates;
 
 import java.util.ArrayList;
@@ -89,49 +102,12 @@ public class ModelControllerImpl implements ModelController {
             for (int j = 0; j < map.getMapSize().getValue(); j++) {
                 final Coordinates coords = new Coordinates(i, j);
                 if (map.getStructure(coords).isPresent()) {
-                    Structure struct = map.getStructure(coords).get();
-                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(getCurrentPlayer())) {
-                        if (struct instanceof ResourceProducerScalable) {
-                            if (this.resources.getPlayerResourceMap(current)
-                                    .get(((ResourceProducerScalable) struct).getResource())
-                                    + ((ResourceProducerScalable) struct).produce() <= this.resources
-                                            .getPlayerMaxResourceMap(current)
-                                            .get(((ResourceProducerScalable) struct).getResource())) {
-                                this.resources.increaseResource(current,
-                                        ((ResourceProducerScalable) struct).getResource(),
-                                        ((ResourceProducerScalable) struct).getQuantity(), 1); // TODO KEIVAN: Set
-                                                                                               // the
-                                                                                               // modifier based on
-                                                                                               // Skilltree
-                            }
-                            if (((ResourceProducerScalable) struct).isOver()) {
-                                map.removeStructure(coords);
-                            }
-                        }
-                        if (struct instanceof City) {
-                            cities++;
-                        }
-                    } else if (struct.getConqueror().isPresent()
-                            && struct.getConqueror().get().equals(getCurrentPlayer())) {
-                        if (map.getUnit(coords).isPresent()
-                                && map.getUnit(coords).get().getOwner().get().equals(struct.getConqueror().get())) {
-                            if (struct instanceof Capital) {
-                                Player defeated = struct.getOwner().get();
-                                this.changeOwner(defeated);
-                                this.turnManager.removePlayer(defeated);
-                                struct.endConquer();
-                            } else {
-                                if (struct instanceof City) {
-                                    cities++;
-                                }
-                                struct.setOwner(getCurrentPlayer());
-                            }
-                        } else if (map.getUnit(coords).isPresent()
-                                && map.getUnit(coords).get().getOwner().get().equals(getCurrentPlayer())) {
-                            struct.endConquer();
-                        } else {
-                            struct.initiateConquer(getCurrentPlayer());
-                        }
+                    OwnableStructure struct = map.getStructure(coords).get();
+                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
+                        cities += this.consumeResourceProducers(struct, coords, cities);
+                    } else if (struct.getConqueror().isPresent() && struct.getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
+                        cities += this.checkForConquer(struct, coords, cities);
+
                     }
                 }
                 if (map.getUnit(coords).isPresent()) {
@@ -198,9 +174,10 @@ public class ModelControllerImpl implements ModelController {
             this.beginningOfTurn();
             this.actualSelection = Optional.empty();
             this.firstTurn = false;
-        } else if (this.turnManager.nextTurn()) {
-            System.out.println(getCurrentPlayer().getName() + " won!");
+        } else if (this.turnManager.getWinner().isPresent()) {
+            System.out.println(this.turnManager.getTurnPlayer().getName() + " won!");
         } else {
+            this.turnManager.nextTurn();
             this.beginningOfTurn();
             this.actualSelection = Optional.empty();
         }
@@ -375,6 +352,70 @@ public class ModelControllerImpl implements ModelController {
                 : new HashSet<>();
     }
 
+    /**
+     * @param struct the structure in this case
+     * 
+     * @param coords the coordinates of the case to be scanned
+     * 
+     * @param cities the number of cities found before this call
+     * 
+     * @return the new number of cities found
+     */
+    private int consumeResourceProducers(final OwnableStructure struct, final Coordinates coords, int cities) {
+        final Player current = this.getCurrentPlayer();
+        if (struct instanceof ResourceProducerScalable) {
+            if (this.resources.getPlayerResourceMap(current).get(((ResourceProducerScalable) struct).getResource())
+                    + ((ResourceProducerScalable) struct).produce() <= this.resources
+                            .getPlayerMaxResourceMap(current)
+                            .get(((ResourceProducerScalable) struct).getResource())) {
+                this.resources.increaseResource(current, ((ResourceProducerScalable) struct).getResource(),
+                        ((ResourceProducerScalable) struct).getQuantity(), 1); // TODO KEIVAN: Set
+                                                                               // the
+                                                                               // modifier based on
+                                                                               // Skilltree
+            }
+            if (((ResourceProducerScalable) struct).isOver()) {
+                map.removeStructure(coords);
+            }
+        }
+        if (struct instanceof City) {
+            cities++;
+        }
+        return cities;
+    }
+
+    /**
+     * @param struct the structure in this case
+     * 
+     * @param coords the coordinates of the case to be scanned
+     * 
+     * @param cities the number of cities found before this call
+     * 
+     * @return the new number of cities found
+     */
+    private int checkForConquer(final OwnableStructure struct, final Coordinates coords, int cities) {
+        if (map.getUnit(coords).isPresent()
+                && map.getUnit(coords).get().getOwner().get().equals(struct.getConqueror().get())) {
+            if (struct instanceof Capital) {
+                Player defeated = struct.getOwner().get();
+                this.changeOwner(defeated);
+                this.turnManager.removePlayer(defeated);
+                struct.endConquer();
+            } else {
+                if (struct instanceof City) {
+                    cities++;
+                }
+                struct.setOwner(this.turnManager.getTurnPlayer());
+            }
+        } else if (map.getUnit(coords).isPresent()
+                && map.getUnit(coords).get().getOwner().get().equals(this.turnManager.getTurnPlayer())) {
+            struct.endConquer();
+        } else {
+            struct.initiateConquer(this.turnManager.getTurnPlayer());
+        }
+    return cities;
+    }
+    
     @Override
     public void moveUnit(final Coordinates from, final Coordinates to) {
         this.map.moveUnit(from, to);

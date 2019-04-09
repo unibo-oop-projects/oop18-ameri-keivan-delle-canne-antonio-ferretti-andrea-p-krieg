@@ -45,6 +45,7 @@ public class ViewControllerImpl implements ViewController {
     private static final double HEIGHT = SCREENSIZE.getHeight() / 1.2;
     private static final double SPACING = 15;
     private static final Font FONT = Font.font("", FontWeight.BOLD, 36);
+    private static final Font CREDITS_FONT = Font.font("", FontWeight.NORMAL, 20);
 
     private int currentItem = 0;
     private VBox menuBox;
@@ -254,7 +255,10 @@ public class ViewControllerImpl implements ViewController {
         bt.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
         bt.setTextFill(Color.WHITE);
 
+//        final Image creditsImage = new Image();
+
         cred.getChildren().add(bt);
+//        cred.getChildren().add(image);
         cred.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
 
         cred.setOnKeyTyped(eh);

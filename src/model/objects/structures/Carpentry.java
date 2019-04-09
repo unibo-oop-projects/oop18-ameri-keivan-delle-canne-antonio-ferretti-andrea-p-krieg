@@ -3,7 +3,7 @@ package model.objects.structures;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.resources.Resources;
+import model.resources.BasicResources;
 
 /**
  * Produces Wood.
@@ -23,7 +23,7 @@ public class Carpentry extends AbstractResourceProducer {
      * Initialize the Structure.
      */
     public Carpentry() {
-        super(Resources.WOOD);
+        super(BasicResources.WOOD);
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add(TERRAIN);
         super.addBuildableTerrain(correctTerrains);

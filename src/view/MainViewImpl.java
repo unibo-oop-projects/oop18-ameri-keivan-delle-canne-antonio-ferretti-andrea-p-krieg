@@ -27,11 +27,13 @@ public class MainViewImpl implements MainView {
     private final BorderPane side;
 
     /**
+     * @param stage    the primary stage
      * 
-     * @param stage
-     * @param upLeft
-     * @param downLeft
-     * @param center
+     * @param upLeft   the top side menu
+     * 
+     * @param downLeft the down side menu
+     * 
+     * @param center   the center of the stage (the map)
      */
     public MainViewImpl(final Stage stage, final ViewElement upLeft, final ViewElement downLeft,
             final ViewElement center) {
@@ -61,6 +63,7 @@ public class MainViewImpl implements MainView {
         this.stage.setScene(scene);
     }
 
+    /** @{inheritDoc} **/
     @Override
     public void update() {
 

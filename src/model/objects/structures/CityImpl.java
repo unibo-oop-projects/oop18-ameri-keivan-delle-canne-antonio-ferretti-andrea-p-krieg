@@ -6,7 +6,7 @@ import model.objects.AbstractGameObject;
 import model.objects.terrains.Terrain;
 import model.player.Player;
 import model.resources.Resource;
-import model.resources.Resources;
+import model.resources.BasicResources;
 
 /**
  * NOTA: SISTEMARE TUTTI QUEI METODI COME GETRESOURCE CON UN CLASSE ASTRATTA
@@ -26,7 +26,7 @@ public class CityImpl extends AbstractGameObject implements City {
      * @param player the player.
      */
     public CityImpl(final Optional<Player> player) {
-        this.resource = Resources.POPULATION;
+        this.resource = BasicResources.POPULATION;
         if (player.isPresent()) {
             setOwner(player.get());
         }
