@@ -1,4 +1,4 @@
-package model;
+kpackage model;
 
 import javafx.util.Pair;
 import model.objects.structures.Capital;

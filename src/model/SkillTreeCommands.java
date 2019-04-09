@@ -10,9 +10,9 @@ import model.player.skilltree.SkillTreeAttribute;
  */
 public interface SkillTreeCommands {
     /**
-     * AMERI.
+     * AMERI.	NON SO SE è GIUSTO QUI
      * 
-     * @return a list of all possible unit that a player can create
+     * @return a list of all possible unit that a player can create 
      */
     List<Unit> getPossibleUnit();
 
@@ -23,18 +23,18 @@ public interface SkillTreeCommands {
      */
     List<SkillTreeAttribute> getSkillTreeUpgradableAttribute();
 
-    /**
-     * 
-     * @param attributeToUpgrade
-     * @return
-     */
-    boolean canUpgrade(SkillTreeAttribute attributeToUpgrade);
+//    /**
+//     * 
+//     * @param attributeToUpgrade
+//     * @return
+//     */
+//    boolean canUpgrade(SkillTreeAttribute attributeToUpgrade);
 
     /**
      * AMERI.
      * 
      * @param attribute to ugrade.
-     * @throws IllegalArgumentException if canUpgrade returns false
+     * @throws IllegalArgumentException if attribute can't be upgrade.
      */
     void upgradeAttribute(SkillTreeAttribute attribute);
 
