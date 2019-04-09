@@ -8,7 +8,7 @@ import model.Cost;
 import model.CostImpl;
 import model.player.Player;
 import model.resources.Resource;
-import model.resources.Resources;
+import model.resources.BasicResources;
 
 /**
  * level 4 unit.
@@ -56,9 +56,9 @@ public class Level4Unit extends UnitImpl {
 
     private static Map<Resource, Integer> mapOfCost(final Cost cost) {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(Resources.GOLD, GOLD_COST);
-        map.put(Resources.WOOD, WOOD_COST);
-        map.put(Resources.POPULATION, POPULATION_COST);
+        map.put(BasicResources.GOLD, GOLD_COST);
+        map.put(BasicResources.WOOD, WOOD_COST);
+        map.put(BasicResources.POPULATION, POPULATION_COST);
         if (cost.getCost().isPresent()) {
             System.out.println("ccc");
             cost.getCost().get().entrySet().stream().forEach(e -> {
@@ -74,8 +74,8 @@ public class Level4Unit extends UnitImpl {
 
     private static Map<Resource, Integer> mapOfUnlockCost() {
         final Map<Resource, Integer> map = new HashMap<>();
-        map.put(Resources.GOLD, GOLD_COST);
-        map.put(Resources.WOOD, WOOD_COST);
+        map.put(BasicResources.GOLD, GOLD_COST);
+        map.put(BasicResources.WOOD, WOOD_COST);
         return map;
     }
 

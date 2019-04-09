@@ -3,7 +3,7 @@ package model.objects.structures;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.resources.Resources;
+import model.resources.BasicResources;
 
 /**
  * ResourceProducer that produces Gold as a Resource.
@@ -23,7 +23,7 @@ public class Mine extends AbstractResourceProducer {
      * Initiate the Structure.
      */
     public Mine() {
-        super(Resources.GOLD);
+        super(BasicResources.GOLD);
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add(TERRAIN);
         super.addBuildableTerrain(correctTerrains);
