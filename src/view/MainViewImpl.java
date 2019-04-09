@@ -3,6 +3,7 @@ package view;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
@@ -25,6 +26,7 @@ public class MainViewImpl implements MainView {
     private final ViewElement center;
     private final BorderPane root;
     private final BorderPane side;
+    private final AnchorPane anchor;
 
     /**
      * @param stage    the primary stage
@@ -37,6 +39,7 @@ public class MainViewImpl implements MainView {
      */
     public MainViewImpl(final Stage stage, final ViewElement upLeft, final ViewElement downLeft,
             final ViewElement center) {
+        this.anchor = new AnchorPane();
         this.root = new BorderPane();
         this.side = new BorderPane();
         this.stage = stage;
@@ -56,7 +59,12 @@ public class MainViewImpl implements MainView {
         stage.setWidth(primaryScreenBounds.getWidth() / 2);
         stage.setHeight(primaryScreenBounds.getHeight() / 2);
 
-        Scene scene = new Scene(root);
+        AnchorPane.setTopAnchor(root, 0.0);
+        AnchorPane.setBottomAnchor(root, 0.0);
+        AnchorPane.setLeftAnchor(root, 0.0);
+        AnchorPane.setRightAnchor(root, 0.0);
+        anchor.getChildren().add(root);
+        Scene scene = new Scene(anchor);
 //        root.prefHeightProperty().bind(scene.heightProperty());
 //        root.prefWidthProperty().bind(scene.widthProperty());
         stage.getIcons().add(new Image(MENU_ICON));
@@ -71,10 +79,10 @@ public class MainViewImpl implements MainView {
         final Region center = this.center.get();
         center.prefHeightProperty().bind(stage.heightProperty());
         center.prefWidthProperty().bind(stage.widthProperty().divide(1 - REDUCTION_OF_SIDE_MENU));
-        //stage.widthProperty.addListener
-        //stage.heightProperty.addListener
-        root.setCenter(center);//problema qui
-        root.setLeft(this.side);//problema qui
+        // stage.widthProperty.addListener
+        // stage.heightProperty.addListener
+        root.setCenter(center);// problema qui
+        root.setLeft(this.side);// problema qui
         this.stage.show();
     }
 
