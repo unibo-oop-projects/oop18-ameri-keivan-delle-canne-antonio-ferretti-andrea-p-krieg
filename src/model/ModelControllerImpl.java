@@ -9,14 +9,8 @@ import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.managers.ResourceManager;
 import model.managers.ResourceManagerImpl;
-<<<<<<< HEAD
-import model.managers.TurnManager;
-import model.managers.TurnManagerImpl;
-=======
 import model.managers.SkillTreeManager;
 import model.managers.SkillTreeMenagerImpl;
->>>>>>> 0a93b0efd3e4e71b648907fc96e64b0492ed728e
-import model.map.GameMapFactoryImpl;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
 import model.player.Player;
