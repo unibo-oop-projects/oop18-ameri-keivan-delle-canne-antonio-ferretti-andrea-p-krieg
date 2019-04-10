@@ -2,6 +2,7 @@ package view;
 
 import java.awt.Toolkit;
 import java.util.Map.Entry;
+import java.util.stream.IntStream;
 
 import controller.TopSideMenuController;
 import javafx.geometry.Insets;
@@ -113,9 +114,9 @@ public class TopSideMenuView implements SecondaryView {
 
     private void skillTreeDialog() {
         final Alert alert = new Alert(AlertType.NONE);
+        final DialogPane dialogPane = alert.getDialogPane();
         alert.setTitle(DIALOG_TITLE);
         alert.setHeaderText(null);
-        DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
         dialogPane.setContent(skillTreeDialogContent(alert));
         ((Stage) alert.getDialogPane().getScene().getWindow()).getIcons().add(new Image(MENU_ICON));
@@ -126,24 +127,23 @@ public class TopSideMenuView implements SecondaryView {
         final GridPane gridPane = new GridPane();
         gridPane.setHgap(DIALOG_COLUMNS);
         gridPane.setVgap(controller.getSkillTreeUpgradableAttributesSize());
-        controller.getSkillTreeUpgradableAttributes().forEach(attribute -> {
-            final int currentColumns = controller.getSkillTreeUpgradableAttributes().indexOf(attribute);
-            final Label nameLabel = new Label(attribute.getAttributeName());        //TODO devo prenderli tramite controller??
-            final Label costLabel = new Label(attribute.getCostToString());
+        IntStream.range(0, controller.getSkillTreeUpgradableAttributesSize()).forEach(i -> {
+            final Label nameLabel = new Label(controller.getAttributeName(i));
+            final Label costLabel = new Label(controller.getAttributeCostToString(i));
             nameLabel.setFont(FONT);
             nameLabel.setTextFill(Color.BLACK);
             final Button button = new Button(GRID_BUTTON_TEXT);
             button.setOnAction(e -> {
-                controller.upgradeAttribute(attribute);
+                controller.upgradeAttribute(i);
                 alert.close();
                 skillTreeDialog();
             });
-            if (!controller.hasEnoughResourcesToUpgradeAttribute(attribute)) {
+            if (!controller.canUpgradeAttribute(i)) {
                 button.setDisable(true);
             }
-            gridPane.add(nameLabel, 0, currentColumns);
-            gridPane.add(costLabel, 1, currentColumns);
-            gridPane.add(button, 2, currentColumns);
+            gridPane.add(nameLabel, 0, i);
+            gridPane.add(costLabel, 1, i);
+            gridPane.add(button, 2, i);
         });
         gridPane.getChildren().forEach(
                 child -> GridPane.setMargin(child, new Insets(0, GRID_CHILDREN_MARGIN, 0, GRID_CHILDREN_MARGIN)));

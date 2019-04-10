@@ -23,12 +23,12 @@ public interface SkillTreeCommands {
      */
     List<SkillTreeAttribute> getSkillTreeUpgradableAttribute();
 
-//    /**
-//     * 
-//     * @param attributeToUpgrade
-//     * @return
-//     */
-//    boolean canUpgrade(SkillTreeAttribute attributeToUpgrade);
+    /**
+     * 
+     * @param attributeToUpgrade
+     * @return
+     */
+    boolean canUpgradeAttribute(SkillTreeAttribute attributeToUpgrade);
 
     /**
      * AMERI.

@@ -13,64 +13,95 @@ import view.UpdatableView;
  */
 public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implements BottomSideMenuController {
 
-    private final GameCommandsUsingSelection model;
+	private final GameCommandsUsingSelection model;
 
-    /**
-     * a.
-     * 
-     * @param view  .
-     * @param model .
-     */
-    public BottomSideMenuControllerImpl(final UpdatableView view, final GameCommandsUsingSelection model) {
-        super(view);
-        this.model = model;
-    }
+	/**
+	 * a.
+	 * 
+	 * @param view  .
+	 * @param model .
+	 */
+	public BottomSideMenuControllerImpl(final UpdatableView view, final GameCommandsUsingSelection model) {
+		super(view);
+		this.model = model;
+	}
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void createUnit(final int unitLevel) {
-        model.createUnitFromSelectedCity(model.getPossibleUnit().get(unitLevel));
-        super.notifyObserver();
-    }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public void createUnit(final int unitLevel) {
+		model.createUnitFromSelectedCity(model.getPossibleUnit().get(unitLevel));
+		super.notifyObserver();
+	}
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Optional<GameObject> getActualSelection() {//TODO non può ritornare GameObject
-        return Optional.empty();
-    }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public String getActualSelectionName() {
+		if (!model.getActualSelection().isPresent()) {
+			return "Nothing selected";
+		} else {
+			return model.getActualSelection().get().getValue().getDescription();
+		}
+	}
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean canCreate() {//TODO add the unit
-        return true;
-//        return model.canCreateUnit(unit);
-    }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public int getNumberOfPossibleUnit() {
+		return model.getPossibleUnit().size();
+	}
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean hasEnoughResourcesToCreate(final Unit unit) { //TODO da togliere e unire a metodo sopra, in sao diventa privato
-        if (!unit.getOwner().isPresent()) {
-            throw new IllegalStateException();
-        } else {
-//            return model.hasEnoughResources(unit);
-            return true;
-        }
-    }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public String getUnitName(final int level) {
+		return getUnit(level).getName();
+	}
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public List<Unit> getPossibleUnit() {
-        return model.getPossibleUnit();
-    }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public String getUnitCostToString(final int level) {
+		return getUnit(level).getCostToString();
+	}
 
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public boolean canCreate() {
+		return model.canSelectedCityCreate();
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public boolean hasEnoughResourcesToCreate(final int level) {
+		return model.canCreateUnit(getUnit(level));
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public List<Unit> getPossibleUnit() {
+		return model.getPossibleUnit();
+	}
+	
+	private Unit getUnit(final int level) {	//TODO: OK DENTRO IL CONTROLLER? se si mettere nella doc dei metodi
+											//      che lo chiamo che posso langiare l'eccezione.
+		if(getNumberOfPossibleUnit() > level) {
+			return getPossibleUnit().get(level);
+		} else {
+			throw new IllegalStateException();
+		}
+	}
+	
 }

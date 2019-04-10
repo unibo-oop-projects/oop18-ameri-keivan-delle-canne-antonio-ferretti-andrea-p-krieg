@@ -42,10 +42,4 @@ public abstract class AbstractGameObject implements GameObject {
         return this.owner.isPresent() ? owner.get().getName() : NEUTRAL;
     }
 
-    /** {@inheritDoc} **/
-    @Override
-    public boolean hasComplexDescription() {
-        return false;
-    }
-
 }

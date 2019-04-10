@@ -10,7 +10,22 @@ import model.objects.abilities.BasicAbilities;
 import model.objects.abilities.Ability;
 import model.player.Player;
 
-
+/**
+ * 
+ * classe che rappresenta le unità del gioco.
+ * 
+ * DA RIGUARDARE:
+ *  - i due campi Cost, ovvero unitCost e unlockUnitCost. Vedere se estendere la classe cost come faccio in SkillTreeAttribute;
+ *  - togliere il fatto che un'unità può anche non avere un owner.
+ * 
+ * PER LA DOCUMENTAZIONE:
+ *  - scrivere come funziona il movimento, ovvero il primo movimento e  eventualmente quello dopo l'attacco.
+ *  - dire che il primo movimento nel costruttore è settato a true perchè inizialmente non si deve muovere.
+ *  - spiagere il funzionamento di move().
+ *  - dire che quando si muove dopo l'attacco, anche se potesse, non potrà più attaccare.
+ *  - firstMovement lo fa solo se non ha ancora attaccato.
+ *
+ */
 public class UnitImpl extends AbstractGameObject implements Unit {
 
     private final String name;

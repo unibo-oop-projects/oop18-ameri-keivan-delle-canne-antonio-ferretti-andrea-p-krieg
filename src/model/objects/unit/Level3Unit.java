@@ -7,8 +7,8 @@ import java.util.Optional;
 import model.Cost;
 import model.CostImpl;
 import model.player.Player;
-import model.resources.Resource;
 import model.resources.BasicResources;
+import model.resources.Resource;
 
 /**
  * level 3 unit.

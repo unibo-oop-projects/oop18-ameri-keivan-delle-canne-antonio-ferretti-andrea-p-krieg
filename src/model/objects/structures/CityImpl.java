@@ -39,6 +39,8 @@ public class CityImpl extends AbstractGameObject implements City {
         this(Optional.empty());
     }
 
+    /** {@inheritDoc} **/
+    @Override
     public int getQuantity() {
         return POPULATION;
     }
@@ -76,12 +78,6 @@ public class CityImpl extends AbstractGameObject implements City {
     @Override
     public String getDescription() {
         return "City" + "\nOwner: " + getOwnerName();
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public boolean hasComplexDescription() {
-        return true;
     }
 
     // TOLTO COME createUnit ( non so comunque se già lo usavo prima)

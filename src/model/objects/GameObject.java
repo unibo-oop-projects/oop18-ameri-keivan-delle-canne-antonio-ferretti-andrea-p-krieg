@@ -48,11 +48,4 @@ public interface GameObject {
      *         neutrale.
      */
     String getOwnerName();
-    
-    /**
-     * 
-     * @return con descrizione complessa intendo che ha la necessità di avere un
-     *         bottone.
-     */
-    boolean hasComplexDescription();
 }

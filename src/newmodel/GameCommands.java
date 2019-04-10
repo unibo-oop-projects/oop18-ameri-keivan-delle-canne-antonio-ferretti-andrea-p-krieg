@@ -7,6 +7,7 @@ import java.util.Set;
 import model.SkillTreeCommands;
 import model.TurnManagementCommands;
 import model.map.ObservableGameMap;
+import model.objects.structures.City;
 import model.objects.unit.Unit;
 import model.player.Player;
 import model.player.skilltree.SkillTreeAttribute;
@@ -83,5 +84,13 @@ public interface GameCommands extends ObservableGameMap, SkillTreeCommands, Turn
      *         any unit over the structure.
      */
     boolean canCreateUnitFromCity(Unit unit, Coordinates cityPosition);
+    
+    /**
+     * AMERI.
+     * 
+     * @param city to verify
+     * @return true if city's owner is the actual player.
+     */
+    boolean canCityCreate(City city);
 
 }

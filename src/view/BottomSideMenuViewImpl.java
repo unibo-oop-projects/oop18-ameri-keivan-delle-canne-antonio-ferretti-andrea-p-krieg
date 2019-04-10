@@ -3,6 +3,7 @@ package view;
 import java.awt.Toolkit;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 import controller.BottomSideMenuController;
 import javafx.geometry.Insets;
@@ -25,8 +26,8 @@ import javafx.stage.Stage;
 import model.objects.GameObject;
 import model.objects.unit.Unit;
 
-/**
- * AMERI.
+/**(DA TOGLIERE L?INTERFACCIA E IMPLEMENTARE SECONDARYVIEW)
+ * BottomSideMenuView
  * 
  */
 public class BottomSideMenuViewImpl implements BottomSideMenuView {
@@ -44,13 +45,14 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
 
     private static final String ACTION_BUTTON_TEXT = "Create";
     private static final String GRID_BUTTON_TEXT = "Create";
+    private static final String DIALOG_NAME = "Creation menu";
 
     private BottomSideMenuController controller;
     private boolean controllerSet;
     private final VBox bottomSideMenu;
 
     /**
-     * constructor.
+     * Constructor.
      */
     public BottomSideMenuViewImpl() {
         this.bottomSideMenu = new VBox();
@@ -69,41 +71,40 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
         this.controllerSet = true;
     }
 
-    private void complexDescriptionMenuDialog(final GameObject gameObject) {
+    private void creationMenuDialog() {
         final Alert alert = new Alert(AlertType.NONE);
-        alert.setTitle("Actions Menu");
+        final DialogPane dialogPane = alert.getDialogPane();
+        alert.setTitle(DIALOG_NAME);
         alert.setHeaderText(null);
-        DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
-        dialogPane.setContent(complexDescriptionMenuContent(gameObject, alert));
+        dialogPane.setContent(creationMenu(alert));
         ((Stage) alert.getDialogPane().getScene().getWindow()).getIcons().add(new Image(MENU_ICON));
         alert.showAndWait();
     }
 
-    private GridPane complexDescriptionMenuContent(final GameObject gameObject, final Alert alert) { // TODO FARE CHE
+    private GridPane creationMenu(final Alert alert) { // TODO FARE CHE
                                                                                                       // ANZICHE'
                                                                                                       // complex
                                                                                                       // ho altro
         final GridPane gridPane = new GridPane();
-        final List<Unit> unitList = controller.getPossibleUnit();
         gridPane.setHgap(DIALOG_COLUMNS);
-        gridPane.setVgap(unitList.size());                      //TODO nello skilltree dialog uso un metodo per prendere la grandezza.
-        unitList.forEach(unit -> {
-            final Label nameLabel = new Label(unit.getName());
-            final Label costLabel = new Label(unit.getCostToString());
+        gridPane.setVgap(controller.getNumberOfPossibleUnit());
+        IntStream.range(0, controller.getNumberOfPossibleUnit()).forEach(i -> {
+            final Label nameLabel = new Label(controller.getUnitName(i));
+            final Label costLabel = new Label(controller.getUnitCostToString(i));
             nameLabel.setFont(FONT);
             nameLabel.setTextFill(Color.BLACK);
             final Button button = new Button(GRID_BUTTON_TEXT);
             button.setOnAction(e -> {
-                controller.createUnit(unitList.indexOf(unit)); // TODO forse da prendere dal controller. Lo uso poi anche dopo.
-                alert.close(); // TODO  vedi se si può fare meglio, senza passare alert.
+                controller.createUnit(i);
+                alert.close();
             });
-            if (!controller.hasEnoughResourcesToCreate(unit)) {
+            if (!controller.hasEnoughResourcesToCreate(i)) {
                 button.setDisable(true);
             }
-            gridPane.add(nameLabel, 0, unitList.indexOf(unit));
-            gridPane.add(costLabel, 1, unitList.indexOf(unit));
-            gridPane.add(button, 2, unitList.indexOf(unit));
+            gridPane.add(nameLabel, 0, i);
+            gridPane.add(costLabel, 1, i);
+            gridPane.add(button, 2, i);
         });
         gridPane.getChildren().forEach(child -> GridPane.setMargin(child, new Insets(0, GRID_CHILDREN_MARGIN, 0, GRID_CHILDREN_MARGIN)));
         gridPane.setPadding(new Insets(GRID_PADDING, GRID_PADDING, GRID_PADDING, GRID_PADDING));
@@ -113,26 +114,18 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
     /** {@inheritDoc} **/
     @Override
     public void update() {
-        Optional<GameObject> gameObject = controller.getActualSelection();
         bottomSideMenu.getChildren().clear();
-        final TextArea textArea = new TextArea();
+        final TextArea textArea = new TextArea(controller.getActualSelectionName());
         final Button action = new Button(ACTION_BUTTON_TEXT);
         action.setVisible(false);
-
-        if (!gameObject.isPresent()) {
-            textArea.setText("Nothing selected"); // TODO FORSE DA METTERE ESTERNO
-        } else {
-            textArea.setText(gameObject.get().getDescription());
-            if (controller.canCreate()) {
-                action.setVisible(true);
-                action.setOnAction(e -> complexDescriptionMenuDialog(gameObject.get()));
-            }
-        }
+		if (controller.canCreate()) {
+			action.setVisible(true);
+			action.setOnAction(e -> creationMenuDialog());
+		}
         textArea.setFont(FONT);
         textArea.setEditable(false);
         textArea.setMouseTransparent(true);
         textArea.setFocusTraversable(false);
-        textArea.setStyle("-fx-opacity: 2.0;"); //TODO penso inutile
         action.setFocusTraversable(false);
         bottomSideMenu.getChildren().addAll(textArea, action);
         bottomSideMenu.setAlignment(Pos.CENTER);

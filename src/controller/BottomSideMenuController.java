@@ -23,23 +23,18 @@ public interface BottomSideMenuController extends SecondaryController {
      * metodo legato all'aggiornamento del menù.
      */
     void update();
+    
+    String getActualSelectionName();
+    
+    int getNumberOfPossibleUnit();
+    
+    String getUnitName(int level);
+    
+    String getUnitCostToString(int level);
 
-    /**
-     * @return l'oggetto attualmente selezionato.
-     */
-    Optional<GameObject> getActualSelection();
-
-    /**
-     * @return true se la cosa selezionata è complessa e se è del giocatore attuale
-     *         e che non ci sia già un altra unità sopra.
-     */
     boolean canCreate();
 
-    /**
-     * @param unit to create.
-     * @return true if you can create the unit.
-     */
-    boolean hasEnoughResourcesToCreate(Unit unit);
+    boolean hasEnoughResourcesToCreate(int level);
 
     /**
      * @return la lista di unità creabile
