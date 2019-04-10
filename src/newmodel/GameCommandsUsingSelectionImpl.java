@@ -28,86 +28,103 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
 		this.selection = new SelectionControllerImpl(gameCommands);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
-	public void selectPosition(Coordinates cords) {
+	public void selectPosition(final Coordinates cords) {
 		this.selection.selectPosition(cords);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
-	public Optional<Selection> getCaseSelection(Coordinates cords) {
+	public Optional<Selection> getCaseSelection(final Coordinates cords) {
 		return this.selection.getCaseSelection(cords);
 	}
-
+	
+	/** {@inheritDoc} **/
 	@Override
 	public Optional<Pair<Coordinates, GameObject>> getActualSelection() {
 		return this.selection.getActualSelection();
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public void select(Coordinates cords, GameObjectSelection selection) {
 		this.selection.select(cords, selection);
 	}
-
+	
+	/** {@inheritDoc} **/
 	@Override
 	public Pair<Integer, Integer> getMapSize() {
 		return this.gameCommands.getMapSize();
 	}
 
+	/** {@inheritDoc} **/
 	@Override
-	public Terrain getTerrain(Coordinates cords) {
+	public Terrain getTerrain(final Coordinates cords) {
 		return this.gameCommands.getTerrain(cords);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
-	public Optional<Structure> getStructure(Coordinates cords) {
+	public Optional<Structure> getStructure(final Coordinates cords) {
 		return this.gameCommands.getStructure(cords);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
-	public Optional<Unit> getUnit(Coordinates cords) {
+	public Optional<Unit> getUnit(final Coordinates cords) {
 		return this.gameCommands.getUnit(cords);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public Map<Coordinates, List<GameObject>> toMap() {
 		return this.gameCommands.toMap();
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public List<Unit> getPossibleUnit() {
 		return this.gameCommands.getPossibleUnit();
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public List<SkillTreeAttribute> getSkillTreeUpgradableAttribute() {
 		return this.gameCommands.getSkillTreeUpgradableAttribute();
 	}
 
+	/** {@inheritDoc} **/
 	@Override
-	public void upgradeAttribute(SkillTreeAttribute attribute) {
+	public void upgradeAttribute(final SkillTreeAttribute attribute) {
 		this.gameCommands.upgradeAttribute(attribute);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public void nextTurn() {
 		this.gameCommands.nextTurn();
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public void endGame(Player winner) {
 		this.gameCommands.endGame(winner);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public Player getCurrentPlayer() {
 		return this.gameCommands.getCurrentPlayer();
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public String getPlayerInfo() {
 		return this.gameCommands.getPlayerInfo();
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public void createUnitFromSelectedCity(final Unit unit) {
 		if (isActualSelectionInstanceOfCity()) {
@@ -117,21 +134,23 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
 		}
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public boolean canCreateUnit(final Unit unit) {
-		return isActualSelectionInstanceOfCity() && !getUnit(getActualSelection().get().getKey()).isPresent()
-				&& this.gameCommands.canCreateUnitFromCity(unit, this.getActualSelection().get().getKey());
+		return this.gameCommands.canCreateUnitFromCity(unit, this.getActualSelection().get().getKey());
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public boolean canSelectedCityCreate() {
 		return isActualSelectionInstanceOfCity()
-				&& this.gameCommands.canCityCreate((City) this.getActualSelection().get().getValue());
+				&& this.gameCommands.canCityCreate(this.getActualSelection().get().getKey());
 	}
 
+	/** {@inheritDoc} **/
 	@Override
-	public boolean canUpgradeAttribute(SkillTreeAttribute attributeToUpgrade) {
-		return attributeToUpgrade.canUpgrade() && this.gameCommands.canUpgradeAttribute(attributeToUpgrade);
+	public boolean canUpgradeAttribute(final SkillTreeAttribute attributeToUpgrade) {
+		return this.gameCommands.canUpgradeAttribute(attributeToUpgrade);
 	}
 
 	private boolean isActualSelectionInstanceOfCity() {

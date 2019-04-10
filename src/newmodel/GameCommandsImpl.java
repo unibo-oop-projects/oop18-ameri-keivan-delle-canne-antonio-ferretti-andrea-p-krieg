@@ -201,8 +201,8 @@ public class GameCommandsImpl implements GameCommands {
 	}
 
 	private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords) {
-		Unit unit = this.map.getUnit(unitCords).get();
-		Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), this.map.getMapSize().getKey(),
+		final Unit unit = this.map.getUnit(unitCords).get();
+		final Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), this.map.getMapSize().getKey(),
 				this.map.getMapSize().getValue())
 						.stream()
 						.filter(c -> unit instanceof Vehicle
@@ -214,7 +214,7 @@ public class GameCommandsImpl implements GameCommands {
 		// sono coordinate adiacenti(distanza 1) e poi chiamare successors
 		// partendo da strat aggiungi coorinates a distance 1 dove pg can step su mappa
 
-		MutableGraph<Coordinates> result = GraphBuilder.undirected().build();
+		final MutableGraph<Coordinates> result = GraphBuilder.undirected().build();
 		result.addNode(unitCords);
 		area.forEach(c -> result.addNode(c));
 		result.nodes().forEach(n1 -> result.nodes().stream().filter(n2 -> distance(n1, n2) == 1)
@@ -408,8 +408,9 @@ public class GameCommandsImpl implements GameCommands {
 
 	/** {@inheritDoc} **/
 	@Override
-	public boolean canCityCreate(final City city) {
-		return city.getOwner().isPresent() && city.getOwner().get().equals(turnManager.getTurnPlayer());
+	public boolean canCityCreate(final Coordinates cityPosition) {
+		return !getUnit(cityPosition).isPresent()
+				&& getStructure(cityPosition).get().getOwner().get().equals(turnManager.getTurnPlayer());
 	}
 
 	/** {@inheritDoc} **/
