@@ -2,6 +2,7 @@ package view;
 
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
+import javafx.scene.control.SplitPane;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
@@ -24,9 +25,12 @@ public class MainViewImpl implements MainView {
     private final ViewElement topLeft;
     private final ViewElement bottomLeft;
     private final ViewElement center;
+
     private final BorderPane root;
-    private final BorderPane side;
+    private final VBox side;
     private final AnchorPane anchor;
+    // TODO provare senza anchor interne e fare mappa con scroll pane, cercare
+    // tutorial scroll pane
 
     /**
      * @param stage    the primary stage
@@ -41,17 +45,25 @@ public class MainViewImpl implements MainView {
             final ViewElement center) {
         this.anchor = new AnchorPane();
         this.root = new BorderPane();
-        this.side = new BorderPane();
+        this.side = new VBox();
         this.stage = stage;
         this.center = center;
         this.topLeft = upLeft;
         this.bottomLeft = downLeft;
 
-        root.prefHeightProperty().bind(stage.heightProperty());
-        root.prefWidthProperty().bind(stage.widthProperty());
+//        root.prefHeightProperty().bind(anchor.heightProperty());
+//        root.prefWidthProperty().bind(anchor.widthProperty());
+//        anchor.prefHeightProperty().bind(stage.heightProperty());
+//        anchor.prefWidthProperty().bind(stage.widthProperty());
+//        middleAnchor.prefHeightProperty().bind(root.heightProperty());
+//        middleAnchor.prefWidthProperty().bind(root.widthProperty());
+//        sideAnchor.prefHeightProperty().bind(root.heightProperty());
+//        sideAnchor.prefWidthProperty().bind(root.widthProperty());
+//        side.prefWidthProperty().bind(this.root.widthProperty().divide(REDUCTION_OF_SIDE_MENU));
+//        side.prefHeightProperty().bind(this.root.heightProperty());
 
-        side.prefWidthProperty().bind(this.stage.widthProperty().divide(REDUCTION_OF_SIDE_MENU));
-        side.prefHeightProperty().bind(this.stage.heightProperty());
+//        root.setCenter(middleAnchor);
+//        root.setLeft(sideAnchor);
 
         Rectangle2D primaryScreenBounds = Screen.getPrimary().getVisualBounds();
         stage.setX(primaryScreenBounds.getMinX() / 2);
@@ -59,14 +71,19 @@ public class MainViewImpl implements MainView {
         stage.setWidth(primaryScreenBounds.getWidth() / 2);
         stage.setHeight(primaryScreenBounds.getHeight() / 2);
 
+        Scene scene = new Scene(anchor);
+        anchor.prefHeightProperty().bind(scene.heightProperty());
+        anchor.prefWidthProperty().bind(scene.widthProperty());
+        stage.setScene(scene);
+        root.prefHeightProperty().bind(anchor.heightProperty());
+        root.prefWidthProperty().bind(anchor.widthProperty());
         AnchorPane.setTopAnchor(root, 0.0);
         AnchorPane.setBottomAnchor(root, 0.0);
         AnchorPane.setLeftAnchor(root, 0.0);
         AnchorPane.setRightAnchor(root, 0.0);
+        anchor.getChildren().clear();
         anchor.getChildren().add(root);
-        Scene scene = new Scene(anchor);
-//        root.prefHeightProperty().bind(scene.heightProperty());
-//        root.prefWidthProperty().bind(scene.widthProperty());
+
         stage.getIcons().add(new Image(MENU_ICON));
         this.stage.setScene(scene);
     }
@@ -75,29 +92,40 @@ public class MainViewImpl implements MainView {
     @Override
     public void update() {
 
+        updateCenter();
         updateSide();
-        final Region center = this.center.get();
-        center.prefHeightProperty().bind(stage.heightProperty());
-        center.prefWidthProperty().bind(stage.widthProperty().divide(1 - REDUCTION_OF_SIDE_MENU));
-        // stage.widthProperty.addListener
-        // stage.heightProperty.addListener
-        root.setCenter(center);// problema qui
-        root.setLeft(this.side);// problema qui
+//        middleAnchor.getChildren().clear();
+//        middleAnchor.getChildren().addAll(center);
+//        root.setCenter(center);// problema qui
+//        root.setLeft(this.side);// problema qui
+//        stage.widthProperty().addListener(e -> anchor.setPrefWidth(stage.getWidth()));
+//        stage.heightProperty().addListener(e -> anchor.setPrefHeight(stage.getHeight()));
         this.stage.show();
     }
 
-    private void updateSide() {
+    private void updateSide() {// TODO da sistemare, usare un pane adeguato
         final VBox top = (VBox) this.topLeft.get();
         final VBox bottom = (VBox) this.bottomLeft.get();
 
-        top.prefHeightProperty().bind(side.heightProperty().divide(2));
-        top.prefWidthProperty().bind(side.widthProperty());
+//        top.prefHeightProperty().bind(side.heightProperty().divide(2));
+//        top.prefWidthProperty().bind(side.widthProperty());
+//
+//        bottom.prefHeightProperty().bind(side.heightProperty().divide(2));
+//        bottom.prefWidthProperty().bind(side.widthProperty());
 
-        bottom.prefHeightProperty().bind(side.heightProperty().divide(2));
-        bottom.prefWidthProperty().bind(side.widthProperty());
+        side.getChildren().addAll(top, bottom);
 
-        side.setTop(top);
-        side.setBottom(bottom);
+        side.prefHeightProperty().bind(root.heightProperty());
+        side.prefWidthProperty().bind(root.widthProperty().divide(3));
+
+        this.root.setLeft(side);
+    }
+
+    private void updateCenter() {
+        final Region center = this.center.get();
+//        center.prefHeightProperty().bind(root.heightProperty());
+//        center.prefWidthProperty().bind(root.widthProperty());
+        this.root.setCenter(center);
     }
 
 }

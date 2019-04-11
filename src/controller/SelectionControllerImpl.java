@@ -197,4 +197,12 @@ public class SelectionControllerImpl implements SelectionController {
         return false;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void resetSelection() {
+        this.actualSelection = Optional.empty();
+    }
+
 }
