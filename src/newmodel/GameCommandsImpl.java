@@ -303,6 +303,7 @@ public class GameCommandsImpl implements GameCommands {
         if (this.firstTurn) {
             this.beginningOfTurn();
             this.actualSelection = Optional.empty();
+            Optional.empty();
             this.firstTurn = false;
         } else if (this.turnManager.getWinner().isPresent()) {
             System.out.println(this.turnManager.getTurnPlayer().getName() + " won!");
@@ -310,6 +311,7 @@ public class GameCommandsImpl implements GameCommands {
             this.turnManager.nextTurn();
             this.beginningOfTurn();
             this.actualSelection = Optional.empty();
+            Optional.empty();
         }
     }
 
