@@ -19,15 +19,15 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      * 
      * @param model the model of the game
      */
-    public TopSideMenuController(final UpdatableView view, final GameCommandsUsingSelection model, final OverlayViewController cont) {
+    public TopSideMenuController(final UpdatableView view, final GameCommandsUsingSelection model,
+            final OverlayViewController cont) {
         super(view);
         this.model = model;
         this.overlayViewController = cont;
     }
 
     /**
-     * @return the string representation of the current turn
-     *         player
+     * @return the string representation of the current turn player
      */
     public String getPlayerInfo() {
         return this.model.getPlayerInfo();
@@ -39,58 +39,78 @@ public class TopSideMenuController extends SecondaryControllerImpl {
     public String getPlayerName() {
         return this.model.getCurrentPlayer().getName();
     }
+    
+    /**
+     * Tells the game model to reset the game and start from the first menu back again.
+     */
+    public void exitGame() {
+        
+    }
 
-    /**Ameri.
+    /**
+     * Ameri.
+     * 
      * @return a list of skilltree attributes.
      */
     public List<SkillTreeAttribute> getSkillTreeUpgradableAttributes() {
         return model.getSkillTreeUpgradableAttribute();
     }
 
-    /**Ameri.
+    /**
+     * Ameri.
+     * 
      * @return the Skilltree attributes list size.
      */
     public int getSkillTreeUpgradableAttributesSize() {
         return model.getSkillTreeUpgradableAttribute().size();
     }
-    
+
     /**
      * AMERI.
+     * 
      * @param index of the attribute.
      * @return the attribute name.
-     * @throws IllegalStateException if the attributes list size is less than equal to index.
+     * @throws IllegalStateException if the attributes list size is less than equal
+     *                               to index.
      */
     public String getAttributeName(final int index) {
-    	return getSkillTreeAttribute(index).getAttributeName();
-    }
-    
-    /**
-     * AMERI.
-     * @param index of the attribute.
-     * @return the cost to upgrade the attribute.
-     * @throws IllegalStateException if the attributes list size is less than equal to index.
-     */
-    public String getAttributeCostToString(final int index) {
-    	return getSkillTreeAttribute(index).getCostToString();
+        return getSkillTreeAttribute(index).getAttributeName();
     }
 
-    /**AMERI.
+    /**
+     * AMERI.
+     * 
      * @param index of the attribute.
-     * @throws IllegalStateException if the attributes list size is less than equal to index.
+     * @return the cost to upgrade the attribute.
+     * @throws IllegalStateException if the attributes list size is less than equal
+     *                               to index.
+     */
+    public String getAttributeCostToString(final int index) {
+        return getSkillTreeAttribute(index).getCostToString();
+    }
+
+    /**
+     * AMERI.
+     * 
+     * @param index of the attribute.
+     * @throws IllegalStateException if the attributes list size is less than equal
+     *                               to index.
      */
     public void upgradeAttribute(final int index) {
         model.upgradeAttribute(getSkillTreeAttribute(index));
-        super.notifyObserver();	//TODO: NOTIFICA SOLO AL PRIMO ACQUISTO
+        super.notifyObserver(); // TODO: NOTIFICA SOLO AL PRIMO ACQUISTO
     }
 
     /**
      * AMERI.
+     * 
      * @param index of the attribute.
      * @return true if there are enough resources to upgrade the attribute.
-     * @throws IllegalStateException if the attributes list size is less than equal to index.
+     * @throws IllegalStateException if the attributes list size is less than equal
+     *                               to index.
      */
     public boolean canUpgradeAttribute(final int index) {
-       return model.canUpgradeAttribute(getSkillTreeAttribute(index));
+        return model.canUpgradeAttribute(getSkillTreeAttribute(index));
     }
 
     /** {@inheritDoc} **/
@@ -99,12 +119,12 @@ public class TopSideMenuController extends SecondaryControllerImpl {
         this.model.nextTurn();
         super.notifyObserver();
     }
-    
+
     private SkillTreeAttribute getSkillTreeAttribute(int index) {
-    	if (getSkillTreeUpgradableAttributesSize() <= index) {
-    		throw new IllegalStateException();
-    	} else {
-    		return getSkillTreeUpgradableAttributes().get(index);
-    	}
+        if (getSkillTreeUpgradableAttributesSize() <= index) {
+            throw new IllegalStateException();
+        } else {
+            return getSkillTreeUpgradableAttributes().get(index);
+        }
     }
 }

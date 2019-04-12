@@ -10,7 +10,7 @@ public enum BasicResources implements Resource {
     /**
      * The Resources.
      */
-    GOLD("Gold", Optional.empty()), WOOD("Wood", Optional.empty()), POPULATION("Population", Optional.of(500));
+    GOLD("Gold", Optional.of(500)), WOOD("Wood", Optional.of(500)), POPULATION("Population", Optional.empty());
 
     private final String name;
     private final Optional<Integer> modifier;

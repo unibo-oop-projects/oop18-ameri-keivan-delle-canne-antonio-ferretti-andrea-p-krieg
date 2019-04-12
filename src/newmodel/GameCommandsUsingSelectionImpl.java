@@ -138,4 +138,9 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
 		return this.getActualSelection().isPresent() && (this.getActualSelection().get().getValue() instanceof City);
 	}
 
+    @Override
+    public void exitGame() {
+        this.gameCommands.exitGame();
+    }
+
 }
