@@ -24,16 +24,16 @@ public interface SkillTreeCommands {
     List<SkillTreeAttribute> getSkillTreeUpgradableAttribute();
 
     /**
-     * 
-     * @param attributeToUpgrade
-     * @return
+     * AMERI.
+     * @param attributeToUpgrade.
+     * @return true if the attributeToUpgrade can be upgrade.
      */
     boolean canUpgradeAttribute(SkillTreeAttribute attributeToUpgrade);
 
     /**
      * AMERI.
      * 
-     * @param attribute to ugrade.
+     * @param attribute to upgrade.
      * @throws IllegalArgumentException if attribute can't be upgrade.
      */
     void upgradeAttribute(SkillTreeAttribute attribute);

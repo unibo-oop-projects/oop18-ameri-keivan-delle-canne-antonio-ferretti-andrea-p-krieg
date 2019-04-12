@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import com.google.common.graph.GraphBuilder;
 import com.google.common.graph.MutableGraph;
@@ -39,6 +40,7 @@ import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
+import model.player.skilltree.CapitalLevel;
 import model.player.skilltree.SkillTreeAttribute;
 import model.player.skilltree.UnitLevel;
 import model.races.ElvesRace;
@@ -88,21 +90,25 @@ public class GameCommandsImpl implements GameCommands {
 		return this.map.getMapSize();
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public Terrain getTerrain(Coordinates cords) {
 		return this.map.getTerrain(cords);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public Optional<Structure> getStructure(Coordinates cords) {
 		return this.map.getStructure(cords);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public Optional<Unit> getUnit(Coordinates cords) {
 		return this.map.getUnit(cords);
 	}
 
+	/** {@inheritDoc} **/
 	@Override
 	public Map<Coordinates, List<GameObject>> toMap() {
 		return this.map.toMap();
@@ -129,6 +135,7 @@ public class GameCommandsImpl implements GameCommands {
 		this.map.removeUnit(from);
 	}
 
+	/** {@inheritDoc} **/
 	/** {@inheritDoc} **/
 	@Override
 	public Optional<Coordinates> makeUnitFight(final Coordinates attackerCords, final Coordinates defenderCords) {
@@ -202,8 +209,8 @@ public class GameCommandsImpl implements GameCommands {
 
 	private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords) {
 		final Unit unit = this.map.getUnit(unitCords).get();
-		final Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), this.map.getMapSize().getKey(),
-				this.map.getMapSize().getValue())
+		final Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(),
+				this.map.getMapSize().getKey(), this.map.getMapSize().getValue())
 						.stream()
 						.filter(c -> unit instanceof Vehicle
 								? (this.map.canStep(c, unit)
@@ -251,15 +258,42 @@ public class GameCommandsImpl implements GameCommands {
 						cities += this.checkForConquer((OwnableStructure) struct, coords, cities);
 					}
 				}
-				if (map.getUnit(coords).isPresent()) {
-					Unit unit = map.getUnit(coords).get();
-					if (unit.getOwner().isPresent() && unit.getOwner().get().equals(getCurrentPlayer())) {
-						unit.reset();
-					}
-				}
 			}
 		}
+		getAllPlayerUnit().forEach(u -> u.reset());
 		this.resources.setMax(current, cities * this.rules.getMaxValues());
+	}
+
+	private List<Coordinates> getListOfMapCoordinates() {
+		final List<Coordinates> listOfCoords = new LinkedList<>();
+		for (int i = 0; i < map.getMapSize().getKey(); i++) {
+			for (int j = 0; j < map.getMapSize().getValue(); j++) {
+				listOfCoords.add(new Coordinates(i, j));
+			}
+		}
+		return listOfCoords;	//TODO: COPIA DIFENSIVA DA FARE
+	}
+
+	private List<Unit> getAllPlayerUnit() {
+		final List<Unit> unitList = new LinkedList<>();
+		getListOfMapCoordinates().forEach(coords -> {
+			if (map.getUnit(coords).isPresent()) {
+				final Unit unit = map.getUnit(coords).get();
+				if (unit.getOwner().isPresent() && unit.getOwner().get().equals(getCurrentPlayer())) {
+					unitList.add(unit);
+				}
+			}
+		});
+		return (unitList);	//TODO: COPIA DIFENSIVA DA FARE
+	}
+
+	private Optional<Coordinates> getCurrentPlayerCapitalCoords() {
+		return getListOfMapCoordinates().stream()
+								 .filter(coords -> (map.getStructure(coords).isPresent() 
+													&& (map.getStructure(coords).get() instanceof Capital)
+													&& map.getStructure(coords).get().getOwner().isPresent()
+													&& map.getStructure(coords).get().getOwner().get().equals(getCurrentPlayer())))
+								 .findFirst();
 	}
 
 	/**
@@ -438,6 +472,18 @@ public class GameCommandsImpl implements GameCommands {
 		if (attribute.canUpgrade()) {
 			applyCost(attribute.getCost());
 			attribute.upgrade();
+			if (attribute instanceof CapitalLevel) {
+				updatePlayerCapital((CapitalLevel) attribute);
+			}
+		}
+	}
+
+	private void updatePlayerCapital(final CapitalLevel capitalLevelAttribute) {
+		if(getCurrentPlayerCapitalCoords().isPresent()) {
+			final Coordinates coords = getCurrentPlayerCapitalCoords().get();
+			map.removeStructure(coords);
+			map.setStructure(coords, capitalLevelAttribute.getActualCapital(getCurrentPlayer()));
+			resources.setMax(getCurrentPlayer(), quantity);
 		}
 	}
 
@@ -446,7 +492,7 @@ public class GameCommandsImpl implements GameCommands {
 	public boolean canUpgradeAttribute(final SkillTreeAttribute attributeToUpgrade) {
 		return attributeToUpgrade.canUpgrade() && verifyCost(attributeToUpgrade.getCost());
 	}
-	
+
 	private void applyCost(final Cost cost) {
 		if (cost.getCost().isPresent()) {
 			cost.getCost().get().entrySet().forEach(e -> {
