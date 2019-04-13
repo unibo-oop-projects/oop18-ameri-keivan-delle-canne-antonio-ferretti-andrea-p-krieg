@@ -6,20 +6,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import io.github.classgraph.ClassGraph;
-import io.github.classgraph.ClassInfoList;
-import io.github.classgraph.ScanResult;
 import model.player.Player;
 import model.resources.Resource;
-import model.resources.BasicResources;
 
 /**
  * The manager of the resources.
  */
-public class ResourceManagerImpl implements ResourceManager {
+public abstract class AbstractResourceManagerImpl implements ResourceManager {
 
-    private final Map<Player, Map<Resource, Integer>> globalResources;
-    private final Map<Player, Map<Resource, Integer>> maxResources;
+    protected final Map<Player, Map<Resource, Integer>> globalResources;
+    protected final Map<Player, Map<Resource, Integer>> maxResources;
 
     /**
      * @param players       the players in game
@@ -28,7 +24,7 @@ public class ResourceManagerImpl implements ResourceManager {
      * 
      * @param maxValues     the max values for each resource
      */
-    public ResourceManagerImpl(final List<Player> players, final int initialValues, final int maxValues) {
+    public AbstractResourceManagerImpl(final List<Player> players, final int initialValues, final int maxValues) {
         this.globalResources = new HashMap<>();
         this.maxResources = new HashMap<>();
         players.forEach(p -> this.globalResources.put(p, this.getResource(initialValues)));
@@ -37,7 +33,8 @@ public class ResourceManagerImpl implements ResourceManager {
 
     /** @{inheritDoc} **/
     @Override
-    public void increaseResource(final Player player, final Resource resource, final int quantity, final double modifier) {
+    public void increaseResource(final Player player, final Resource resource, final int quantity,
+            final double modifier) {
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
         if (provisory.get(resource) + quantity * modifier > this.maxResources.get(player).get(resource)) {
             provisory.put(resource, maxResources.get(player).get(resource));
@@ -70,19 +67,11 @@ public class ResourceManagerImpl implements ResourceManager {
     }
 
     /**
+     * @param value the value to be initialized.
+     * 
      * @return the map initialized with every Resource implemented
      */
-    private Map<Resource, Integer> getResource(final int value) {
-        final Map<Resource, Integer> resourcesMap = new HashMap<>();
-        for (Resource r : BasicResources.values()) {
-            if (r.getName().equals("Population")) {
-                resourcesMap.put(r, 0);
-            } else {
-                resourcesMap.put(r, value);
-            }
-        }
-        return resourcesMap;
-    }
+    protected abstract Map<Resource, Integer> getResource(int value);
 
     /** @{inheritDoc} **/
     @Override
@@ -101,12 +90,12 @@ public class ResourceManagerImpl implements ResourceManager {
     public void increaseMax(final Player player, final int quantity) {
         for (Entry<Resource, Integer> e : this.maxResources.get(player).entrySet()) {
             e.setValue(e.getValue() + quantity * e.getKey().getModifier().orElse(1));
-            if (this.globalResources.get(player).get(e.getKey()) > this.maxResources.get(player).get(e.getKey())
-                    && !e.getKey().getName().equals("Population")) {
-                this.globalResources.get(player).put(e.getKey(), this.maxResources.get(player).get(e.getKey()));
-            }
         }
     }
+
+    /** @{inheritDoc} **/
+    @Override
+    public abstract void decreaseMax(Player player, int quantity);
 
     /** @{inheritDoc} **/
     @Override

@@ -134,6 +134,6 @@ public class BottomSideMenuViewImpl implements BottomSideMenuView {
     /** {@inheritDoc} **/
     @Override
     public Region get() {
-        return this.bottomSideMenu;
+        return new VBox(this.bottomSideMenu);
     }
 }
