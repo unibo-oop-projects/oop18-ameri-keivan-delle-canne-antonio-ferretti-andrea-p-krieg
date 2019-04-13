@@ -16,6 +16,7 @@ import model.resources.BasicResources;
 public class CityImpl extends AbstractGameObject implements City {
 
     private static final int POPULATION = 10;
+    private static final String TERRAIN = "Base";
 
     private final Resource resource;
     private Optional<Player> conqueror = Optional.empty();
@@ -54,7 +55,7 @@ public class CityImpl extends AbstractGameObject implements City {
     /** {@inheritDoc} **/
     @Override
     public boolean canBeBuilt(final Terrain terrain) {
-        return true;
+        return terrain.getId().equals(TERRAIN);
     }
 
     // TOLTO E LO FACCIO NEL MODEL. VEDI SE CONCETUALEMENTE è GIUSTO ( nel model

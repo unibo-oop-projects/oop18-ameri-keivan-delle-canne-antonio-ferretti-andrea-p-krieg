@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import com.google.common.graph.GraphBuilder;
 import com.google.common.graph.MutableGraph;
@@ -95,7 +94,7 @@ public class GameCommandsImpl implements GameCommands {
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
         this.turnManager = new TurnManagerImpl(players, this.map);
-        this.resources = new ResourceManagerImpl(players, this.rules.getInitialValues(), this.rules.getMaxValues());
+        this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
         this.actualSelection = Optional.empty();
     }
 
@@ -190,7 +189,7 @@ public class GameCommandsImpl implements GameCommands {
             throw new IllegalArgumentException();
         }
         Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.canAttack()) {
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canAttack()) {
             return new HashSet<>();
         }
         return getInUnitAttackReachCases(unitCords);
@@ -212,7 +211,7 @@ public class GameCommandsImpl implements GameCommands {
             throw new IllegalArgumentException();
         }
         Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.canMove()) {
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canMove()) {
             return new HashSet<>();
         }
         return getInUnitMovementReachCases(unitCords);
@@ -450,7 +449,7 @@ public class GameCommandsImpl implements GameCommands {
     /** {@inheritDoc} **/
     @Override
     public boolean canCityCreate(final Coordinates cityPosition) {
-        return !getUnit(cityPosition).isPresent()
+        return !getUnit(cityPosition).isPresent() && getStructure(cityPosition).get().getOwner().isPresent()
                 && getStructure(cityPosition).get().getOwner().get().equals(turnManager.getTurnPlayer());
     }
 
