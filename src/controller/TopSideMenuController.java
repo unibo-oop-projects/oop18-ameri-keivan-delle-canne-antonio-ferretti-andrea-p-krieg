@@ -39,12 +39,20 @@ public class TopSideMenuController extends SecondaryControllerImpl {
     public String getPlayerName() {
         return this.model.getCurrentPlayer().getName();
     }
-    
+
     /**
-     * Tells the game model to reset the game and start from the first menu back again.
+     * Tells the OverlayViewController to show the dialog pane for the winner.
+     */
+    public void endGame() {
+        this.overlayViewController.callEndGameDialog(this.model.getCurrentPlayer());
+    }
+
+    /**
+     * Tells the game model to reset the game and start from the first menu back
+     * again.
      */
     public void exitGame() {
-        
+
     }
 
     /**

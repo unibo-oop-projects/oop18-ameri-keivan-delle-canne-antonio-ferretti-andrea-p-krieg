@@ -23,7 +23,7 @@ import model.LastAliveGameMode;
 import model.managers.TurnManager;
 import model.managers.TurnManagerImpl;
 import model.managers.ResourceManager;
-import model.managers.ResourceManagerImpl;
+import model.managers.BasicResourceManager;
 import model.managers.SkillTreeManager;
 import model.managers.SkillTreeMenagerImpl;
 import model.map.GameMapFactoryImpl;
@@ -78,7 +78,7 @@ public class GameCommandsImpl implements GameCommands {
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
         this.turnManager = new TurnManagerImpl(players, this.map);
-        this.resources = new ResourceManagerImpl(players, this.rules.getInitialValues(), this.rules.getMaxValues());
+        this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
         this.actualSelection = Optional.empty();
     }
 
@@ -349,8 +349,8 @@ public class GameCommandsImpl implements GameCommands {
                 struct.endConquer();
             } else {
                 if (struct instanceof City) {
-                    this.resources.increaseMax(getCurrentPlayer(),
-                            ((City) struct).getQuantity() * this.rules.getMaxValues());
+                    this.resources.increaseMax(getCurrentPlayer(), ((City) struct).getQuantity());
+                    struct.getOwner().ifPresent(p -> this.resources.decreaseMax(p, ((City) struct).getQuantity()));
                 }
                 struct.setOwner(this.turnManager.getTurnPlayer());
             }
@@ -441,7 +441,7 @@ public class GameCommandsImpl implements GameCommands {
         if (cost.getCost().isPresent()) {
             cost.getCost().get().entrySet().forEach(e -> {
                 if (e.getKey().getName().equals("Population")) {
-                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue(), 0);
+                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue(), 1);
                 } else {
                     resources.decreaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
                 }

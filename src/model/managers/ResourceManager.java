@@ -40,6 +40,16 @@ public interface ResourceManager {
     void increaseMax(Player player, int quantity);
 
     /**
+     * Increases the max for each quantity.
+     * 
+     * @param player   the player owning the resources
+     * 
+     * @param quantity the limit for each resource
+     * 
+     */
+    void decreaseMax(Player player, int quantity);
+
+    /**
      * @param player the player to be reset max resources
      */
     void resetMax(Player player);

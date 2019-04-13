@@ -15,6 +15,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
@@ -68,19 +69,17 @@ public class TopSideMenuView implements SecondaryView {
 
         this.info.setFont(FONT);
         this.info.setEditable(false);
-//        this.info.setMouseTransparent(true);
         this.info.setFocusTraversable(false);
         this.info.prefHeightProperty().bind(this.top.heightProperty());
         this.info.prefWidthProperty().bind(this.top.widthProperty());
         this.turn.setFocusTraversable(false);
+        this.exit.setFocusTraversable(false);
         skillTree.setFocusTraversable(false);
-
-        this.top.getChildren().add(this.info);
 
         buttonsHBox.getChildren().addAll(skillTree, this.turn, this.exit);
         buttonsHBox.setSpacing(MENU_SPACING);
         buttonsHBox.setAlignment(Pos.CENTER);
-        this.top.getChildren().addAll(buttonsHBox);
+        this.top.getChildren().addAll(this.info, buttonsHBox);
     }
 
     /**
@@ -111,7 +110,7 @@ public class TopSideMenuView implements SecondaryView {
     /** {@inheritDoc} **/
     @Override
     public Region get() {
-        return this.top;
+        return new VBox(this.top);
     }
 
     private void skillTreeDialog() {
