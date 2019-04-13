@@ -15,6 +15,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
@@ -33,6 +34,7 @@ public class TopSideMenuView implements SecondaryView {
     // TODO SONO IN COMUNE CON BUTTONSIDE -> trovare una soluzione comune
     private static final String TURN_BUTTON = "End turn";
     private static final String SKILLTREE_BUTTON = "Skilltree";
+    private static final String EXIT_GAME_BUTTON = "Exit game";
     private static final int DIALOG_COLUMNS = 3;
     private static final int FONT_REDUCER = 70;
     private static final Font FONT = Font.font("", FontWeight.BOLD,
@@ -50,6 +52,7 @@ public class TopSideMenuView implements SecondaryView {
     private TopSideMenuController controller;
     private final VBox top = new VBox();
     private final Button turn = new Button(TURN_BUTTON);
+    private final Button exit = new Button(EXIT_GAME_BUTTON);
     private final TextArea info = new TextArea();
     private boolean controllerSet;
 
@@ -66,19 +69,17 @@ public class TopSideMenuView implements SecondaryView {
 
         this.info.setFont(FONT);
         this.info.setEditable(false);
-//        this.info.setMouseTransparent(true);
         this.info.setFocusTraversable(false);
         this.info.prefHeightProperty().bind(this.top.heightProperty());
         this.info.prefWidthProperty().bind(this.top.widthProperty());
         this.turn.setFocusTraversable(false);
+        this.exit.setFocusTraversable(false);
         skillTree.setFocusTraversable(false);
 
-        this.top.getChildren().add(this.info);
-
-        buttonsHBox.getChildren().addAll(skillTree, this.turn);
+        buttonsHBox.getChildren().addAll(skillTree, this.turn, this.exit);
         buttonsHBox.setSpacing(MENU_SPACING);
         buttonsHBox.setAlignment(Pos.CENTER);
-        this.top.getChildren().addAll(buttonsHBox);
+        this.top.getChildren().addAll(this.info, buttonsHBox);
     }
 
     /**
@@ -109,7 +110,7 @@ public class TopSideMenuView implements SecondaryView {
     /** {@inheritDoc} **/
     @Override
     public Region get() {
-        return this.top;
+        return new VBox(this.top);
     }
 
     private void skillTreeDialog() {

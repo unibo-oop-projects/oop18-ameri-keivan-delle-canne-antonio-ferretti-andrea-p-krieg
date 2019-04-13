@@ -12,6 +12,11 @@ public interface TurnManagementCommands {
     void nextTurn();
 
     void endGame(Player winner);
+    
+    /**
+     * Resets the current game and starts from the first menu back again.
+     */
+    void exitGame();
 
     // ------------------------------------------------------------------------------
 

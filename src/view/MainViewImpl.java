@@ -6,6 +6,7 @@ import javafx.scene.control.SplitPane;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
@@ -83,6 +84,7 @@ public class MainViewImpl implements MainView {
         AnchorPane.setRightAnchor(root, 0.0);
         anchor.getChildren().clear();
         anchor.getChildren().add(root);
+        updateSide();
 
         stage.getIcons().add(new Image(MENU_ICON));
         this.stage.setScene(scene);
@@ -93,7 +95,7 @@ public class MainViewImpl implements MainView {
     public void update() {
 
         updateCenter();
-        updateSide();
+//        updateSide();
 //        middleAnchor.getChildren().clear();
 //        middleAnchor.getChildren().addAll(center);
 //        root.setCenter(center);// problema qui
@@ -107,16 +109,20 @@ public class MainViewImpl implements MainView {
         final VBox top = (VBox) this.topLeft.get();
         final VBox bottom = (VBox) this.bottomLeft.get();
 
-//        top.prefHeightProperty().bind(side.heightProperty().divide(2));
-//        top.prefWidthProperty().bind(side.widthProperty());
-//
-//        bottom.prefHeightProperty().bind(side.heightProperty().divide(2));
-//        bottom.prefWidthProperty().bind(side.widthProperty());
+        top.prefHeightProperty().bind(side.heightProperty().divide(2));
+        top.prefWidthProperty().bind(side.widthProperty());
+
+        bottom.prefHeightProperty().bind(side.heightProperty().divide(2));
+        bottom.prefWidthProperty().bind(side.widthProperty());
 
         side.getChildren().addAll(top, bottom);
+//        VBox.setVgrow(top, Priority.ALWAYS);
+//        VBox.setVgrow(bottom, Priority.ALWAYS);
+//        top.setMaxHeight(side.getHeight() / 2);
+//        bottom.setMaxHeight(side.getHeight() / 2);
 
         side.prefHeightProperty().bind(root.heightProperty());
-        side.prefWidthProperty().bind(root.widthProperty().divide(3));
+        side.prefWidthProperty().bind(root.widthProperty().divide(REDUCTION_OF_SIDE_MENU));
 
         this.root.setLeft(side);
     }
@@ -125,7 +131,14 @@ public class MainViewImpl implements MainView {
         final Region center = this.center.get();
 //        center.prefHeightProperty().bind(root.heightProperty());
 //        center.prefWidthProperty().bind(root.widthProperty());
-        this.root.setCenter(center);
+        AnchorPane anchoras = new AnchorPane();
+        AnchorPane.setBottomAnchor(center, 0.0);
+        AnchorPane.setLeftAnchor(center, 0.0);
+        AnchorPane.setRightAnchor(center, 0.0);
+        AnchorPane.setTopAnchor(center, 0.0);
+        anchoras.getChildren().add(center);
+
+        this.root.setCenter(anchoras);
     }
 
 }
