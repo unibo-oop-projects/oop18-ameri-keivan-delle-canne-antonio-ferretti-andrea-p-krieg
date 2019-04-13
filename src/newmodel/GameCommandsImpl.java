@@ -159,7 +159,7 @@ public class GameCommandsImpl implements GameCommands {
         Optional<Structure> structure = this.map.getStructure(damagedUnitPosition);
         int damage = this.map.getUnit(damagerUnitPosition).get().getStrength();
         if (structure.isPresent() && structure.get() instanceof Capital) {
-            damage -= ((Capital) structure.get()).getDefenseBoost();
+            damage *= ((Capital) structure.get()).getDefenseBoost();
         }
         return damage;
     }

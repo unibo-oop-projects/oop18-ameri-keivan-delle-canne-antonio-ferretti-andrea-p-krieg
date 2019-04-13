@@ -16,7 +16,7 @@ public class LastAliveGameMode implements GameRules {
     private static final int MAX_VALUES = 10000;
 
     private final int nOfPlayers = 2;
-    private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(15, 15);
+    private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(20, 20);
 
     /**
      * @return the singleton
