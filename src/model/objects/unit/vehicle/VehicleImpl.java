@@ -42,7 +42,7 @@ public class VehicleImpl extends UnitImpl implements Vehicle {
             final Cost vehicleCost, final Cost vehicleUnlockCost, final Optional<Unit> passenger,
             final List<UnitType> passengerTypesAccept) {
         super(passenger.isPresent() ? passenger.get().getOwner() : Optional.empty(), name, strength, initialHp,
-                moveRange, attackRange, possibleAttack, canMoveAfterAttack, moveOnKill, vehicleCost, vehicleUnlockCost);
+                moveRange, attackRange, possibleAttack, canMoveAfterAttack, moveOnKill, vehicleCost, vehicleUnlockCost, Optional.empty());
         this.passenger = passenger;
         this.passengerTypesAccept = passengerTypesAccept;
     }

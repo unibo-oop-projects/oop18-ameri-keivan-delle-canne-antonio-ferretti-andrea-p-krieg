@@ -37,12 +37,12 @@ public class ResourceManagerImpl implements ResourceManager {
 
     /** @{inheritDoc} **/
     @Override
-    public void increaseResource(final Player player, final Resource resource, final int quantity, final int modifier) {
+    public void increaseResource(final Player player, final Resource resource, final int quantity, final double modifier) {
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
-        if (provisory.get(resource) + quantity > this.maxResources.get(player).get(resource)) {
+        if (provisory.get(resource) + quantity * modifier > this.maxResources.get(player).get(resource)) {
             provisory.put(resource, maxResources.get(player).get(resource));
         } else {
-            provisory.put(resource, provisory.get(resource) + quantity);
+            provisory.put(resource, provisory.get(resource) + quantity * (int) modifier);
         }
     }
 
@@ -98,13 +98,9 @@ public class ResourceManagerImpl implements ResourceManager {
 
     /** @{inheritDoc} **/
     @Override
-    public void setMax(final Player player, final int quantity) {
+    public void increaseMax(final Player player, final int quantity) {
         for (Entry<Resource, Integer> e : this.maxResources.get(player).entrySet()) {
-            if (e.getKey().getModifier().isPresent()) {
-                e.setValue(quantity / e.getKey().getModifier().get());
-            } else {
-                e.setValue(quantity);
-            }
+            e.setValue(e.getValue() + quantity * e.getKey().getModifier().orElse(1));
             if (this.globalResources.get(player).get(e.getKey()) > this.maxResources.get(player).get(e.getKey())
                     && !e.getKey().getName().equals("Population")) {
                 this.globalResources.get(player).put(e.getKey(), this.maxResources.get(player).get(e.getKey()));
@@ -112,4 +108,9 @@ public class ResourceManagerImpl implements ResourceManager {
         }
     }
 
+    /** @{inheritDoc} **/
+    @Override
+    public void resetMax(final Player player) {
+        this.maxResources.get(player).entrySet().forEach(e -> e.setValue(0));
+    }
 }

@@ -1,5 +1,6 @@
 package model.objects.unit;
 
+import java.util.Optional;
 import java.util.Set;
 
 import model.Cost;
@@ -15,6 +16,11 @@ public interface Unit extends GameObject {
      * @return unit's name.
      */
     String getName();
+
+    /**
+     * @return the type of the unit (for example: BasicDistanceFighter).
+     */
+    Optional<UnitType> getUnitType();
 
     /**
      * @return unit's strength.
@@ -106,6 +112,29 @@ public interface Unit extends GameObject {
     void reset();
 
     /**
+     * @return the cost of the unit.
+     */
+    Cost getCost();
+
+    /**
+     * 
+     * @return unit's cost to string.
+     */
+    String getCostToString();
+
+    /**
+     * @return the unlock cost of the unit.
+     * 
+     */
+    Cost getUnlockCost();
+
+    /**
+     * 
+     * @return unit's cost to string.
+     */
+    String getUnlockCostToString();
+
+    /**
      * @return the ability set of the unit
      */
     Set<Ability> getAbilities();
@@ -120,26 +149,4 @@ public interface Unit extends GameObject {
      */
     void removeAbility(Ability ability);
 
-    /**
-     * @return the cost of the unit.
-     */
-    Cost getCost();
-
-    /**
-     * 
-     * @return unit's cost STRINGA.
-     */
-    String getCostToString();
-
-    /**
-     * @return costo per sbloccare l'unità.
-     * 
-     */
-    Cost getUnlockCost();
-
-    /**
-     * 
-     * @return unit's cost STRINGA.
-     */
-    String getUnlockCostToString();
 }

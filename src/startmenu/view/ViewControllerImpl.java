@@ -15,6 +15,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -44,6 +45,7 @@ public class ViewControllerImpl implements ViewController {
     private static final double WIDTH = SCREENSIZE.getWidth() / 1.2;
     private static final double HEIGHT = SCREENSIZE.getHeight() / 1.2;
     private static final double SPACING = 15;
+    private static final double HEIGHT_DIFFERENCE_MENU = 1.6;
     private static final Font FONT = Font.font("", FontWeight.BOLD, 36);
     private static final Font CREDITS_FONT = Font.font("", FontWeight.NORMAL, 20);
 
@@ -103,7 +105,7 @@ public class ViewControllerImpl implements ViewController {
         bg.fitWidthProperty().bind(root.widthProperty());
 
         final ContentFrame frame = new ContentFrame(createMidContent());
-        frame.prefHeightProperty().bind(root.heightProperty().divide(1.4));
+        frame.prefHeightProperty().bind(root.heightProperty().divide(HEIGHT_DIFFERENCE_MENU));
         frame.prefWidthProperty().bind(root.widthProperty());
         frame.setAlignment(Pos.CENTER);
 
@@ -152,7 +154,7 @@ public class ViewControllerImpl implements ViewController {
         }
 
         public void setActive(final boolean b) {
-            text.setFill(b ? Color.WHITE : Color.GREY);
+            text.setFill(b ? Color.RED : Color.GREY);
         }
 
         public void setOnActivate(final Runnable r) {
@@ -241,29 +243,21 @@ public class ViewControllerImpl implements ViewController {
     public void credits() {
         final Scene credScene;
         final FlowPane cred = new FlowPane();
-        cred.setPrefSize(WIDTH / 2, WIDTH - HEIGHT);
-
-        final EventHandler<KeyEvent> eh = e -> {
-            if (e.getCode().equals(KeyCode.ESCAPE)) {
-                this.stage.close();
-                this.draw();
-            }
-        };
 
         final Button bt = new Button("Press space to go back");
         bt.setOnAction(e -> this.draw());
         bt.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
         bt.setTextFill(Color.WHITE);
 
-//        final Image creditsImage = new Image();
+        final ImageView creditsImage = new ImageView("menu" + SEPARATOR + "main" + SEPARATOR + "credits_background.jpg");
 
         cred.getChildren().add(bt);
-//        cred.getChildren().add(image);
-        cred.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
-
-        cred.setOnKeyTyped(eh);
+        cred.getChildren().add(creditsImage);
+        
 
         credScene = new Scene(cred);
+        cred.prefHeightProperty().bind(stage.heightProperty());
+        cred.prefWidthProperty().bind(stage.widthProperty());
         this.stage.setScene(credScene);
         this.stage.centerOnScreen();
         this.stage.show();

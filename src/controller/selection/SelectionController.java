@@ -37,4 +37,9 @@ public interface SelectionController {
      * @param selection the object to select
      */
     void select(Coordinates cords, GameObjectSelection selection);
+
+    /**
+     * sets the actual selection to empty.
+     */
+    void resetSelection();
 }

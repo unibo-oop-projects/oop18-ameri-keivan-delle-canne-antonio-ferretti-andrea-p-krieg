@@ -21,7 +21,7 @@ import controller.selection.Selection;
  * after the class they represent whit the following form: ClassName ->
  * class_name
  */
-final class ModelToViewConverterUtils {
+public final class ModelToViewConverterUtils {
 
     // info about the directory containing the sprites and the sprites file
     // extension
@@ -44,7 +44,7 @@ final class ModelToViewConverterUtils {
 
     // AMERI: resa estendibile e funzionante per ogni game object. Problema con
     // classi come Unit che estendono e non implementano interfaccie direttamente
-    static String modelObjectToViewId(final GameObject from) {
+    public static String modelObjectToViewId(final GameObject from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
         if (from instanceof Terrain) {
             result.append("terrain");

@@ -121,7 +121,7 @@ public class SelectionControllerImpl implements SelectionController {
             } else if (getGameObjectType(selection.getValue()).equals(GameObjectSelection.UNIT)) {
                 if (this.model.getValidUnitAttacks(selection.getKey()).contains(cords)) {
                     return Optional.of(BasicUnitActionSelection.ATTACK);
-                } else if (this.model.getValidUnitAttacks(selection.getKey()).contains(cords)) {
+                } else if (this.model.getValidUnitMovements(selection.getKey()).contains(cords)) {
                     return Optional.of(BasicUnitActionSelection.MOVEMENT);
                 }
             }
@@ -195,6 +195,14 @@ public class SelectionControllerImpl implements SelectionController {
             return false;
         }
         return false;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void resetSelection() {
+        this.actualSelection = Optional.empty();
     }
 
 }
