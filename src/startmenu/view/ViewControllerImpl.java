@@ -3,8 +3,8 @@ package startmenu.view;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
+
 import javafx.animation.FadeTransition;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -15,13 +15,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -46,8 +41,9 @@ public class ViewControllerImpl implements ViewController {
     private static final double HEIGHT = SCREENSIZE.getHeight() / 1.2;
     private static final double SPACING = 15;
     private static final double HEIGHT_DIFFERENCE_MENU = 1.6;
+    private static final double INITIAL_FADE_VALUE = 1;
+    private static final double FINAL_FADE_VALUE = 0.2;
     private static final Font FONT = Font.font("", FontWeight.BOLD, 36);
-    private static final Font CREDITS_FONT = Font.font("", FontWeight.NORMAL, 20);
 
     private int currentItem = 0;
     private VBox menuBox;
@@ -84,12 +80,13 @@ public class ViewControllerImpl implements ViewController {
     private Node createMidContent() {
         final ImageView title = new ImageView();
         // TODO this has to be in the controller.
-        //title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR + "title.png"));
+        // title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR +
+        // "title.png"));
 
         final FadeTransition fade = new FadeTransition(Duration.seconds(5), title);
         fade.setDelay(Duration.millis(SPACING));
-        fade.setFromValue(1);
-        fade.setToValue(0.2);
+        fade.setFromValue(INITIAL_FADE_VALUE);
+        fade.setToValue(FINAL_FADE_VALUE);
         fade.setAutoReverse(true);
         fade.setCycleCount(FadeTransition.INDEFINITE);
         fade.play();
@@ -242,23 +239,25 @@ public class ViewControllerImpl implements ViewController {
     @Override
     public void credits() {
         final Scene credScene;
-        final FlowPane cred = new FlowPane();
+        final Pane cred = new Pane();
 
-        final Button bt = new Button("Press space to go back");
-        bt.setOnAction(e -> this.draw());
-        bt.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
-        bt.setTextFill(Color.WHITE);
+        final ImageView creditsImage = new ImageView(
+                "menu" + SEPARATOR + "main" + SEPARATOR + "credits_background.jpg");
 
-        final ImageView creditsImage = new ImageView("menu" + SEPARATOR + "main" + SEPARATOR + "credits_background.jpg");
-
-        cred.getChildren().add(bt);
         cred.getChildren().add(creditsImage);
-        
 
         credScene = new Scene(cred);
-        cred.prefHeightProperty().bind(stage.heightProperty());
-        cred.prefWidthProperty().bind(stage.widthProperty());
+        credScene.setOnKeyPressed(ke -> {
+            if (ke.getCode().equals(KeyCode.ESCAPE)) {
+                this.draw();
+            }
+        });
+
         this.stage.setScene(credScene);
+        this.stage.setHeight(HEIGHT);
+        this.stage.setWidth(WIDTH);
+        creditsImage.fitHeightProperty().bind(credScene.heightProperty());
+        creditsImage.fitWidthProperty().bind(credScene.widthProperty());
         this.stage.centerOnScreen();
         this.stage.show();
 

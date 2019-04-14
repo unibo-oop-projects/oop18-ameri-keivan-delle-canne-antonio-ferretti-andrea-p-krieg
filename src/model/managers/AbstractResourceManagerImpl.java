@@ -14,8 +14,8 @@ import model.resources.Resource;
  */
 public abstract class AbstractResourceManagerImpl implements ResourceManager {
 
-    protected final Map<Player, Map<Resource, Integer>> globalResources;
-    protected final Map<Player, Map<Resource, Integer>> maxResources;
+    private Map<Player, Map<Resource, Integer>> globalResources;
+    private Map<Player, Map<Resource, Integer>> maxResources;
 
     /**
      * @param players       the players in game
@@ -33,14 +33,53 @@ public abstract class AbstractResourceManagerImpl implements ResourceManager {
 
     /** @{inheritDoc} **/
     @Override
-    public void increaseResource(final Player player, final Resource resource, final int quantity,
-            final double modifier) {
+    public void increaseResource(final Player player, final Resource resource, final int quantity) {
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
-        if (provisory.get(resource) + quantity * modifier > this.maxResources.get(player).get(resource)) {
+        if (provisory.get(resource) + quantity > this.maxResources.get(player).get(resource)) {
             provisory.put(resource, maxResources.get(player).get(resource));
         } else {
-            provisory.put(resource, provisory.get(resource) + quantity * (int) modifier);
+            provisory.put(resource, provisory.get(resource) + quantity);
         }
+    }
+
+    /**
+     * @param player the player to get resources from
+     * 
+     * @return the map of the resources of the player
+     */
+    protected Map<Resource, Integer> getGlobalResources(final Player player) {
+        return Collections.unmodifiableMap(globalResources.get(player));
+    }
+
+    /**
+     * @param player the player to be set the resource at
+     * 
+     * @param res the resource to be set
+     * 
+     * @param quantity the quantity of the resource
+     */
+    protected void setGlobalResourceQuantity(final Player player, final Resource res, final int quantity) {
+        this.globalResources.get(player).put(res, quantity);
+    }
+
+    /**
+     * @param player the player to get resources from
+     * 
+     * @return the map of the max resources of the player
+     */
+    protected Map<Resource, Integer> getMaxResources(final Player player) {
+        return Collections.unmodifiableMap(maxResources.get(player));
+    }
+
+    /**
+     * @param player the player to be set the resource at
+     * 
+     * @param res the resource to be set
+     * 
+     * @param quantity the quantity of the resource
+     */
+    protected void setMaxResourceQuantity(final Player player, final Resource res, final int quantity) {
+        this.maxResources.get(player).put(res, quantity);
     }
 
     /** @{inheritDoc} **/

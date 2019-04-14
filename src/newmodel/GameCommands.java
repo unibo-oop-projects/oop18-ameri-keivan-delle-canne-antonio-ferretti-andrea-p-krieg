@@ -1,6 +1,5 @@
 package newmodel;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -9,8 +8,6 @@ import model.TurnManagementCommands;
 import model.map.ObservableGameMap;
 import model.objects.structures.City;
 import model.objects.unit.Unit;
-import model.player.Player;
-import model.player.skilltree.SkillTreeAttribute;
 import util.Coordinates;
 
 /**
@@ -18,7 +15,7 @@ import util.Coordinates;
  * units -move units around the map and make them interact with it -pass the
  * turn -upgrade the skill-tree
  * 
- * it also allows to retriev information usefull to the game such as: -player
+ * it also allows to retrieve information useful to the game such as: -player
  * objective -player resources -actual state of the game map -information about
  * the objects on the game map
  */
@@ -84,7 +81,7 @@ public interface GameCommands extends ObservableGameMap, SkillTreeCommands, Turn
      *         any unit over the structure.
      */
     boolean canCreateUnitFromCity(Unit unit, Coordinates cityPosition);
-    
+
     /**
      * AMERI.
      * 

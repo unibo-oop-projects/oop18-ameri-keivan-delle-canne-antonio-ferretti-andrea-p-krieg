@@ -6,7 +6,6 @@ import static controller.ModelToViewConverterUtils.modelSelectionToViewId;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import model.ModelController;
 import model.objects.structures.OwnableStructure;
 import model.objects.structures.Structure;
 import model.objects.unit.Unit;

@@ -19,6 +19,7 @@ import javafx.stage.Stage;
 public class MainViewImpl implements MainView {
 
     private static final double REDUCTION_OF_SIDE_MENU = 5;
+    private static final double SIZE_REDUCTION = 1.3;
     private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
 
@@ -67,15 +68,14 @@ public class MainViewImpl implements MainView {
 //        root.setLeft(sideAnchor);
 
         Rectangle2D primaryScreenBounds = Screen.getPrimary().getVisualBounds();
-        stage.setX(primaryScreenBounds.getMinX() / 2);
-        stage.setY(primaryScreenBounds.getMinY() / 2);
-        stage.setWidth(primaryScreenBounds.getWidth() / 2);
-        stage.setHeight(primaryScreenBounds.getHeight() / 2);
+//        stage.setX(primaryScreenBounds.getMinX() / 2);
+//        stage.setY(primaryScreenBounds.getMinY() / 2);
+        stage.setMinWidth(primaryScreenBounds.getWidth() / SIZE_REDUCTION);
+        stage.setMinHeight(primaryScreenBounds.getHeight() / SIZE_REDUCTION);
 
         Scene scene = new Scene(anchor);
         anchor.prefHeightProperty().bind(scene.heightProperty());
         anchor.prefWidthProperty().bind(scene.widthProperty());
-        stage.setScene(scene);
         root.prefHeightProperty().bind(anchor.heightProperty());
         root.prefWidthProperty().bind(anchor.widthProperty());
         AnchorPane.setTopAnchor(root, 0.0);
@@ -108,6 +108,9 @@ public class MainViewImpl implements MainView {
     private void updateSide() {// TODO da sistemare, usare un pane adeguato
         final VBox top = (VBox) this.topLeft.get();
         final VBox bottom = (VBox) this.bottomLeft.get();
+
+        top.setMinHeight(side.getHeight() / 2);
+        bottom.setMinHeight(side.getHeight() / 2);
 
         top.prefHeightProperty().bind(side.heightProperty().divide(2));
         top.prefWidthProperty().bind(side.widthProperty());

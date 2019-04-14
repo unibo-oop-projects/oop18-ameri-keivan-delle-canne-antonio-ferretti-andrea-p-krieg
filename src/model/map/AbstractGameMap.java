@@ -65,7 +65,7 @@ public abstract class AbstractGameMap implements ModifiableGameMap {
 
     /** {@inheritDoc} **/
     @Override
-    public void setStructure(final Coordinates cords, final OwnableStructure structure) {
+    public void setStructure(final Coordinates cords, final Structure structure) {
         this.map.get(cords).setStructure(structure);
     }
 

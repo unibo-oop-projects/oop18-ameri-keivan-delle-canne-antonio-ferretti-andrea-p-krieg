@@ -13,7 +13,7 @@ import javafx.util.Pair;
 import model.GameRules;
 import model.LastAliveGameMode;
 import model.managers.SkillTreeManager;
-import model.managers.SkillTreeMenagerImpl;
+import model.managers.SkillTreeManagerImpl;
 import model.map.GameMapFactoryImpl;
 import model.map.ModifiableGameMap;
 import model.objects.structures.Carpentry;
@@ -68,7 +68,7 @@ public class WholeGameTest {
         map.setStructure(new Coordinates(P1_POSITION.getX() + 2, P1_POSITION.getY() + 2), new Mine());
         map.setStructure(new Coordinates(P2_POSITION.getX() - 2, P2_POSITION.getY() - 2), new Carpentry());
         map.setStructure(new Coordinates(P2_POSITION.getX() + 1, P2_POSITION.getY() + 1),
-                new Harbor(new SkillTreeMenagerImpl(players)));
+                new Harbor(new SkillTreeManagerImpl(players)));
         map.setStructure(new Coordinates(MAP_SIZE.getKey() / 2, MAP_SIZE.getValue() / 2), new CityImpl());
 
         // set the capitals

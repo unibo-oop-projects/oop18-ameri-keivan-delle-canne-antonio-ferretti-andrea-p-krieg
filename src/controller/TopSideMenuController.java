@@ -18,6 +18,8 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      * @param view  the view related to this controller
      * 
      * @param model the model of the game
+     * 
+     * @param cont  the controller of the overlay view
      */
     public TopSideMenuController(final UpdatableView view, final GameCommandsUsingSelection model,
             final OverlayViewController cont) {
@@ -48,11 +50,10 @@ public class TopSideMenuController extends SecondaryControllerImpl {
     }
 
     /**
-     * Tells the game model to reset the game and start from the first menu back
-     * again.
+     * Resets the game and starts from the first menu back again.
      */
     public void exitGame() {
-
+        
     }
 
     /**
@@ -128,7 +129,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
         super.notifyObserver();
     }
 
-    private SkillTreeAttribute getSkillTreeAttribute(int index) {
+    private SkillTreeAttribute getSkillTreeAttribute(final int index) {
         if (getSkillTreeUpgradableAttributesSize() <= index) {
             throw new IllegalStateException();
         } else {
