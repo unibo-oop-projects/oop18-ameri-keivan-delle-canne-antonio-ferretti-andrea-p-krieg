@@ -1,13 +1,11 @@
 package model.map;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import javafx.util.Pair;
 import model.objects.GameObject;
@@ -25,7 +23,7 @@ public abstract class AbstractGameMap implements ModifiableGameMap {
     private final Pair<Integer, Integer> size;
 
     /**
-     * creates a game map of size size*size.
+     * creates a game map of size width*height.
      * 
      * @param size the size of the map will be size*size
      */

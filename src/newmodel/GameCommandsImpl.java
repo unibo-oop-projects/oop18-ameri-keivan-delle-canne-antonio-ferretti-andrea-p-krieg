@@ -82,13 +82,27 @@ public class GameCommandsImpl implements GameCommands {
         this.turnManager = new TurnManagerImpl(players, this.map);
         this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
         this.actualSelection = Optional.empty();
-    }//TODO: ELIMINA 
-    
+    }// TODO: ELIMINA
+
     /**
      * the Game constructor.
      */
-    public GameCommandsImpl(final List<Player> players) {
-        this.rules = LastAliveGameMode.getLastAliveGameMode();
+    public GameCommandsImpl(final List<Player> players, final GameRules rules) {
+        this(players, getDefaultGameMapGeneration(players, rules.getMapSize()),
+                LastAliveGameMode.getLastAliveGameMode());
+    }
+
+    private static ModifiableGameMap getDefaultGameMapGeneration(final List<Player> players,
+            final Pair<Integer, Integer> mapSize) {
+        return new GameMapFactoryImpl().gameMapWithIslands(mapSize, new HashSet<>(players),
+                new SkillTreeMenagerImpl(players));
+    }
+
+    /**
+     * the Game constructor.
+     */
+    public GameCommandsImpl(final List<Player> players, final ModifiableGameMap map, final GameRules rules) {
+        this.rules = rules;
         GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         this.skillTreesManager = new SkillTreeMenagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
@@ -189,7 +203,8 @@ public class GameCommandsImpl implements GameCommands {
             throw new IllegalArgumentException();
         }
         Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canAttack()) {
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer())
+                || !unit.canAttack()) {
             return new HashSet<>();
         }
         return getInUnitAttackReachCases(unitCords);
@@ -211,7 +226,8 @@ public class GameCommandsImpl implements GameCommands {
             throw new IllegalArgumentException();
         }
         Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canMove()) {
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer())
+                || !unit.canMove()) {
             return new HashSet<>();
         }
         return getInUnitMovementReachCases(unitCords);

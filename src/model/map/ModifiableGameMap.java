@@ -1,6 +1,6 @@
 package model.map;
 
-import model.objects.structures.OwnableStructure;
+import model.objects.structures.Structure;
 import model.objects.unit.Unit;
 import util.Coordinates;
 
@@ -20,7 +20,7 @@ public interface ModifiableGameMap extends ObservableGameMap {
      * 
      * @param structure the structure to be built
      */
-    void setStructure(Coordinates cords, OwnableStructure structure);
+    void setStructure(Coordinates cords, Structure structure);
 
     /**
      * Removes the structure specific for the terrain.
