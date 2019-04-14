@@ -85,9 +85,9 @@ public interface GameCommands extends ObservableGameMap, SkillTreeCommands, Turn
     /**
      * AMERI.
      * 
-     * @param city to verify
-     * @return true if city's owner is the actual player.
+     * @param cityPosition the position of the city to verify.
+     * @return true if city's owner is the actual player and there isn't an unit over the city.
      */
-    boolean canCityCreate(City city);
+    boolean canCityCreate(Coordinates cityPosition);
 
 }

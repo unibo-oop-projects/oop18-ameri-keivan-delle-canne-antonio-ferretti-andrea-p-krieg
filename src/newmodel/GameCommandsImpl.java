@@ -36,9 +36,11 @@ import model.objects.structures.ResourceProducerScalable;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
+import model.objects.unit.UnitType;
 import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
+import model.player.skilltree.CapitalLevel;
 import model.player.skilltree.SkillTreeAttribute;
 import model.player.skilltree.UnitLevel;
 import model.player.skilltree.WoodGoldBoost;
@@ -73,6 +75,19 @@ public class GameCommandsImpl implements GameCommands {
         players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
+        this.skillTreesManager = new SkillTreeManagerImpl(players);
+        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
+                this.skillTreesManager);
+        this.turnManager = new TurnManagerImpl(players, this.map);
+        this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
+    }//TODO: ELIMINA 
+    
+    /**
+     * the Game constructor.
+     */
+    public GameCommandsImpl(final List<Player> players) {
+        this.rules = LastAliveGameMode.getLastAliveGameMode();
+        GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
@@ -159,7 +174,7 @@ public class GameCommandsImpl implements GameCommands {
         Optional<Structure> structure = this.map.getStructure(damagedUnitPosition);
         int damage = this.map.getUnit(damagerUnitPosition).get().getStrength();
         if (structure.isPresent() && structure.get() instanceof Capital) {
-            damage -= ((Capital) structure.get()).getDefenseBoost();
+            damage *= ((Capital) structure.get()).getDefenseBoost();
         }
         return damage;
     }
@@ -171,7 +186,7 @@ public class GameCommandsImpl implements GameCommands {
             throw new IllegalArgumentException();
         }
         Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.canAttack()) {
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canAttack()) {
             return new HashSet<>();
         }
         return getInUnitAttackReachCases(unitCords);
@@ -193,7 +208,7 @@ public class GameCommandsImpl implements GameCommands {
             throw new IllegalArgumentException();
         }
         Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.canMove()) {
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canMove()) {
             return new HashSet<>();
         }
         return getInUnitMovementReachCases(unitCords);
@@ -255,16 +270,43 @@ public class GameCommandsImpl implements GameCommands {
                         structureCords.add(coords);
                     }
                 }
-                if (map.getUnit(coords).isPresent()) {
-                    Unit unit = map.getUnit(coords).get();
-                    if (unit.getOwner().isPresent() && unit.getOwner().get().equals(getCurrentPlayer())) {
-                        unit.reset();
-                    }
-                }
+                getAllPlayerUnit().forEach(u -> u.reset());
             }
         }
         structureCords.forEach(s -> this.checkForConquer(s));
         producersCords.forEach(p -> this.consumeResourceProducers(p));
+    }
+
+    private List<Coordinates> getListOfMapCoordinates() {
+        final List<Coordinates> listOfCoords = new LinkedList<>();
+        for (int i = 0; i < map.getMapSize().getKey(); i++) {
+            for (int j = 0; j < map.getMapSize().getValue(); j++) {
+                listOfCoords.add(new Coordinates(i, j));
+            }
+        }
+        return listOfCoords; // TODO: COPIA DIFENSIVA DA FARE
+    }
+
+    private List<Unit> getAllPlayerUnit() {
+        final List<Unit> unitList = new LinkedList<>();
+        getListOfMapCoordinates().forEach(coords -> {
+            if (map.getUnit(coords).isPresent()) {
+                final Unit unit = map.getUnit(coords).get();
+                if (unit.getOwner().isPresent() && unit.getOwner().get().equals(getCurrentPlayer())) {
+                    unitList.add(unit);
+                }
+            }
+        });
+        return (unitList); // TODO: COPIA DIFENSIVA DA FARE
+    }
+
+    private Optional<Coordinates> getCurrentPlayerCapitalCoords() {
+        return getListOfMapCoordinates().stream()
+                .filter(coords -> (map.getStructure(coords).isPresent()
+                        && (map.getStructure(coords).get() instanceof Capital)
+                        && map.getStructure(coords).get().getOwner().isPresent()
+                        && map.getStructure(coords).get().getOwner().get().equals(getCurrentPlayer())))
+                .findFirst();
     }
 
     /**
@@ -383,7 +425,7 @@ public class GameCommandsImpl implements GameCommands {
 
     /** {@inheritDoc} **/
     @Override
-    public void createUnitFromCity(Unit unit, Coordinates cityPosition) {
+    public void createUnitFromCity(final Unit unit, final Coordinates cityPosition) {
         if (canCreateUnitFromCity(unit, cityPosition)) {
             this.map.setUnit(cityPosition, unit);
             applyCost(unit.getCost());
@@ -395,13 +437,20 @@ public class GameCommandsImpl implements GameCommands {
     /** {@inheritDoc} **/
     @Override
     public boolean canCreateUnitFromCity(final Unit unit, final Coordinates cityPosition) {
+        if (unit.getUnitType().isPresent() && (unit.getUnitType().get().equals(UnitType.CloseHero)
+                || unit.getUnitType().get().equals(UnitType.DistanceHero))) {
+            if (getAllPlayerUnit().stream().anyMatch(u -> unit.getUnitType().equals(u.getUnitType()))) {
+                return false;
+            }
+        }
         return verifyCost(unit.getCost());
     }
 
     /** {@inheritDoc} **/
     @Override
-    public boolean canCityCreate(final City city) {
-        return city.getOwner().isPresent() && city.getOwner().get().equals(turnManager.getTurnPlayer());
+    public boolean canCityCreate(final Coordinates cityPosition) {
+        return !getUnit(cityPosition).isPresent() && getStructure(cityPosition).get().getOwner().isPresent()
+                && getStructure(cityPosition).get().getOwner().get().equals(turnManager.getTurnPlayer());
     }
 
     /** {@inheritDoc} **/
@@ -429,6 +478,18 @@ public class GameCommandsImpl implements GameCommands {
         if (attribute.canUpgrade()) {
             applyCost(attribute.getCost());
             attribute.upgrade();
+            if (attribute instanceof CapitalLevel) {
+                updatePlayerCapital((CapitalLevel) attribute);
+            }
+        }
+    }
+
+    private void updatePlayerCapital(final CapitalLevel capitalLevelAttribute) {
+        if (getCurrentPlayerCapitalCoords().isPresent()) {
+            final Coordinates coords = getCurrentPlayerCapitalCoords().get();
+            map.removeStructure(coords);
+            map.setStructure(coords, capitalLevelAttribute.getActualCapital(getCurrentPlayer()));
+            // TODO: resources.setMax(getCurrentPlayer(), quantity);
         }
     }
 

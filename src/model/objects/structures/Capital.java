@@ -15,7 +15,7 @@ public interface Capital extends City {
 
     /**
      * 
-     * @return boost della difesa;
+     * @return boost the percentage reduction of the damage;
      */
     double getDefenseBoost();
 

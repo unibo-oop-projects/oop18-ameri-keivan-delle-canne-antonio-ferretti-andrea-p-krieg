@@ -2,9 +2,11 @@ package startmenu.controller;
 
 import java.util.List;
 
+import javafx.stage.Stage;
 import model.GameRules;
 import startmenu.model.ModelController;
 import startmenu.view.ViewController;
+import util.WindowLauncherUtils;
 
 /**
  * Handles the interactions between the view and the model.
@@ -13,6 +15,7 @@ public class MainControllerImpl implements MainController {
 
     private final ViewController view;
     private final ModelController model;
+    private final Stage stage;
 
     /**
      * 
@@ -20,15 +23,20 @@ public class MainControllerImpl implements MainController {
      * 
      * @param model the model that handles the response on relatives actions
      */
-    public MainControllerImpl(final ViewController view, final ModelController model) {
+    public MainControllerImpl(final Stage stage, final ViewController view, final ModelController model) {
         this.model = model;
         this.view = view;
         this.view.setController(this);
+        this.stage = stage;
     }
 
     /**{@inheritDoc}**/@Override
     public void callGameMenu() {
-        this.model.callGameMenu();
+        try {
+            WindowLauncherUtils.playerSelectMenuLaucnher(stage);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /**{@inheritDoc}**/@Override
