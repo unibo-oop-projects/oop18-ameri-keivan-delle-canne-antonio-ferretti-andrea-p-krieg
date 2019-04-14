@@ -41,7 +41,7 @@ public abstract class AbstractResourceProducer extends AbstractGameObject implem
 
     /** {@inheritDoc} **/
     @Override
-    public abstract int produce();
+    public abstract int produce(double modifier);
 
     /** {@inheritDoc} **/
     @Override

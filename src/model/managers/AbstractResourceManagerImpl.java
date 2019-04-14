@@ -33,13 +33,12 @@ public abstract class AbstractResourceManagerImpl implements ResourceManager {
 
     /** @{inheritDoc} **/
     @Override
-    public void increaseResource(final Player player, final Resource resource, final int quantity,
-            final double modifier) {
+    public void increaseResource(final Player player, final Resource resource, final int quantity) {
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
-        if (provisory.get(resource) + quantity * modifier > this.maxResources.get(player).get(resource)) {
+        if (provisory.get(resource) + quantity > this.maxResources.get(player).get(resource)) {
             provisory.put(resource, maxResources.get(player).get(resource));
         } else {
-            provisory.put(resource, provisory.get(resource) + quantity * (int) modifier);
+            provisory.put(resource, provisory.get(resource) + quantity);
         }
     }
 

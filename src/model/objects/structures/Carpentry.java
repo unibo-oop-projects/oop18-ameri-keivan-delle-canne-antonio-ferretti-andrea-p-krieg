@@ -33,9 +33,9 @@ public class Carpentry extends AbstractResourceProducer {
 
     /** {@inheritDoc} **/
     @Override
-    public int produce() {
+    public int produce(final double modifier) {
         super.checkOwner();
-        produced = PRODUCED_VALUE;
+        produced = (int) (PRODUCED_VALUE * modifier);
         return produced;
     }
 

@@ -337,7 +337,7 @@ public class GameCommandsImpl implements GameCommands {
         for (final Resource res : this.resources.getPlayerResourceMap(getCurrentPlayer()).keySet()) {
             if (!res.getName().equals("Population")) {
                 this.resources.increaseResource(this.turnManager.getTurnPlayer(), res,
-                        this.resources.getPlayerResourceMap(player).get(res), 1);
+                        this.resources.getPlayerResourceMap(player).get(res));
             }
         }
     }
@@ -364,13 +364,13 @@ public class GameCommandsImpl implements GameCommands {
     private void consumeResourceProducers(final Coordinates coords) {
         final Player current = this.getCurrentPlayer();
         final Structure struct = map.getStructure(coords).get();
+        final double boost = ((WoodGoldBoost) (skillTreesManager.getAllPlayerAttributes(getCurrentPlayer()).stream())
+                .filter(a -> a instanceof WoodGoldBoost).findFirst().get()).getBoost();
         if (this.resources.getPlayerResourceMap(current).get(((ResourceProducerScalable) struct).getResource())
-                + ((ResourceProducerScalable) struct).produce() <= this.resources.getPlayerMaxResourceMap(current)
+                + ((ResourceProducerScalable) struct).produce(boost) <= this.resources.getPlayerMaxResourceMap(current)
                         .get(((ResourceProducerScalable) struct).getResource())) {
             this.resources.increaseResource(current, ((ResourceProducerScalable) struct).getResource(),
-                    ((ResourceProducerScalable) struct).getQuantity(),
-                    ((WoodGoldBoost) (skillTreesManager.getAllPlayerAttributes(getCurrentPlayer()).stream())
-                            .filter(a -> a instanceof WoodGoldBoost).findFirst().get()).getBoost());
+                    ((ResourceProducerScalable) struct).getQuantity());
         }
         if (((ResourceProducerScalable) struct).isOver()) {
             map.removeStructure(coords);
@@ -487,9 +487,11 @@ public class GameCommandsImpl implements GameCommands {
     private void updatePlayerCapital(final CapitalLevel capitalLevelAttribute) {
         if (getCurrentPlayerCapitalCoords().isPresent()) {
             final Coordinates coords = getCurrentPlayerCapitalCoords().get();
+            final int quantityToBeRemoved = ((Capital) map.getStructure(coords).get()).getQuantity();
             map.removeStructure(coords);
             map.setStructure(coords, capitalLevelAttribute.getActualCapital(getCurrentPlayer()));
-            // TODO: resources.setMax(getCurrentPlayer(), quantity);
+            this.resources.increaseMax(getCurrentPlayer(), ((Capital) map.getStructure(coords).get()).getQuantity());
+            this.resources.decreaseMax(getCurrentPlayer(), quantityToBeRemoved);
         }
     }
 
@@ -503,7 +505,7 @@ public class GameCommandsImpl implements GameCommands {
         if (cost.getCost().isPresent()) {
             cost.getCost().get().entrySet().forEach(e -> {
                 if (e.getKey().getName().equals("Population")) {
-                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue(), 1);
+                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
                 } else {
                     resources.decreaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
                 }

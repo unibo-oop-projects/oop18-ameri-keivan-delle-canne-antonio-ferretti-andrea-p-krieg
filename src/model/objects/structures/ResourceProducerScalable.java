@@ -12,8 +12,10 @@ public interface ResourceProducerScalable extends ResourceProducer {
     boolean isOver();
 
     /**
+     * @param modifier the modifier to be applied to the production
+     * 
      * @return the produced quantity
      */
-    int produce();
+    int produce(double modifier);
 
 }

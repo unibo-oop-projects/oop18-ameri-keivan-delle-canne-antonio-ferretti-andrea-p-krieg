@@ -16,10 +16,8 @@ public interface ResourceManager {
      * @param resource the resource to be increased
      * 
      * @param quantity the quantity to be added
-     * 
-     * @param modifier the possible increase productivity
      */
-    void increaseResource(Player player, Resource resource, int quantity, double modifier);
+    void increaseResource(Player player, Resource resource, int quantity);
 
     /**
      * @param player   the player from which decrease
