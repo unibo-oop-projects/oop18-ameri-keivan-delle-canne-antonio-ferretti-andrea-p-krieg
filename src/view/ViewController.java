@@ -5,7 +5,6 @@ import java.util.Optional;
 
 import controller.MainController;
 import model.objects.GameObject;
-import model.objects.unit.Unit;
 import util.Coordinates;
 import view.map.VariableCasePart;
 

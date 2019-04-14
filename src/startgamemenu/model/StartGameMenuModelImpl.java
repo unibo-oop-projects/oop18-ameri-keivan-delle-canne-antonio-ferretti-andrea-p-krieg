@@ -1,6 +1,5 @@
 package startgamemenu.model;
 
-import java.lang.reflect.Constructor;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -21,7 +20,6 @@ import model.races.Race;
  */
 public class StartGameMenuModelImpl implements StartGameMenuModel {
 
-    private static final int INITIAL_PLAYERS = 2;
     private static final int MINIMUM_PLAYERS = 2;
     private static final int MAXIMUM_PLAYERS = 4;
 

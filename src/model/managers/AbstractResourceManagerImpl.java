@@ -14,8 +14,8 @@ import model.resources.Resource;
  */
 public abstract class AbstractResourceManagerImpl implements ResourceManager {
 
-    protected final Map<Player, Map<Resource, Integer>> globalResources;
-    protected final Map<Player, Map<Resource, Integer>> maxResources;
+    private Map<Player, Map<Resource, Integer>> globalResources;
+    private Map<Player, Map<Resource, Integer>> maxResources;
 
     /**
      * @param players       the players in game
@@ -41,6 +41,46 @@ public abstract class AbstractResourceManagerImpl implements ResourceManager {
         } else {
             provisory.put(resource, provisory.get(resource) + quantity * (int) modifier);
         }
+    }
+
+    /**
+     * @param player the player to get resources from
+     * 
+     * @return the map of the resources of the player
+     */
+    protected Map<Resource, Integer> getGlobalResources(final Player player) {
+        return Collections.unmodifiableMap(globalResources.get(player));
+    }
+
+    /**
+     * @param player the player to be set the resource at
+     * 
+     * @param res the resource to be set
+     * 
+     * @param quantity the quantity of the resource
+     */
+    protected void setGlobalResourceQuantity(final Player player, final Resource res, final int quantity) {
+        this.globalResources.get(player).put(res, quantity);
+    }
+
+    /**
+     * @param player the player to get resources from
+     * 
+     * @return the map of the max resources of the player
+     */
+    protected Map<Resource, Integer> getMaxResources(final Player player) {
+        return Collections.unmodifiableMap(maxResources.get(player));
+    }
+
+    /**
+     * @param player the player to be set the resource at
+     * 
+     * @param res the resource to be set
+     * 
+     * @param quantity the quantity of the resource
+     */
+    protected void setMaxResourceQuantity(final Player player, final Resource res, final int quantity) {
+        this.maxResources.get(player).put(res, quantity);
     }
 
     /** @{inheritDoc} **/

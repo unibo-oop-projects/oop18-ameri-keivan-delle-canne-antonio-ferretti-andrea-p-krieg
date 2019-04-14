@@ -1,13 +1,7 @@
 package startgamemenu.controller;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
-import model.races.Race;
 import startgamemenu.model.StartGameMenuModel;
 import startgamemenu.view.StartGameMenuView;
 

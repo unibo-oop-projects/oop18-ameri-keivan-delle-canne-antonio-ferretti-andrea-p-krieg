@@ -42,10 +42,12 @@ public class BasicResourceManager extends AbstractResourceManagerImpl {
     /** @{inheritDoc} **/
     @Override
     public void decreaseMax(final Player player, final int quantity) {
-        for (Entry<Resource, Integer> e : this.maxResources.get(player).entrySet()) {
-            e.setValue(e.getValue() - quantity * e.getKey().getModifier().orElse(1));
-            if (!e.getKey().getName().equals("Population") && this.globalResources.get(player).get(e.getKey()) > this.maxResources.get(player).get(e.getKey())) {
-                this.globalResources.get(player).put(e.getKey(), this.maxResources.get(player).get(e.getKey()));
+        for (Entry<Resource, Integer> e : this.getMaxResources(player).entrySet()) {
+            this.setMaxResourceQuantity(player, e.getKey(), e.getValue() - quantity * e.getKey().getModifier().orElse(1));
+//            e.setValue(e.getValue() - quantity * e.getKey().getModifier().orElse(1));
+            if (!e.getKey().getName().equals("Population") && this.getGlobalResources(player).get(e.getKey()) > this.getMaxResources(player).get(e.getKey())) {
+                this.setGlobalResourceQuantity(player, e.getKey(), e.getValue());
+//                this.setGlobalResources(player).put(e.getKey(), this.getMaxResources(player).get(e.getKey()));
             }
         }
     }

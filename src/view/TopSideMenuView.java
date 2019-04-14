@@ -34,7 +34,7 @@ public class TopSideMenuView implements SecondaryView {
     // TODO SONO IN COMUNE CON BUTTONSIDE -> trovare una soluzione comune
     private static final String TURN_BUTTON = "End turn";
     private static final String SKILLTREE_BUTTON = "Skilltree";
-    private static final String EXIT_GAME_BUTTON = "Exit game";
+    private static final String EXIT_GAME_BUTTON = "Exit";
     private static final int DIALOG_COLUMNS = 3;
     private static final int FONT_REDUCER = 70;
     private static final Font FONT = Font.font("", FontWeight.BOLD,
@@ -92,6 +92,7 @@ public class TopSideMenuView implements SecondaryView {
         this.controller = controller;
         this.controllerSet = true;
         this.turn.setOnAction(e -> this.controller.notifyObserver());
+        this.exit.setOnAction(e -> this.controller.exitGame());
     }
 
     /** {@inheritDoc} **/

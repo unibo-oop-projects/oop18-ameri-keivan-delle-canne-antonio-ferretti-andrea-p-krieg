@@ -14,7 +14,7 @@ import model.player.skilltree.SkillTreeImpl;
  * .
  *
  */
-public class SkillTreeMenagerImpl implements SkillTreeManager {
+public class SkillTreeManagerImpl implements SkillTreeManager {
 
     private final Map<Player, SkillTree> skilltrees;
 
@@ -23,7 +23,7 @@ public class SkillTreeMenagerImpl implements SkillTreeManager {
      * 
      * @param players is a list of all players in the actual match.
      */
-    public SkillTreeMenagerImpl(final List<Player> players) {
+    public SkillTreeManagerImpl(final List<Player> players) {
         //TODO: this.skilltrees = players.stream().collect(Collectors.toMap(p -> p, new SkillTreeImpl()));
         this.skilltrees = new HashMap<>();
         players.forEach(p -> {

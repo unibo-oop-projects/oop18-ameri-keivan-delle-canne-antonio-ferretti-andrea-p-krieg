@@ -5,7 +5,6 @@ import javafx.stage.Stage;
 import startmenu.controller.MainController;
 import startmenu.controller.MainControllerImpl;
 import startmenu.model.ModelControllerImpl;
-import startmenu.view.ViewController;
 import startmenu.view.ViewControllerImpl;
 
 /**
