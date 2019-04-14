@@ -46,9 +46,8 @@ public class Level1Unit extends UnitImpl {
     }
 
     /**
-     * Constructor.
-     * It's use to create an neutral unit. A neutral unit has basic doesn't have an
-     * unlock cost.
+     * Constructor. It's use to create an neutral unit. A neutral unit has basic
+     * doesn't have an unlock cost.
      */
     public Level1Unit() {
         super(Optional.empty(), NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
@@ -60,9 +59,9 @@ public class Level1Unit extends UnitImpl {
         map.put(BasicResources.GOLD, GOLD_COST);
         map.put(BasicResources.WOOD, WOOD_COST);
         map.put(BasicResources.POPULATION, POPULATION_COST);
-        if(cost.getCost().isPresent()) {
+        if (cost.getCost().isPresent()) {
             cost.getCost().get().entrySet().stream().forEach(e -> {
-                if(map.containsKey(e.getKey())) {
+                if (map.containsKey(e.getKey())) {
                     map.put(e.getKey(), map.get(e.getKey()) + e.getValue());
                 } else {
                     map.put(e.getKey(), e.getValue());

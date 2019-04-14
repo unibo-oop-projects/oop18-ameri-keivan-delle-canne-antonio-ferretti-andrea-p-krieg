@@ -95,7 +95,7 @@ public class GameCommandsImpl implements GameCommands {
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
         this.turnManager = new TurnManagerImpl(players, this.map);
-        this.resources = new ResourceManagerImpl(players, this.rules.getInitialValues(), this.rules.getMaxValues());
+        this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
         this.actualSelection = Optional.empty();
     }
 
@@ -490,7 +490,7 @@ public class GameCommandsImpl implements GameCommands {
             final Coordinates coords = getCurrentPlayerCapitalCoords().get();
             map.removeStructure(coords);
             map.setStructure(coords, capitalLevelAttribute.getActualCapital(getCurrentPlayer()));
-            // TODO: resources.setMax(getCurrentPlayer(), quantity);
+            resources.decreaseResource(getCurrentPlayer(), , quantity);;
         }
     }
 
