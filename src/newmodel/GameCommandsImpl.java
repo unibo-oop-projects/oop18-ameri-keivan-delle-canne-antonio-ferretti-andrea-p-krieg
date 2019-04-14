@@ -49,6 +49,7 @@ import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
+import model.resources.BasicResources;
 import model.resources.Resource;
 import util.Coordinates;
 
@@ -490,7 +491,6 @@ public class GameCommandsImpl implements GameCommands {
             final Coordinates coords = getCurrentPlayerCapitalCoords().get();
             map.removeStructure(coords);
             map.setStructure(coords, capitalLevelAttribute.getActualCapital(getCurrentPlayer()));
-            resources.decreaseResource(getCurrentPlayer(), , quantity);;
         }
     }
 
