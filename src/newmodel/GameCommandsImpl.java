@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import com.google.common.graph.GraphBuilder;
 import com.google.common.graph.MutableGraph;
@@ -26,7 +25,7 @@ import model.managers.TurnManagerImpl;
 import model.managers.ResourceManager;
 import model.managers.BasicResourceManager;
 import model.managers.SkillTreeManager;
-import model.managers.SkillTreeMenagerImpl;
+import model.managers.SkillTreeManagerImpl;
 import model.map.GameMapFactoryImpl;
 import model.map.ModifiableGameMap;
 import model.objects.GameObject;
@@ -58,7 +57,6 @@ import util.Coordinates;
  */
 public class GameCommandsImpl implements GameCommands {
 
-    private Optional<Pair<Coordinates, GameObject>> actualSelection;
     private final GameRules rules;
     private final TurnManager turnManager;
     private final ResourceManager resources;
@@ -71,19 +69,18 @@ public class GameCommandsImpl implements GameCommands {
      */
     public GameCommandsImpl() {
         this.rules = LastAliveGameMode.getLastAliveGameMode();
-        GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
+        final GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         // this.players = TODO will be retrieved from the selection menu
         final List<Player> players = new LinkedList<>();
         players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
-        this.skillTreesManager = new SkillTreeMenagerImpl(players);
+        this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
         this.turnManager = new TurnManagerImpl(players, this.map);
         this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
-        this.actualSelection = Optional.empty();
     }//TODO: ELIMINA 
     
     /**
@@ -91,13 +88,12 @@ public class GameCommandsImpl implements GameCommands {
      */
     public GameCommandsImpl(final List<Player> players) {
         this.rules = LastAliveGameMode.getLastAliveGameMode();
-        GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
-        this.skillTreesManager = new SkillTreeMenagerImpl(players);
+        final GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
+        this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
         this.turnManager = new TurnManagerImpl(players, this.map);
         this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
-        this.actualSelection = Optional.empty();
     }
 
     // ---------------------------map methods-----------------------
@@ -107,21 +103,25 @@ public class GameCommandsImpl implements GameCommands {
         return this.map.getMapSize();
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Terrain getTerrain(Coordinates cords) {
+    public Terrain getTerrain(final Coordinates cords) {
         return this.map.getTerrain(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Optional<Structure> getStructure(Coordinates cords) {
+    public Optional<Structure> getStructure(final Coordinates cords) {
         return this.map.getStructure(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Optional<Unit> getUnit(Coordinates cords) {
+    public Optional<Unit> getUnit(final Coordinates cords) {
         return this.map.getUnit(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public Map<Coordinates, List<GameObject>> toMap() {
         return this.map.toMap();
@@ -179,7 +179,7 @@ public class GameCommandsImpl implements GameCommands {
         Optional<Structure> structure = this.map.getStructure(damagedUnitPosition);
         int damage = this.map.getUnit(damagerUnitPosition).get().getStrength();
         if (structure.isPresent() && structure.get() instanceof Capital) {
-            damage -= ((Capital) structure.get()).getDefenseBoost();
+            damage *= ((Capital) structure.get()).getDefenseBoost();
         }
         return damage;
     }
@@ -191,7 +191,7 @@ public class GameCommandsImpl implements GameCommands {
             throw new IllegalArgumentException();
         }
         Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.canAttack()) {
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canAttack()) {
             return new HashSet<>();
         }
         return getInUnitAttackReachCases(unitCords);
@@ -213,7 +213,7 @@ public class GameCommandsImpl implements GameCommands {
             throw new IllegalArgumentException();
         }
         Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.canMove()) {
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canMove()) {
             return new HashSet<>();
         }
         return getInUnitMovementReachCases(unitCords);
@@ -256,6 +256,7 @@ public class GameCommandsImpl implements GameCommands {
     private void beginningOfTurn() {
         this.resources.resetMax(getCurrentPlayer());
         final Set<Coordinates> producersCords = new HashSet<>();
+        final Set<Coordinates> structureCords = new HashSet<>();
         for (int i = 0; i < map.getMapSize().getKey(); i++) {
             for (int j = 0; j < map.getMapSize().getValue(); j++) {
                 final Coordinates coords = new Coordinates(i, j);
@@ -271,12 +272,13 @@ public class GameCommandsImpl implements GameCommands {
                     } else if (struct instanceof OwnableStructure
                             && ((OwnableStructure) struct).getConqueror().isPresent() && ((OwnableStructure) struct)
                                     .getConqueror().get().equals(this.turnManager.getTurnPlayer())) {
-                        this.checkForConquer((OwnableStructure) struct, coords);
+                        structureCords.add(coords);
                     }
                 }
                 getAllPlayerUnit().forEach(u -> u.reset());
             }
         }
+        structureCords.forEach(s -> this.checkForConquer(s));
         producersCords.forEach(p -> this.consumeResourceProducers(p));
     }
 
@@ -325,6 +327,9 @@ public class GameCommandsImpl implements GameCommands {
                         if (struct instanceof Capital) {
                             struct.removeOwner();
                         } else {
+                            if (struct instanceof City) {
+                                this.resources.increaseMax(getCurrentPlayer(), ((City) struct).getQuantity());
+                            }
                             struct.setOwner(getCurrentPlayer());
                         }
                     }
@@ -337,7 +342,7 @@ public class GameCommandsImpl implements GameCommands {
         for (final Resource res : this.resources.getPlayerResourceMap(getCurrentPlayer()).keySet()) {
             if (!res.getName().equals("Population")) {
                 this.resources.increaseResource(this.turnManager.getTurnPlayer(), res,
-                        this.resources.getPlayerResourceMap(player).get(res), 1);
+                        this.resources.getPlayerResourceMap(player).get(res));
             }
         }
     }
@@ -347,7 +352,6 @@ public class GameCommandsImpl implements GameCommands {
     public void nextTurn() {
         if (this.firstTurn) {
             this.beginningOfTurn();
-            this.actualSelection = Optional.empty();
             Optional.empty();
             this.firstTurn = false;
         } else if (this.turnManager.getWinner().isPresent()) {
@@ -355,7 +359,6 @@ public class GameCommandsImpl implements GameCommands {
         } else {
             this.turnManager.nextTurn();
             this.beginningOfTurn();
-            this.actualSelection = Optional.empty();
             Optional.empty();
         }
     }
@@ -366,13 +369,13 @@ public class GameCommandsImpl implements GameCommands {
     private void consumeResourceProducers(final Coordinates coords) {
         final Player current = this.getCurrentPlayer();
         final Structure struct = map.getStructure(coords).get();
+        final double boost = ((WoodGoldBoost) (skillTreesManager.getAllPlayerAttributes(getCurrentPlayer()).stream())
+                .filter(a -> a instanceof WoodGoldBoost).findFirst().get()).getBoost();
         if (this.resources.getPlayerResourceMap(current).get(((ResourceProducerScalable) struct).getResource())
-                + ((ResourceProducerScalable) struct).produce() <= this.resources.getPlayerMaxResourceMap(current)
+                + ((ResourceProducerScalable) struct).produce(boost) <= this.resources.getPlayerMaxResourceMap(current)
                         .get(((ResourceProducerScalable) struct).getResource())) {
             this.resources.increaseResource(current, ((ResourceProducerScalable) struct).getResource(),
-                    ((ResourceProducerScalable) struct).getQuantity(),
-                    ((WoodGoldBoost) (skillTreesManager.getAllPlayerAttributes(getCurrentPlayer()).stream())
-                            .filter(a -> a instanceof WoodGoldBoost).findFirst().get()).getBoost());
+                    ((ResourceProducerScalable) struct).getQuantity());
         }
         if (((ResourceProducerScalable) struct).isOver()) {
             map.removeStructure(coords);
@@ -380,11 +383,10 @@ public class GameCommandsImpl implements GameCommands {
     }
 
     /**
-     * @param struct the structure in this case
-     * 
      * @param coords the coordinates of the case to be scanned
      */
-    private void checkForConquer(final OwnableStructure struct, final Coordinates coords) {
+    private void checkForConquer(final Coordinates coords) {
+        final OwnableStructure struct = (OwnableStructure) map.getStructure(coords).get();
         if (map.getUnit(coords).isPresent()
                 && map.getUnit(coords).get().getOwner().get().equals(struct.getConqueror().get())) {
             if (struct instanceof Capital) {
@@ -407,18 +409,19 @@ public class GameCommandsImpl implements GameCommands {
         }
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public void endGame(final Player winner) {
-        // TODO Ferro: Whenever the TurnManager says that a Player has won, it has to
-        // call a method that will close the current GameMap
-        // and will show the winner
+    public Optional<Player> getWinnerPlayer() {
+        return this.turnManager.getWinner();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public Player getCurrentPlayer() {
         return this.turnManager.getTurnPlayer();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public String getPlayerInfo() {
         return this.getCurrentPlayer().getName() + "\n"
@@ -451,7 +454,7 @@ public class GameCommandsImpl implements GameCommands {
     /** {@inheritDoc} **/
     @Override
     public boolean canCityCreate(final Coordinates cityPosition) {
-        return !getUnit(cityPosition).isPresent()
+        return !getUnit(cityPosition).isPresent() && getStructure(cityPosition).get().getOwner().isPresent()
                 && getStructure(cityPosition).get().getOwner().get().equals(turnManager.getTurnPlayer());
     }
 
@@ -489,8 +492,11 @@ public class GameCommandsImpl implements GameCommands {
     private void updatePlayerCapital(final CapitalLevel capitalLevelAttribute) {
         if (getCurrentPlayerCapitalCoords().isPresent()) {
             final Coordinates coords = getCurrentPlayerCapitalCoords().get();
+            final int quantityToBeRemoved = ((Capital) map.getStructure(coords).get()).getQuantity();
             map.removeStructure(coords);
             map.setStructure(coords, capitalLevelAttribute.getActualCapital(getCurrentPlayer()));
+            this.resources.increaseMax(getCurrentPlayer(), ((Capital) map.getStructure(coords).get()).getQuantity());
+            this.resources.decreaseMax(getCurrentPlayer(), quantityToBeRemoved);
         }
     }
 
@@ -504,7 +510,7 @@ public class GameCommandsImpl implements GameCommands {
         if (cost.getCost().isPresent()) {
             cost.getCost().get().entrySet().forEach(e -> {
                 if (e.getKey().getName().equals("Population")) {
-                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue(), 1);
+                    resources.increaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
                 } else {
                     resources.decreaseResource(getCurrentPlayer(), e.getKey(), e.getValue());
                 }
@@ -524,11 +530,6 @@ public class GameCommandsImpl implements GameCommands {
                                 && this.resources.getPlayerResourceMap(this.turnManager.getTurnPlayer())
                                         .get(e.getKey()) >= e.getValue()))
                 .collect(Collectors.toList()).size() == cost.getCost().get().size()));
-    }
-
-    @Override
-    public void exitGame() {
-        // TODO: has to start from the first menu again, how??
     }
 
 }

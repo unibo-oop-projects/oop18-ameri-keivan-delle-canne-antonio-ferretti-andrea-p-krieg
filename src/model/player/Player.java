@@ -4,7 +4,7 @@ import model.Objective;
 import model.races.Race;
 
 /**
- * This interface models a Player for the current game.
+ * Models a Player for the current game.
  */
 public interface Player {
     /**

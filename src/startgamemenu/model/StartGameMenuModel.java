@@ -38,19 +38,8 @@ public interface StartGameMenuModel {
 
     /**
      * se può essere aggiunto lo aggiungo.
-<<<<<<< HEAD
-<<<<<<< HEAD
      * 
      * @param name     .
-=======
-     * @param id.
-     * @param name .
->>>>>>> 439479b92dce90b63efc9e376f6ecade4015cf85
-=======
-     * 
-     * @param id       .
-     * @param name     .
->>>>>>> 21e7eef65f3d56f9e2e42d6918bc4305328c256e
      * @param raceName .
      * @return true se è stato aggiunto.
      */

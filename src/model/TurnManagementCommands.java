@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Optional;
+
 import model.player.Player;
 
 /**
@@ -11,13 +13,11 @@ public interface TurnManagementCommands {
      */
     void nextTurn();
 
-    void endGame(Player winner);
-    
     /**
-     * Resets the current game and starts from the first menu back again.
+     * @return the winner player if any
      */
-    void exitGame();
-
+    Optional<Player> getWinnerPlayer();
+    
     // ------------------------------------------------------------------------------
 
     Player getCurrentPlayer();

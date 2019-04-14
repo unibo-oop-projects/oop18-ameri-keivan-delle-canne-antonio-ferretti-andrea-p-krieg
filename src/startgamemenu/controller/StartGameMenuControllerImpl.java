@@ -1,15 +1,11 @@
 package startgamemenu.controller;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
-import model.races.Race;
+import javafx.stage.Stage;
 import startgamemenu.model.StartGameMenuModel;
 import startgamemenu.view.StartGameMenuView;
+import util.WindowLauncherUtils;
 
 /**
  * controller del menu che appare prima di iniziare la partita.
@@ -18,6 +14,7 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
 
     private final StartGameMenuView view;
     private final StartGameMenuModel model;
+    private final Stage stage;
 
     /**
      * 
@@ -25,10 +22,11 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
      * 
      * @param model the model that handles the response on relatives actions
      */
-    public StartGameMenuControllerImpl(final StartGameMenuView view, final StartGameMenuModel model) {
+    public StartGameMenuControllerImpl(final Stage stage, final StartGameMenuView view, final StartGameMenuModel model) {
         this.model = model;
         this.view = view;
         this.view.setController(this);
+        this.stage = stage;
     }
 
     /**{@inheritDoc}**/@Override
@@ -38,7 +36,15 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
 
     /**{@inheritDoc}**/@Override// DEVO PASSARE UNA COPIA DIFENSIVA DEI GIOCATORI
     public void startGame() {
-        this.model.startGame();
+        if (this.canStartGame()) {
+            try {
+                WindowLauncherUtils.gameWithSideMenu(stage, this.model.getPlayers());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalStateException();
+        }
     }
 
     /**{@inheritDoc}**/@Override

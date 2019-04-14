@@ -1,9 +1,10 @@
 package startgamemenu.model;
 
-import java.lang.reflect.Constructor;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import com.sun.java.swing.plaf.windows.WindowsOptionPaneUI;
 
 import application.Main;
 import controller.BottomSideMenuController;
@@ -24,6 +25,7 @@ import model.player.PlayerImpl;
 import model.races.Race;
 import newmodel.GameCommandsUsingSelection;
 import newmodel.GameCommandsUsingSelectionImpl;
+import util.WindowLauncherUtils;
 import view.BottomSideMenuView;
 import view.BottomSideMenuViewImpl;
 import view.MainViewImpl;
@@ -37,7 +39,6 @@ import view.TopSideMenuView;
  */
 public class StartGameMenuModelImpl implements StartGameMenuModel {
 
-    private static final int INITIAL_PLAYERS = 2;
     private static final int MINIMUM_PLAYERS = 2;
     private static final int MAXIMUM_PLAYERS = 4;
 
@@ -150,7 +151,7 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
     public void startGame() {
         if (this.canStart()) {
             try {
-                start();
+                
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -159,32 +160,32 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         }
     }
 
-    private void start() {
-        GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl(this.players);
-        TopSideMenuView topSideMenuView = new TopSideMenuView();
-        BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
-        OverlayView overlayView = new OverlayView();
-        MapView mapView = new MapView();
-
-        OverlayViewController overlayViewController = new OverlayViewControllerImpl(overlayView);
-        TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model,
-                overlayViewController);
-        topSideMenuView.setMenuController(topSideMenuController);
-        BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView, model);
-        bottomSideMenuView.setMenuController(bottomSideMenuController);
-        MapController mapController = new MapController(mapView, model);
-        mapView.setController(mapController);
-
-        final MainControllerObserver main = new MainControllerObserverImpl(
-                new MainViewImpl(new Stage(), topSideMenuView, bottomSideMenuView, mapView));
-        main.addController(mapController);
-        main.addController(topSideMenuController);
-        main.addController(bottomSideMenuController);
-        topSideMenuController.addObserver(main);
-        bottomSideMenuController.addObserver(main);
-        mapController.addObserver(main);
-        model.nextTurn();
-        main.update();
-    }
+//    private void start() {
+//        GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl(this.players);
+//        TopSideMenuView topSideMenuView = new TopSideMenuView();
+//        BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
+//        OverlayView overlayView = new OverlayView();
+//        MapView mapView = new MapView();
+//
+//        OverlayViewController overlayViewController = new OverlayViewControllerImpl(overlayView);
+//        TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model,
+//                overlayViewController);
+//        topSideMenuView.setMenuController(topSideMenuController);
+//        BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView, model);
+//        bottomSideMenuView.setMenuController(bottomSideMenuController);
+//        MapController mapController = new MapController(mapView, model);
+//        mapView.setController(mapController);
+//
+//        final MainControllerObserver main = new MainControllerObserverImpl(
+//                new MainViewImpl(new Stage(), topSideMenuView, bottomSideMenuView, mapView));
+//        main.addController(mapController);
+//        main.addController(topSideMenuController);
+//        main.addController(bottomSideMenuController);
+//        topSideMenuController.addObserver(main);
+//        bottomSideMenuController.addObserver(main);
+//        mapController.addObserver(main);
+//        model.nextTurn();
+//        main.update();
+//    }
 
 }

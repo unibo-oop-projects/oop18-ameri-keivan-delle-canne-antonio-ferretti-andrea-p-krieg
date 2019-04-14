@@ -9,6 +9,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import io.github.classgraph.ClassGraph;
@@ -33,6 +34,7 @@ import util.RectangleImpl;
 import static java.lang.Math.min;
 import static java.lang.Math.max;
 import static util.Coordinates.sum;
+import static util.Coordinates.subtract;;
 
 /**
  * {@link GameMapFactory}.
@@ -47,7 +49,8 @@ public class GameMapFactoryImpl implements GameMapFactory {
             /** {@inheritDoc} **/
             @Override
             protected Map<Coordinates, Case> generateGameMap() {
-                return new RectangleImpl<Case>(size.getKey(), size.getValue(), (p) -> new CaseImpl(new BasicTerrain())).toMap();
+                return new RectangleImpl<Case>(size.getKey(), size.getValue(), (p) -> new CaseImpl(new BasicTerrain()))
+                        .toMap();
             }
         };
     }
@@ -85,9 +88,9 @@ public class GameMapFactoryImpl implements GameMapFactory {
     }
 
     @Override
-    public ModifiableGameMap gameMapWithIslandsFromElements(final Pair<Integer, Integer> size, final Set<Player> players,
-            final List<Supplier<Terrain>> terrains, final List<Supplier<Structure>> structures,
-            final SkillTreeManager skillTreeManager) {
+    public ModifiableGameMap gameMapWithIslandsFromElements(final Pair<Integer, Integer> size,
+            final Set<Player> players, final List<Supplier<Terrain>> terrains,
+            final List<Supplier<Structure>> structures, final SkillTreeManager skillTreeManager) {
         terrains.removeIf(s -> s.get() instanceof BasicTerrain);
         terrains.removeIf(s -> s.get() instanceof WaterTerrain);
         structures.removeIf(s -> s.get() instanceof Harbor);
@@ -106,36 +109,48 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 // creating a capital for each player
                 final List<Capital> capitals = players.stream().map(p -> new Level1Capital(Optional.of(p)))
                         .collect(Collectors.toList());
+                // edges:key()down left, value()up right
                 islandsEdges.forEach(i -> {
-                    Coordinates size = Coordinates.subtract(i.getValue(), i.getKey());
+                    Coordinates size = sum(subtract(i.getValue(), i.getKey()), new Coordinates(1, 1));
                     final Rectangle<Case> island = background.getSubrectangle(i.getKey(), size.getY(), size.getX());
-
-                    final int minStructures = 2;
-                    final int maxStructures = 3;
+                    final int minStructures = 6;
+                    final int maxStructures = 7;
                     final int minTerrains = maxStructures;
                     final int maxTerrains = minTerrains + 2;
-                    final int minCapitalsOnIsland = 2;
-                    final int maxCapitalsOnIsland = 2;
+                    final int capitalsOnIsland = (players.size() / islandsEdges.size()) + players.size() % islandsEdges.size();
+//                    final int maxCapitalsOnIsland = minCapitalsOnIsland + 1;
 
                     int terrainsToGenerate = randomBetween(minTerrains, maxTerrains);
                     final int structuresToGenerate = randomBetween(minStructures, maxStructures);
-                    // setting ports, 2 to 3
-                    // TODO make port position random
-                    background.get(sum(i.getKey(), new Coordinates(island.width(), island.height())))
-                            .setStructure(new Harbor(skillTreeManager));
+
+                    // dock generation
+                    List<Coordinates> dockPositions = new ArrayList<>();
+                    final Coordinates shiftedDownLeft = subtract(i.getKey(), new Coordinates(1, 1));
+                    final Coordinates shiftedUpRight = sum(i.getValue(), new Coordinates(1, 1));
+                    dockPositions.add(shiftedDownLeft);
+                    dockPositions.add(shiftedUpRight);
+                    dockPositions.addAll(IntStream.range(1, size.getX() + 2)
+                            .mapToObj(s -> Arrays.asList(sum(shiftedDownLeft, new Coordinates(s, 0)),
+                                    subtract(shiftedUpRight, new Coordinates(s, 0))))
+                            .flatMap(l -> l.stream()).collect(Collectors.toSet()));
+                    dockPositions.addAll(IntStream.range(1, size.getY() + 2)
+                            .mapToObj(s -> Arrays.asList(sum(shiftedDownLeft, new Coordinates(0, s)),
+                                    subtract(shiftedUpRight, new Coordinates(0, s))))
+                            .flatMap(l -> l.stream()).collect(Collectors.toSet()));
+                    final int dockToGenerate = randomBetween(0, dockPositions.size());
+
+                    background.get(dockPositions.get(dockToGenerate)).setStructure(new Harbor(skillTreeManager));
 
                     // put capitals on the island
-                    // TODO change, in function of the number of islands, generate structures in
-                    // capital zone
-                    for (int k = 0; k < 2 && !capitals.isEmpty(); k++) {
-                        island.get(new Coordinates((island.width() * ((1 + (k * 2))) / 4), island.height() / 2))
-                                .setStructure(capitals.remove(0));
+                    for (int k = 0; k < capitalsOnIsland && !capitals.isEmpty(); k++) {
+                        island.get(new Coordinates(
+                                (island.width() * ((1 + (k * 2))) / (capitalsOnIsland * 2)),
+                                island.height() / 2)).setStructure(capitals.remove(0));
                     }
 
-                    // differentiate the terrains on the island, eliminate basic terrain and water
-                    // terain
+                    // differentiate the terrains on the island, eliminate basicTerrain and
+                    // waterTerrain
                     terrains.forEach(t -> generateTerrainsOnSquare(island, t, terrainsToGenerate));
-                    // non crossable, to be spaced
 
                     // generate the structures
                     // for each terrain build the compatible structures
@@ -154,13 +169,12 @@ public class GameMapFactoryImpl implements GameMapFactory {
         final RectangleFactory<Case> zoneFactory = new RectangleFactoryImpl<>();
         final List<Pair<Coordinates, Coordinates>> islandsEdges = new ArrayList<>();
 
-        final int maxIslandHeight = 6;
-        final int minIslandHeight = 5;
-        final int maxIslandWidth = 13;
-        final int minIslandWidth = 10;
-        final int minOffset = 1;
-        final int maxOffset = 2;
-
+        final int maxIslandHeight = 8;
+        final int minIslandHeight = 6;
+        final int maxIslandWidth = 17;
+        final int minIslandWidth = 15;
+        final int minOffset = 3;
+        final int maxOffset = 4;
         // generate the islands with random dimension between max area and a min area,
         // considering a max total area wich has to be > than the sum of all the max
         // area
@@ -170,19 +184,17 @@ public class GameMapFactoryImpl implements GameMapFactory {
         // calculate random point in one of the new square, generate island to fit in
         final Rectangle<Case> background = zoneFactory.getFromElement(h, w,
                 (p) -> caseFactory.getEmptyCase(new WaterTerrain()));
-        for (int i = 0; i < background.width() - (minIslandWidth + maxOffset); i++) {
+        for (int i = 2; i < background.width() - (minIslandWidth + 1); i += minOffset) {
             int topWidth = 0;
-            for (int j = 0; j < background.height() - (minIslandHeight + maxOffset); j++) {
+            for (int j = 2; j < background.height() - (minIslandHeight + 1); j += minOffset) {
                 // set the island position
-                int sideOffset = randomBetween(minOffset, maxOffset);
-                int heightOffset = randomBetween(minOffset, maxOffset);
-                int remainingWidth = background.width() - i - sideOffset - 1;
-                int remainingHeight = background.height() - j - heightOffset - 1;
+                int remainingWidth = background.width() - i - 2;
+                int remainingHeight = background.height() - j - 2;
                 int height = min(randomBetween(minIslandHeight, maxIslandHeight), remainingHeight);
                 int width = min(randomBetween(minIslandWidth, maxIslandWidth), remainingWidth);
-                final Coordinates edge = new Coordinates(i + sideOffset, j + heightOffset);
-                islandsEdges.add(new Pair<Coordinates, Coordinates>(edge,
-                        sum(edge, new Coordinates(width, height))));
+                final Coordinates edge = new Coordinates(i, j);
+                islandsEdges.add(
+                        new Pair<Coordinates, Coordinates>(edge, sum(edge, new Coordinates(width - 1, height - 1))));
                 // generate the island
                 Rectangle<Case> island = zoneFactory.getFromElement(height, width,
                         (p) -> caseFactory.getEmptyCase(new BasicTerrain()));
@@ -231,6 +243,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
                 });
     }
 
+    // min inclusive, max exclusive
     private int randomBetween(final int min, final int max) {
         Random rand = new Random();
         return rand.nextInt(max - min) + min;

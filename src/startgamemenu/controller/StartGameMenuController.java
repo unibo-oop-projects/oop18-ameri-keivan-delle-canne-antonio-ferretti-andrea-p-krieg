@@ -1,9 +1,6 @@
 package startgamemenu.controller;
 
 import java.util.List;
-import java.util.Optional;
-
-import model.races.Race;
 
 public interface StartGameMenuController {
 

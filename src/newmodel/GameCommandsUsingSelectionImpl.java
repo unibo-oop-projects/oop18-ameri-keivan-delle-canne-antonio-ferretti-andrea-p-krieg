@@ -100,8 +100,8 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
     }
 
     @Override
-    public void endGame(Player winner) {
-        this.gameCommands.endGame(winner);
+    public Optional<Player> getWinnerPlayer() {
+        return this.gameCommands.getWinnerPlayer();
     }
 
     @Override
@@ -150,11 +150,6 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
     @Override
     public void resetSelection() {
         this.selection.resetSelection();
-    }
-
-    @Override
-    public void exitGame() {
-        this.gameCommands.exitGame();
     }
 
 }

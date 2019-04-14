@@ -62,13 +62,13 @@ public class Test extends Application {
         bg.getChildren().forEach(c -> c.setOnMouseClicked(e -> refresh(primaryStage)));
         StackPane stack = new StackPane();
         stack.getChildren().addAll(new Label("Go!"));
-     // Align the title Label at the bottom-center of the stackpane
+        // Align the title Label at the bottom-center of the stackpane
         Label title = new Label();
         StackPane.setAlignment(title, Pos.BOTTOM_CENTER);
 
         // Create an 8 pixel margin around a listview in the stackpane
         ListView list = new ListView();
-        StackPane.setMargin(list, new Insets(8,8,8,8));
+        StackPane.setMargin(list, new Insets(8, 8, 8, 8));
         stack.getChildren().add(list);
         bp.setCenter(bg);
         bp.setLeft(stack);
@@ -80,7 +80,7 @@ public class Test extends Application {
 //        AnchorPane.setBottomAnchor(bg, 0.0);
 //        AnchorPane.setLeftAnchor(bg, 0.0);
 //        AnchorPane.setRightAnchor(bg, 0.0);
-        
+
         primaryStage.show();
     }
 

@@ -12,11 +12,6 @@ import model.GameRules;
 public interface ModelController {
 
     /**
-     * When called has to give the control to the second menu.
-     */
-    void callGameMenu();// Stage stage);
-
-    /**
      * @return the possible GameRules to be chosen
      */
     List<GameRules> getGameMode();

@@ -1,21 +1,10 @@
 package model.player;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import io.github.classgraph.ClassGraph;
-import io.github.classgraph.ClassInfoList;
-import io.github.classgraph.ScanResult;
 import model.Objective;
-import model.player.skilltree.SkillTree;
-import model.player.skilltree.SkillTreeImpl;
 import model.races.Race;
-import model.resources.Resource;
 
 /**
- * The player for the current game. FORNIRE DOC DI CLASSGRAPH
+ * The player for the current game.
  */
 public class PlayerImpl implements Player {
 
