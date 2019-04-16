@@ -9,6 +9,8 @@ import controller.selection.GameObjectSelection;
 import controller.selection.Selection;
 import controller.selection.SelectionController;
 import javafx.util.Pair;
+import model.GameRules;
+import model.LastAliveGameMode;
 import model.objects.GameObject;
 import model.objects.structures.City;
 import model.objects.structures.Structure;
@@ -28,8 +30,8 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
         this.selection = new SelectionControllerImpl(gameCommands);
     }//TODO: elimina in versione definitiva
     
-    public GameCommandsUsingSelectionImpl(final List<Player> players) {
-        this.gameCommands = new GameCommandsImpl(players);
+    public GameCommandsUsingSelectionImpl(final List<Player> players) {//TODO add rules in constructor
+        this.gameCommands = new GameCommandsImpl(players, LastAliveGameMode.getLastAliveGameMode());
         this.selection = new SelectionControllerImpl(gameCommands);
     }
 
