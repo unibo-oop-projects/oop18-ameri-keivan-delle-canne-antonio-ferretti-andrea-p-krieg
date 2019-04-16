@@ -80,8 +80,8 @@ public class GameCommandsImpl implements GameCommands {
                 this.skillTreesManager);
         this.turnManager = new TurnManagerImpl(players, this.map);
         this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
-    }//TODO: ELIMINA 
-    
+    }// TODO: ELIMINA
+
     /**
      * the Game constructor.
      */
@@ -230,30 +230,38 @@ public class GameCommandsImpl implements GameCommands {
         return getInUnitMovementReachCases(unitCords);
     }
 
+    // this.map.canStep(c, ((Vehicle) unit).getPassenger().get()))
     private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords) {
         Unit unit = this.map.getUnit(unitCords).get();
-        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), this.map.getMapSize().getKey(),
-                this.map.getMapSize().getValue())
-                        .stream()
-                        .filter(c -> unit instanceof Vehicle
-                                ? (this.map.canStep(c, unit)
-                                        || this.map.canStep(c, ((Vehicle) unit).getPassenger().get()))
-                                : this.map.canStep(c, unit))
-                        .collect(Collectors.toSet());
+        Set<Coordinates> coordinatesInRange = getCoordinatesRange(unitCords, unit.getMovementRange(),
+                this.map.getMapSize().getKey(), this.map.getMapSize().getValue());
+        Set<Coordinates> area = coordinatesInRange.stream().filter(c -> this.map.canStep(c, unit))
+                .collect(Collectors.toSet());
         // costruire grafo basandosi su terreni calpestabili e adiacenti
         // sono coordinate adiacenti(distanza 1) e poi chiamare successors
         // partendo da strat aggiungi coorinates a distance 1 dove pg can step su mappa
 
-        MutableGraph<Coordinates> result = GraphBuilder.undirected().build();
-        result.addNode(unitCords);
-        area.forEach(c -> result.addNode(c));
-        result.nodes().forEach(n1 -> result.nodes().stream().filter(n2 -> distance(n1, n2) == 1)
-                .forEach(n2 -> result.putEdge(n1, n2)));
+        MutableGraph<Coordinates> shipValidPositions = GraphBuilder.undirected().build();
+        shipValidPositions.addNode(unitCords);
+        area.forEach(c -> shipValidPositions.addNode(c));
+        shipValidPositions.nodes().forEach(n1 -> shipValidPositions.nodes().stream().filter(n2 -> distance(n1, n2) == 1)
+                .forEach(n2 -> shipValidPositions.putEdge(n1, n2)));
         // bfs che ritorna mappa nodi distanze, la filtro e tengo solo i nodi a distanza
         // inferiore a unit movement range
-        return breadthFirstSearch(unitCords, result).entrySet().stream()
+        Set<Coordinates> result = breadthFirstSearch(unitCords, shipValidPositions).entrySet().stream()
                 .filter(e -> e.getValue() <= unit.getMovementRange() && e.getValue() > 0).map(e -> e.getKey())
                 .collect(Collectors.toSet());
+        if (unit instanceof Vehicle) {
+            Set<Coordinates> temp = new HashSet<>(result);
+            temp.forEach(c -> {
+                result.addAll(coordinatesInRange.stream()
+                        .filter(p -> this.map.canStep(p, ((Vehicle) unit).getPassenger().get()))
+                        .filter(p -> getCoordinatesRange(unitCords, unit.getMovementRange(),
+                                this.map.getMapSize().getKey(), this.map.getMapSize().getValue()).contains(p))
+                        .collect(Collectors.toSet()));
+            });
+        }
+        return result;
     }
 
     // ----------methods for creation---------------------------
@@ -464,7 +472,7 @@ public class GameCommandsImpl implements GameCommands {
 
     /** {@inheritDoc} **/
     @Override
-    public boolean canCityCreate(final Coordinates cityPosition) {
+    public boolean canCityCreate(final Coordinates cityPosition) {// TODO unire a can create unit
         return !getUnit(cityPosition).isPresent() && getStructure(cityPosition).get().getOwner().isPresent()
                 && getStructure(cityPosition).get().getOwner().get().equals(turnManager.getTurnPlayer());
     }
