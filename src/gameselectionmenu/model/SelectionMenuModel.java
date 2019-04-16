@@ -1,4 +1,4 @@
-package startgamemenu.model;
+package gameselectionmenu.model;
 
 import java.util.List;
 import model.player.Player;
@@ -6,7 +6,7 @@ import model.player.Player;
 /**
  * interfaccia model.
  */
-public interface StartGameMenuModel {
+public interface SelectionMenuModel {
 
     /**
      * 

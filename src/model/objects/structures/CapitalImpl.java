@@ -11,8 +11,6 @@ import model.player.Player;
  */
 public class CapitalImpl extends CityImpl implements Capital {
 
-	private static final int POPULATION = 15;
-
 	private final String name;
 	private final double defenseBoost;
 	private final int populationBoost;
@@ -53,8 +51,12 @@ public class CapitalImpl extends CityImpl implements Capital {
 	/** {@inheritDoc} **/
 	@Override
 	public String getDescription() {
-		return this.name + "\nOwner: " + getOwnerName() + "\nPopulation: " + getQuantity() + "\nDefenseBoost: "
-				+ (getDefenseBoost() - 1) * 100 + "%";
+		return this.name + "\nOwner: " + getOwnerName() + getExtraInfo();
+	}
+	
+	private String getExtraInfo() {
+	    return (getOwner().isPresent() ? ("\nPopulation: " + getQuantity() + "\nDefenseBoost: "
+                + (getDefenseBoost() - 1) * 100 + "%") : "");
 	}
 
 	/** {@inheritDoc} **/

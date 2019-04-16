@@ -48,7 +48,6 @@ import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
-import model.resources.BasicResources;
 import model.resources.Resource;
 import util.Coordinates;
 
@@ -75,7 +74,7 @@ public class GameCommandsImpl implements GameCommands {
         players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
+        //players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
         this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
@@ -135,7 +134,7 @@ public class GameCommandsImpl implements GameCommands {
         if (!getValidUnitMovements(from).contains(to)) {
             throw new IllegalArgumentException();
         }
-        Unit movingUnit = (Unit) this.map.getUnit(from).get();
+        final Unit movingUnit = (Unit) this.map.getUnit(from).get();
         movingUnit.move();
         replaceUnitOnMap(from, to);
     }
@@ -320,7 +319,7 @@ public class GameCommandsImpl implements GameCommands {
     private void changeOwner(final Player player) {
         for (int i = 0; i < map.getMapSize().getKey(); i++) {
             for (int j = 0; j < map.getMapSize().getValue(); j++) {
-                Coordinates coords = new Coordinates(i, j);
+                final Coordinates coords = new Coordinates(i, j);
                 if (map.getStructure(coords).isPresent()) {
                     Structure struct = map.getStructure(coords).get();
                     if (struct.getOwner().isPresent() && struct.getOwner().get().equals(player)) {

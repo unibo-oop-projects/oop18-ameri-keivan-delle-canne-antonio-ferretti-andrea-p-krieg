@@ -16,8 +16,10 @@ public interface MainController {
 
     /**
      * Calls the second menu for the choice of the players.
+     * @param height of the window;
+     * @param width of the window;
      */
-    void callGameMenu();
+    void callGameMenu(double height, double width);
 
     /**
      * @return the list of game modes

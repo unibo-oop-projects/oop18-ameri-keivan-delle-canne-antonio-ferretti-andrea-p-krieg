@@ -37,15 +37,27 @@ public class SkeletonsRace extends RaceImpl {
     private static final int DISTANCE_FIGHTER_STR = +10;
     private static final int DISTANCE_FIGHTER_GOLD = +50;
 
+    private static final int CLOSE_HERO_STR = -15;
+    private static final int CLOSE_HERO_HP = -5;
+    private static final int CLOSE_HERO_POSS_ATT = 2;
+    private static final int CLOSE_HERO_GOLD = -30;
+    private static final int CLOSE_HERO_WOOD = -30;
+
+    private static final int DISTANCE_HERO_STR = +10;
+    private static final int DISTANCE_HERO_HP = -8;
+    private static final int DISTANCE_HERO_MOV_RANGE = +1;
+    private static final int DISTANCE_HERO_GOLD = -30;
+    private static final int DISTANCE_HERO_WOOD = -20;
+
     /**
-     * Elves race constructor.
+     * Skeletons race constructor.
      */
     public SkeletonsRace() {
         super("Skeletons", getBoostMap(), getBoostCostMap());
     }
 
     /**
-     * order: STR, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_MOV, POSSIBLE_ATT.
+     * order: STR, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT.
      * 
      * @return boostMap.
      */
@@ -59,10 +71,10 @@ public class SkeletonsRace extends RaceImpl {
                 Optional.empty(), Optional.empty(), Optional.empty()));
         boostMap.put(UnitType.DistanceFighter, Arrays.asList(Optional.of(DISTANCE_FIGHTER_STR), Optional.empty(),
                 Optional.empty(), Optional.empty(), Optional.empty()));
-        boostMap.put(UnitType.CloseHero, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty()));
-        boostMap.put(UnitType.DistanceHero, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.CloseHero, Arrays.asList(Optional.of(CLOSE_HERO_STR), Optional.of(CLOSE_HERO_HP),
+                Optional.empty(), Optional.empty(), Optional.of(CLOSE_HERO_POSS_ATT)));
+        boostMap.put(UnitType.DistanceHero, Arrays.asList(Optional.of(DISTANCE_HERO_STR), Optional.of(DISTANCE_HERO_HP),
+                Optional.of(DISTANCE_HERO_MOV_RANGE), Optional.empty(), Optional.empty()));
         return boostMap;
     }
 
@@ -85,8 +97,14 @@ public class SkeletonsRace extends RaceImpl {
         cost.put(BasicResources.GOLD, DISTANCE_FIGHTER_GOLD);
         costMap.put(UnitType.DistanceFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
-        costMap.put(UnitType.CloseHero, new CostImpl());
-        costMap.put(UnitType.DistanceHero, new CostImpl());
+        cost.put(BasicResources.GOLD, CLOSE_HERO_GOLD);
+        cost.put(BasicResources.WOOD, CLOSE_HERO_WOOD);
+        costMap.put(UnitType.CloseHero, new CostImpl(new HashMap<>(cost)));
+        cost.clear();
+        cost.put(BasicResources.GOLD, DISTANCE_HERO_GOLD);
+        cost.put(BasicResources.WOOD, DISTANCE_HERO_WOOD);
+        costMap.put(UnitType.DistanceHero, new CostImpl(new HashMap<>(cost)));
+        cost.clear();
         return costMap;
     }
 

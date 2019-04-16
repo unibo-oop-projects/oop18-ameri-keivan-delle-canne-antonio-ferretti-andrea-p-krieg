@@ -1,8 +1,8 @@
-package startgamemenu.controller;
+package gameselectionmenu.controller;
 
 import java.util.List;
 
-public interface StartGameMenuController {
+public interface SelectionMenuController {
 
     /**
      * Shows the menu.
@@ -12,7 +12,7 @@ public interface StartGameMenuController {
     /**
      * start game.
      */
-    void startGame();
+    void startGame(double height, double width);
 
     int getMinimumPlayers();
 

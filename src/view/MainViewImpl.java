@@ -11,6 +11,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.util.Pair;
 
 /**
  * at each update, updates the user interface according to the actual state of
@@ -43,12 +44,14 @@ public class MainViewImpl implements MainView {
      * 
      * @param center   the center of the stage (the map)
      */
-    public MainViewImpl(final Stage stage, final ViewElement upLeft, final ViewElement downLeft,
-            final ViewElement center) {
+    public MainViewImpl(final Pair<Double, Double> screenDimension, final ViewElement upLeft,
+            final ViewElement downLeft, final ViewElement center) {
         this.anchor = new AnchorPane();
         this.root = new BorderPane();
         this.side = new VBox();
-        this.stage = stage;
+        this.stage = new Stage();
+        this.stage.setHeight(screenDimension.getKey());
+        this.stage.setWidth(screenDimension.getValue());
         this.center = center;
         this.topLeft = upLeft;
         this.bottomLeft = downLeft;

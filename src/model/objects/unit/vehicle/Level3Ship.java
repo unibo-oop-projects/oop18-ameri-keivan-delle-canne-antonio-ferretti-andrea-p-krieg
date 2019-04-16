@@ -22,8 +22,8 @@ import model.resources.BasicResources;
 public class Level3Ship extends VehicleImpl {
 
     private static final String NAME = "Ship level 3";
-    private static final int STRENGTH = 15;
-    private static final int HP = 15;
+    private static final int STRENGTH = 25;
+    private static final int HP = 40;
     private static final int MOV_RANGE = 2;
     private static final int ATT_RANGE = 3;
     private static final int POSSIBLE_ATT = 1;

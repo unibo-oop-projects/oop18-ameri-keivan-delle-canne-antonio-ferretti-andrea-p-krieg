@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import model.player.Player;
 
 /**
  * skillTree, gestirà: unità creabili. boost risorse. incremento popolazione e
@@ -17,8 +16,8 @@ import model.player.Player;
  */
 public class SkillTreeImpl implements SkillTree {
 
-    private List<SkillTreeAttribute> attributes; // TODO può essere meno pasante tenere questo campo, ma ci sono
-                                                 // ripetizioni.
+    private final List<SkillTreeAttribute> attributes; // TODO può essere meno pasante tenere questo campo, ma ci sono
+                                                       // ripetizioni.
 
     /**
      * Constructor.
@@ -34,9 +33,9 @@ public class SkillTreeImpl implements SkillTree {
     private List<SkillTreeAttribute> getAttributes() {
         try (ScanResult scanResult = new ClassGraph().enableAllInfo()
                 .whitelistPackages(this.getClass().getPackage().getName()).scan()) {
-            ClassInfoList widgetClasses = scanResult
+            final ClassInfoList widgetClasses = scanResult
                     .getClassesImplementing(this.getClass().getPackage().getName() + ".SkillTreeAttribute");
-            List<String> widgetClassNames = widgetClasses.getNames();
+            final List<String> widgetClassNames = widgetClasses.getNames();
             final List<SkillTreeAttribute> attributes = new LinkedList<>();
             widgetClassNames.forEach(s -> {
                 try {

@@ -60,7 +60,6 @@ public class Level5Unit extends UnitImpl {
         map.put(BasicResources.WOOD, WOOD_COST);
         map.put(BasicResources.POPULATION, POPULATION_COST);
         if (cost.getCost().isPresent()) {
-            System.out.println("ccc");
             cost.getCost().get().entrySet().stream().forEach(e -> {
                 if (map.containsKey(e.getKey())) {
                     map.put(e.getKey(), map.get(e.getKey()) + e.getValue());

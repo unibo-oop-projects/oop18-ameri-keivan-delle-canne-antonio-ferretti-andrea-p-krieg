@@ -28,6 +28,7 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import javafx.util.Pair;
 import startmenu.controller.MainController;
 
 /**
@@ -55,8 +56,10 @@ public class ViewControllerImpl implements ViewController {
      * 
      * @param stage the stage to set scenes on
      */
-    public ViewControllerImpl(final Stage stage) {
-        this.stage = stage;
+    public ViewControllerImpl(final Pair<Double, Double> screenDimension) {
+        this.stage = new Stage();
+        this.stage.setHeight(screenDimension.getKey());
+        this.stage.setWidth(screenDimension.getValue());
     }
 
     /** {@inheritDoc} **/
@@ -197,7 +200,7 @@ public class ViewControllerImpl implements ViewController {
     /** {@inheritDoc} **/
     @Override
     public void newGame() {
-        this.main.callGameMenu();
+        this.main.callGameMenu(this.stage.getHeight(), this.stage.getWidth());
         this.stage.close();
     }
 

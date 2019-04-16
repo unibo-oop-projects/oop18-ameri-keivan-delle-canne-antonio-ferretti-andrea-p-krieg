@@ -18,13 +18,13 @@ public class Level7Unit extends UnitImpl {
 
     private static final UnitType TYPE = UnitType.DistanceHero;
     private static final String NAME = "The King";
-    private static final int STRENGTH = 20;
-    private static final int HP = 25;
-    private static final int MOV_RANGE = 2;
-    private static final int ATT_RANGE = 4;
+    private static final int STRENGTH = 25;
+    private static final int HP = 30;
+    private static final int MOV_RANGE = 1;
+    private static final int ATT_RANGE = 5;
     private static final int POSSIBLE_ATT = 1;
-    private static final int GOLD_COST = 600;
-    private static final int WOOD_COST = 550;
+    private static final int GOLD_COST = 450;
+    private static final int WOOD_COST = 450;
     private static final int POPULATION_COST = 5;
     private static final int UNLOCK_GOLD_COST = 1000;
     private static final int UNLOCK_WOOD_COST = 1000;
@@ -60,7 +60,6 @@ public class Level7Unit extends UnitImpl {
         map.put(BasicResources.WOOD, WOOD_COST);
         map.put(BasicResources.POPULATION, POPULATION_COST);
         if (cost.getCost().isPresent()) {
-            System.out.println("ccc");
             cost.getCost().get().entrySet().stream().forEach(e -> {
                 if (map.containsKey(e.getKey())) {
                     map.put(e.getKey(), map.get(e.getKey()) + e.getValue());

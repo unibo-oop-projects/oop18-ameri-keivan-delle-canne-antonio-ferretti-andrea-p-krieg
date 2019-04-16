@@ -10,14 +10,14 @@ import controller.MapController;
 import controller.OverlayViewController;
 import controller.OverlayViewControllerImpl;
 import controller.TopSideMenuController;
-import javafx.stage.Stage;
+import gameselectionmenu.controller.SelectionMenuController;
+import gameselectionmenu.controller.SelectionMenuControllerImpl;
+import gameselectionmenu.model.SelectionMenuModelImpl;
+import gameselectionmenu.view.SelectionMenuViewImpl;
+import javafx.util.Pair;
 import model.player.Player;
 import newmodel.GameCommandsUsingSelection;
 import newmodel.GameCommandsUsingSelectionImpl;
-import startgamemenu.controller.StartGameMenuController;
-import startgamemenu.controller.StartGameMenuControllerImpl;
-import startgamemenu.model.StartGameMenuModelImpl;
-import startgamemenu.view.StartGameMenuViewImpl;
 import startmenu.controller.MainController;
 import startmenu.controller.MainControllerImpl;
 import startmenu.model.ModelControllerImpl;
@@ -30,36 +30,37 @@ import view.OverlayView;
 import view.TopSideMenuView;
 
 public class WindowLauncherUtils {
-    public static void mainMenu(final Stage stage) {//TODO fare costruttore view a cui si passa stage
-        MainController main = new MainControllerImpl(stage, new ViewControllerImpl(stage), new ModelControllerImpl());
+
+    public static void mainMenu(final Pair<Double, Double> screenDimension) {
+        final MainController main = new MainControllerImpl(new ViewControllerImpl(screenDimension), new ModelControllerImpl());
         main.showMenu();
     }
 
-    public static void playerSelectMenuLaucnher(final Stage stage) {//TODO fare costruttore view a cui si passa stage
+    public static void playerSelectMenuLauncher(final Pair<Double, Double> screenDimension) {
         final int defaulInitialPlayers = 2;
-        final StartGameMenuController menu = new StartGameMenuControllerImpl(stage, new StartGameMenuViewImpl(stage),
-                new StartGameMenuModelImpl(defaulInitialPlayers));
+        final SelectionMenuController menu = new SelectionMenuControllerImpl(new SelectionMenuViewImpl(screenDimension),
+                new SelectionMenuModelImpl(defaulInitialPlayers));
         menu.showMenu();
     }
 
-    public static void gameWithSideMenu(final Stage stage, final List<Player> players) {
-        GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl(players);
-        TopSideMenuView topSideMenuView = new TopSideMenuView();
-        BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
-        OverlayView overlayView = new OverlayView();
-        MapView mapView = new MapView();
-
-        OverlayViewController overlayViewController = new OverlayViewControllerImpl(overlayView);
-        TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model,
+    public static void gameWithSideMenu(final Pair<Double, Double> screenDimension, final List<Player> players) {
+        final GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl(players);
+        final TopSideMenuView topSideMenuView = new TopSideMenuView();
+        final BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
+        final OverlayView overlayView = new OverlayView();
+        final MapView mapView = new MapView();
+        final OverlayViewController overlayViewController = new OverlayViewControllerImpl(overlayView);
+        final TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model,
                 overlayViewController);
         topSideMenuView.setMenuController(topSideMenuController);
-        BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView, model);
+        final BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView,
+                model);
         bottomSideMenuView.setMenuController(bottomSideMenuController);
-        MapController mapController = new MapController(mapView, model);
+        final MapController mapController = new MapController(mapView, model);
         mapView.setController(mapController);
 
         final MainControllerObserver main = new MainControllerObserverImpl(
-                new MainViewImpl(stage, topSideMenuView, bottomSideMenuView, mapView));
+                new MainViewImpl(screenDimension, topSideMenuView, bottomSideMenuView, mapView));
         main.addController(mapController);
         main.addController(topSideMenuController);
         main.addController(bottomSideMenuController);

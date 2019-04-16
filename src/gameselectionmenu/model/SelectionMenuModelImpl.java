@@ -1,49 +1,29 @@
-package startgamemenu.model;
+package gameselectionmenu.model;
 
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import com.sun.java.swing.plaf.windows.WindowsOptionPaneUI;
-
 import application.Main;
-import controller.BottomSideMenuController;
-import controller.BottomSideMenuControllerImpl;
-import controller.MainControllerObserver;
-import controller.MainControllerObserverImpl;
-import controller.MapController;
-import controller.OverlayViewController;
-import controller.OverlayViewControllerImpl;
-import controller.TopSideMenuController;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import javafx.stage.Stage;
 import model.LastStandingObjective;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.Race;
-import newmodel.GameCommandsUsingSelection;
-import newmodel.GameCommandsUsingSelectionImpl;
-import util.WindowLauncherUtils;
-import view.BottomSideMenuView;
-import view.BottomSideMenuViewImpl;
-import view.MainViewImpl;
-import view.MapView;
-import view.OverlayView;
-import view.TopSideMenuView;
 
 /**
  * model.
  *
  */
-public class StartGameMenuModelImpl implements StartGameMenuModel {
+public class SelectionMenuModelImpl implements SelectionMenuModel {
 
     private static final int MINIMUM_PLAYERS = 2;
     private static final int MAXIMUM_PLAYERS = 4;
 
     private final Main main;
-//    private final startmenu.model.ModelController menuModel;
+//   TODO: private final startmenu.model.ModelController menuModel;
     private int numberOfPlayers;
     private final List<Player> players;
     private final List<Race> races;
@@ -53,7 +33,7 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
      * 
      * @param model           the model which gives informations about the GameMode
      */
-    public StartGameMenuModelImpl(final int numberOfPlayers/* , final startmenu.model.ModelController model */) {
+    public SelectionMenuModelImpl(final int numberOfPlayers/* , final startmenu.model.ModelController model */) {
         this.numberOfPlayers = numberOfPlayers;
         players = new LinkedList<>();
         this.races = getRace();
@@ -64,7 +44,7 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
     private List<Race> getRace() {
         final List<Race> racesList = new LinkedList<>();
         try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.races").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.races.Race");
+            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.races.Race"); //TODO: metti scanResult.getClasspath()
             List<String> widgetClassNames = widgetClasses.getNames();
             widgetClassNames.remove("model.races.RaceImpl");
 
@@ -151,7 +131,7 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
     public void startGame() {
         if (this.canStart()) {
             try {
-                
+                //TODO:metti qualcosa.
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -160,7 +140,7 @@ public class StartGameMenuModelImpl implements StartGameMenuModel {
         }
     }
 
-//    private void start() {
+//    TODO:private void start() {
 //        GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl(this.players);
 //        TopSideMenuView topSideMenuView = new TopSideMenuView();
 //        BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();

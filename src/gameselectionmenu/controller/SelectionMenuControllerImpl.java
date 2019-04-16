@@ -1,20 +1,20 @@
-package startgamemenu.controller;
+package gameselectionmenu.controller;
 
 import java.util.List;
 
+import gameselectionmenu.model.SelectionMenuModel;
+import gameselectionmenu.view.SelectionMenuView;
 import javafx.stage.Stage;
-import startgamemenu.model.StartGameMenuModel;
-import startgamemenu.view.StartGameMenuView;
+import javafx.util.Pair;
 import util.WindowLauncherUtils;
 
 /**
  * controller del menu che appare prima di iniziare la partita.
  */
-public class StartGameMenuControllerImpl implements StartGameMenuController {
+public class SelectionMenuControllerImpl implements SelectionMenuController {
 
-    private final StartGameMenuView view;
-    private final StartGameMenuModel model;
-    private final Stage stage;
+    private final SelectionMenuView view;
+    private final SelectionMenuModel model;
 
     /**
      * 
@@ -22,11 +22,10 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
      * 
      * @param model the model that handles the response on relatives actions
      */
-    public StartGameMenuControllerImpl(final Stage stage, final StartGameMenuView view, final StartGameMenuModel model) {
+    public SelectionMenuControllerImpl(final SelectionMenuView view, final SelectionMenuModel model) {
         this.model = model;
         this.view = view;
         this.view.setController(this);
-        this.stage = stage;
     }
 
     /**{@inheritDoc}**/@Override
@@ -35,10 +34,10 @@ public class StartGameMenuControllerImpl implements StartGameMenuController {
     }
 
     /**{@inheritDoc}**/@Override// DEVO PASSARE UNA COPIA DIFENSIVA DEI GIOCATORI
-    public void startGame() {
+    public void startGame(final double height, final double width) {
         if (this.canStartGame()) {
             try {
-                WindowLauncherUtils.gameWithSideMenu(stage, this.model.getPlayers());
+                WindowLauncherUtils.gameWithSideMenu(new Pair<>(height, width), this.model.getPlayers());
             } catch (Exception e) {
                 e.printStackTrace();
             }
