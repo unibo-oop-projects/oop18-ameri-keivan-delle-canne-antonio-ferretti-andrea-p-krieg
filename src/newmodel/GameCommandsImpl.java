@@ -40,10 +40,10 @@ import model.objects.unit.UnitType;
 import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
-import model.player.skilltree.CapitalLevel;
-import model.player.skilltree.SkillTreeAttribute;
-import model.player.skilltree.UnitLevel;
-import model.player.skilltree.WoodGoldBoost;
+import model.skilltree.CapitalLevel;
+import model.skilltree.SkillTreeAttribute;
+import model.skilltree.UnitLevel;
+import model.skilltree.WoodGoldBoost;
 import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
@@ -74,7 +74,7 @@ public class GameCommandsImpl implements GameCommands {
         players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
         players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
-        //players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
+        players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
         this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
@@ -193,7 +193,7 @@ public class GameCommandsImpl implements GameCommands {
         final Optional<Structure> structure = this.map.getStructure(damagedUnitPosition);
         int damage = this.map.getUnit(damagerUnitPosition).get().getStrength();
         if (structure.isPresent() && structure.get() instanceof Capital) {
-            damage *= ((Capital) structure.get()).getDefenseBoost();
+            damage *= ((Capital) structure.get()).getEnemyAttackReduction();
         }
         return damage;
     }
@@ -477,7 +477,7 @@ public class GameCommandsImpl implements GameCommands {
 
     /** {@inheritDoc} **/
     @Override
-    public boolean canCityCreate(final Coordinates cityPosition) {// TODO unire a can create unit
+    public boolean canCityCreate(final Coordinates cityPosition) {
         return !getUnit(cityPosition).isPresent() && getStructure(cityPosition).get().getOwner().isPresent()
                 && getStructure(cityPosition).get().getOwner().get().equals(turnManager.getTurnPlayer());
     }

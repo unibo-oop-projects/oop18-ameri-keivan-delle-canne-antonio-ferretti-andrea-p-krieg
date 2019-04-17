@@ -10,7 +10,7 @@ import model.player.Player;
  */
 public class Level1Capital extends CapitalImpl {
 
-    private static final double DEFENSE_BOOST = 1.25;
+    private static final double ENEMY_ATTACK_REDUCTION = 0.80;
     private static final int POPULATION_BOOST = 5;
     private static final String NAME = "Capital level 1";
 
@@ -19,6 +19,6 @@ public class Level1Capital extends CapitalImpl {
      * @param player that own the capital.
      */
     public Level1Capital(final Optional<Player> player) {
-        super(player, NAME, DEFENSE_BOOST, POPULATION_BOOST, new CostImpl());
+        super(player, NAME, ENEMY_ATTACK_REDUCTION, POPULATION_BOOST, new CostImpl());
     }
 }

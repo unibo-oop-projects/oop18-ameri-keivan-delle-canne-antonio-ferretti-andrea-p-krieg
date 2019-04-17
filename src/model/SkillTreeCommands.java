@@ -3,7 +3,7 @@ package model;
 import java.util.List;
 
 import model.objects.unit.Unit;
-import model.player.skilltree.SkillTreeAttribute;
+import model.skilltree.SkillTreeAttribute;
 
 /**
  * TODO keivan commands regarding the skill-tree.

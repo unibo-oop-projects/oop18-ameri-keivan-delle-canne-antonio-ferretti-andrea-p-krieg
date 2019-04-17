@@ -26,7 +26,7 @@ import model.player.Player;
  * fa solo se non ha ancora attaccato.
  *
  */
-public class UnitImpl extends AbstractGameObject implements Unit {
+public abstract class UnitImpl extends AbstractGameObject implements Unit {
 
     private final String name;
     private final int strength;
@@ -65,7 +65,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
      */
     public UnitImpl(final Optional<Player> owner, final String name, final int strength, final int initialHp,
             final int movementRange, final int attackRange, final int possibleAttack, final boolean canMoveAfterAttack,
-            final boolean moveOnKill, final Cost unitCost, final Cost unitUnlockCost, Optional<UnitType> unitType) {
+            final boolean moveOnKill, final Cost unitCost, final Cost unitUnlockCost, final Optional<UnitType> unitType) {
         set(owner);
         this.name = name;
         this.strength = strength;
@@ -163,6 +163,8 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     @Override
     public void attack() {
         if (canAttack()) {
+            if(!this.didFirstMovement) {
+            }
             this.attackCount++;
             if (this.canMoveAfterAttack) {
                 this.movedAfterAttack = false;

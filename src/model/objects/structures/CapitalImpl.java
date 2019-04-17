@@ -12,7 +12,7 @@ import model.player.Player;
 public class CapitalImpl extends CityImpl implements Capital {
 
 	private final String name;
-	private final double defenseBoost;
+	private final double enemyAttackReduction;
 	private final int populationBoost;
 	private final Cost unlockCost;
 
@@ -31,15 +31,15 @@ public class CapitalImpl extends CityImpl implements Capital {
 			final int populationBoost, final Cost unlockCost) {
 		super(player);
 		this.name = name;
-		this.defenseBoost = defenseBoost;
+		this.enemyAttackReduction = defenseBoost;
 		this.populationBoost = populationBoost;
 		this.unlockCost = unlockCost;
 	}
 
 	/** {@inheritDoc} **/
 	@Override
-	public double getDefenseBoost() {
-		return this.defenseBoost;
+	public double getEnemyAttackReduction() {
+		return this.enemyAttackReduction;
 	}
 
 	/** {@inheritDoc} **/
@@ -55,8 +55,8 @@ public class CapitalImpl extends CityImpl implements Capital {
 	}
 	
 	private String getExtraInfo() {
-	    return (getOwner().isPresent() ? ("\nPopulation: " + getQuantity() + "\nDefenseBoost: "
-                + (getDefenseBoost() - 1) * 100 + "%") : "");
+	    return (getOwner().isPresent() ? ("\nPopulation: " + getQuantity() + "\nAttack reduction: "
+                + (100 - getEnemyAttackReduction()*100) + "%") : "");
 	}
 
 	/** {@inheritDoc} **/

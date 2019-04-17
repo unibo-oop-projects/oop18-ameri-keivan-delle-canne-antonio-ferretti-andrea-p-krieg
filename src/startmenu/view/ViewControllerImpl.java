@@ -132,7 +132,7 @@ public class ViewControllerImpl extends MenuVariables implements ViewController 
     }
 
     private static class MenuItem extends HBox {
-        private Text text;
+        private final Text text;
         private Runnable script;
 
         MenuItem(final String name) {
@@ -143,7 +143,7 @@ public class ViewControllerImpl extends MenuVariables implements ViewController 
             text.setFont(GREATER_FONT);
 
             getChildren().add(text);
-            setActive(false);
+             setActive(false);
         }
 
         public void setActive(final boolean b) {

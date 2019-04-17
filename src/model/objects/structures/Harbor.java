@@ -10,8 +10,8 @@ import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
-import model.player.skilltree.ShipLevel;
-import model.player.skilltree.SkillTreeAttribute;
+import model.skilltree.ShipLevel;
+import model.skilltree.SkillTreeAttribute;
 
 /**
  * The VehicleProducer that produces ships.

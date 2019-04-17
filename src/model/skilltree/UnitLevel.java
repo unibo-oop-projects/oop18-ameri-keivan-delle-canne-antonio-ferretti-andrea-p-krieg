@@ -1,4 +1,4 @@
-package model.player.skilltree;
+package model.skilltree;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;

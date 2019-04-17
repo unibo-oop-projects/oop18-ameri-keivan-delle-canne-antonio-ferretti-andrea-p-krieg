@@ -17,7 +17,7 @@ public interface Capital extends City {
      * 
      * @return boost the percentage reduction of the damage;
      */
-    double getDefenseBoost();
+    double getEnemyAttackReduction();
 
     Cost getUnlockCost();
 

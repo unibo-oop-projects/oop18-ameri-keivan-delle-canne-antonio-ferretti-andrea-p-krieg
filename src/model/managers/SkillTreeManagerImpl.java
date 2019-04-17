@@ -6,9 +6,9 @@ import java.util.List;
 import java.util.Map;
 
 import model.player.Player;
-import model.player.skilltree.SkillTree;
-import model.player.skilltree.SkillTreeAttribute;
-import model.player.skilltree.SkillTreeImpl;
+import model.skilltree.SkillTree;
+import model.skilltree.SkillTreeAttribute;
+import model.skilltree.SkillTreeImpl;
 
 /**
  * .
