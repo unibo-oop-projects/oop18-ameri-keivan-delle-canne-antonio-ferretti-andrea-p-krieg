@@ -40,6 +40,17 @@ public class ElvesRace extends RaceImpl {
     private static final int DISTANCE_FIGHTER_GOLD = +20;
     private static final int DISTANCE_FIGHTER_WOOD = +20;
 
+    private static final int CLOSE_HERO_STR = +20;
+    private static final int CLOSE_HERO_HP = +20;
+    private static final int CLOSE_HERO_MOV_RANGE = -2;
+    private static final int CLOSE_HERO_POSS_ATT = -1;
+    private static final int CLOSE_HERO_GOLD = +60;
+    private static final int CLOSE_HERO_WOOD = +60;
+
+    private static final int DISTANCE_HERO_STR = +5;
+    private static final int DISTANCE_HERO_ATT_RANGE = +2;
+    private static final int DISTANCE_HERO_WOOD = +20;
+
     /**
      * Elves race constructor.
      */
@@ -63,10 +74,10 @@ public class ElvesRace extends RaceImpl {
                 Optional.empty(), Optional.empty(), Optional.empty()));
         boostMap.put(UnitType.DistanceFighter, Arrays.asList(Optional.of(DISTANCE_FIGHTER_STR), Optional.empty(),
                 Optional.empty(), Optional.of(DISTANCE_FIGHTER_ATT_RANGE), Optional.empty()));
-        boostMap.put(UnitType.CloseHero, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty()));
-        boostMap.put(UnitType.DistanceHero, Arrays.asList(Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.CloseHero, Arrays.asList(Optional.of(CLOSE_HERO_STR), Optional.of(CLOSE_HERO_HP),
+                Optional.of(CLOSE_HERO_MOV_RANGE), Optional.empty(), Optional.of(CLOSE_HERO_POSS_ATT)));
+        boostMap.put(UnitType.DistanceHero, Arrays.asList(Optional.of(DISTANCE_HERO_STR), Optional.empty(),
+                Optional.empty(), Optional.of(DISTANCE_HERO_ATT_RANGE), Optional.empty()));
         return boostMap;
     }
 
@@ -90,8 +101,13 @@ public class ElvesRace extends RaceImpl {
         cost.put(BasicResources.WOOD, DISTANCE_FIGHTER_WOOD);
         costMap.put(UnitType.DistanceFighter, new CostImpl(new HashMap<>(cost)));
         cost.clear();
-        costMap.put(UnitType.CloseHero, new CostImpl());
-        costMap.put(UnitType.DistanceHero, new CostImpl());
+        cost.put(BasicResources.GOLD, CLOSE_HERO_GOLD);
+        cost.put(BasicResources.WOOD, CLOSE_HERO_WOOD);
+        costMap.put(UnitType.CloseHero, new CostImpl(new HashMap<>(cost)));
+        cost.clear();
+        cost.put(BasicResources.WOOD, DISTANCE_HERO_WOOD);
+        costMap.put(UnitType.DistanceHero, new CostImpl(new HashMap<>(cost)));
+        cost.clear();
         return costMap;
     }
 

@@ -18,18 +18,16 @@ public class BasicResourceManager extends AbstractResourceManager {
      * @param players       the players to be managed
      * 
      * @param initialValues the initial values of the resources
-     * 
-     * @param maxValues     the max values of the resources
      */
-    public BasicResourceManager(final List<Player> players, final int initialValues, final int maxValues) {
-        super(players, initialValues, maxValues);
+    public BasicResourceManager(final List<Player> players, final int initialValues) {
+        super(players, initialValues);
     }
 
     /** @{inheritDoc} **/
     @Override
     protected Map<Resource, Integer> getResource(final int value) {
         final Map<Resource, Integer> resourcesMap = new HashMap<>();
-        for (Resource r : BasicResources.values()) {
+        for (final Resource r : BasicResources.values()) {
             if (r.getName().equals("Population")) {
                 resourcesMap.put(r, 0);
             } else {
@@ -42,7 +40,7 @@ public class BasicResourceManager extends AbstractResourceManager {
     /** @{inheritDoc} **/
     @Override
     public void decreaseMax(final Player player, final int quantity) {
-        for (Entry<Resource, Integer> e : this.getMaxResources(player).entrySet()) {
+        for (final Entry<Resource, Integer> e : this.getMaxResources(player).entrySet()) {
             this.setMaxResourceQuantity(player, e.getKey(), e.getValue() - quantity * e.getKey().getModifier().orElse(1));
             if (!e.getKey().getName().equals("Population") && this.getGlobalResources(player).get(e.getKey()) > this.getMaxResources(player).get(e.getKey())) {
                 this.setGlobalResourceQuantity(player, e.getKey(), e.getValue());

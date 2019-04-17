@@ -2,7 +2,7 @@ package startmenu.controller;
 
 import java.util.List;
 
-import javafx.stage.Stage;
+import javafx.util.Pair;
 import model.GameRules;
 import startmenu.model.ModelController;
 import startmenu.view.ViewController;
@@ -15,7 +15,6 @@ public class MainControllerImpl implements MainController {
 
     private final ViewController view;
     private final ModelController model;
-    private final Stage stage;
 
     /**
      * 
@@ -23,18 +22,16 @@ public class MainControllerImpl implements MainController {
      * 
      * @param model the model that handles the response on relatives actions
      */
-    public MainControllerImpl(final Stage stage, final ViewController view, final ModelController model) {
+    public MainControllerImpl(final ViewController view, final ModelController model) {
         this.model = model;
         this.view = view;
         this.view.setController(this);
-        this.stage = stage;
     }
 
-    /** {@inheritDoc} **/
-    @Override
-    public void callGameMenu() {
+    /**{@inheritDoc}**/@Override
+    public void callGameMenu(final double height, final double width) {
         try {
-            WindowLauncherUtils.playerSelectMenuLaucnher(stage);
+            WindowLauncherUtils.playerSelectMenuLauncher(new Pair<>(height, width), this.model.getChosenGameMode());
         } catch (Exception e) {
             e.printStackTrace();
         }

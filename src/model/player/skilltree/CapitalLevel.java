@@ -5,7 +5,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Optional;
 import model.Cost;
 import model.objects.structures.Capital;
-import model.objects.unit.Unit;
 import model.player.Player;
 
 /**

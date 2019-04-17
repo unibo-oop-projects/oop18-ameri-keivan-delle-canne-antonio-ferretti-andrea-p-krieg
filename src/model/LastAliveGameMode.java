@@ -12,8 +12,7 @@ public class LastAliveGameMode implements GameRules {
     private static final String LONG_DESCRIPTION = "The last Player surviving wins the game";
     private static final LastAliveGameMode SINGLETON = new LastAliveGameMode();
 
-    private static final int INITIAL_VALUES = 200;
-    private static final int MAX_VALUES = 10000;
+    private static final int INITIAL_VALUES = 250;
 
     private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(20, 20);
 
@@ -40,12 +39,6 @@ public class LastAliveGameMode implements GameRules {
     @Override
     public int getInitialValues() {
         return INITIAL_VALUES;
-    }
-
-    /** @inheritDoc} **/
-    @Override
-    public int getMaxValues() {
-        return MAX_VALUES;
     }
 
     /** @inheritDoc} **/

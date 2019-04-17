@@ -67,33 +67,28 @@ public class GameCommandsImpl implements GameCommands {
     /**
      * the Game constructor.
      */
-    public GameCommandsImpl() {
-        this.rules = LastAliveGameMode.getLastAliveGameMode();
-        GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
-        // this.players = TODO will be retrieved from the selection menu
-        final List<Player> players = new LinkedList<>();
-        players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
-        this.skillTreesManager = new SkillTreeManagerImpl(players);
-        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
-                this.skillTreesManager);
-        this.turnManager = new TurnManagerImpl(players);
-        this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
-    }//TODO: ELIMINA 
-    
+    public GameCommandsImpl(final List<Player> players, final GameRules rules) {
+        this(players, getDefaultGameMapGeneration(players, rules.getMapSize()),
+                rules);
+    }
+
+    private static ModifiableGameMap getDefaultGameMapGeneration(final List<Player> players,
+            final Pair<Integer, Integer> mapSize) {
+        return new GameMapFactoryImpl().gameMapWithIslands(mapSize, new HashSet<>(players),
+                new SkillTreeManagerImpl(players));
+    }
+
     /**
      * the Game constructor.
      */
-    public GameCommandsImpl(final List<Player> players) {
-        this.rules = LastAliveGameMode.getLastAliveGameMode();
-        GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
+    public GameCommandsImpl(final List<Player> players, final ModifiableGameMap map, final GameRules rules) {
+        this.rules = rules;
+        final GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
         this.turnManager = new TurnManagerImpl(players);
-        this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
+        this.resources = new BasicResourceManager(players, this.rules.getInitialValues());
     }
 
     // ---------------------------map methods-----------------------
@@ -103,21 +98,25 @@ public class GameCommandsImpl implements GameCommands {
         return this.map.getMapSize();
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Terrain getTerrain(Coordinates cords) {
+    public Terrain getTerrain(final Coordinates cords) {
         return this.map.getTerrain(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Optional<Structure> getStructure(Coordinates cords) {
+    public Optional<Structure> getStructure(final Coordinates cords) {
         return this.map.getStructure(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Optional<Unit> getUnit(Coordinates cords) {
+    public Optional<Unit> getUnit(final Coordinates cords) {
         return this.map.getUnit(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public Map<Coordinates, List<GameObject>> toMap() {
         return this.map.toMap();
@@ -131,7 +130,7 @@ public class GameCommandsImpl implements GameCommands {
         if (!getValidUnitMovements(from).contains(to)) {
             throw new IllegalArgumentException();
         }
-        Unit movingUnit = (Unit) this.map.getUnit(from).get();
+        final Unit movingUnit = (Unit) this.map.getUnit(from).get();
         movingUnit.move();
         replaceUnitOnMap(from, to);
     }
@@ -151,8 +150,8 @@ public class GameCommandsImpl implements GameCommands {
                 || !getValidUnitAttacks(attackerCords).contains(defenderCords)) {
             throw new IllegalArgumentException();
         }
-        Unit attackerUnit = this.map.getUnit(attackerCords).get();
-        Unit defenderUnit = this.map.getUnit(defenderCords).get();
+        final Unit attackerUnit = this.map.getUnit(attackerCords).get();
+        final Unit defenderUnit = this.map.getUnit(defenderCords).get();
         attackerUnit.attack();
         defenderUnit.takeDamage(calculateDamage(attackerCords, defenderCords));
         if (defenderUnit.isDead()) {
@@ -174,7 +173,7 @@ public class GameCommandsImpl implements GameCommands {
     }
 
     private int calculateDamage(final Coordinates damagerUnitPosition, final Coordinates damagedUnitPosition) {
-        Optional<Structure> structure = this.map.getStructure(damagedUnitPosition);
+        final Optional<Structure> structure = this.map.getStructure(damagedUnitPosition);
         int damage = this.map.getUnit(damagerUnitPosition).get().getStrength();
         if (structure.isPresent() && structure.get() instanceof Capital && structure.get().getOwner().get().equals(this.map.getUnit(damagedUnitPosition).get().getOwner().get())) {
             damage /= ((Capital) structure.get()).getDefenseBoost();
@@ -188,16 +187,17 @@ public class GameCommandsImpl implements GameCommands {
         if (!this.map.getUnit(unitCords).isPresent()) {
             throw new IllegalArgumentException();
         }
-        Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canAttack()) {
+        final Unit unit = this.map.getUnit(unitCords).get();
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer())
+                || !unit.canAttack()) {
             return new HashSet<>();
         }
         return getInUnitAttackReachCases(unitCords);
     }
 
     private Set<Coordinates> getInUnitAttackReachCases(final Coordinates unitCords) {
-        Unit unit = this.map.getUnit(unitCords).get();
-        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(), this.map.getMapSize().getKey(),
+        final Unit unit = this.map.getUnit(unitCords).get();
+        final Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(), this.map.getMapSize().getKey(),
                 this.map.getMapSize().getValue());
         return area.stream().filter(
                 c -> this.map.getUnit(c).isPresent() && !this.map.getUnit(c).get().getOwner().equals(unit.getOwner()))
@@ -210,37 +210,46 @@ public class GameCommandsImpl implements GameCommands {
         if (!this.map.getUnit(unitCords).isPresent()) {
             throw new IllegalArgumentException();
         }
-        Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer()) || !unit.canMove()) {
+        final Unit unit = this.map.getUnit(unitCords).get();
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.turnManager.getTurnPlayer())
+                || !unit.canMove()) {
             return new HashSet<>();
         }
         return getInUnitMovementReachCases(unitCords);
     }
 
+    // this.map.canStep(c, ((Vehicle) unit).getPassenger().get()))
     private Set<Coordinates> getInUnitMovementReachCases(final Coordinates unitCords) {
-        Unit unit = this.map.getUnit(unitCords).get();
-        Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getMovementRange(), this.map.getMapSize().getKey(),
-                this.map.getMapSize().getValue())
-                        .stream()
-                        .filter(c -> unit instanceof Vehicle
-                                ? (this.map.canStep(c, unit)
-                                        || this.map.canStep(c, ((Vehicle) unit).getPassenger().get()))
-                                : this.map.canStep(c, unit))
-                        .collect(Collectors.toSet());
+        final Unit unit = this.map.getUnit(unitCords).get();
+        final Set<Coordinates> coordinatesInRange = getCoordinatesRange(unitCords, unit.getMovementRange(),
+                this.map.getMapSize().getKey(), this.map.getMapSize().getValue());
+        final Set<Coordinates> area = coordinatesInRange.stream().filter(c -> this.map.canStep(c, unit))
+                .collect(Collectors.toSet());
         // costruire grafo basandosi su terreni calpestabili e adiacenti
         // sono coordinate adiacenti(distanza 1) e poi chiamare successors
         // partendo da strat aggiungi coorinates a distance 1 dove pg can step su mappa
 
-        MutableGraph<Coordinates> result = GraphBuilder.undirected().build();
-        result.addNode(unitCords);
-        area.forEach(c -> result.addNode(c));
-        result.nodes().forEach(n1 -> result.nodes().stream().filter(n2 -> distance(n1, n2) == 1)
-                .forEach(n2 -> result.putEdge(n1, n2)));
+        final MutableGraph<Coordinates> shipValidPositions = GraphBuilder.undirected().build();
+        shipValidPositions.addNode(unitCords);
+        area.forEach(c -> shipValidPositions.addNode(c));
+        shipValidPositions.nodes().forEach(n1 -> shipValidPositions.nodes().stream().filter(n2 -> distance(n1, n2) == 1)
+                .forEach(n2 -> shipValidPositions.putEdge(n1, n2)));
         // bfs che ritorna mappa nodi distanze, la filtro e tengo solo i nodi a distanza
         // inferiore a unit movement range
-        return breadthFirstSearch(unitCords, result).entrySet().stream()
+        final Set<Coordinates> result = breadthFirstSearch(unitCords, shipValidPositions).entrySet().stream()
                 .filter(e -> e.getValue() <= unit.getMovementRange() && e.getValue() > 0).map(e -> e.getKey())
                 .collect(Collectors.toSet());
+        if (unit instanceof Vehicle) {
+            final Set<Coordinates> temp = new HashSet<>(result);
+            temp.forEach(c -> {
+                result.addAll(coordinatesInRange.stream()
+                        .filter(p -> this.map.canStep(p, ((Vehicle) unit).getPassenger().get()))
+                        .filter(p -> getCoordinatesRange(unitCords, unit.getMovementRange(),
+                                this.map.getMapSize().getKey(), this.map.getMapSize().getValue()).contains(p))
+                        .collect(Collectors.toSet()));
+            });
+        }
+        return result;
     }
 
     // ----------methods for creation---------------------------
@@ -259,7 +268,7 @@ public class GameCommandsImpl implements GameCommands {
             for (int j = 0; j < map.getMapSize().getValue(); j++) {
                 final Coordinates coords = new Coordinates(i, j);
                 if (map.getStructure(coords).isPresent()) {
-                    Structure struct = map.getStructure(coords).get();
+                    final Structure struct = map.getStructure(coords).get();
                     if (struct.getOwner().isPresent()
                             && struct.getOwner().get().equals(this.turnManager.getTurnPlayer())) {
                         if (struct instanceof ResourceProducerScalable) {
@@ -318,9 +327,9 @@ public class GameCommandsImpl implements GameCommands {
     private void changeOwner(final Player player) {
         for (int i = 0; i < map.getMapSize().getKey(); i++) {
             for (int j = 0; j < map.getMapSize().getValue(); j++) {
-                Coordinates coords = new Coordinates(i, j);
+                final Coordinates coords = new Coordinates(i, j);
                 if (map.getStructure(coords).isPresent()) {
-                    Structure struct = map.getStructure(coords).get();
+                    final Structure struct = map.getStructure(coords).get();
                     if (struct.getOwner().isPresent() && struct.getOwner().get().equals(player)) {
                         if (struct instanceof Capital) {
                             struct.removeOwner();
@@ -451,7 +460,7 @@ public class GameCommandsImpl implements GameCommands {
 
     /** {@inheritDoc} **/
     @Override
-    public boolean canCityCreate(final Coordinates cityPosition) {
+    public boolean canCityCreate(final Coordinates cityPosition) {// TODO unire a can create unit
         return !getUnit(cityPosition).isPresent() && getStructure(cityPosition).get().getOwner().isPresent()
                 && getStructure(cityPosition).get().getOwner().get().equals(turnManager.getTurnPlayer());
     }

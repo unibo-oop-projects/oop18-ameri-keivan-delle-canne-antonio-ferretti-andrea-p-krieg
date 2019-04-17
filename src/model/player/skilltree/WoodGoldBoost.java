@@ -8,7 +8,6 @@ import java.util.Map;
 
 import model.Cost;
 import model.CostImpl;
-import model.player.Player;
 import model.resources.Resource;
 import model.resources.BasicResources;
 
@@ -24,7 +23,7 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
     private final List<Cost> costList;
 
     /**
-     * TODO;
+     * Constructor;
      */
     public WoodGoldBoost() {
         super(INITIAL_VALUE);
@@ -36,8 +35,8 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
         boost.forEach(d -> {
             if (d != 0) {
                 final Map<Resource, Integer> map = new HashMap<>();
-                map.put(BasicResources.GOLD, (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d)/2)));
-                map.put(BasicResources.WOOD, (int) Math.round((COST_VALUE + (100 * d)) * (boost.indexOf(d)/2)));
+                map.put(BasicResources.GOLD, (int) Math.round((COST_VALUE + (100 * d)) * ((boost.indexOf(d)+1)/2)));
+                map.put(BasicResources.WOOD, (int) Math.round((COST_VALUE + (100 * d)) * ((boost.indexOf(d)+1)/2)));
                 costList.add(new CostImpl(map));
             } else {
                 costList.add(new CostImpl());

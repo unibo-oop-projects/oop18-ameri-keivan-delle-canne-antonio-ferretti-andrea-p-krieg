@@ -4,11 +4,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Optional;
 
 import model.Cost;
-import model.objects.unit.Level1Unit;
 import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
-import model.player.Player;
-
 /**
  * livello delle barche.
  *
@@ -63,9 +60,8 @@ public class ShipLevel extends LevelAttribute<Vehicle> {
     }
 
     /**
-     * 
-     * @param passenger
-     * @return
+     * @param passenger is the passenger of the ship.
+     * @return an actual level ship.
      */
     public Vehicle getActualShip(final Unit passenger) {
         return getShipWithPassenger(currentValue, Optional.of(passenger)).get();

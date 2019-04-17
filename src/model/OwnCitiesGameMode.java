@@ -8,11 +8,10 @@ import javafx.util.Pair;
 public class OwnCitiesGameMode implements GameRules {
 
     private static final String DESCRIPTION = "Own Cities";
-    private static final String LONG_DESCRIPTION = "The first Player that can hold 5 cities simultaneously wins";
+    private static final String LONG_DESCRIPTION = "The first Player that can hold 8 cities simultaneously wins";
     private static final OwnCitiesGameMode SINGLETON = new OwnCitiesGameMode();
 
-    private static final int INITIAL_VALUES = 100;
-    private static final int MAX_VALUES = 5000;
+    private static final int INITIAL_VALUES = 250;
 
     private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(20, 20);
 
@@ -39,12 +38,6 @@ public class OwnCitiesGameMode implements GameRules {
     @Override
     public int getInitialValues() {
         return INITIAL_VALUES;
-    }
-
-    /** @{inheritDoc} **/
-    @Override
-    public int getMaxValues() {
-        return MAX_VALUES;
     }
 
     /** @{inheritDoc} **/

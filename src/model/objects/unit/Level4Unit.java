@@ -18,7 +18,7 @@ public class Level4Unit extends UnitImpl {
 
     private static final UnitType TYPE = UnitType.DistanceFighter;
     private static final String NAME = "Breakout Unit";
-    private static final int STRENGTH = 35;
+    private static final int STRENGTH = 25;
     private static final int HP = 20;
     private static final int MOV_RANGE = 1;
     private static final int ATT_RANGE = 4;
@@ -60,7 +60,6 @@ public class Level4Unit extends UnitImpl {
         map.put(BasicResources.WOOD, WOOD_COST);
         map.put(BasicResources.POPULATION, POPULATION_COST);
         if (cost.getCost().isPresent()) {
-            System.out.println("ccc");
             cost.getCost().get().entrySet().stream().forEach(e -> {
                 if (map.containsKey(e.getKey())) {
                     map.put(e.getKey(), map.get(e.getKey()) + e.getValue());

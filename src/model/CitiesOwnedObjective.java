@@ -13,7 +13,8 @@ import util.Coordinates;
  */
 public class CitiesOwnedObjective extends AbstractObjective {
 
-    private static final String DESCRIPTION = "Own 5 cities";
+    private static final int NUMBER_OF_CITIES = 8;
+    private static final String DESCRIPTION = "Own 8 cities";
 
     /**
      * Initiate the class.
@@ -29,14 +30,12 @@ public class CitiesOwnedObjective extends AbstractObjective {
         for (int i = 0; i < actualGameMap.getMapSize().getKey(); i++) {
             for (int j = 0; j < actualGameMap.getMapSize().getValue(); j++) {
                 final Optional<Structure> structure = actualGameMap.getStructure(new Coordinates(i, j));
-                if (structure.isPresent()) {
-                    if (structure.get() instanceof City && structure.get().getOwner().isPresent()) {
-                        cities++;
-                    }
+                if (structure.isPresent() && structure.get() instanceof City && structure.get().getOwner().isPresent()) {
+                    cities++;
                 }
             }
         }
-        return cities > 4 ? true : false;
+        return cities >= NUMBER_OF_CITIES ? true : false;
     }
 
 }

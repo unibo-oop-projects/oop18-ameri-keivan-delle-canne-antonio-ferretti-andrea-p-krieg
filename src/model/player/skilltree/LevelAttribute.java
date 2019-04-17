@@ -49,7 +49,7 @@ public abstract class LevelAttribute<X> extends SkillTreeAttributeAbstract {
     @Override
     public abstract String getAttributeName();
 
-    abstract Optional<X> getObject(int level); 
+    abstract Optional<X> getObject(int level);
 
     /**
      * @return un optional che indice, sa è empty() che non c'è abbiamo raggiunto il
@@ -61,9 +61,10 @@ public abstract class LevelAttribute<X> extends SkillTreeAttributeAbstract {
 
     /**
      * doc .
-     * @param size  . 
+     * 
+     * @param size        .
      * @param filterStart .
-     * @param filterEnd .
+     * @param filterEnd   .
      * @return .
      */
     private List<String> getFilterList(final int size, final String filterStart, final String filterEnd) {
@@ -72,20 +73,20 @@ public abstract class LevelAttribute<X> extends SkillTreeAttributeAbstract {
 
     /**
      * .
-     * @param whiteListPackage .
+     * 
+     * @param whiteListPackage    .
      * @param classesImplementing .
-     * @param filterStart .
-     * @param filterEnd .
+     * @param filterStart         .
+     * @param filterEnd           .
      * @return .
-     */ 
+     */
     private List<String> getObjectClasses(final String whiteListPackage, final String classesImplementing,
             final String filterStart, final String filterEnd) {
         try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages(whiteListPackage).scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing(classesImplementing);
-            List<String> widgetClassNames = widgetClasses.getNames().stream()
+            final ClassInfoList widgetClasses = scanResult.getClassesImplementing(classesImplementing);
+            return widgetClasses.getNames().stream()
                     .filter(s -> getFilterList(widgetClasses.size(), filterStart, filterEnd).contains(s))
                     .collect(Collectors.toList());
-            return widgetClassNames;
         }
     }
 }

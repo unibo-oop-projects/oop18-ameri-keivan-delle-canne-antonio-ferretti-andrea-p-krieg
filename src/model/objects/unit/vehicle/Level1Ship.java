@@ -18,8 +18,8 @@ import model.objects.unit.UnitType;
 public class Level1Ship extends VehicleImpl {
 
     private static final String NAME = "Ship level 1";
-    private static final int STRENGTH = 10;
-    private static final int HP = 10;
+    private static final int STRENGTH = 15;
+    private static final int HP = 18;
     private static final int MOV_RANGE = 1;
     private static final int ATT_RANGE = 3;
     private static final int POSSIBLE_ATT = 1;

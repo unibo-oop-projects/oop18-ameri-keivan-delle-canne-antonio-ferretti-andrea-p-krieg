@@ -25,11 +25,6 @@ public interface GameRules {
     int getInitialValues();
 
     /**
-     * @return the max values for each resource
-     */
-    int getMaxValues();
-
-    /**
      * @return the description of this GameRule
      */
     String getDescription();

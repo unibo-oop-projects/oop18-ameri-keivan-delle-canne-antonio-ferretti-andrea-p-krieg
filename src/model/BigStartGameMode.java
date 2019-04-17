@@ -11,8 +11,7 @@ public class BigStartGameMode implements GameRules {
     private static final String LONG_DESCRIPTION = "Last Alive but each Player starts with much more Resources";
     private static final BigStartGameMode SINGLETON = new BigStartGameMode();
 
-    private static final int INITIAL_VALUES = 5000;
-    private static final int MAX_VALUES = 10000;
+    private static final int INITIAL_VALUES = 3000;
 
     private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(20, 20);
 
@@ -39,12 +38,6 @@ public class BigStartGameMode implements GameRules {
     @Override
     public int getInitialValues() {
         return INITIAL_VALUES;
-    }
-
-    /** @inheritDoc} **/
-    @Override
-    public int getMaxValues() {
-        return MAX_VALUES;
     }
 
     /** @inheritDoc} **/

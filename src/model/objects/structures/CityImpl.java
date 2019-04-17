@@ -15,7 +15,7 @@ import model.resources.BasicResources;
  */
 public class CityImpl extends AbstractGameObject implements City {
 
-    private static final int POPULATION = 10;
+    protected static final int POPULATION = 5;
     private static final String TERRAIN = "Base";
 
     private final Resource resource;

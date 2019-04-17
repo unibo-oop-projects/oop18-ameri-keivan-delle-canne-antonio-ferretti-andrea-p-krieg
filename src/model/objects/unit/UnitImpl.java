@@ -226,10 +226,17 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     /** {@inheritDoc} **/
     @Override
     public String getDescription() {
-        return this.name + "\nStrength: " + this.strength + "\nHp: " + this.hp + "/" + this.initialHp
+        return this.name + isHero() + "\nStrength: " + this.strength + "\nHp: " + this.hp + "/" + this.initialHp
                 + "\nMovement Range: " + this.movementRange + "\nAttack Range: " + (this.attackRange)
                 + "\nRemainig Attacks: " + (this.possibleAttack - this.attackCount) + "\nCan move: " + canMove()
                 + "\nCan move after attacking: " + this.canMoveAfterAttack + "\nMove on kill: " + this.moveOnKill;
+    }
+
+    private String isHero() {
+        return (unitType.isPresent()
+                && (unitType.get().equals(UnitType.CloseHero) || unitType.get().equals(UnitType.DistanceHero)))
+                        ? (unitType.get().equals(UnitType.CloseHero) ? " - Close Hero" : " - Distance Hero")
+                        : "";
     }
 
     /** {@inheritDoc} **/

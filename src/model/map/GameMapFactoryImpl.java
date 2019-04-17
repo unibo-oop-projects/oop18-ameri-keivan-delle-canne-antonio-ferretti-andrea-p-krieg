@@ -43,13 +43,13 @@ public class GameMapFactoryImpl implements GameMapFactory {
 
     /** {@inheritDoc} **/
     @Override
-    public ModifiableGameMap getBasicGameMap(final Pair<Integer, Integer> size) {
+    public ModifiableGameMap getEmptyMapFromBackground(final Map<Coordinates, Terrain> background, final Pair<Integer, Integer> size) {
         return new AbstractGameMap(size) {
 
             /** {@inheritDoc} **/
             @Override
             protected Map<Coordinates, Case> generateGameMap() {
-                return new RectangleImpl<Case>(size.getKey(), size.getValue(), (p) -> new CaseImpl(new BasicTerrain()))
+                return new RectangleImpl<Case>(size.getKey(), size.getValue(), (p) -> new CaseImpl(background.get(p)))
                         .toMap();
             }
         };

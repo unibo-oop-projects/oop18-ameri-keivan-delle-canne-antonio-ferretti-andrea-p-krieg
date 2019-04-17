@@ -18,14 +18,14 @@ public class Level6Unit extends UnitImpl {
 
     private static final UnitType TYPE = UnitType.CloseHero;
     private static final String NAME = "General"; // poi potrei mettere nomi casuali per gli eroi
-    private static final int STRENGTH = 30;
-    private static final int HP = 25;
-    private static final int MOV_RANGE = 2;
+    private static final int STRENGTH = 40;
+    private static final int HP = 40;
+    private static final int MOV_RANGE = 3;
     private static final int ATT_RANGE = 1;
-    private static final int POSSIBLE_ATT = 1;
-    private static final int GOLD_COST = 550;
-    private static final int WOOD_COST = 550;
-    private static final int POPULATION_COST = 4;
+    private static final int POSSIBLE_ATT = 2;
+    private static final int GOLD_COST = 400;
+    private static final int WOOD_COST = 400;
+    private static final int POPULATION_COST = 5;
     private static final int UNLOCK_GOLD_COST = 800;
     private static final int UNLOCK_WOOD_COST = 800;
     private static final boolean CAN_MOVE_AFTER_ATTACK = false;
@@ -60,7 +60,6 @@ public class Level6Unit extends UnitImpl {
         map.put(BasicResources.WOOD, WOOD_COST);
         map.put(BasicResources.POPULATION, POPULATION_COST);
         if (cost.getCost().isPresent()) {
-            System.out.println("ccc");
             cost.getCost().get().entrySet().stream().forEach(e -> {
                 if (map.containsKey(e.getKey())) {
                     map.put(e.getKey(), map.get(e.getKey()) + e.getValue());
