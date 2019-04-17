@@ -15,6 +15,7 @@ import gameselectionmenu.controller.SelectionMenuControllerImpl;
 import gameselectionmenu.model.SelectionMenuModelImpl;
 import gameselectionmenu.view.SelectionMenuViewImpl;
 import javafx.util.Pair;
+import model.GameRules;
 import model.player.Player;
 import newmodel.GameCommandsUsingSelection;
 import newmodel.GameCommandsUsingSelectionImpl;
@@ -37,15 +38,15 @@ public class WindowLauncherUtils {
         main.showMenu();
     }
 
-    public static void playerSelectMenuLauncher(final Pair<Double, Double> screenDimension) {
+    public static void playerSelectMenuLauncher(final Pair<Double, Double> screenDimension, final GameRules gameMode) {
         final int defaulInitialPlayers = 2;
         final SelectionMenuController menu = new SelectionMenuControllerImpl(new SelectionMenuViewImpl(screenDimension),
-                new SelectionMenuModelImpl(defaulInitialPlayers));
+                new SelectionMenuModelImpl(defaulInitialPlayers, gameMode));
         menu.showMenu();
     }
 
-    public static void gameWithSideMenu(final Pair<Double, Double> screenDimension, final List<Player> players) {
-        final GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl(players);
+    public static void gameWithSideMenu(final Pair<Double, Double> screenDimension, final List<Player> players, final GameRules gameMode) {
+        final GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl(players, gameMode);
         final TopSideMenuView topSideMenuView = new TopSideMenuView();
         final BottomSideMenuView bottomSideMenuView = new BottomSideMenuView();
         final OverlayView overlayView = new OverlayView();

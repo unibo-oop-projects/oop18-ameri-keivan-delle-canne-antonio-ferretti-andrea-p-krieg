@@ -1,6 +1,8 @@
 package gameselectionmenu.model;
 
 import java.util.List;
+
+import model.GameRules;
 import model.player.Player;
 
 /**
@@ -58,5 +60,10 @@ public interface SelectionMenuModel {
      * @return true if the conditions to get the game to start are all met.
      */
     boolean canStart();
+
+    /**
+     * @return the selected game mode
+     */
+    GameRules getSelectedGameMode();
 
 }

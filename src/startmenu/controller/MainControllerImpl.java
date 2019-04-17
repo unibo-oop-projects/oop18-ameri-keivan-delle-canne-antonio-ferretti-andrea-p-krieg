@@ -2,7 +2,6 @@ package startmenu.controller;
 
 import java.util.List;
 
-import javafx.stage.Stage;
 import javafx.util.Pair;
 import model.GameRules;
 import startmenu.model.ModelController;
@@ -32,20 +31,28 @@ public class MainControllerImpl implements MainController {
     /**{@inheritDoc}**/@Override
     public void callGameMenu(final double height, final double width) {
         try {
-            WindowLauncherUtils.playerSelectMenuLauncher(new Pair<>(height, width));
+            WindowLauncherUtils.playerSelectMenuLauncher(new Pair<>(height, width), this.model.getChosenGameMode());
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void showMenu() {
         this.view.draw();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public List<GameRules> getGameModes() {
         return this.model.getGameMode();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public void setGameMode(final int index) {
+        this.model.setGameMode(index);
     }
 
 }

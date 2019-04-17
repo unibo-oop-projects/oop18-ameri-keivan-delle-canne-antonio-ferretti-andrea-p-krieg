@@ -1,8 +1,6 @@
 package startmenu.view;
 
-import javafx.animation.FadeTransition;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -17,12 +15,10 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import javafx.util.Pair;
 import startmenu.controller.MainController;
 import util.MenuVariables;
@@ -33,19 +29,16 @@ import util.MenuVariables;
 public class ViewControllerImpl extends MenuVariables implements ViewController {
 
     private static final double SPACING = 15;
-    private static final double HEIGHT_DIFFERENCE_MENU = 1.6;
-    private static final double INITIAL_FADE_VALUE = 1;
-    private static final double FINAL_FADE_VALUE = 0.2;
+    private static final double HEIGHT_DIFFERENCE_MENU = 1.25;
 
-    private int currentItem = 0;
+    private int currentItem;
     private VBox menuBox;
     private MainController main;
     private final Stage stage;
     private boolean mainSet;
 
     /**
-     * 
-     * @param stage the stage to set scenes on
+     * @param screenDimension the size of the screen
      */
     public ViewControllerImpl(final Pair<Double, Double> screenDimension) {
         this.stage = new Stage();
@@ -53,6 +46,7 @@ public class ViewControllerImpl extends MenuVariables implements ViewController 
         this.stage.setWidth(screenDimension.getValue());
         this.stage.setMinHeight(HEIGHT_MIN);
         this.stage.setMinWidth(WIDTH_MIN);
+        this.stage.centerOnScreen();
         stage.getIcons().add(new Image(MENU_ICON));
     }
 
@@ -66,30 +60,6 @@ public class ViewControllerImpl extends MenuVariables implements ViewController 
         this.mainSet = true;
     }
 
-    private static class ContentFrame extends StackPane {
-        ContentFrame(final Node content) {
-            setAlignment(Pos.CENTER_LEFT);
-
-            getChildren().add(content);
-        }
-    }
-
-    private Node createMidContent() {
-        final ImageView title = new ImageView();
-        // TODO this has to be in the controller.
-        // title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR +
-        // "title.png"));
-
-        final FadeTransition fade = new FadeTransition(Duration.seconds(5), title);
-        fade.setDelay(Duration.millis(SPACING));
-        fade.setFromValue(INITIAL_FADE_VALUE);
-        fade.setToValue(FINAL_FADE_VALUE);
-        fade.setAutoReverse(true);
-        fade.setCycleCount(FadeTransition.INDEFINITE);
-        fade.play();
-        return title;
-    }
-
     private Parent createContent() {
         final Pane root = new Pane();
         root.setPrefSize(stage.getWidth(), stage.getHeight());
@@ -97,32 +67,29 @@ public class ViewControllerImpl extends MenuVariables implements ViewController 
         bg.fitHeightProperty().bind(root.heightProperty());
         bg.fitWidthProperty().bind(root.widthProperty());
 
-        final ContentFrame frame = new ContentFrame(createMidContent());
-        frame.prefHeightProperty().bind(root.heightProperty().divide(HEIGHT_DIFFERENCE_MENU));
-        frame.prefWidthProperty().bind(root.widthProperty());
-        frame.setAlignment(Pos.CENTER);
-
         final MenuItem startGame = new MenuItem("Start Game");
         startGame.setOnActivate(() -> this.newGame());
 
         final MenuItem credits = new MenuItem("Credits");
+        credits.setActive(false);
         credits.setOnActivate(() -> this.credits());
 
         final MenuItem exit = new MenuItem("Exit");
+        exit.setActive(false);
         exit.setOnActivate(() -> System.exit(0));
 
         final MenuItem mode = new MenuItem("Game Mode");
+        mode.setActive(false);
         mode.setOnActivate(() -> this.chooseGameMode());
 
         this.menuBox = new VBox(10, startGame, mode, credits, exit);
-        this.menuBox.prefHeightProperty().bind(frame.heightProperty().multiply(2));
-        this.menuBox.prefWidthProperty().bind(root.widthProperty());
         this.menuBox.setAlignment(Pos.CENTER);
+        this.menuBox.prefHeightProperty().bind(root.heightProperty().multiply(HEIGHT_DIFFERENCE_MENU));
+        this.menuBox.prefWidthProperty().bind(root.widthProperty());
 
         this.getMenuItem(0).setActive(true);
 
         root.getChildren().add(bg);
-        root.getChildren().add(frame);
         root.getChildren().add(menuBox);
         return root;
     }
@@ -143,7 +110,10 @@ public class ViewControllerImpl extends MenuVariables implements ViewController 
             text.setFont(GREATER_FONT);
 
             getChildren().add(text);
+<<<<<<< HEAD
              setActive(false);
+=======
+>>>>>>> f54e3e9bb0cd962b6c33215bd341c3295f5e4b16
         }
 
         public void setActive(final boolean b) {
@@ -167,18 +137,14 @@ public class ViewControllerImpl extends MenuVariables implements ViewController 
         currentItem = 0;
         final Scene scene = new Scene(createContent());
         scene.setOnKeyPressed(e -> {
-            if (e.getCode().equals(KeyCode.UP)) {
-                if (currentItem > 0) {
-                    getMenuItem(currentItem).setActive(false);
-                    getMenuItem(--currentItem).setActive(true);
-                }
+            if (e.getCode().equals(KeyCode.UP) && currentItem > 0) {
+                getMenuItem(currentItem).setActive(false);
+                getMenuItem(--currentItem).setActive(true);
             }
 
-            if (e.getCode().equals(KeyCode.DOWN)) {
-                if (currentItem < this.menuBox.getChildren().size() - 1) {
-                    getMenuItem(currentItem).setActive(false);
-                    getMenuItem(++currentItem).setActive(true);
-                }
+            if (e.getCode().equals(KeyCode.DOWN) && currentItem < this.menuBox.getChildren().size() - 1) {
+                getMenuItem(currentItem).setActive(false);
+                getMenuItem(++currentItem).setActive(true);
             }
 
             if (e.getCode().equals(KeyCode.ENTER)) {
@@ -210,6 +176,7 @@ public class ViewControllerImpl extends MenuVariables implements ViewController 
         final DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
         dialogPane.setContent(gameModeDialogContent(alert));
+        ((Stage) dialogPane.getScene().getWindow()).getIcons().add(new Image(MENU_ICON));
         alert.showAndWait();
     }
 
@@ -220,9 +187,10 @@ public class ViewControllerImpl extends MenuVariables implements ViewController 
         main.getGameModes().forEach(mode -> {
             final int col = this.main.getGameModes().indexOf(mode);
             final Label text = new Label(mode.getDescription());
-            text.setFont(GREATER_FONT);
+            text.setFont(MEDIUM_FONT);
             final Button button = new Button("Choose");
             button.setOnAction(e -> {
+                this.main.setGameMode(col);
                 alert.close();
             });
             gridPane.add(text, 0, col);

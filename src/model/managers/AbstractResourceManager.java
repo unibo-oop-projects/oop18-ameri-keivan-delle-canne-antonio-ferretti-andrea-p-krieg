@@ -12,23 +12,21 @@ import model.resources.Resource;
 /**
  * The manager of the resources.
  */
-public abstract class AbstractResourceManagerImpl implements ResourceManager {
+public abstract class AbstractResourceManager implements ResourceManager {
 
-    private Map<Player, Map<Resource, Integer>> globalResources;
-    private Map<Player, Map<Resource, Integer>> maxResources;
+    private final Map<Player, Map<Resource, Integer>> globalResources;
+    private final Map<Player, Map<Resource, Integer>> maxResources;
 
     /**
      * @param players       the players in game
      * 
      * @param initialValues the initial values for each resource
-     * 
-     * @param maxValues     the max values for each resource
      */
-    public AbstractResourceManagerImpl(final List<Player> players, final int initialValues, final int maxValues) {
+    public AbstractResourceManager(final List<Player> players, final int initialValues) {
         this.globalResources = new HashMap<>();
         this.maxResources = new HashMap<>();
         players.forEach(p -> this.globalResources.put(p, this.getResource(initialValues)));
-        players.forEach(p -> this.maxResources.put(p, this.getResource(maxValues)));
+        players.forEach(p -> this.maxResources.put(p, this.getResource(initialValues)));
     }
 
     /** @{inheritDoc} **/
@@ -118,7 +116,7 @@ public abstract class AbstractResourceManagerImpl implements ResourceManager {
         String returnString = "";
         final Map<Resource, Integer> provisory = this.globalResources.get(player);
         final Map<Resource, Integer> prov = this.maxResources.get(player);
-        for (Resource r : provisory.keySet()) {
+        for (final Resource r : provisory.keySet()) {
             returnString += r.getName() + ": " + provisory.get(r) + " / " + prov.get(r) + "\n";
         }
         return returnString;
@@ -127,7 +125,7 @@ public abstract class AbstractResourceManagerImpl implements ResourceManager {
     /** @{inheritDoc} **/
     @Override
     public void increaseMax(final Player player, final int quantity) {
-        for (Entry<Resource, Integer> e : this.maxResources.get(player).entrySet()) {
+        for (final Entry<Resource, Integer> e : this.maxResources.get(player).entrySet()) {
             e.setValue(e.getValue() + quantity * e.getKey().getModifier().orElse(1));
         }
     }

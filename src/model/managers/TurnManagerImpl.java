@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import model.map.ModifiableGameMap;
+import model.map.ObservableGameMap;
 import model.player.Player;
 
 /**
@@ -15,18 +15,14 @@ public class TurnManagerImpl implements TurnManager {
 
     private final List<Player> inGamePlayers;
     private Player actualTurnPlayer;
-    private final ModifiableGameMap actualGameMap;
     private Iterator<Player> playerIterator;
 
     /**
      * 
      * @param players the list of players selected at the starting menu
-     * 
-     * @param map     the map of the game
      */
-    public TurnManagerImpl(final List<Player> players, final ModifiableGameMap map) {
+    public TurnManagerImpl(final List<Player> players) {
         this.inGamePlayers = players.stream().sorted((x, y) -> x.getId() - y.getId()).collect(Collectors.toList());
-        this.actualGameMap = map;
         this.playerIterator = this.inGamePlayers.iterator();
         this.actualTurnPlayer = this.playerIterator.next();
     }
@@ -37,10 +33,12 @@ public class TurnManagerImpl implements TurnManager {
      * 
      * @param player the player to check victory
      * 
+     * @param map the map to be checked
+     * 
      * @return whether the player won the game
      */
-    private boolean isWinner(final Player player) {
-        return this.actualTurnPlayer.getObjective().isCompleted(this.actualGameMap, player);
+    private boolean isWinner(final Player player, final ObservableGameMap map) {
+        return this.actualTurnPlayer.getObjective().isCompleted(map, player);
     }
 
     private void startTurn() {
@@ -60,8 +58,8 @@ public class TurnManagerImpl implements TurnManager {
 
     /** {@inheritDoc} **/
     @Override
-    public Optional<Player> getWinner() {
-        return this.isWinner(actualTurnPlayer) ? Optional.of(actualTurnPlayer) : Optional.empty();
+    public Optional<Player> getWinner(final ObservableGameMap map) {
+        return this.isWinner(actualTurnPlayer, map) ? Optional.of(actualTurnPlayer) : Optional.empty();
     }
 
     /** {@inheritDoc} **/

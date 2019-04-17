@@ -48,6 +48,7 @@ import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
+import model.resources.BasicResources;
 import model.resources.Resource;
 import util.Coordinates;
 
@@ -58,7 +59,7 @@ public class GameCommandsImpl implements GameCommands {
 
     private final GameRules rules;
     private final TurnManager turnManager;
-    private final ResourceManager resources;
+    private final BasicResourceManager resources;
     private final SkillTreeManager skillTreesManager;
     private final ModifiableGameMap map;
     private boolean firstTurn = true;
@@ -78,17 +79,16 @@ public class GameCommandsImpl implements GameCommands {
         this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
-        this.turnManager = new TurnManagerImpl(players, this.map);
-        this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
+        this.turnManager = new TurnManagerImpl(players);
+        this.resources = new BasicResourceManager(players, this.rules.getInitialValues());
     }// TODO: ELIMINA
 
     /**
      * the Game constructor.
      */
-
     public GameCommandsImpl(final List<Player> players, final GameRules rules) {
         this(players, getDefaultGameMapGeneration(players, rules.getMapSize()),
-                LastAliveGameMode.getLastAliveGameMode());
+                rules);
     }
 
     private static ModifiableGameMap getDefaultGameMapGeneration(final List<Player> players,
@@ -106,8 +106,8 @@ public class GameCommandsImpl implements GameCommands {
         this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
-        this.turnManager = new TurnManagerImpl(players, this.map);
-        this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
+        this.turnManager = new TurnManagerImpl(players);
+        this.resources = new BasicResourceManager(players, this.rules.getInitialValues());
     }
 
     // ---------------------------map methods-----------------------
@@ -175,6 +175,7 @@ public class GameCommandsImpl implements GameCommands {
         defenderUnit.takeDamage(calculateDamage(attackerCords, defenderCords));
         if (defenderUnit.isDead()) {
             this.map.removeUnit(defenderCords);
+            this.resources.decreaseResource(defenderUnit.getOwner().get(), BasicResources.POPULATION, defenderUnit.getCost().getCost().get().get(BasicResources.POPULATION));
             if (attackerUnit.movesAfterKill() && getInUnitMovementReachCases(attackerCords).contains(defenderCords)) {
                 replaceUnitOnMap(attackerCords, defenderCords);
                 return Optional.of(defenderCords);
@@ -183,6 +184,7 @@ public class GameCommandsImpl implements GameCommands {
             attackerUnit.takeDamage(calculateDamage(defenderCords, attackerCords));
             if (attackerUnit.isDead()) {
                 this.map.removeUnit(attackerCords);
+                this.resources.decreaseResource(getCurrentPlayer(), BasicResources.POPULATION, attackerUnit.getCost().getCost().get().get(BasicResources.POPULATION));
                 return Optional.empty();
             }
         }
@@ -378,7 +380,7 @@ public class GameCommandsImpl implements GameCommands {
             this.beginningOfTurn();
             Optional.empty();
             this.firstTurn = false;
-        } else if (this.turnManager.getWinner().isPresent()) {
+        } else if (this.turnManager.getWinner(this.map).isPresent()) {
             System.out.println(this.turnManager.getTurnPlayer().getName() + " won!");
         } else {
             this.turnManager.nextTurn();
@@ -436,7 +438,7 @@ public class GameCommandsImpl implements GameCommands {
     /** {@inheritDoc} **/
     @Override
     public Optional<Player> getWinnerPlayer() {
-        return this.turnManager.getWinner();
+        return this.turnManager.getWinner(this.map);
     }
 
     /** {@inheritDoc} **/

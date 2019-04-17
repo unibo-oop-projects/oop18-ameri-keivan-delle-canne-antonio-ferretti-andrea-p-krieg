@@ -41,7 +41,7 @@ public class SelectionMenuControllerImpl implements SelectionMenuController {
     public void startGame(final double height, final double width) {
         if (this.canStartGame()) {
             try {
-                WindowLauncherUtils.gameWithSideMenu(new Pair<>(height, width), this.model.getPlayers());
+                WindowLauncherUtils.gameWithSideMenu(new Pair<>(height, width), this.model.getPlayers(), this.model.getSelectedGameMode());
             } catch (Exception e) {
                 e.printStackTrace();
             }

@@ -2,11 +2,9 @@ package view;
 
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
-import javafx.scene.control.SplitPane;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
@@ -21,7 +19,6 @@ import util.MenuVariables;
 public class MainViewImpl extends MenuVariables implements MainView  {
 
     private static final double REDUCTION_OF_SIDE_MENU = 5;
-    private static final double SIZE_REDUCTION = 1.3;
 
     private final Stage stage;
     private final ViewElement topLeft;
@@ -35,7 +32,7 @@ public class MainViewImpl extends MenuVariables implements MainView  {
     // tutorial scroll pane
 
     /**
-     * @param stage    the primary stage
+     * @param screenDimension    the screen dimension
      * 
      * @param upLeft   the top side menu
      * 
@@ -56,8 +53,6 @@ public class MainViewImpl extends MenuVariables implements MainView  {
         this.center = center;
         this.topLeft = upLeft;
         this.bottomLeft = downLeft;
-
-        final Rectangle2D primaryScreenBounds = Screen.getPrimary().getVisualBounds();
 
         Scene scene = new Scene(anchor);
         anchor.prefHeightProperty().bind(scene.heightProperty());

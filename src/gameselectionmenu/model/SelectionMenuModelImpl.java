@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import model.LastStandingObjective;
+import model.GameRules;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.Race;
@@ -27,17 +27,21 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
     private int numberOfPlayers;
     private final List<Player> players;
     private final List<Race> races;
+    private final GameRules selectedGameMode;
 
     /**
      * Constructor.
      * 
      * @param numberOfPlayers is the number of player to show in default.
      * 
+     * @param gameMode the selected game mode for the game to be started
+     * 
      */
-    public SelectionMenuModelImpl(final int numberOfPlayers) {
+    public SelectionMenuModelImpl(final int numberOfPlayers, final GameRules gameMode) {
         this.numberOfPlayers = numberOfPlayers;
         players = new LinkedList<>();
         this.races = getRace();
+        this.selectedGameMode = gameMode;
     }
 
     private List<Race> getRace() {
@@ -116,10 +120,13 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
         }
         this.players.add(new PlayerImpl(name, id + 1,
                 races.stream().filter(r -> r.getRaceName().equals(raceName)).findFirst().get(),
-                new LastStandingObjective()));
-        // TODO: get initialValues and the Objective based on the GameMode selected and
-        // its relative GameRules
+                selectedGameMode.generateObjective()));
         return true;
+    }
+
+    @Override
+    public GameRules getSelectedGameMode() {
+        return this.selectedGameMode;
     }
 
 }

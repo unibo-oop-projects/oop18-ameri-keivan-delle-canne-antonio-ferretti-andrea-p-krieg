@@ -27,8 +27,8 @@ public class Carpentry extends AbstractResourceProducer {
         this.correctTerrains = new LinkedList<>();
         this.correctTerrains.add(TERRAIN);
         super.addBuildableTerrain(correctTerrains);
-        total = INITIAL_VALUE;
-        left = total;
+        this.total = INITIAL_VALUE;
+        this.left = this.total;
     }
 
     /** {@inheritDoc} **/
@@ -42,7 +42,12 @@ public class Carpentry extends AbstractResourceProducer {
     /** {@inheritDoc} **/
     @Override
     public int getQuantity() {
-        left = left - produced;
+        if (this.left - this.produced < 0) {
+            this.produced = this.left;
+            this.left = 0;
+            return this.produced;
+        }
+        this.left -= this.produced;
         return this.produced;
     }
 
