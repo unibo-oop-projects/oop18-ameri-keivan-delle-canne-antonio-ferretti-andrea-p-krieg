@@ -19,7 +19,7 @@ import newmodel.GameCommandsImpl;
 import newmodel.GameCommandsUsingSelection;
 import newmodel.GameCommandsUsingSelectionImpl;
 import view.BottomSideMenuView;
-import view.BottomSideMenuViewImpl;
+import view.BottomSideMenuView;
 import view.MainViewImpl;
 import view.MapView;
 import view.OverlayView;
@@ -37,7 +37,7 @@ public class Main extends Application {
 //        mainC.startGame();
         GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl();
         TopSideMenuView topSideMenuView = new TopSideMenuView();
-        BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
+        BottomSideMenuView bottomSideMenuView = new BottomSideMenuView();
         OverlayView overlayView = new OverlayView();
         MapView mapView = new MapView();
 

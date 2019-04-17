@@ -4,55 +4,58 @@ import java.util.List;
 import model.player.Player;
 
 /**
- * interfaccia model.
+ * The SelectionMenuModel interface represents the model part of the players
+ * selection menu. The menu includes the choice of the number of players and the
+ * relative race.
  */
 public interface SelectionMenuModel {
 
     /**
+     * Method that sets the current number of selected players.
      * 
-     * @return il numero di giocatori
+     * @param currentPlayers is the number of players to set.
+     */
+    void setCurrentPlayers(int currentPlayers);
+
+    /**
+     * @return the number of players currently selected by the user.
      */
     int getPlayerNumber();
 
     /**
-     * 
-     * @param currentPlayers numero attuale di giocatori.
+     * @return the minimum number of players that could be set.
      */
-    void setCurrentPlayers(int currentPlayers);
-
     int getMinimumPlayers();
 
+    /**
+     * @return the maximum number of players that could be set.
+     */
     int getMaximumPlayers();
 
     /**
-     * 
-     * @return la lista di giocatori
+     * @return the list of players declared.
      */
     List<Player> getPlayers();
 
     /**
-     * 
-     * @return la lista dei nomi delle razze
+     * @return the list with all the races available within the game.
      */
     List<String> getRaceNameList();
 
     /**
-     * se può essere aggiunto lo aggiungo.
+     * Method that checks if the player can be added, and if it can then adds it.
+     * The player will not be added if he has a race and / or a name already
+     * selected by another player.
      * 
-     * @param name     .
-     * @param raceName .
-     * @return true se è stato aggiunto.
+     * @param id       is the player id.
+     * @param name     is the name of the player to add.
+     * @param raceName is the race of the player to add.
+     * @return true if the player has been added.
      */
     boolean canAddThePlayer(int id, String name, String raceName);
 
     /**
-     * Initiate a new game with the given players.
-     */
-    void startGame();
-    
-    /**
-     * 
-     * @return true se ci sono tutti i player.
+     * @return true if the conditions to get the game to start are all met.
      */
     boolean canStart();
 

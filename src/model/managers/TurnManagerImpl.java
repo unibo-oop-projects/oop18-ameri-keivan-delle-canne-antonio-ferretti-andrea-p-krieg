@@ -3,6 +3,7 @@ package model.managers;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import model.map.ModifiableGameMap;
 import model.player.Player;
@@ -24,8 +25,7 @@ public class TurnManagerImpl implements TurnManager {
      * @param map     the map of the game
      */
     public TurnManagerImpl(final List<Player> players, final ModifiableGameMap map) {
-        this.inGamePlayers = players;
-        this.inGamePlayers.sort((x, y) -> x.getId() - y.getId());
+        this.inGamePlayers = players.stream().sorted((x, y) -> x.getId() - y.getId()).collect(Collectors.toList());
         this.actualGameMap = map;
         this.playerIterator = this.inGamePlayers.iterator();
         this.actualTurnPlayer = this.playerIterator.next();

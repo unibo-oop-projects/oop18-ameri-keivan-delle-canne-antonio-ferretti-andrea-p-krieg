@@ -1,10 +1,10 @@
 package gameselectionmenu.model;
 
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import application.Main;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
@@ -14,38 +14,37 @@ import model.player.PlayerImpl;
 import model.races.Race;
 
 /**
- * model.
- *
+ * SelectionMenuModelImpl is a class that implements the interface
+ * SelectionMenuModel. This class represents the model part of the player
+ * selection menu. It verifies that there are no players with the same race
+ * and/or the same name.
  */
 public class SelectionMenuModelImpl implements SelectionMenuModel {
 
     private static final int MINIMUM_PLAYERS = 2;
     private static final int MAXIMUM_PLAYERS = 4;
 
-    private final Main main;
-//   TODO: private final startmenu.model.ModelController menuModel;
     private int numberOfPlayers;
     private final List<Player> players;
     private final List<Race> races;
 
     /**
-     * @param numberOfPlayers numero di giocatori
+     * Constructor.
      * 
-     * @param model           the model which gives informations about the GameMode
+     * @param numberOfPlayers is the number of player to show in default.
+     * 
      */
-    public SelectionMenuModelImpl(final int numberOfPlayers/* , final startmenu.model.ModelController model */) {
+    public SelectionMenuModelImpl(final int numberOfPlayers) {
         this.numberOfPlayers = numberOfPlayers;
         players = new LinkedList<>();
         this.races = getRace();
-        this.main = new Main();
-//        this.menuModel = model;
     }
 
     private List<Race> getRace() {
         final List<Race> racesList = new LinkedList<>();
         try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.races").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.races.Race"); //TODO: metti scanResult.getClasspath()
-            List<String> widgetClassNames = widgetClasses.getNames();
+            final ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.races.Race");
+            final List<String> widgetClassNames = widgetClasses.getNames();
             widgetClassNames.remove("model.races.RaceImpl");
 
             widgetClassNames.forEach(i -> {
@@ -60,7 +59,7 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
                 }
             });
         }
-        return racesList;
+        return Collections.unmodifiableList(racesList);
     }
 
     /** {@inheritDoc} **/
@@ -68,9 +67,6 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
     public void setCurrentPlayers(final int currentPlayers) {
         if (this.numberOfPlayers > currentPlayers) {
             players.stream().filter(p -> p.getId() > currentPlayers).forEach(p -> players.remove(p));
-            System.out.println(numberOfPlayers);
-            System.out.println(currentPlayers);
-            System.out.println(players.size());
         }
         this.numberOfPlayers = currentPlayers;
     }
@@ -96,13 +92,13 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
     /** {@inheritDoc} **/
     @Override
     public List<Player> getPlayers() {
-        return this.players;
+        return Collections.unmodifiableList(this.players);
     }
 
     /** {@inheritDoc} **/
     @Override
-    public List<String> getRaceNameList() {
-        return races.stream().map(r -> r.getRaceName()).collect(Collectors.toList());
+    public List<String> getRaceNameList() { // TODO: è esagerato?
+        return Collections.unmodifiableList(races.stream().map(r -> r.getRaceName()).collect(Collectors.toList()));
     }
 
     /** {@inheritDoc} **/
@@ -121,51 +117,9 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
         this.players.add(new PlayerImpl(name, id + 1,
                 races.stream().filter(r -> r.getRaceName().equals(raceName)).findFirst().get(),
                 new LastStandingObjective()));
-        // TODO get initialValues and the Objective based on the GameMode selected and
+        // TODO: get initialValues and the Objective based on the GameMode selected and
         // its relative GameRules
         return true;
     }
-
-    /** {@inheritDoc} **/
-    @Override
-    public void startGame() {
-        if (this.canStart()) {
-            try {
-                //TODO:metti qualcosa.
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        } else {
-            throw new IllegalStateException();
-        }
-    }
-
-//    TODO:private void start() {
-//        GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl(this.players);
-//        TopSideMenuView topSideMenuView = new TopSideMenuView();
-//        BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
-//        OverlayView overlayView = new OverlayView();
-//        MapView mapView = new MapView();
-//
-//        OverlayViewController overlayViewController = new OverlayViewControllerImpl(overlayView);
-//        TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model,
-//                overlayViewController);
-//        topSideMenuView.setMenuController(topSideMenuController);
-//        BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView, model);
-//        bottomSideMenuView.setMenuController(bottomSideMenuController);
-//        MapController mapController = new MapController(mapView, model);
-//        mapView.setController(mapController);
-//
-//        final MainControllerObserver main = new MainControllerObserverImpl(
-//                new MainViewImpl(new Stage(), topSideMenuView, bottomSideMenuView, mapView));
-//        main.addController(mapController);
-//        main.addController(topSideMenuController);
-//        main.addController(bottomSideMenuController);
-//        topSideMenuController.addObserver(main);
-//        bottomSideMenuController.addObserver(main);
-//        mapController.addObserver(main);
-//        model.nextTurn();
-//        main.update();
-//    }
 
 }

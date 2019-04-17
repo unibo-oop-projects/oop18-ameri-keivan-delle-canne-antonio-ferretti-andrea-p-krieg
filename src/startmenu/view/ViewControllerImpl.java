@@ -1,9 +1,5 @@
 package startmenu.view;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
-
-
 import javafx.animation.FadeTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -15,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
@@ -23,28 +20,22 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.util.Pair;
 import startmenu.controller.MainController;
+import util.MenuVariables;
 
 /**
  * This is the view for the main menu.
  */
-public class ViewControllerImpl implements ViewController {
+public class ViewControllerImpl extends MenuVariables implements ViewController {
 
-    private static final String SEPARATOR = System.getProperty("file.separator");
-    private static final Dimension SCREENSIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double WIDTH = SCREENSIZE.getWidth() / 1.2;
-    private static final double HEIGHT = SCREENSIZE.getHeight() / 1.2;
     private static final double SPACING = 15;
     private static final double HEIGHT_DIFFERENCE_MENU = 1.6;
     private static final double INITIAL_FADE_VALUE = 1;
     private static final double FINAL_FADE_VALUE = 0.2;
-    private static final Font FONT = Font.font("", FontWeight.BOLD, 36);
 
     private int currentItem = 0;
     private VBox menuBox;
@@ -60,6 +51,9 @@ public class ViewControllerImpl implements ViewController {
         this.stage = new Stage();
         this.stage.setHeight(screenDimension.getKey());
         this.stage.setWidth(screenDimension.getValue());
+        this.stage.setMinHeight(HEIGHT_MIN);
+        this.stage.setMinWidth(WIDTH_MIN);
+        stage.getIcons().add(new Image(MENU_ICON));
     }
 
     /** {@inheritDoc} **/
@@ -98,8 +92,7 @@ public class ViewControllerImpl implements ViewController {
 
     private Parent createContent() {
         final Pane root = new Pane();
-        root.setPrefSize(WIDTH, HEIGHT);
-
+        root.setPrefSize(stage.getWidth(), stage.getHeight());
         final ImageView bg = new ImageView("menu" + SEPARATOR + "main" + SEPARATOR + "start_background.jpg");
         bg.fitHeightProperty().bind(root.heightProperty());
         bg.fitWidthProperty().bind(root.widthProperty());
@@ -147,7 +140,7 @@ public class ViewControllerImpl implements ViewController {
             setAlignment(Pos.CENTER);
 
             text = new Text(name);
-            text.setFont(FONT);
+            text.setFont(GREATER_FONT);
 
             getChildren().add(text);
             setActive(false);
@@ -172,7 +165,7 @@ public class ViewControllerImpl implements ViewController {
     @Override
     public void draw() {
         currentItem = 0;
-        Scene scene = new Scene(createContent());
+        final Scene scene = new Scene(createContent());
         scene.setOnKeyPressed(e -> {
             if (e.getCode().equals(KeyCode.UP)) {
                 if (currentItem > 0) {
@@ -214,7 +207,7 @@ public class ViewControllerImpl implements ViewController {
         final Alert alert = new Alert(AlertType.NONE);
         alert.setTitle("Choose Game Mode");
         alert.setHeaderText(null);
-        DialogPane dialogPane = alert.getDialogPane();
+        final DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
         dialogPane.setContent(gameModeDialogContent(alert));
         alert.showAndWait();
@@ -227,7 +220,7 @@ public class ViewControllerImpl implements ViewController {
         main.getGameModes().forEach(mode -> {
             final int col = this.main.getGameModes().indexOf(mode);
             final Label text = new Label(mode.getDescription());
-            text.setFont(FONT);
+            text.setFont(GREATER_FONT);
             final Button button = new Button("Choose");
             button.setOnAction(e -> {
                 alert.close();
@@ -257,8 +250,8 @@ public class ViewControllerImpl implements ViewController {
         });
 
         this.stage.setScene(credScene);
-        this.stage.setHeight(HEIGHT);
-        this.stage.setWidth(WIDTH);
+        this.stage.setHeight(stage.getHeight());
+        this.stage.setWidth(stage.getWidth());
         creditsImage.fitHeightProperty().bind(credScene.heightProperty());
         creditsImage.fitWidthProperty().bind(credScene.widthProperty());
         this.stage.centerOnScreen();

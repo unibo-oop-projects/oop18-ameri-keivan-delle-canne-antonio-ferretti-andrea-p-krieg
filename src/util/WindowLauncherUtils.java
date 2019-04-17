@@ -23,10 +23,11 @@ import startmenu.controller.MainControllerImpl;
 import startmenu.model.ModelControllerImpl;
 import startmenu.view.ViewControllerImpl;
 import view.BottomSideMenuView;
-import view.BottomSideMenuViewImpl;
+import view.BottomSideMenuView;
 import view.MainViewImpl;
 import view.MapView;
 import view.OverlayView;
+import view.SideMenuViewAbstract;
 import view.TopSideMenuView;
 
 public class WindowLauncherUtils {
@@ -46,7 +47,7 @@ public class WindowLauncherUtils {
     public static void gameWithSideMenu(final Pair<Double, Double> screenDimension, final List<Player> players) {
         final GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl(players);
         final TopSideMenuView topSideMenuView = new TopSideMenuView();
-        final BottomSideMenuView bottomSideMenuView = new BottomSideMenuViewImpl();
+        final BottomSideMenuView bottomSideMenuView = new BottomSideMenuView();
         final OverlayView overlayView = new OverlayView();
         final MapView mapView = new MapView();
         final OverlayViewController overlayViewController = new OverlayViewControllerImpl(overlayView);

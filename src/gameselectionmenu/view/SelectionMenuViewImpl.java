@@ -15,6 +15,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -24,14 +25,14 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.util.Pair;
+import util.MenuVariables;
 
 /**
  * implementazione view.
  *
  */
-public class SelectionMenuViewImpl implements SelectionMenuView {
+public class SelectionMenuViewImpl extends MenuVariables implements SelectionMenuView {
 
-    private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String BACKGROUND = "menu" + SEPARATOR + "start" + SEPARATOR + "background.png";
     private static final String START_GAME = "Start Game";
     private static final String SELECTION_FIRST_TEXT = "Player name: ";
@@ -41,11 +42,6 @@ public class SelectionMenuViewImpl implements SelectionMenuView {
     private static final String SLIDER_SECOND_TEXT = "Players: ";
     private static final String ALERT_TITLE = "The information entered is insufficient or incorrect.";
     private static final String ALERT_INFORMATION_TEXT = "Each player must have a name and a race, and their values must be different to all other players.";
-    private static final Font FONT_1 = Font.font("", FontWeight.BOLD, 24);
-    private static final Font FONT_2 = Font.font("", FontWeight.BOLD, 14);
-    private static final Dimension SCREENSIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double WIDTH = SCREENSIZE.getWidth() / 1.2;
-    private static final double HEIGHT = SCREENSIZE.getHeight() / 1.2;
     private static final double SPACING = 15;
     private static final double CHILDREN_SPACING = 10;
     private static final double PADDING = 30;
@@ -65,9 +61,12 @@ public class SelectionMenuViewImpl implements SelectionMenuView {
         this.stage = new Stage();
         this.stage.setHeight(screenDimension.getKey());
         this.stage.setWidth(screenDimension.getValue());
+        this.stage.setMinHeight(HEIGHT_MIN);
+        this.stage.setMinWidth(WIDTH_MIN);
         this.controllerSet = false;
         this.startGame = new Button(START_GAME);
         this.playersBox = new HBox(SPACING);
+        stage.getIcons().add(new Image(MENU_ICON));
     }
 
     /**{@inheritDoc}**/@Override
@@ -90,7 +89,7 @@ public class SelectionMenuViewImpl implements SelectionMenuView {
 
     private Parent createContent() {
         final BorderPane rootPane = new BorderPane();
-        rootPane.setPrefSize(WIDTH, HEIGHT);
+        rootPane.setPrefSize(stage.getWidth(), stage.getHeight());
         final ImageView bg = new ImageView(BACKGROUND);
         bg.fitHeightProperty().bind(rootPane.heightProperty());
         bg.fitWidthProperty().bind(rootPane.widthProperty());
@@ -115,8 +114,8 @@ public class SelectionMenuViewImpl implements SelectionMenuView {
         // create label
         final Label firstLabel = new Label(SLIDER_FIRST_TEXT);
         final Label secondLabel = new Label(SLIDER_SECOND_TEXT + controller.getCurrentPlayers());
-        firstLabel.setFont(FONT_1);
-        secondLabel.setFont(FONT_1);
+        firstLabel.setFont(MEDIUM_FONT);
+        secondLabel.setFont(MEDIUM_FONT);
 
         // set the color of the texts
         firstLabel.setTextFill(Color.BLACK);
@@ -132,7 +131,7 @@ public class SelectionMenuViewImpl implements SelectionMenuView {
         slider.setSnapToTicks(true); // without intermediate values
         slider.setMajorTickUnit(1);
         slider.setMinorTickCount(0);
-        slider.setMaxWidth(WIDTH / SLIDER_WIDTH_REDUCER); 
+        slider.setMaxWidth(WIDTH_DEFAULT / SLIDER_WIDTH_REDUCER); 
 
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
             secondLabel.setText(SLIDER_SECOND_TEXT + Math.round(newVal.doubleValue()));
@@ -153,16 +152,16 @@ public class SelectionMenuViewImpl implements SelectionMenuView {
         final Label secondLabel = new Label(SELECTION_SECOND_TEXT);
         final Button button = new Button(PLAYER_BOX_BUTTON_TEXT);
 
-        firstLabel.setFont(FONT_2);
-        secondLabel.setFont(FONT_2);
-        button.setFont(FONT_2);
+        firstLabel.setFont(LOWER_FONT);
+        secondLabel.setFont(LOWER_FONT);
+        button.setFont(LOWER_FONT);
         // set the color of the texts
         firstLabel.setTextFill(Color.BLACK);
         secondLabel.setTextFill(Color.BLACK);
         button.setTextFill(Color.BLACK);
 
         final TextField textField = new TextField();
-        textField.setMaxWidth(WIDTH / TEXTFIELD_WIDTH_REDUCER);
+        textField.setMaxWidth(WIDTH_DEFAULT / TEXTFIELD_WIDTH_REDUCER);
         final ComboBox<String> comboBox = new ComboBox<>();
         comboBox.getItems().addAll(controller.getRaceNameList());
         button.setOnAction(e -> {
