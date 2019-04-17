@@ -24,4 +24,9 @@ public interface MainController {
      */
     List<GameRules> getGameModes();
 
+    /**
+     * @param index the index of the game mode in the list
+     */
+    void setGameMode(int index);
+
 }

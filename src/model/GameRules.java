@@ -14,12 +14,6 @@ public interface GameRules {
 
     /**
      * 
-     * @return the selected number of players for this game
-     */
-    int numberOfPlayers();
-
-    /**
-     * 
      * @return an objective, can be random depending on the game mode
      */
     Objective generateObjective();

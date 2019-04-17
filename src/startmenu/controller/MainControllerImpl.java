@@ -30,7 +30,8 @@ public class MainControllerImpl implements MainController {
         this.stage = stage;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void callGameMenu() {
         try {
             WindowLauncherUtils.playerSelectMenuLaucnher(stage);
@@ -39,14 +40,22 @@ public class MainControllerImpl implements MainController {
         }
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void showMenu() {
         this.view.draw();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public List<GameRules> getGameModes() {
         return this.model.getGameMode();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public void setGameMode(final int index) {
+        this.model.setGameMode(index);
     }
 
 }

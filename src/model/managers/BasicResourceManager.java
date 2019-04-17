@@ -12,7 +12,7 @@ import model.resources.Resource;
 /**
  * The ResourceManager for the Basic Resources.
  */
-public class BasicResourceManager extends AbstractResourceManagerImpl {
+public class BasicResourceManager extends AbstractResourceManager {
 
     /**
      * @param players       the players to be managed
@@ -44,10 +44,8 @@ public class BasicResourceManager extends AbstractResourceManagerImpl {
     public void decreaseMax(final Player player, final int quantity) {
         for (Entry<Resource, Integer> e : this.getMaxResources(player).entrySet()) {
             this.setMaxResourceQuantity(player, e.getKey(), e.getValue() - quantity * e.getKey().getModifier().orElse(1));
-//            e.setValue(e.getValue() - quantity * e.getKey().getModifier().orElse(1));
             if (!e.getKey().getName().equals("Population") && this.getGlobalResources(player).get(e.getKey()) > this.getMaxResources(player).get(e.getKey())) {
                 this.setGlobalResourceQuantity(player, e.getKey(), e.getValue());
-//                this.setGlobalResources(player).put(e.getKey(), this.getMaxResources(player).get(e.getKey()));
             }
         }
     }

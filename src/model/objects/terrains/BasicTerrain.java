@@ -29,7 +29,7 @@ public class BasicTerrain extends AbstractGameObject implements Terrain {
 
     /**{@inheritDoc}**/@Override
     public String getDescription() {
-        return ID; //GRASS
+        return ID;
     }
 
 }

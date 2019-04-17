@@ -40,10 +40,9 @@ public class ViewControllerImpl implements ViewController {
     private static final double WIDTH = SCREENSIZE.getWidth() / 1.2;
     private static final double HEIGHT = SCREENSIZE.getHeight() / 1.2;
     private static final double SPACING = 15;
-    private static final double HEIGHT_DIFFERENCE_MENU = 1.6;
-    private static final double INITIAL_FADE_VALUE = 1;
-    private static final double FINAL_FADE_VALUE = 0.2;
-    private static final Font FONT = Font.font("", FontWeight.BOLD, 36);
+    private static final double HEIGHT_DIFFERENCE_MENU = 1.25;
+    private static final Font MENU_FONT = Font.font("", FontWeight.BOLD, 36);
+    private static final Font MODE_FONT = Font.font("", FontWeight.BOLD, 24);
 
     private int currentItem = 0;
     private VBox menuBox;
@@ -69,30 +68,6 @@ public class ViewControllerImpl implements ViewController {
         this.mainSet = true;
     }
 
-    private static class ContentFrame extends StackPane {
-        ContentFrame(final Node content) {
-            setAlignment(Pos.CENTER_LEFT);
-
-            getChildren().add(content);
-        }
-    }
-
-    private Node createMidContent() {
-        final ImageView title = new ImageView();
-        // TODO this has to be in the controller.
-        // title.setImage(new Image("menu" + SEPARATOR + "main" + SEPARATOR +
-        // "title.png"));
-
-        final FadeTransition fade = new FadeTransition(Duration.seconds(5), title);
-        fade.setDelay(Duration.millis(SPACING));
-        fade.setFromValue(INITIAL_FADE_VALUE);
-        fade.setToValue(FINAL_FADE_VALUE);
-        fade.setAutoReverse(true);
-        fade.setCycleCount(FadeTransition.INDEFINITE);
-        fade.play();
-        return title;
-    }
-
     private Parent createContent() {
         final Pane root = new Pane();
         root.setPrefSize(WIDTH, HEIGHT);
@@ -100,11 +75,6 @@ public class ViewControllerImpl implements ViewController {
         final ImageView bg = new ImageView("menu" + SEPARATOR + "main" + SEPARATOR + "start_background.jpg");
         bg.fitHeightProperty().bind(root.heightProperty());
         bg.fitWidthProperty().bind(root.widthProperty());
-
-        final ContentFrame frame = new ContentFrame(createMidContent());
-        frame.prefHeightProperty().bind(root.heightProperty().divide(HEIGHT_DIFFERENCE_MENU));
-        frame.prefWidthProperty().bind(root.widthProperty());
-        frame.setAlignment(Pos.CENTER);
 
         final MenuItem startGame = new MenuItem("Start Game");
         startGame.setOnActivate(() -> this.newGame());
@@ -119,14 +89,13 @@ public class ViewControllerImpl implements ViewController {
         mode.setOnActivate(() -> this.chooseGameMode());
 
         this.menuBox = new VBox(10, startGame, mode, credits, exit);
-        this.menuBox.prefHeightProperty().bind(frame.heightProperty().multiply(2));
-        this.menuBox.prefWidthProperty().bind(root.widthProperty());
         this.menuBox.setAlignment(Pos.CENTER);
+        this.menuBox.prefHeightProperty().bind(root.heightProperty().multiply(HEIGHT_DIFFERENCE_MENU));
+        this.menuBox.prefWidthProperty().bind(root.widthProperty());
 
         this.getMenuItem(0).setActive(true);
 
         root.getChildren().add(bg);
-        root.getChildren().add(frame);
         root.getChildren().add(menuBox);
         return root;
     }
@@ -144,7 +113,7 @@ public class ViewControllerImpl implements ViewController {
             setAlignment(Pos.CENTER);
 
             text = new Text(name);
-            text.setFont(FONT);
+            text.setFont(MENU_FONT);
 
             getChildren().add(text);
             setActive(false);
@@ -224,9 +193,10 @@ public class ViewControllerImpl implements ViewController {
         main.getGameModes().forEach(mode -> {
             final int col = this.main.getGameModes().indexOf(mode);
             final Label text = new Label(mode.getDescription());
-            text.setFont(FONT);
+            text.setFont(MODE_FONT);
             final Button button = new Button("Choose");
             button.setOnAction(e -> {
+                this.main.setGameMode(col);
                 alert.close();
             });
             gridPane.add(text, 0, col);

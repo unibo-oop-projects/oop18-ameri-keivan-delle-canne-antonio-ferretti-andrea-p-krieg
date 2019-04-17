@@ -2,7 +2,6 @@ package startmenu.model;
 
 import java.util.List;
 
-import javafx.stage.Stage;
 import model.GameRules;
 
 /**
@@ -15,4 +14,14 @@ public interface ModelController {
      * @return the possible GameRules to be chosen
      */
     List<GameRules> getGameMode();
+
+    /**
+     * @param index the index of the game mode in the list
+     */
+    void setGameMode(int index);
+
+    /**
+     * @return the game mode chosen
+     */
+    GameRules getChosenGameMode();
 }

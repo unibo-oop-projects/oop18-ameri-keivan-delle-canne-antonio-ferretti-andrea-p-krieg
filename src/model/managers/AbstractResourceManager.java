@@ -12,7 +12,7 @@ import model.resources.Resource;
 /**
  * The manager of the resources.
  */
-public abstract class AbstractResourceManagerImpl implements ResourceManager {
+public abstract class AbstractResourceManager implements ResourceManager {
 
     private Map<Player, Map<Resource, Integer>> globalResources;
     private Map<Player, Map<Resource, Integer>> maxResources;
@@ -24,7 +24,7 @@ public abstract class AbstractResourceManagerImpl implements ResourceManager {
      * 
      * @param maxValues     the max values for each resource
      */
-    public AbstractResourceManagerImpl(final List<Player> players, final int initialValues, final int maxValues) {
+    public AbstractResourceManager(final List<Player> players, final int initialValues, final int maxValues) {
         this.globalResources = new HashMap<>();
         this.maxResources = new HashMap<>();
         players.forEach(p -> this.globalResources.put(p, this.getResource(initialValues)));

@@ -42,6 +42,11 @@ public class Mine extends AbstractResourceProducer {
     /** {@inheritDoc} **/
     @Override
     public int getQuantity() {
+        if (this.left - this.produced < 0) {
+            this.produced = this.left;
+            this.left = 0;
+            return this.produced;
+        }
         left = left - produced;
         return this.produced;
     }

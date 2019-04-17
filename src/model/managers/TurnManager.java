@@ -2,6 +2,7 @@ package model.managers;
 
 import java.util.Optional;
 
+import model.map.ObservableGameMap;
 import model.player.Player;
 
 /**
@@ -15,9 +16,11 @@ public interface TurnManager {
     void nextTurn();
 
     /**
+     * @param map the map to be passed to the objective's checks
+     * 
      * @return the winner player if it has win
      */
-    Optional<Player> getWinner();
+    Optional<Player> getWinner(ObservableGameMap map);
 
     /**
      * @return the player actually going through his turn

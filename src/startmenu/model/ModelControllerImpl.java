@@ -5,25 +5,18 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-import application.StartGameMenu;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import javafx.stage.Stage;
 import model.GameRules;
+import model.LastAliveGameMode;
 
 /**
  * Handles the communications by the controller.
  */
 public class ModelControllerImpl implements ModelController {
 
-
-    /**
-     * Initiate the model.
-     */
-    public ModelControllerImpl() {
-    }
-
+    private GameRules mode = LastAliveGameMode.getLastAliveGameMode();
 
     /** {@inheritDoc} **/
     @Override
@@ -43,7 +36,8 @@ public class ModelControllerImpl implements ModelController {
             widgetClassNames.forEach(i -> {
                 try {
                     final Class<?> clazz = Class.forName(i);
-                    final GameRules rule = (GameRules) clazz.getDeclaredMethod("get" + clazz.getSimpleName()).invoke(clazz);
+                    final GameRules rule = (GameRules) clazz.getDeclaredMethod("get" + clazz.getSimpleName())
+                            .invoke(clazz);
                     gameRules.add((GameRules) rule);
                 } catch (ClassNotFoundException e) {
                     throw new IllegalAccessError();
@@ -61,6 +55,18 @@ public class ModelControllerImpl implements ModelController {
             });
         }
         return gameRules;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public void setGameMode(final int index) {
+        this.mode = this.getGameRules().get(index);
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public GameRules getChosenGameMode() {
+        return this.mode;
     }
 
 }

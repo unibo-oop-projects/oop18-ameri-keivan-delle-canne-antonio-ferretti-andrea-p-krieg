@@ -14,7 +14,7 @@ public class OwnCitiesGameMode implements GameRules {
     private static final int INITIAL_VALUES = 100;
     private static final int MAX_VALUES = 5000;
 
-    private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(15, 15);
+    private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(20, 20);
 
     /**
      * @return the singleton
@@ -31,12 +31,6 @@ public class OwnCitiesGameMode implements GameRules {
 
     /** {@inheritDoc} **/
     @Override
-    public int numberOfPlayers() {
-        return 2;
-    }
-
-    /** {@inheritDoc} **/
-    @Override
     public Objective generateObjective() {
         return new CitiesOwnedObjective();
     }
@@ -47,16 +41,22 @@ public class OwnCitiesGameMode implements GameRules {
         return INITIAL_VALUES;
     }
 
-    /** @inheritDoc} **/
+    /** @{inheritDoc} **/
     @Override
     public int getMaxValues() {
         return MAX_VALUES;
     }
 
-    /** @inheritDoc} **/
+    /** @{inheritDoc} **/
     @Override
     public String getDescription() {
         return DESCRIPTION + "\n" + LONG_DESCRIPTION;
+    }
+
+    /** @{inheritDoc} **/
+    @Override
+    public String toString() {
+        return this.getDescription();
     }
 
 }

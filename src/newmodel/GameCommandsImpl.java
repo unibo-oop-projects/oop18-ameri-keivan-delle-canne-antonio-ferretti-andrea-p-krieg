@@ -48,6 +48,7 @@ import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
+import model.resources.BasicResources;
 import model.resources.Resource;
 import util.Coordinates;
 
@@ -78,7 +79,7 @@ public class GameCommandsImpl implements GameCommands {
         this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
-        this.turnManager = new TurnManagerImpl(players, this.map);
+        this.turnManager = new TurnManagerImpl(players);
         this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
     }//TODO: ELIMINA 
     
@@ -91,7 +92,7 @@ public class GameCommandsImpl implements GameCommands {
         this.skillTreesManager = new SkillTreeManagerImpl(players);
         this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
                 this.skillTreesManager);
-        this.turnManager = new TurnManagerImpl(players, this.map);
+        this.turnManager = new TurnManagerImpl(players);
         this.resources = new BasicResourceManager(players, this.rules.getInitialValues(), this.rules.getMaxValues());
     }
 
@@ -156,6 +157,7 @@ public class GameCommandsImpl implements GameCommands {
         defenderUnit.takeDamage(calculateDamage(attackerCords, defenderCords));
         if (defenderUnit.isDead()) {
             this.map.removeUnit(defenderCords);
+            this.resources.decreaseResource(defenderUnit.getOwner().get(), BasicResources.POPULATION, defenderUnit.getCost().getCost().get().get(BasicResources.POPULATION));
             if (attackerUnit.movesAfterKill() && getInUnitMovementReachCases(attackerCords).contains(defenderCords)) {
                 replaceUnitOnMap(attackerCords, defenderCords);
                 return Optional.of(defenderCords);
@@ -164,6 +166,7 @@ public class GameCommandsImpl implements GameCommands {
             attackerUnit.takeDamage(calculateDamage(defenderCords, attackerCords));
             if (attackerUnit.isDead()) {
                 this.map.removeUnit(attackerCords);
+                this.resources.decreaseResource(getCurrentPlayer(), BasicResources.POPULATION, attackerUnit.getCost().getCost().get().get(BasicResources.POPULATION));
                 return Optional.empty();
             }
         }
@@ -173,8 +176,8 @@ public class GameCommandsImpl implements GameCommands {
     private int calculateDamage(final Coordinates damagerUnitPosition, final Coordinates damagedUnitPosition) {
         Optional<Structure> structure = this.map.getStructure(damagedUnitPosition);
         int damage = this.map.getUnit(damagerUnitPosition).get().getStrength();
-        if (structure.isPresent() && structure.get() instanceof Capital) {
-            damage *= ((Capital) structure.get()).getDefenseBoost();
+        if (structure.isPresent() && structure.get() instanceof Capital && structure.get().getOwner().get().equals(this.map.getUnit(damagedUnitPosition).get().getOwner().get())) {
+            damage /= ((Capital) structure.get()).getDefenseBoost();
         }
         return damage;
     }
@@ -349,7 +352,7 @@ public class GameCommandsImpl implements GameCommands {
             this.beginningOfTurn();
             Optional.empty();
             this.firstTurn = false;
-        } else if (this.turnManager.getWinner().isPresent()) {
+        } else if (this.turnManager.getWinner(this.map).isPresent()) {
             System.out.println(this.turnManager.getTurnPlayer().getName() + " won!");
         } else {
             this.turnManager.nextTurn();
@@ -407,7 +410,7 @@ public class GameCommandsImpl implements GameCommands {
     /** {@inheritDoc} **/
     @Override
     public Optional<Player> getWinnerPlayer() {
-        return this.turnManager.getWinner();
+        return this.turnManager.getWinner(this.map);
     }
 
     /** {@inheritDoc} **/

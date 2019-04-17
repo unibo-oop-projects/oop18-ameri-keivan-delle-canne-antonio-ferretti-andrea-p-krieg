@@ -12,10 +12,9 @@ public class LastAliveGameMode implements GameRules {
     private static final String LONG_DESCRIPTION = "The last Player surviving wins the game";
     private static final LastAliveGameMode SINGLETON = new LastAliveGameMode();
 
-    private static final int INITIAL_VALUES = 10000;
+    private static final int INITIAL_VALUES = 200;
     private static final int MAX_VALUES = 10000;
 
-    private final int nOfPlayers = 2;
     private final Pair<Integer, Integer> mapSize = new Pair<Integer, Integer>(20, 20);
 
     /**
@@ -33,12 +32,6 @@ public class LastAliveGameMode implements GameRules {
 
     /** {@inheritDoc} **/
     @Override
-    public int numberOfPlayers() {
-        return this.nOfPlayers;
-    }
-
-    /** {@inheritDoc} **/
-    @Override
     public Objective generateObjective() {
         return new LastStandingObjective();
     }
@@ -49,14 +42,22 @@ public class LastAliveGameMode implements GameRules {
         return INITIAL_VALUES;
     }
 
-    /** @inheritDoc} **/ @Override
+    /** @inheritDoc} **/
+    @Override
     public int getMaxValues() {
         return MAX_VALUES;
     }
 
-    /** @inheritDoc} **/ @Override
+    /** @inheritDoc} **/
+    @Override
     public String getDescription() {
         return DESCRIPTION + "\n" + LONG_DESCRIPTION;
+    }
+
+    /** @{inheritDoc} **/
+    @Override
+    public String toString() {
+        return this.getDescription();
     }
 
 }

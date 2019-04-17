@@ -1,7 +1,6 @@
 package view;
 
 import java.awt.Toolkit;
-import java.util.Map.Entry;
 import java.util.stream.IntStream;
 
 import controller.TopSideMenuController;
@@ -15,16 +14,16 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontSmoothingType;
 import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import model.resources.Resource;
 
 /**
  * The graphical part of the top side of the side menu.
@@ -43,6 +42,7 @@ public class TopSideMenuView implements SecondaryView {
     private static final double GRID_PADDING = 25;
     private static final double MENU_PADDING = 8;
     private static final double MENU_SPACING = 8;
+    private static final double MULTIPLIER_PER_FONT = 3;
     private static final String SEPARATOR = System.getProperty("file.separator");
     private static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
 
@@ -53,8 +53,10 @@ public class TopSideMenuView implements SecondaryView {
     private final VBox top = new VBox();
     private final Button turn = new Button(TURN_BUTTON);
     private final Button exit = new Button(EXIT_GAME_BUTTON);
+    // TODO: try with a Text field
     private final TextArea info = new TextArea();
     private boolean controllerSet;
+    private int lines = 0;
 
     /**
      * Starts the side menu.
@@ -68,7 +70,9 @@ public class TopSideMenuView implements SecondaryView {
         this.top.setAlignment(Pos.CENTER);
 
         this.info.setFont(FONT);
+        this.info.autosize();
         this.info.setEditable(false);
+        this.info.setMouseTransparent(true);
         this.info.setFocusTraversable(false);
         this.info.prefHeightProperty().bind(this.top.heightProperty());
         this.info.prefWidthProperty().bind(this.top.widthProperty());
@@ -82,6 +86,15 @@ public class TopSideMenuView implements SecondaryView {
         this.top.getChildren().addAll(this.info, buttonsHBox);
     }
 
+    private int calculateMaxHeight() {
+        this.controller.getPlayerInfo().chars().forEach(c -> {
+            if (c == '\n') {
+                lines++;
+            }
+        });
+        return lines;
+    }
+
     /**
      * @param controller the controller for this view
      */
@@ -93,6 +106,7 @@ public class TopSideMenuView implements SecondaryView {
         this.controllerSet = true;
         this.turn.setOnAction(e -> this.controller.notifyObserver());
         this.exit.setOnAction(e -> this.controller.exitGame());
+        this.top.setMaxHeight(calculateMaxHeight() * FONT.getSize() * MULTIPLIER_PER_FONT);
     }
 
     /** {@inheritDoc} **/
