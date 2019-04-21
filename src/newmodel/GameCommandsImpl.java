@@ -65,31 +65,6 @@ public class GameCommandsImpl implements GameCommands {
 
     /**
      * the Game constructor.
-     * @param players
-     * @param rules
-     */
-    public GameCommandsImpl() {
-        this.rules = LastAliveGameMode.getLastAliveGameMode();
-        final GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
-        // this.players = TODO will be retrieved from the selection menu
-        final List<Player> players = new LinkedList<>();
-        players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
-        this.skillTreesManager = new SkillTreeManagerImpl(players);
-        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
-                this.skillTreesManager);
-        this.turnManager = new TurnManagerImpl(players);
-        this.resources = new BasicResourceManager(players, this.rules.getInitialValues());
-    }// TODO: ELIMINA
-
-    private static <X> List<X> defend(final List<X> list) {
-        return new LinkedList<X>(list);
-    }
-
-    /**
-     * the Game constructor.
      */
     public GameCommandsImpl(final List<Player> players, final GameRules rules) {
         this(players, getDefaultGameMapGeneration(players, rules.getMapSize()), rules);
@@ -180,8 +155,7 @@ public class GameCommandsImpl implements GameCommands {
         defenderUnit.takeDamage(calculateDamage(attackerCords, defenderCords));
         if (defenderUnit.isDead()) {
             this.map.removeUnit(defenderCords);
-            this.resources.decreaseResource(defenderUnit.getOwner().get(), BasicResources.POPULATION,
-                    defenderUnit.getCost().getCost().get().get(BasicResources.POPULATION));
+            removePopulation(defenderUnit);
             if (attackerUnit.movesAfterKill() && getInUnitMovementReachCases(attackerCords).contains(defenderCords)) {
                 replaceUnitOnMap(attackerCords, defenderCords);
                 return Optional.of(defenderCords);
@@ -190,12 +164,20 @@ public class GameCommandsImpl implements GameCommands {
             attackerUnit.takeDamage(calculateDamage(defenderCords, attackerCords));
             if (attackerUnit.isDead()) {
                 this.map.removeUnit(attackerCords);
-                this.resources.decreaseResource(getCurrentPlayer(), BasicResources.POPULATION,
-                        attackerUnit.getCost().getCost().get().get(BasicResources.POPULATION));
+                removePopulation(attackerUnit);
                 return Optional.empty();
             }
         }
         return Optional.of(attackerCords);
+    }
+
+    private void removePopulation(final Unit unit) {
+        if (unit instanceof Vehicle && ((Vehicle) unit).getPassenger().isPresent()) {
+            removePopulation(((Vehicle) unit).getPassenger().get());
+        } else {
+            this.resources.decreaseResource(unit.getOwner().get(), BasicResources.POPULATION,
+                    unit.getCost().getCost().get().get(BasicResources.POPULATION));
+        }
     }
 
     private int calculateDamage(final Coordinates damagerUnitPosition, final Coordinates damagedUnitPosition) {
@@ -324,7 +306,7 @@ public class GameCommandsImpl implements GameCommands {
                 listOfCoords.add(new Coordinates(i, j));
             }
         }
-        return defend(listOfCoords);
+        return (listOfCoords);
     }
 
     private List<Unit> getAllPlayerUnit() {
@@ -341,13 +323,13 @@ public class GameCommandsImpl implements GameCommands {
     }
 
     private List<Unit> getAllPlayerPassengers() {
-        return defend(getAllPlayerUnit().stream()
+        return (getAllPlayerUnit().stream()
                 .filter(u -> u instanceof Vehicle && ((Vehicle) u).getPassenger().isPresent())
                 .map(u -> ((Vehicle) u).getPassenger().get()).collect(Collectors.toList()));
     }
 
     private List<Unit> getAllPlayerUnitAndPassenger() {
-        return defend(Stream.concat(getAllPlayerPassengers().stream(), getAllPlayerUnit().stream())
+        return (Stream.concat(getAllPlayerPassengers().stream(), getAllPlayerUnit().stream())
                 .collect(Collectors.toList()));
     }
 
@@ -516,7 +498,7 @@ public class GameCommandsImpl implements GameCommands {
     public List<Unit> getPossibleUnit() {
         final List<SkillTreeAttribute> attributes = this.skillTreesManager.getAllPlayerAttributes(getCurrentPlayer());
         if (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().isPresent()) {
-            return defend(((UnitLevel) (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().get()))
+            return (((UnitLevel) (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().get()))
                     .getPossibleUnit(getCurrentPlayer()));
         } else {
             throw new IllegalStateException();
@@ -526,7 +508,7 @@ public class GameCommandsImpl implements GameCommands {
     /** {@inheritDoc} **/
     @Override
     public List<SkillTreeAttribute> getSkillTreeUpgradableAttribute() {
-        return defend((skillTreesManager.getUpgradeblePlayerAttributes(getCurrentPlayer())));
+        return skillTreesManager.getUpgradeblePlayerAttributes(getCurrentPlayer());
     }
 
     /**

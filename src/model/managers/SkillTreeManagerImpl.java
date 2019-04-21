@@ -1,7 +1,6 @@
 package model.managers;
 
 import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -32,10 +31,6 @@ public class SkillTreeManagerImpl implements SkillTreeManager {
         });
     }
 
-    private static <X> List<X> defend(final List<X> list) {
-        return new LinkedList<X>(list);
-    }
-
     private void verifyPlayer(final Player player) {
         if (!skilltrees.containsKey(player)) {
             throw new IllegalStateException();
@@ -46,7 +41,7 @@ public class SkillTreeManagerImpl implements SkillTreeManager {
     @Override
     public List<SkillTreeAttribute> getAllPlayerAttributes(final Player player) {
         verifyPlayer(player);
-        return defend(skilltrees.get(player).getAllAttributes());
+        return (skilltrees.get(player).getAllAttributes());
 
     }
 
@@ -54,7 +49,7 @@ public class SkillTreeManagerImpl implements SkillTreeManager {
     @Override
     public List<SkillTreeAttribute> getUpgradeblePlayerAttributes(final Player player) {
         verifyPlayer(player);
-        return defend(skilltrees.get(player).getUpgradebleAttributes());
+        return (skilltrees.get(player).getUpgradebleAttributes());
     }
 
     /** {@inheritDoc} **/

@@ -9,7 +9,9 @@ import model.BasicCostImpl;
 import model.Cost;
 
 /**
- * boost delle risorse.
+ * The WoodGoldBoost class extends SkillTreeAttributeAbstract. If the user
+ * increase the level of this class, he will get more gold and wood from his
+ * structure at the beginning of his turn.
  */
 public class WoodGoldBoost extends SkillTreeAttributeAbstract {
 
@@ -20,7 +22,7 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
     private final List<Cost> costList;
 
     /**
-     * Constructor.
+     * WoodGoldBoost constructor.
      */
     public WoodGoldBoost() {
         super(INITIAL_VALUE);
@@ -49,23 +51,27 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
     /** {@inheritDoc} **/
     @Override
     public String getAttributeName() {
-        return ATTRIBUTE_NAME + getPercentualValue(boost.get(currentValue + 1)) + "%";
+        return ATTRIBUTE_NAME + getPercentualValue(boost.get(getCurrentValue() + 1)) + "%";
     }
 
     /** {@inheritDoc} **/
     @Override
     public boolean canUpgrade() {
-        return currentValue < boost.size() - 1;
+        return getCurrentValue() < boost.size() - 1;
     }
 
     /** {@inheritDoc} **/
     @Override
     public Cost getCost() {
-        return this.costList.get(currentValue + 1);
+        return this.costList.get(getCurrentValue() + 1);
     }
 
+    /**
+     * This method can be use to get the actual resource boost.
+     * @return the resource boost.
+     */
     public double getBoost() {
-        return this.boost.get(currentValue);
+        return this.boost.get(getCurrentValue());
     }
 
 }

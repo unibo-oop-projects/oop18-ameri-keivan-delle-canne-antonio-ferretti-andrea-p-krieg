@@ -39,7 +39,7 @@ public class Level3Unit extends UnitImpl {
                 ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
                 POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
                 new BasicCostImpl(Optional.of(GOLD_COST), Optional.of(WOOD_COST), Optional.of(POPULATION_COST))
-                        .mergeBasicCost(owner.getRace().getCost(TYPE)),
+                        .mergeBasicCost(owner.getRace().getCostBoost(TYPE)),
                 new BasicCostImpl(Optional.of(UNLOCK_GOLD_COST), Optional.of(UNLOCK_WOOD_COST), Optional.empty()),
                 TYPE);
     }

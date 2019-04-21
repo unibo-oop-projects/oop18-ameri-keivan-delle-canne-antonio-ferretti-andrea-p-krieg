@@ -7,7 +7,8 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * MenuVariables is a class of utility for menu.
+ * The MenuVariablesUtils class is an utility class for menu that contains
+ * constant.
  */
 public class MenuVariablesUtils {
 
@@ -22,6 +23,7 @@ public class MenuVariablesUtils {
     protected static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
 
     /* Screen size */
+
     private static final Dimension SCREENSIZE = Toolkit.getDefaultToolkit().getScreenSize();
 
     /**
@@ -45,6 +47,7 @@ public class MenuVariablesUtils {
     protected static final double HEIGHT_DEFAULT = SCREENSIZE.getHeight() / 1.2;
 
     /* Fonts */
+
     private static final int LOWER_FONT_REDUCER = 70;
     private static final int MEDIUM_FONT_REDUCER = 40;
     private static final int GREATER_FONT_REDUCER = 30;
