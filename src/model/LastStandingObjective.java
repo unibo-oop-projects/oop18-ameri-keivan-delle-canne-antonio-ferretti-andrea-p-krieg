@@ -17,7 +17,7 @@ public class LastStandingObjective extends AbstractObjective {
     private static final String DESCRIPTION = "Remain the only one";
 
     /**
-     * Initiate the class.
+     * Initialize the class.
      */
     public LastStandingObjective() {
         super(DESCRIPTION);
@@ -32,10 +32,12 @@ public class LastStandingObjective extends AbstractObjective {
             for (int j = 0; j < actualGameMap.getMapSize().getValue(); j++) {
                 unit = actualGameMap.getUnit(new Coordinates(i, j));
                 structure = actualGameMap.getStructure(new Coordinates(i, j));
-                if (unit.isPresent() && unit.get().getOwner().isPresent() && !unit.get().getOwner().get().equals(player)) {
+                if (unit.isPresent() && unit.get().getOwner().isPresent()
+                        && !unit.get().getOwner().get().equals(player)) {
                     return false;
                 }
-                if (structure.isPresent() && structure.get().getOwner().isPresent() && !structure.get().getOwner().get().equals(player)) {
+                if (structure.isPresent() && structure.get().getOwner().isPresent()
+                        && !structure.get().getOwner().get().equals(player)) {
                     return false;
                 }
             }

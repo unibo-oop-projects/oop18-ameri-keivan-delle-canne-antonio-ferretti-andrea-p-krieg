@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 
 import javafx.util.Pair;
 import model.objects.GameObject;
-import model.objects.structures.OwnableStructure;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
@@ -96,7 +95,7 @@ public abstract class AbstractGameMap implements ModifiableGameMap {
 
     /** {@inheritDoc} **/
     @Override
-    public Map<Coordinates, List<GameObject>> toMap() {// TODO fare reflection con tutti getters della classe
+    public Map<Coordinates, List<GameObject>> toMap() { // TODO fare reflection con tutti getters della classe
         return this.map.entrySet().stream().flatMap(e -> {
             List<Pair<Coordinates, GameObject>> result = new ArrayList<>();
             result.add(new Pair<Coordinates, GameObject>(e.getKey(), e.getValue().getTerrain()));

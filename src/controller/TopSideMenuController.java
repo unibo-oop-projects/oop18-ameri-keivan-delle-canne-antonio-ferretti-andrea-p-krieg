@@ -2,11 +2,9 @@ package controller;
 
 import java.util.List;
 
-import javafx.util.Pair;
 import model.player.skilltree.SkillTreeAttribute;
 import newmodel.GameCommandsUsingSelection;
-import util.MenuVariables;
-import util.WindowLauncherUtils;
+import view.OverlayView;
 import view.UpdatableView;
 
 /**
@@ -15,20 +13,20 @@ import view.UpdatableView;
 public class TopSideMenuController extends SecondaryControllerImpl {
 
     private final GameCommandsUsingSelection model;
-    private final OverlayViewController overlayViewController;
+    private final OverlayView overlayView;
 
     /**
      * @param view  the view related to this controller
      * 
      * @param model the model of the game
      * 
-     * @param cont  the controller of the overlay view
+     * @param overlayView the overlay view
      */
     public TopSideMenuController(final UpdatableView view, final GameCommandsUsingSelection model,
-            final OverlayViewController cont) {
+            final OverlayView overlayView) {
         super(view);
         this.model = model;
-        this.overlayViewController = cont;
+        this.overlayView = overlayView;
     }
 
     /**
@@ -49,22 +47,8 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      * Tells the OverlayViewController to show the dialog pane for the winner.
      */
     public void endGame() {
-        // TODO: close the stage
-        this.overlayViewController.callEndGameDialog(this.model.getCurrentPlayer());
-    }
-
-    /**
-     * Starts the game back again with same players and game mode.
-     */
-    public void restartGame() {
-        WindowLauncherUtils.gameWithSideMenu(new Pair<Double, Double>(MenuVariables.HEIGHT_DEFAULT, MenuVariables.WIDTH_DEFAULT), this.model.getPlayerList(), this.model.getGameRules());
-    }
-
-    /**
-     * Resets the game and starts it again from the first menu.
-     */
-    public void resetGame() {
-        WindowLauncherUtils.mainMenu(new Pair<Double, Double>(MenuVariables.HEIGHT_DEFAULT, MenuVariables.WIDTH_DEFAULT));
+        this.overlayView.endGameDialog(getPlayerName());
+        System.exit(0);
     }
 
     /**
@@ -136,7 +120,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
     /** {@inheritDoc} **/
     @Override
     public void notifyObserver() {
-        if (this.model.getWinnerPlayer().isPresent()) {
+        if (!this.model.getWinnerPlayer().isPresent()) {
             this.endGame();
         } else {
             this.model.nextTurn();

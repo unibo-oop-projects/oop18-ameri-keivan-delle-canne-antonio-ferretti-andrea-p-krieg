@@ -4,13 +4,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import controller.SelectionControllerImpl;
 import controller.selection.GameObjectSelection;
 import controller.selection.Selection;
 import controller.selection.SelectionController;
+import controller.selection.SelectionControllerImpl;
 import javafx.util.Pair;
 import model.GameRules;
-import model.LastAliveGameMode;
 import model.objects.GameObject;
 import model.objects.structures.City;
 import model.objects.structures.Structure;
@@ -20,92 +19,116 @@ import model.player.Player;
 import model.player.skilltree.SkillTreeAttribute;
 import util.Coordinates;
 
+/**
+ * Implementation of GameCommandsUsingSelection.
+ */
 public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelection {
 
     private final GameCommands gameCommands;
     private final SelectionController selection;
 
+    /**
+     * 
+     * @param players
+     * @param gameMode
+     */
     public GameCommandsUsingSelectionImpl(final List<Player> players, final GameRules gameMode) {
         this.gameCommands = new GameCommandsImpl(players, gameMode);
         this.selection = new SelectionControllerImpl(gameCommands);
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public void selectPosition(Coordinates cords) {
+    public void selectPosition(final Coordinates cords) {
         this.selection.selectPosition(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Optional<Selection> getCaseSelection(Coordinates cords) {
+    public Optional<Selection> getCaseSelection(final Coordinates cords) {
         return this.selection.getCaseSelection(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public Optional<Pair<Coordinates, GameObject>> getActualSelection() {
         return this.selection.getActualSelection();
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public void select(Coordinates cords, GameObjectSelection selection) {
+    public void select(final Coordinates cords, final GameObjectSelection selection) {
         this.selection.select(cords, selection);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public Pair<Integer, Integer> getMapSize() {
         return this.gameCommands.getMapSize();
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Terrain getTerrain(Coordinates cords) {
+    public Terrain getTerrain(final Coordinates cords) {
         return this.gameCommands.getTerrain(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Optional<Structure> getStructure(Coordinates cords) {
+    public Optional<Structure> getStructure(final Coordinates cords) {
         return this.gameCommands.getStructure(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public Optional<Unit> getUnit(Coordinates cords) {
+    public Optional<Unit> getUnit(final Coordinates cords) {
         return this.gameCommands.getUnit(cords);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public Map<Coordinates, List<GameObject>> toMap() {
         return this.gameCommands.toMap();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public List<Unit> getPossibleUnit() {
         return this.gameCommands.getPossibleUnit();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public List<SkillTreeAttribute> getSkillTreeUpgradableAttribute() {
         return this.gameCommands.getSkillTreeUpgradableAttribute();
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public void upgradeAttribute(SkillTreeAttribute attribute) {
+    public void upgradeAttribute(final SkillTreeAttribute attribute) {
         this.gameCommands.upgradeAttribute(attribute);
     }
 
+    /** {@inheritDoc} **/
     @Override
     public void nextTurn() {
         this.resetSelection();
         this.gameCommands.nextTurn();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public Optional<Player> getWinnerPlayer() {
         return this.gameCommands.getWinnerPlayer();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public Player getCurrentPlayer() {
         return this.gameCommands.getCurrentPlayer();
     }
 
+    /** {@inheritDoc} **/
     @Override
     public String getPlayerInfo() {
         return this.gameCommands.getPlayerInfo();
@@ -148,18 +171,6 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
     @Override
     public void resetSelection() {
         this.selection.resetSelection();
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public List<Player> getPlayerList() {
-        return this.gameCommands.getPlayerList();
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public GameRules getGameRules() {
-        return this.gameCommands.getGameRules();
     }
 
 }

@@ -20,7 +20,6 @@ import com.google.common.graph.MutableGraph;
 import javafx.util.Pair;
 import model.Cost;
 import model.GameRules;
-import model.LastAliveGameMode;
 import model.managers.TurnManager;
 import model.managers.TurnManagerImpl;
 import model.managers.ResourceManager;
@@ -68,10 +67,12 @@ public class GameCommandsImpl implements GameCommands {
 
     /**
      * the Game constructor.
+     * 
+     * @param players
+     * @param rules
      */
     public GameCommandsImpl(final List<Player> players, final GameRules rules) {
-        this(players, getDefaultGameMapGeneration(players, rules.getMapSize()),
-                rules);
+        this(players, getDefaultGameMapGeneration(players, rules.getMapSize()), rules);
     }
 
     private static ModifiableGameMap getDefaultGameMapGeneration(final List<Player> players,
@@ -95,6 +96,7 @@ public class GameCommandsImpl implements GameCommands {
 
     // ---------------------------map methods-----------------------
 
+    /** {@inheritDoc} **/
     @Override
     public Pair<Integer, Integer> getMapSize() {
         return this.map.getMapSize();
@@ -158,7 +160,8 @@ public class GameCommandsImpl implements GameCommands {
         defenderUnit.takeDamage(calculateDamage(attackerCords, defenderCords));
         if (defenderUnit.isDead()) {
             this.map.removeUnit(defenderCords);
-            this.resources.decreaseResource(defenderUnit.getOwner().get(), BasicResources.POPULATION, defenderUnit.getCost().getCost().get().get(BasicResources.POPULATION));
+            this.resources.decreaseResource(defenderUnit.getOwner().get(), BasicResources.POPULATION,
+                    defenderUnit.getCost().getCost().get().get(BasicResources.POPULATION));
             if (attackerUnit.movesAfterKill() && getInUnitMovementReachCases(attackerCords).contains(defenderCords)) {
                 replaceUnitOnMap(attackerCords, defenderCords);
                 return Optional.of(defenderCords);
@@ -167,7 +170,8 @@ public class GameCommandsImpl implements GameCommands {
             attackerUnit.takeDamage(calculateDamage(defenderCords, attackerCords));
             if (attackerUnit.isDead()) {
                 this.map.removeUnit(attackerCords);
-                this.resources.decreaseResource(getCurrentPlayer(), BasicResources.POPULATION, attackerUnit.getCost().getCost().get().get(BasicResources.POPULATION));
+                this.resources.decreaseResource(getCurrentPlayer(), BasicResources.POPULATION,
+                        attackerUnit.getCost().getCost().get().get(BasicResources.POPULATION));
                 return Optional.empty();
             }
         }
@@ -177,7 +181,8 @@ public class GameCommandsImpl implements GameCommands {
     private int calculateDamage(final Coordinates damagerUnitPosition, final Coordinates damagedUnitPosition) {
         final Optional<Structure> structure = this.map.getStructure(damagedUnitPosition);
         int damage = this.map.getUnit(damagerUnitPosition).get().getStrength();
-        if (structure.isPresent() && structure.get() instanceof Capital && structure.get().getOwner().get().equals(this.map.getUnit(damagedUnitPosition).get().getOwner().get())) {
+        if (structure.isPresent() && structure.get() instanceof Capital && structure.get().getOwner().get()
+                .equals(this.map.getUnit(damagedUnitPosition).get().getOwner().get())) {
             damage /= ((Capital) structure.get()).getDefenseBoost();
         }
         return damage;
@@ -199,8 +204,8 @@ public class GameCommandsImpl implements GameCommands {
 
     private Set<Coordinates> getInUnitAttackReachCases(final Coordinates unitCords) {
         final Unit unit = this.map.getUnit(unitCords).get();
-        final Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(), this.map.getMapSize().getKey(),
-                this.map.getMapSize().getValue());
+        final Set<Coordinates> area = getCoordinatesRange(unitCords, unit.getAttackRange(),
+                this.map.getMapSize().getKey(), this.map.getMapSize().getValue());
         return area.stream().filter(
                 c -> this.map.getUnit(c).isPresent() && !this.map.getUnit(c).get().getOwner().equals(unit.getOwner()))
                 .collect(Collectors.toSet());
@@ -213,8 +218,7 @@ public class GameCommandsImpl implements GameCommands {
             throw new IllegalArgumentException();
         }
         final Unit unit = this.map.getUnit(unitCords).get();
-        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.getCurrentPlayer())
-                || !unit.canMove()) {
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.getCurrentPlayer()) || !unit.canMove()) {
             return new HashSet<>();
         }
         return getInUnitMovementReachCases(unitCords);
@@ -271,16 +275,15 @@ public class GameCommandsImpl implements GameCommands {
                 final Coordinates coords = new Coordinates(i, j);
                 if (map.getStructure(coords).isPresent()) {
                     final Structure struct = map.getStructure(coords).get();
-                    if (struct.getOwner().isPresent()
-                            && struct.getOwner().get().equals(this.getCurrentPlayer())) {
+                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(this.getCurrentPlayer())) {
                         if (struct instanceof ResourceProducerScalable) {
                             producersCords.add(coords);
                         } else if (struct instanceof City) {
                             this.resources.increaseMax(getCurrentPlayer(), ((City) struct).getQuantity());
                         }
                     } else if (struct instanceof OwnableStructure
-                            && ((OwnableStructure) struct).getConqueror().isPresent() && ((OwnableStructure) struct)
-                                    .getConqueror().get().equals(this.getCurrentPlayer())) {
+                            && ((OwnableStructure) struct).getConqueror().isPresent()
+                            && ((OwnableStructure) struct).getConqueror().get().equals(this.getCurrentPlayer())) {
                         structureCords.add(coords);
                     }
                 }
@@ -433,8 +436,8 @@ public class GameCommandsImpl implements GameCommands {
     /** {@inheritDoc} **/
     @Override
     public String getPlayerInfo() {
-        return this.getCurrentPlayer().getName() + "\n"
-                + this.resources.getPlayerResourcesInfo(this.getCurrentPlayer());
+        return this.getCurrentPlayer().getName() + "\n" + this.resources.getPlayerResourcesInfo(this.getCurrentPlayer())
+                + "\nObjective: " + this.getCurrentPlayer().getObjective().getDescription();
     }
 
     /** {@inheritDoc} **/
@@ -529,33 +532,14 @@ public class GameCommandsImpl implements GameCommands {
 
     private boolean verifyCost(final Cost cost) {
         return (!cost.getCost().isPresent() || (cost.getCost().isPresent() && cost.getCost().get().entrySet().stream()
-                .filter(e -> (this.resources.getPlayerResourceMap(this.getCurrentPlayer())
-                        .containsKey(e.getKey()))
-                        && ((e.getKey().getName().equals("Population")) && (this.resources
-                                .getPlayerMaxResourceMap(this.getCurrentPlayer()).get(e.getKey())
-                                - this.resources.getPlayerResourceMap(this.getCurrentPlayer())
-                                        .get(e.getKey())) >= e.getValue())
-                        || (!(e.getKey().getName().equals("Population"))
-                                && this.resources.getPlayerResourceMap(this.getCurrentPlayer())
-                                        .get(e.getKey()) >= e.getValue()))
+                .filter(e -> (this.resources.getPlayerResourceMap(this.getCurrentPlayer()).containsKey(e.getKey()))
+                        && ((e.getKey().getName().equals("Population"))
+                                && (this.resources.getPlayerMaxResourceMap(this.getCurrentPlayer()).get(e.getKey())
+                                        - this.resources.getPlayerResourceMap(this.getCurrentPlayer())
+                                                .get(e.getKey())) >= e.getValue())
+                        || (!(e.getKey().getName().equals("Population")) && this.resources
+                                .getPlayerResourceMap(this.getCurrentPlayer()).get(e.getKey()) >= e.getValue()))
                 .collect(Collectors.toList()).size() == cost.getCost().get().size()));
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public List<Player> getPlayerList() {
-        final List<Player> players = new LinkedList<>();
-        while (!players.contains(this.turnManager.getTurnPlayer())) {
-            players.add(this.turnManager.getTurnPlayer());
-            this.turnManager.nextTurn();
-        }
-        return Collections.unmodifiableList(players);
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public GameRules getGameRules() {
-        return this.rules;
     }
 
 }

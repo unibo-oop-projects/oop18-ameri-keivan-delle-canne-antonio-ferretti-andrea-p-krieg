@@ -1,39 +1,43 @@
 package view.map;
 
-import javafx.scene.layout.StackPane;
-
+//TODO implement variable case part and case
 /**
- * a case of the map description.
- * package protected.
+ * Describes the variable part of the case of the view, which includes
+ * everything but the terrain(the background). This part of the case is the one
+ * that will be refreshed every update.
+ * @param <X> the type of the of the returned case
  */
-interface CaseBuilder {
+public interface CaseBuilder<X> {
 
     /**
-     * builds the case.
+     * the bottom part of the case(the structure).
      * 
-     * @return the case
+     * @param id of the element
+     * @return the builder
      */
-    StackPane get();
+    CaseBuilder<X> setBottom(String id);
 
     /**
-     * can only be called once.
+     * the top part of the case(the unit).
      * 
-     * @param path
+     * @param id of the element
+     * @return the builder
      */
-    CaseBuilder setTopLayer(String path);
+    CaseBuilder<X> setTop(String id);
 
     /**
-     * can only be called once.
+     * the border of the case(the selection).
      * 
-     * @param path
+     * @param id of the element
+     * @return the builder
      */
-    CaseBuilder setBottomLayer(String path);
+    CaseBuilder<X> setBorder(String id);
 
     /**
-     * can only be called once.
+     * the build method.
      * 
-     * @param path
+     * @return the variable part of the case.
+     * @throws IllegalStateException if the build method has already been called
      */
-    CaseBuilder setBorder(String path);
-
+    X build();
 }

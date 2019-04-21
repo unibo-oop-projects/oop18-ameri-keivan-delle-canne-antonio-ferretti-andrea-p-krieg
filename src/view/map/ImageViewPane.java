@@ -14,51 +14,55 @@ import javafx.geometry.VPos;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
 
-//source https://bugs.openjdk.java.net/browse/JDK-8091216
+/**
+ * source https://bugs.openjdk.java.net/browse/JDK-8091216.
+ */
 public class ImageViewPane extends Region {
 
-	private ObjectProperty<ImageView> imageViewProperty = new SimpleObjectProperty<ImageView>();
+    private ObjectProperty<ImageView> imageViewProperty = new SimpleObjectProperty<ImageView>();
 
-	public ObjectProperty<ImageView> imageViewProperty() {
-		return imageViewProperty;
-	}
+    public ObjectProperty<ImageView> imageViewProperty() {
+        return imageViewProperty;
+    }
 
-	public ImageView getImageView() {
-		return imageViewProperty.get();
-	}
+    public ImageView getImageView() {
+        return imageViewProperty.get();
+    }
 
-	public void setImageView(ImageView imageView) {
-		this.imageViewProperty.set(imageView);
-	}
+    public void setImageView(final ImageView imageView) {
+        this.imageViewProperty.set(imageView);
+    }
 
-	public ImageViewPane() {
-		this(new ImageView());
-	}
+    public ImageViewPane() {
+        this(new ImageView());
+    }
 
-	/**{@inheritDoc}**/@Override
-	protected void layoutChildren() {
-		ImageView imageView = imageViewProperty.get();
-		if (imageView != null) {
-			imageView.setFitWidth(getWidth());
-			imageView.setFitHeight(getHeight());
-			layoutInArea(imageView, 0, 0, getWidth(), getHeight(), 0, HPos.CENTER, VPos.CENTER);
-		}
-		super.layoutChildren();
-	}
+    /** {@inheritDoc} **/
+    @Override
+    protected void layoutChildren() {
+        ImageView imageView = imageViewProperty.get();
+        if (imageView != null) {
+            imageView.setFitWidth(getWidth());
+            imageView.setFitHeight(getHeight());
+            layoutInArea(imageView, 0, 0, getWidth(), getHeight(), 0, HPos.CENTER, VPos.CENTER);
+        }
+        super.layoutChildren();
+    }
 
-	public ImageViewPane(ImageView imageView) {
-		imageViewProperty.addListener(new ChangeListener<ImageView>() {
+    public ImageViewPane(final ImageView imageView) {
+        imageViewProperty.addListener(new ChangeListener<ImageView>() {
 
-			/**{@inheritDoc}**/@Override
-			public void changed(ObservableValue<? extends ImageView> arg0, ImageView oldIV, ImageView newIV) {
-				if (oldIV != null) {
-					getChildren().remove(oldIV);
-				}
-				if (newIV != null) {
-					getChildren().add(newIV);
-				}
-			}
-		});
-		this.imageViewProperty.set(imageView);
-	}
+            /** {@inheritDoc} **/
+            @Override
+            public void changed(final ObservableValue<? extends ImageView> arg0, final ImageView oldIV, final ImageView newIV) {
+                if (oldIV != null) {
+                    getChildren().remove(oldIV);
+                }
+                if (newIV != null) {
+                    getChildren().add(newIV);
+                }
+            }
+        });
+        this.imageViewProperty.set(imageView);
+    }
 }

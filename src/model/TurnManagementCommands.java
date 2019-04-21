@@ -1,6 +1,5 @@
 package model;
 
-import java.util.List;
 import java.util.Optional;
 
 import model.player.Player;
@@ -30,14 +29,4 @@ public interface TurnManagementCommands {
      * @return a string representation of the player
      */
     String getPlayerInfo();
-
-    /**
-     * @return the list of players in game
-     */
-    List<Player> getPlayerList();
-
-    /**
-     * @return the rules for this game
-     */
-    GameRules getGameRules();
 }

@@ -31,7 +31,7 @@ public abstract class SkillTreeAttributeAbstract implements SkillTreeAttribute {
     public String getCostToString() {
         return getCost().toString();
     }
-    
+
     /** {@inheritDoc} **/
     @Override
     public abstract String getAttributeName();
@@ -46,6 +46,7 @@ public abstract class SkillTreeAttributeAbstract implements SkillTreeAttribute {
 
     /**
      * if it is not possible to upgrade the attribute, it throw an Exception.
+     * 
      * @throws IllegalStateException
      */
     protected void verify() {

@@ -7,7 +7,6 @@ import model.GameRules;
 import model.SkillTreeCommands;
 import model.TurnManagementCommands;
 import model.map.ObservableGameMap;
-import model.objects.structures.City;
 import model.objects.unit.Unit;
 import util.Coordinates;
 

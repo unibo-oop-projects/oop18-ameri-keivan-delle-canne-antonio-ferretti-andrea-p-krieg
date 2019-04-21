@@ -2,8 +2,6 @@ package model.map;
 
 import java.util.Optional;
 
-import model.objects.GameObject;
-import model.objects.structures.OwnableStructure;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;

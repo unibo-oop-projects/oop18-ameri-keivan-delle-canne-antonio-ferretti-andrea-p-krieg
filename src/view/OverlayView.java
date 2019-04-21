@@ -25,8 +25,11 @@ public class OverlayView extends MenuVariables {
 
     /**
      * The dialog to be called when the game is finished.
+     * 
+     * @param playerName the name of the winner
      */
-    public void endGameDialog() {
+    public void endGameDialog(final String playerName) {
+        this.controller.setEndGameDialog(playerName);
         final Alert alert = new Alert(AlertType.NONE);
         final FlowPane pane = new FlowPane();
         final Text win = new Text(this.controller.getText());
