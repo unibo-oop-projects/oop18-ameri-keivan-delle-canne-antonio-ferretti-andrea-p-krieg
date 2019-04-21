@@ -4,7 +4,6 @@ import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -21,10 +20,14 @@ import model.objects.structures.CityImpl;
 import model.objects.structures.Harbor;
 import model.objects.structures.Level1Capital;
 import model.objects.structures.Mine;
+import model.objects.structures.ResourceProducer;
+import model.objects.structures.VehicleProducer;
 import model.objects.terrains.BasicTerrain;
 import model.objects.terrains.MountainTerrain;
 import model.objects.terrains.Terrain;
 import model.objects.terrains.WaterTerrain;
+import model.objects.unit.Unit;
+import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.ElvesRace;
@@ -36,6 +39,9 @@ import util.Coordinates;
 import util.Rectangle;
 import util.RectangleImpl;
 
+/**
+ * Class for testing.
+ */
 public class Test {
     private static final Pair<Integer, Integer> MAP_SIZE = new Pair<Integer, Integer>(12, 18);
     private static final String P1_NAME = "Antonio";
@@ -44,16 +50,28 @@ public class Test {
     private static final Coordinates P1_POSITION = new Coordinates(3, 3);
     private static final Coordinates P2_POSITION = new Coordinates(MAP_SIZE.getKey() - 3, MAP_SIZE.getValue() - 3);
     private static final Coordinates P3_POSITION = new Coordinates(3, MAP_SIZE.getValue() - 3);
+    private static final Coordinates MINE_POSITION = new Coordinates(P1_POSITION.getX() + 2, P1_POSITION.getY() + 2);
+    private static final Coordinates CARPENTRY_POSITION = new Coordinates(P2_POSITION.getX() - 2,
+            P2_POSITION.getY() - 2);
+    private static final Coordinates HARBOR_POSITION = new Coordinates(P2_POSITION.getX() + 1, P2_POSITION.getY() + 1);
+    private static final Coordinates MOUNTAIN_POSITION = new Coordinates(P3_POSITION.getX() + 2,
+            P3_POSITION.getY() - 2);
+    private static final Coordinates NEUTRAL_CITY_POSITION = new Coordinates(MAP_SIZE.getKey() / 2,
+            MAP_SIZE.getValue() / 2);
 
     private GameCommands game;
     private List<Player> players;
     private Map<Player, Coordinates> capitals;
 
+    /**
+     * initializes the game scenario(map, rules, players) to be tested.
+     */
     @org.junit.Before
     public void before() {
         final GameRules rules = LastAliveGameMode.getLastAliveGameMode();
         this.players = new ArrayList<>();
         this.capitals = new HashMap<>();
+
         players.add(new PlayerImpl(P1_NAME, 1, new HumansRace(), rules.generateObjective()));
         players.add(new PlayerImpl(P2_NAME, 2, new OrcsRace(), rules.generateObjective()));
         players.add(new PlayerImpl(P3_NAME, 3, new ElvesRace(), rules.generateObjective()));
@@ -67,15 +85,14 @@ public class Test {
         bg.setSubrectangle(new Coordinates(2, 2),
                 new RectangleImpl<Terrain>(MAP_SIZE.getValue() - 2, MAP_SIZE.getKey() - 2, (p) -> new BasicTerrain()));
         Map<Coordinates, Terrain> base = bg.toMap();
-        base.put(new Coordinates(P3_POSITION.getX() + 2, P3_POSITION.getY() - 2), new MountainTerrain());
+        base.put(MOUNTAIN_POSITION, new MountainTerrain());
 
         final ModifiableGameMap map = new GameMapFactoryImpl().getEmptyMapFromBackground(base, MAP_SIZE);
         // set the structures
-        map.setStructure(new Coordinates(P1_POSITION.getX() + 2, P1_POSITION.getY() + 2), new Mine());
-        map.setStructure(new Coordinates(P2_POSITION.getX() - 2, P2_POSITION.getY() - 2), new Carpentry());
-        map.setStructure(new Coordinates(P2_POSITION.getX() + 1, P2_POSITION.getY() + 1),
-                new Harbor(new SkillTreeManagerImpl(players)));
-        map.setStructure(new Coordinates(MAP_SIZE.getKey() / 2, MAP_SIZE.getValue() / 2), new CityImpl(Optional.empty()));
+        map.setStructure(MINE_POSITION, new Mine());
+        map.setStructure(CARPENTRY_POSITION, new Carpentry());
+        map.setStructure(HARBOR_POSITION, new Harbor(new SkillTreeManagerImpl(players)));
+        map.setStructure(NEUTRAL_CITY_POSITION, new CityImpl(Optional.empty()));
 
         // set the capitals
         map.setStructure(this.capitals.get(players.get(0)), new Level1Capital(Optional.of(players.get(0))));
@@ -84,9 +101,12 @@ public class Test {
         this.game = new GameCommandsImpl(players, map, rules);
     }
 
+    /**
+     * the test of a whole game, during the game some of restrictions are tested.
+     */
     @org.junit.Test
     public void wholeGameTest() {
-        //turn of
+        // first turn
         assertEquals(game.getCurrentPlayer(), players.get(0));
         assertFalse(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), P2_POSITION));
         assertTrue(game.getUnit(P1_POSITION).isPresent());
@@ -95,21 +115,94 @@ public class Test {
             assertEquals(game.getCurrentPlayer(), actual);
             assertTrue(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), this.capitals.get(actual)));
             game.createUnitFromCity(game.getPossibleUnit().get(0), this.capitals.get(actual));
+            assertFalse(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), this.capitals.get(actual)));
+            assertTrue(game.getValidUnitAttacks(this.capitals.get(actual)).isEmpty());
+            assertTrue(game.getValidUnitMovements(this.capitals.get(actual)).isEmpty());
             game.nextTurn();
         });
-        
-        assertFalse(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), P1_POSITION));
-        assertTrue(game.getValidUnitAttacks(P1_POSITION).isEmpty());
-        assertTrue(game.getValidUnitMovements(P1_POSITION).isEmpty());
+        // second turn
+        // p1
+        assertEquals(game.getCurrentPlayer(), players.get(0));
+        // testing invalid movement
+        assertFalse(game.getValidUnitMovements(P1_POSITION).contains(HARBOR_POSITION));
+        try {
+            game.moveUnit(P1_POSITION, HARBOR_POSITION);
+            fail();
+        } catch (IllegalArgumentException e) {
+            assertFalse(e.getMessage().isEmpty());
+        }
+        // moving to mine position and testing it's not yet conquered
+        assertTrue(game.getValidUnitMovements(P1_POSITION).contains(MINE_POSITION));
+        assertFalse(game.getStructure(MINE_POSITION).get().getOwner().isPresent());
+        game.moveUnit(P1_POSITION, MINE_POSITION);
+        assertFalse(game.getStructure(MINE_POSITION).get().getOwner().isPresent());
+        assertTrue(game.getStructure(MINE_POSITION).get().getOwner().get()
+                .equals(game.getUnit(MINE_POSITION).get().getOwner().get()));
+        assertTrue(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), P1_POSITION));
+        game.createUnitFromCity(game.getPossibleUnit().get(0), P1_POSITION);
         game.nextTurn();
+        // p2
+        // moving to carpentry position
         assertEquals(game.getCurrentPlayer(), players.get(1));
+        assertTrue(game.getValidUnitMovements(P2_POSITION).contains(CARPENTRY_POSITION));
+        game.moveUnit(P2_POSITION, CARPENTRY_POSITION);
         assertTrue(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), P2_POSITION));
         game.createUnitFromCity(game.getPossibleUnit().get(0), P2_POSITION);
         game.nextTurn();
-        assertEquals(game.getCurrentPlayer(), players.get(3));
-        assertTrue(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), P3_POSITION));
-        game.createUnitFromCity(game.getPossibleUnit().get(0), P3_POSITION);
+        // p3
+        assertEquals(game.getCurrentPlayer(), players.get(2));
+        // testing that units can't step on the mountains and moving toward neutral city
+        assertFalse(game.getUnit(P3_POSITION).get().getAbilities()
+                .containsAll(game.getTerrain(MOUNTAIN_POSITION).getRequiredAbilities()));
+        assertFalse(game.getValidUnitMovements(P3_POSITION).contains(MOUNTAIN_POSITION));// TODO coordinates
+        assertTrue(game.getValidUnitMovements(P2_POSITION).contains(CARPENTRY_POSITION));// TODO coordinates
+        game.moveUnit(P3_POSITION, CARPENTRY_POSITION);// TODO coordinates
         game.nextTurn();
-
+        // p1
+        assertEquals(game.getCurrentPlayer(), players.get(0));
+        // testing that the mine has been conquered
+        assertTrue(game.getStructure(MINE_POSITION).get().getOwner().isPresent());
+        assertTrue(game.getStructure(MINE_POSITION).get().getOwner().get()
+                .equals(game.getUnit(MINE_POSITION).get().getOwner().get()));
+        // going to conquer players
+        assertTrue(game.getValidUnitMovements(P1_POSITION).contains(NEUTRAL_CITY_POSITION));// TODO coordinates
+        game.moveUnit(P1_POSITION, NEUTRAL_CITY_POSITION);// TODO coordinates
+        // ......one unit for each part
+        game.nextTurn();
+        // p2
+        assertEquals(game.getCurrentPlayer(), players.get(1));
+        // testing that the carpentry has been conquered
+        assertTrue(game.getStructure(CARPENTRY_POSITION).get().getOwner().isPresent());
+        assertTrue(game.getStructure(CARPENTRY_POSITION).get().getOwner().get()
+                .equals(game.getUnit(CARPENTRY_POSITION).get().getOwner().get()));
+        assertTrue(game.getValidUnitMovements(P2_POSITION).contains(NEUTRAL_CITY_POSITION));// TODO coordinates
+        game.moveUnit(P2_POSITION, NEUTRAL_CITY_POSITION);// TODO coordinates
+        // testing harbor functioning
+        assertTrue(game.getValidUnitMovements(P2_POSITION).contains(HARBOR_POSITION));// TODO coordinates
+        Unit oldUnit = game.getUnit(P2_POSITION).get();
+        game.moveUnit(P2_POSITION, HARBOR_POSITION);// TODO coordinates
+        assertEquals(game.getUnit(HARBOR_POSITION),
+                ((VehicleProducer) game.getStructure(HARBOR_POSITION).get()).getVehicle(oldUnit));
+        // going to conquer players
+        // ......with the unit that conquered the carpentry
+        game.nextTurn();
+        // p3
+        assertEquals(game.getCurrentPlayer(), players.get(2));
+        // conquering neutral city
+        assertTrue(game.getValidUnitMovements(P3_POSITION).contains(NEUTRAL_CITY_POSITION));// TODO coordinates
+        game.moveUnit(P3_POSITION, NEUTRAL_CITY_POSITION);// TODO coordinates
+        assertTrue(game.getStructure(NEUTRAL_CITY_POSITION).get().getOwner().isPresent());
+        assertTrue(game.getStructure(NEUTRAL_CITY_POSITION).get().getOwner().get()
+                .equals(game.getUnit(NEUTRAL_CITY_POSITION).get().getOwner().get()));
+        game.nextTurn();
+        // p1
+        assertEquals(game.getCurrentPlayer(), players.get(2));
+        // checking that gold has been produced, upgrading the skilltree
+//        assertTrue(game.getResources().get(((ResourceProducer)game.getStructure(MINE_POSITION).get()).getResource()).getQuantity());
+        // TODO check resources also for player 2, upgrade some skills, conquer players,
+        // check that conquered
+        //test the decent of the unit from a vehicle
+        // players units are removed and structures pass to conqueror, end the game and
+        // check for winner
     }
 }

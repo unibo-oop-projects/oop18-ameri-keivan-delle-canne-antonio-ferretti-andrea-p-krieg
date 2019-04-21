@@ -1,11 +1,7 @@
-package controller;
+package controller.selection;
 
 import java.util.Optional;
 
-import controller.selection.BasicUnitActionSelection;
-import controller.selection.GameObjectSelection;
-import controller.selection.Selection;
-import controller.selection.SelectionController;
 import javafx.util.Pair;
 import model.objects.GameObject;
 import model.objects.structures.Structure;

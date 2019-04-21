@@ -65,6 +65,8 @@ public class GameCommandsImpl implements GameCommands {
 
     /**
      * the Game constructor.
+     * @param players
+     * @param rules
      */
     public GameCommandsImpl() {
         this.rules = LastAliveGameMode.getLastAliveGameMode();
@@ -114,6 +116,7 @@ public class GameCommandsImpl implements GameCommands {
 
     // ---------------------------map methods-----------------------
 
+    /** {@inheritDoc} **/
     @Override
     public Pair<Integer, Integer> getMapSize() {
         return this.map.getMapSize();

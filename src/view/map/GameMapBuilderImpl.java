@@ -8,7 +8,6 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import util.Coordinates;
-import util.Coordinates;
 import view.objects.ImageFactory;
 import view.objects.ImageFactoryWithCache;
 
@@ -19,36 +18,36 @@ import view.objects.ImageFactoryWithCache;
 class GameMapBuilderImpl implements GameMapBuilder {
 
     //TODO add scaling info
-    private final Map<Coordinates, CaseBuilder> map;
+    private final Map<Coordinates, CaseBuilder<StackPane>> map;
     private final int size;
     private boolean built;
     private final ImageFactory imageFactory = new ImageFactoryWithCache();
 
-    public GameMapBuilderImpl(Map<Coordinates, Image> base) {
+    GameMapBuilderImpl(final Map<Coordinates, Image> base) {
         this.map = new HashMap<>();
         this.size = (int) Math.sqrt(base.size());
         for (int i = 0; i < this.size; i++) {
             for (int j = 0; j < this.size; j++) {
                 Coordinates cords = new Coordinates(i, j);
-                this.map.put(cords, new CaseBuilderImpl(base.get(cords), imageFactory));
+                this.map.put(cords, new StackPaneCaseBuilder(base.get(cords), imageFactory));
             }
         }
     }
 
     /**{@inheritDoc}**/@Override
-    public GameMapBuilderImpl setTop(Coordinates cords, String id) {
-        this.map.get(cords).setTopLayer(id);
+    public GameMapBuilderImpl setTop(final Coordinates cords, final String id) {
+        this.map.get(cords).setTop(id);
         return this;
     }
 
     /**{@inheritDoc}**/@Override
-    public GameMapBuilderImpl setBottom(Coordinates cords, String id) {
-        this.map.get(cords).setBottomLayer(id);
+    public GameMapBuilderImpl setBottom(final Coordinates cords, final String id) {
+        this.map.get(cords).setBottom(id);
         return this;
     }
 
     /**{@inheritDoc}**/@Override
-    public GameMapBuilderImpl setBorder(Coordinates cords, String id) {
+    public GameMapBuilderImpl setBorder(final Coordinates cords, final String id) {
         this.map.get(cords).setBorder(id);
         return this;
     }
@@ -65,7 +64,7 @@ class GameMapBuilderImpl implements GameMapBuilder {
                 final int x = i;
                 final int y = j;
                 Coordinates cords = new Coordinates(x, y);
-                StackPane cell = this.map.get(cords).get();
+                StackPane cell = this.map.get(cords).build();
                 cell.prefHeightProperty().bind(result.heightProperty().divide(size));
                 cell.prefWidthProperty().bind(result.widthProperty().divide(size));
                 result.add(cell, x, y);

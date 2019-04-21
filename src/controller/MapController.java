@@ -6,18 +6,15 @@ import static controller.ModelToViewConverterUtils.modelSelectionToViewId;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import model.objects.structures.OwnableStructure;
 import model.objects.structures.Structure;
 import model.objects.unit.Unit;
 import newmodel.GameCommandsUsingSelection;
 import controller.selection.Selection;
-import controller.selection.SelectionController;
-//import controller.selection.SelectionController;
 import util.Coordinates;
 import view.UpdatableView;
 import view.map.VariableCasePart;
+import view.map.CaseBuilder;
 import view.map.VariableCasePartBuilder;
-import view.map.VariableCasePartBuilderImpl;
 
 /**
  * The controller of the map.
@@ -38,7 +35,7 @@ public class MapController extends SecondaryControllerImpl {
     }
 
     /**
-     * 
+     * this method needs to be called only the first draw since the terrains of the map don't vary.
      * @return the terrains of the map based on the actual state of the model
      */
     public Map<Coordinates, String> getTerrains() {
@@ -53,9 +50,11 @@ public class MapController extends SecondaryControllerImpl {
     }
 
     /**
+     * this method is called at each refresh of the view.
      * @return a grid representing the actual state of the map
      */
     public Map<Coordinates, VariableCasePart> getActualMapState() {
+        //TODO do this with the GameMapBuilder
         Map<Coordinates, VariableCasePart> grid = new HashMap<>();
         for (int i = 0; i < this.model.getMapSize().getKey(); i++) {
             for (int j = 0; j < this.model.getMapSize().getValue(); j++) {
@@ -67,11 +66,12 @@ public class MapController extends SecondaryControllerImpl {
     }
 
     // gets the case
+    //TODO do this in map builder, as the view
     private VariableCasePart getCase(final Coordinates cords) {
         final Optional<Unit> unit = this.model.getUnit(cords);
         final Optional<Structure> structure = this.model.getStructure(cords);
         final Optional<Selection> selection = this.model.getCaseSelection(cords);
-        final VariableCasePartBuilder builder = new VariableCasePartBuilderImpl();
+        final CaseBuilder<VariableCasePart> builder = new VariableCasePartBuilder();
         if (structure.isPresent()) {
             builder.setBottom(modelObjectToViewId(structure.get()));
         }

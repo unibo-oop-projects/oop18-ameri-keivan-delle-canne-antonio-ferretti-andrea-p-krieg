@@ -1,5 +1,6 @@
 package view.map;
 
+//TODO funzionale?
 /**
  *a factory of game map builders for the view.
  */
