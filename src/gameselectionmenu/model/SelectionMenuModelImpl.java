@@ -25,7 +25,7 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
     private static final int MAXIMUM_PLAYERS = 4;
 
     private int numberOfPlayers;
-    private final List<Player> players;
+    private List<Player> players;
     private final List<Race> races;
     private final GameRules selectedGameMode;
 
@@ -33,7 +33,6 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
      * Constructor.
      * 
      * @param numberOfPlayers is the number of player to show in default.
-     * 
      * @param gameMode the selected game mode for the game to be started
      * 
      */
@@ -56,9 +55,7 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
                     final Class<?> clazz = Class.forName(i);
                     final Object object = clazz.newInstance();
                     racesList.add((Race) object);
-                } catch (ClassNotFoundException e) {
-                    throw new IllegalAccessError();
-                } catch (InstantiationException | IllegalAccessException e) {
+                } catch (ClassNotFoundException | InstantiationException | IllegalAccessException e) {
                     e.printStackTrace();
                 }
             });
@@ -70,7 +67,7 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
     @Override
     public void setCurrentPlayers(final int currentPlayers) {
         if (this.numberOfPlayers > currentPlayers) {
-            players.stream().filter(p -> p.getId() > currentPlayers).forEach(p -> players.remove(p));
+            this.players = players.stream().filter(p -> p.getId() <= currentPlayers).collect(Collectors.toList());
         }
         this.numberOfPlayers = currentPlayers;
     }
@@ -101,7 +98,7 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
 
     /** {@inheritDoc} **/
     @Override
-    public List<String> getRaceNameList() { // TODO: è esagerato?
+    public List<String> getRaceNameList() {
         return Collections.unmodifiableList(races.stream().map(r -> r.getRaceName()).collect(Collectors.toList()));
     }
 
@@ -124,6 +121,7 @@ public class SelectionMenuModelImpl implements SelectionMenuModel {
         return true;
     }
 
+    /** {@inheritDoc} **/
     @Override
     public GameRules getSelectedGameMode() {
         return this.selectedGameMode;

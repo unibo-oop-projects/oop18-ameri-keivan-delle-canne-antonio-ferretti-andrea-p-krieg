@@ -75,7 +75,7 @@ public class Test {
         map.setStructure(new Coordinates(P2_POSITION.getX() - 2, P2_POSITION.getY() - 2), new Carpentry());
         map.setStructure(new Coordinates(P2_POSITION.getX() + 1, P2_POSITION.getY() + 1),
                 new Harbor(new SkillTreeManagerImpl(players)));
-        map.setStructure(new Coordinates(MAP_SIZE.getKey() / 2, MAP_SIZE.getValue() / 2), new CityImpl());
+        map.setStructure(new Coordinates(MAP_SIZE.getKey() / 2, MAP_SIZE.getValue() / 2), new CityImpl(Optional.empty()));
 
         // set the capitals
         map.setStructure(this.capitals.get(players.get(0)), new Level1Capital(Optional.of(players.get(0))));

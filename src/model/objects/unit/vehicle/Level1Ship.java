@@ -5,17 +5,15 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import model.CostImpl;
-import model.objects.abilities.BasicAbilities;
+import model.BasicCostImpl;
 import model.objects.abilities.Ability;
+import model.objects.abilities.BasicAbilities;
 import model.objects.unit.Unit;
-import model.objects.unit.UnitType;
 
 /**
- * Vehicle Ship level 1.
- *
+ * The Level1Ship extends ShipImpl class and represent the first level of ship.
  */
-public class Level1Ship extends VehicleImpl {
+public class Level1Ship extends ShipImpl {
 
     private static final String NAME = "Ship level 1";
     private static final int STRENGTH = 15;
@@ -33,7 +31,7 @@ public class Level1Ship extends VehicleImpl {
      */
     public Level1Ship(final Optional<Unit> passenger) {
         super(NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
-                MOVE_ON_KILL, new CostImpl(), new CostImpl(), passenger, Arrays.asList(UnitType.values()));
+                MOVE_ON_KILL, new BasicCostImpl(), passenger);
     }
 
     /** {@inheritDoc} **/

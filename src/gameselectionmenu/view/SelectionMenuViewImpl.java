@@ -1,8 +1,5 @@
 package gameselectionmenu.view;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
-
 import gameselectionmenu.controller.SelectionMenuController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -21,17 +18,16 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.util.Pair;
-import util.MenuVariables;
+import util.MenuVariablesUtils;
 
 /**
- * implementazione view.
- *
+ * SelectionMenuViewImpl is a class that implements the interface
+ * SelectionMenuView. This class represents the graphical part of the
+ * player selection menu.
  */
-public class SelectionMenuViewImpl extends MenuVariables implements SelectionMenuView {
+public class SelectionMenuViewImpl extends MenuVariablesUtils implements SelectionMenuView {
 
     private static final String BACKGROUND = "menu" + SEPARATOR + "start" + SEPARATOR + "background.png";
     private static final String START_GAME = "Start Game";
@@ -55,7 +51,10 @@ public class SelectionMenuViewImpl extends MenuVariables implements SelectionMen
     private boolean controllerSet;
 
     /**
-     * @param stage the stage to set scenes on
+     * Constructor.
+     * 
+     * @param screenDimension is a pair of double that represent the height and the
+     *                        width of the screen.
      */
     public SelectionMenuViewImpl(final Pair<Double, Double> screenDimension) {
         this.stage = new Stage();
@@ -69,7 +68,8 @@ public class SelectionMenuViewImpl extends MenuVariables implements SelectionMen
         stage.getIcons().add(new Image(MENU_ICON));
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void setController(final SelectionMenuController controller) {
         if (this.controllerSet) {
             throw new IllegalStateException();
@@ -78,7 +78,8 @@ public class SelectionMenuViewImpl extends MenuVariables implements SelectionMen
         this.controller = controller;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void draw() {
         final Scene scene = new Scene(this.createContent());
         viewUpdate();
@@ -131,7 +132,7 @@ public class SelectionMenuViewImpl extends MenuVariables implements SelectionMen
         slider.setSnapToTicks(true); // without intermediate values
         slider.setMajorTickUnit(1);
         slider.setMinorTickCount(0);
-        slider.setMaxWidth(WIDTH_DEFAULT / SLIDER_WIDTH_REDUCER); 
+        slider.setMaxWidth(WIDTH_DEFAULT / SLIDER_WIDTH_REDUCER);
 
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
             secondLabel.setText(SLIDER_SECOND_TEXT + Math.round(newVal.doubleValue()));

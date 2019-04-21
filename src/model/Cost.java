@@ -6,20 +6,22 @@ import java.util.Optional;
 import model.resources.Resource;
 
 /**
- * AMERI. interfaccia che viene usata per gestire i costi, in quanto avevo
- * stessi metodi in classi differenti; Un costo è una mappa di rosorse e
- * integer.
- *
+ * Cost interface represents a cost. The could be get or could be print using a
+ * String. A game object can have a cost.
  */
 public interface Cost {
 
     /**
-     * @return una mappa di risorse e integer.
+     * This method can be used to get the cost. If the cost is not present, this
+     * means that thing that has this cost is free.
+     * 
+     * @return the cost.
      */
     Optional<Map<Resource, Integer>> getCost();
 
     /**
-     * @return the cost in string.
+     * This method is used to return the cost to the string version.
+     * @return the cost in the form of a string.
      */
     String toString();
 }

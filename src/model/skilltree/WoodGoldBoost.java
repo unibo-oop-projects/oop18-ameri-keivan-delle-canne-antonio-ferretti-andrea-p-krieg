@@ -1,15 +1,12 @@
 package model.skilltree;
 
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
+import model.BasicCostImpl;
 import model.Cost;
-import model.CostImpl;
-import model.resources.Resource;
-import model.resources.BasicResources;
 
 /**
  * boost delle risorse.
@@ -23,7 +20,7 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
     private final List<Cost> costList;
 
     /**
-     * Constructor;
+     * Constructor.
      */
     public WoodGoldBoost() {
         super(INITIAL_VALUE);
@@ -34,12 +31,12 @@ public class WoodGoldBoost extends SkillTreeAttributeAbstract {
         final List<Cost> costList = new LinkedList<>();
         boost.forEach(d -> {
             if (d != 0) {
-                final Map<Resource, Integer> map = new HashMap<>();
-                map.put(BasicResources.GOLD, (int) Math.round((COST_VALUE + (100 * d)) * ((boost.indexOf(d)+1)/2)));
-                map.put(BasicResources.WOOD, (int) Math.round((COST_VALUE + (100 * d)) * ((boost.indexOf(d)+1)/2)));
-                costList.add(new CostImpl(map));
+                costList.add(new BasicCostImpl(
+                        Optional.of((int) Math.round((COST_VALUE + (100 * d)) * ((boost.indexOf(d) + 1) / 2))),
+                        Optional.of((int) Math.round((COST_VALUE + (100 * d)) * ((boost.indexOf(d) + 1) / 2))),
+                        Optional.empty()));
             } else {
-                costList.add(new CostImpl());
+                costList.add(new BasicCostImpl());
             }
         });
         return costList;

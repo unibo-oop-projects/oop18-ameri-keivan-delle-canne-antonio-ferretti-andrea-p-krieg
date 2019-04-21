@@ -10,13 +10,13 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Pair;
-import util.MenuVariables;
+import util.MenuVariablesUtils;
 
 /**
  * at each update, updates the user interface according to the actual state of
  * the view elements.
  */
-public class MainViewImpl extends MenuVariables implements MainView  {
+public class MainViewImpl extends MenuVariablesUtils implements MainView  {
 
     private static final double REDUCTION_OF_SIDE_MENU = 5;
 

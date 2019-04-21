@@ -6,35 +6,40 @@ import model.objects.unit.Unit;
 import model.skilltree.SkillTreeAttribute;
 
 /**
- * TODO keivan commands regarding the skill-tree.
+ * The SkillTreeCommands interface is an interface that contains commands
+ * affects the skill-tree. This interface contains methods for managing
+ * SkillTreeAttributes and their particular uses.
  */
 public interface SkillTreeCommands {
+
     /**
-     * AMERI.	NON SO SE è GIUSTO QUI
+     * This method could be used to get all the possible unit that the player that
+     * are playing his turn can create.
      * 
-     * @return a list of all possible unit that a player can create 
+     * @return a list of all possible unit that the current player can create .
      */
     List<Unit> getPossibleUnit();
 
     /**
-     * AMERI. TODO rename skillTreeAttribute in skill.
+     * This method could be used to get all the attributes of the current player
+     * that can be upgrade.
      * 
-     * @return a list of skill attributes.
+     * @return a list of skill attributes that can be upgrade.
      */
     List<SkillTreeAttribute> getSkillTreeUpgradableAttribute();
 
     /**
-     * AMERI.
-     * @param attributeToUpgrade.
-     * @return true if the attributeToUpgrade can be upgrade.
+     * This method could be used to verify if an attribute can be upgrade.
+     * 
+     * @param attributeToUpgrade is the attribute to verify.
+     * @return true if attributeToUpgrade could be upgrade.
      */
     boolean canUpgradeAttribute(SkillTreeAttribute attributeToUpgrade);
 
     /**
-     * AMERI.
+     * This method could be used to upgrade an attribute.
      * 
-     * @param attribute to upgrade.
-     * @throws IllegalArgumentException if attribute can't be upgrade.
+     * @param attribute is the attribute to upgrade
      */
     void upgradeAttribute(SkillTreeAttribute attribute);
 

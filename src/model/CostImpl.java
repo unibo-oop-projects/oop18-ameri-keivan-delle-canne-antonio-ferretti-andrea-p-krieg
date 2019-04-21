@@ -8,8 +8,11 @@ import java.util.stream.Collectors;
 import model.resources.Resource;
 
 /**
- * classe del costo. VEDI SE L'interfaccia è necessaria.
- *
+ * The CostImp is a class that implements Cost. This class implements all Cost's
+ * methods, so there is a cost that can be get in its normal form or in its
+ * string form. This class has an optional map which assigns a value to a
+ * specific type of resource. If the map isn't present, the cost is equal to
+ * something free.
  */
 public class CostImpl implements Cost {
 
@@ -18,18 +21,14 @@ public class CostImpl implements Cost {
     private final Optional<Map<Resource, Integer>> cost;
 
     /**
-     * if is free.
-     */
-    public CostImpl() {
-        this.cost = Optional.empty();
-    }
-
-    /**
+     * Constructor.
      * 
-     * @param cost of the action to do.
+     * @param cost is an optional map which assigns a value to a specific type of
+     *             resource. If the map isn't present, the cost is equal to
+     *             something free.
      */
-    public CostImpl(final Map<Resource, Integer> cost) {
-        this.cost = Optional.of(cost);
+    public CostImpl(final Optional<Map<Resource, Integer>> cost) {
+        this.cost = cost;
     }
 
     /**
@@ -37,7 +36,7 @@ public class CostImpl implements Cost {
      */
     @Override
     public Optional<Map<Resource, Integer>> getCost() {
-        return cost;
+        return this.cost;
     }
 
     /**
@@ -50,7 +49,7 @@ public class CostImpl implements Cost {
         } else {
             String result = "";
             boolean first = true;
-            for (Entry<Resource, Integer> e : getCost().get().entrySet().stream()
+            for (final Entry<Resource, Integer> e : getCost().get().entrySet().stream()
                     .sorted((e1, e2) -> e1.getKey().getName().compareTo(e2.getKey().getName()))
                     .collect(Collectors.toList())) {
                 if (first) {

@@ -1,6 +1,5 @@
 package model.objects.unit;
 
-import java.util.Optional;
 import java.util.Set;
 
 import model.Cost;
@@ -8,7 +7,10 @@ import model.objects.GameObject;
 import model.objects.abilities.Ability;
 
 /**
- * The Unit interface represent .
+ * The Unit interface represent an unit. A unit is a GameObject that could be
+ * created, moved and he can attack. The unit has a name, an unit type, a strength, an hp, a
+ * movement range, an attack range, a cost of creation, a cost of unlock and
+ * some abilities.
  */
 public interface Unit extends GameObject {
 
@@ -18,9 +20,9 @@ public interface Unit extends GameObject {
     String getName();
 
     /**
-     * @return the type of the unit (for example: BasicDistanceFighter).
+     * @return the type of the unit.
      */
-    Optional<UnitType> getUnitType();
+    UnitType getUnitType();
 
     /**
      * @return unit's strength.
@@ -49,65 +51,62 @@ public interface Unit extends GameObject {
     int getInitialHp();
 
     /**
-     * if hp is equal to 0, the unit is dead.
+     * Method that verify if the unit is dead.
      * 
      * @return true if it is dead
      */
     boolean isDead();
 
     /**
-     * get unit's attack range.
+     * Get unit's attack range.
      * 
      * @return unit's attack range.
      */
     int getAttackRange();
 
     /**
-     * get unit's movement range.
+     * Get unit's movement range.
      * 
      * @return unit's movement range.
      */
     int getMovementRange();
 
     /**
-     * tell the unit it has moved and to reorganize it's internal state
+     * This method tell the unit it has moved and to reorganize it's internal state
      * consequently.
      */
     void move();
 
     /**
-     * @return true if the number of movements in a turn is less than the number of
-     *         possible movements.
+     * @return true if the unit can be move.
      */
     boolean canMove();
 
     /**
-     * tell the unit it has attacked and to reorganize it's internal state
+     * This method tell the unit it has attacked and to reorganize it's internal state
      * consequently.
      */
     void attack();
 
     /**
-     * @return true if the number of attacks in a turn is less than the number of
-     *         possible attacks.
+     * @return true if the unit can attack.
      */
     boolean canAttack();
 
     /**
-     * @return if true, when the unit kills the opponent, he moves in the opponent's
+     * @return true if, when the unit kills the opponent, he moves in the opponent's
      *         cell.
      */
     boolean movesAfterKill();
 
     /**
+     * This method is used when the unit is hit by an enemy.
      * @param opponentsStrength damage inflicted by the opponent.
      */
     void takeDamage(int opponentsStrength);
 
     /**
-     * resets the internal state of the unit as if it has never attacked or moved.
-     * this method is called on the players units at the start of each player's
-     * turn.
+     * This method resets the internal state of the unit as if it has never attacked or moved.
      */
     void reset();
 
@@ -117,7 +116,7 @@ public interface Unit extends GameObject {
     Cost getCost();
 
     /**
-     * 
+     * This method return a printable cost of the unit.
      * @return unit's cost to string.
      */
     String getCostToString();
@@ -129,23 +128,26 @@ public interface Unit extends GameObject {
     Cost getUnlockCost();
 
     /**
-     * 
+     * This method return a printable unlock cost of the unit.
      * @return unit's cost to string.
      */
     String getUnlockCostToString();
 
     /**
+     * Get all unit abilities.
      * @return the ability set of the unit
      */
     Set<Ability> getAbilities();
 
     /**
-     * @param ability is an ability to add to ability set.
+     * This method could be used to add an ability to the unit.
+     * @param ability is an ability to add to abilities set.
      */
     void addAbility(Ability ability);
 
     /**
-     * @param ability is an ability to remove to ability set.
+     * This method could be used to remove an ability to the unit.
+     * @param ability is an ability to remove to abilities set.
      */
     void removeAbility(Ability ability);
 

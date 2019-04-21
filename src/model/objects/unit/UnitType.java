@@ -1,32 +1,68 @@
 package model.objects.unit;
 
 /**
- * enum dove sono racchiusi i tipi di unità possibili.
- *
+ * The UnitType enumeration represent the specific type that an unit can assume.
+ * The types have been designed so as not to affect the extensibility of new
+ * units, in fact it will suffice that they extend one of these types.
  */
 public enum UnitType {
+
     /**
-     * unità di piccole dimensioni che colpiscono solo nemici a distanza 1.
+     * Is a specific type of the GenericUnitType type BASIC. It represent the BASIC unit that fight at close range.
      */
-    BasicCloseFighter,
+    CLOSE_BASIC(GenericUnitType.BASIC),
+
     /**
-     * unità di taglia maggiore che colpiscono solo nemici a distanza 1.
+     * Is a specific type of the GenericUnitType type BASIC. It represent the BASIC unit that fight from a distance.
      */
-    CloseFighter,
+    DISTANCE_BASIC(GenericUnitType.BASIC),
+
     /**
-     * unità con gittata media.
+     * Is a specific type of the GenericUnitType type NORMAL. It represent the NORMAL unit that fight at close range.
      */
-    BasicDistanceFighter,
+    CLOSE_NORMAL(GenericUnitType.NORMAL),
+
     /**
-     * unità con gittata elevata.
+     * Is a specific type of the GenericUnitType type NORMAL. It represent the NORMAL unit that fight from a distance.
      */
-    DistanceFighter,
+    DISTANCE_NORMAL(GenericUnitType.NORMAL),
+
     /**
-     * unità eroe fisica.
+     * Is a specific type of the GenericUnitType type HERO. It represent the HERO unit that fight at close range.
      */
-    CloseHero,
+    HERO_CLOSE_FIGHTER(GenericUnitType.HERO),
+
     /**
-     * unità eroe che combatte da lontano.
+     * Is a specific type of the GenericUnitType type HERO. It represent the HERO unit that fight from a distance.
      */
-    DistanceHero;
+    HERO_DISTANCE_FIGHTER(GenericUnitType.HERO),
+
+    /**
+     * Is a specific type of the GenericUnitType type VEHICLE. It represent the VEHICLE that are terrain vehicle. 
+     */
+    TERRAIN_VEHICLE(GenericUnitType.VEHICLE),
+
+    /**
+     * Is a specific type of the GenericUnitType type VEHICLE. It represent the VEHICLE that are water vehicle. 
+     */
+    WATER_VEHICLE(GenericUnitType.VEHICLE),
+
+    /**
+     * Is a specific type of the GenericUnitType type VEHICLE. It represent the VEHICLE that are air vehicle. 
+     */
+    AIR_VEHICLE(GenericUnitType.VEHICLE);
+
+    private GenericUnitType genericType;
+
+    UnitType(final GenericUnitType genericType) {
+        this.genericType = genericType;
+    }
+
+    /**
+     * This method could be used to get the generic type of an unit type.
+     * @return the generic unit type.
+     */
+    public GenericUnitType getGenericUnitType() {
+        return this.genericType;
+    }
 }

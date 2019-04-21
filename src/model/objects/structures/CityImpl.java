@@ -9,12 +9,17 @@ import model.resources.Resource;
 import model.resources.BasicResources;
 
 /**
- * NOTA: SISTEMARE TUTTI QUEI METODI COME GETRESOURCE CON UN CLASSE ASTRATTA
- * COMUNQ A TUTTE LE RISORSE city.
- *
+ * The CityImpl class extends AbstractGameObject and implements the marker
+ * interface City. This class represent an implementation of the game object
+ * city.
  */
 public class CityImpl extends AbstractGameObject implements City {
 
+    /**
+     * POPULATION is a static variable that indicates the basic given population. It
+     * is also used in CapitalImpl as a basis to calculate the capitals population
+     * production.
+     */
     protected static final int POPULATION = 5;
     private static final String TERRAIN = "Base";
 
@@ -22,22 +27,15 @@ public class CityImpl extends AbstractGameObject implements City {
     private Optional<Player> conqueror = Optional.empty();
 
     /**
-     * constructor.
+     * CityImpl constructor.
      * 
-     * @param player the player.
+     * @param player is the player that own the city. If it isn't present, the city will be neutral.
      */
     public CityImpl(final Optional<Player> player) {
         this.resource = BasicResources.POPULATION;
         if (player.isPresent()) {
             setOwner(player.get());
         }
-    }
-
-    /**
-     * Empty constructor for neutral cities.
-     */
-    public CityImpl() {
-        this(Optional.empty());
     }
 
     /** {@inheritDoc} **/
@@ -58,34 +56,11 @@ public class CityImpl extends AbstractGameObject implements City {
         return terrain.getId().equals(TERRAIN);
     }
 
-    // TOLTO E LO FACCIO NEL MODEL. VEDI SE CONCETUALEMENTE è GIUSTO ( nel model
-    // cambio solo il pezzetto nel setUnit)
-//    /**{@inheritDoc}**/@Override // Poi prenderle dallo skillTree
-//    public Unit createUnit(final int unitLevel) {
-//        final List<Unit> possibleUnit;
-//        if (getOwner().isPresent()) {
-//            possibleUnit = getOwner().get().getSkillTree().getPossibleUnit();
-//            if (possibleUnit.size() > unitLevel) {
-//                return possibleUnit.get(unitLevel);
-//            } else {
-//                throw new IndexOutOfBoundsException();
-//            }
-//        } else {
-//            throw new IllegalStateException();
-//        }
-//    }
-
     /** {@inheritDoc} **/
     @Override
     public String getDescription() {
         return "City" + "\nOwner: " + getOwnerName();
     }
-
-    // TOLTO COME createUnit ( non so comunque se già lo usavo prima)
-//    /**{@inheritDoc}**/@Override
-//    public boolean canCreateThisUnit(final int unitLevel) { // DA MODIFICARE
-//        return getOwner().isPresent() && (getOwner().get().getSkillTree().getPossibleUnit().size() < unitLevel);
-//    }
 
     /** {@inheritDoc} **/
     @Override
