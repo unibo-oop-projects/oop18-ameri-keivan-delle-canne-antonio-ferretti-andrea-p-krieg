@@ -52,6 +52,7 @@ public class WindowLauncherUtils {
         final OverlayView overlayView = new OverlayView();
         final MapView mapView = new MapView();
         final OverlayViewController overlayViewController = new OverlayViewControllerImpl(overlayView);
+        overlayView.setController(overlayViewController);
         final TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model,
                 overlayViewController);
         topSideMenuView.setMenuController(topSideMenuController);

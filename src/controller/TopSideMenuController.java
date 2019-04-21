@@ -2,8 +2,11 @@ package controller;
 
 import java.util.List;
 
+import javafx.util.Pair;
 import model.player.skilltree.SkillTreeAttribute;
 import newmodel.GameCommandsUsingSelection;
+import util.MenuVariables;
+import util.WindowLauncherUtils;
 import view.UpdatableView;
 
 /**
@@ -46,14 +49,22 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      * Tells the OverlayViewController to show the dialog pane for the winner.
      */
     public void endGame() {
+        // TODO: close the stage
         this.overlayViewController.callEndGameDialog(this.model.getCurrentPlayer());
     }
 
     /**
-     * Resets the game and starts from the first menu back again.
+     * Starts the game back again with same players and game mode.
      */
-    public void exitGame() {
-        
+    public void restartGame() {
+        WindowLauncherUtils.gameWithSideMenu(new Pair<Double, Double>(MenuVariables.HEIGHT_DEFAULT, MenuVariables.WIDTH_DEFAULT), this.model.getPlayerList(), this.model.getGameRules());
+    }
+
+    /**
+     * Resets the game and starts it again from the first menu.
+     */
+    public void resetGame() {
+        WindowLauncherUtils.mainMenu(new Pair<Double, Double>(MenuVariables.HEIGHT_DEFAULT, MenuVariables.WIDTH_DEFAULT));
     }
 
     /**
@@ -125,8 +136,12 @@ public class TopSideMenuController extends SecondaryControllerImpl {
     /** {@inheritDoc} **/
     @Override
     public void notifyObserver() {
-        this.model.nextTurn();
-        super.notifyObserver();
+        if (this.model.getWinnerPlayer().isPresent()) {
+            this.endGame();
+        } else {
+            this.model.nextTurn();
+            super.notifyObserver();
+        }
     }
 
     private SkillTreeAttribute getSkillTreeAttribute(final int index) {

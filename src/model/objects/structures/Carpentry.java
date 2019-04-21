@@ -14,18 +14,18 @@ public class Carpentry extends AbstractResourceProducer {
     private static final int INITIAL_VALUE = 5000;
     private static final int PRODUCED_VALUE = 200;
 
-    private int total = 0;
-    private int produced = 0;
-    private int left = 0;
-    private final List<String> correctTerrains;
+    private final int total;
+    private int produced;
+    private int left;
 
     /**
      * Initialize the Structure.
      */
     public Carpentry() {
         super(BasicResources.WOOD);
-        this.correctTerrains = new LinkedList<>();
-        this.correctTerrains.add(TERRAIN);
+        final List<String> correctTerrains;
+        correctTerrains = new LinkedList<>();
+        correctTerrains.add(TERRAIN);
         super.addBuildableTerrain(correctTerrains);
         this.total = INITIAL_VALUE;
         this.left = this.total;

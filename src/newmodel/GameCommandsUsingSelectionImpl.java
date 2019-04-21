@@ -111,42 +111,55 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
         return this.gameCommands.getPlayerInfo();
     }
 
-	/** {@inheritDoc} **/
-	@Override
-	public void createUnitFromSelectedCity(final Unit unit) {
-		if (isActualSelectionInstanceOfCity()) {
-			this.gameCommands.createUnitFromCity(unit, this.getActualSelection().get().getKey());
-		} else {
-			throw new IllegalArgumentException();
-		}
-	}
+    /** {@inheritDoc} **/
+    @Override
+    public void createUnitFromSelectedCity(final Unit unit) {
+        if (isActualSelectionInstanceOfCity()) {
+            this.gameCommands.createUnitFromCity(unit, this.getActualSelection().get().getKey());
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
 
-	/** {@inheritDoc} **/
-	@Override
-	public boolean canCreateUnit(final Unit unit) {
-		return this.gameCommands.canCreateUnitFromCity(unit, this.getActualSelection().get().getKey());
-	}
+    /** {@inheritDoc} **/
+    @Override
+    public boolean canCreateUnit(final Unit unit) {
+        return this.gameCommands.canCreateUnitFromCity(unit, this.getActualSelection().get().getKey());
+    }
 
-	/** {@inheritDoc} **/
-	@Override
-	public boolean canSelectedCityCreate() {
-		return isActualSelectionInstanceOfCity()
-				&& this.gameCommands.canCityCreate(this.getActualSelection().get().getKey());
-	}
+    /** {@inheritDoc} **/
+    @Override
+    public boolean canSelectedCityCreate() {
+        return isActualSelectionInstanceOfCity()
+                && this.gameCommands.canCityCreate(this.getActualSelection().get().getKey());
+    }
 
-	/** {@inheritDoc} **/
-	@Override
-	public boolean canUpgradeAttribute(final SkillTreeAttribute attributeToUpgrade) {
-		return this.gameCommands.canUpgradeAttribute(attributeToUpgrade);
-	}
+    /** {@inheritDoc} **/
+    @Override
+    public boolean canUpgradeAttribute(final SkillTreeAttribute attributeToUpgrade) {
+        return this.gameCommands.canUpgradeAttribute(attributeToUpgrade);
+    }
 
-	private boolean isActualSelectionInstanceOfCity() {
-		return this.getActualSelection().isPresent() && (this.getActualSelection().get().getValue() instanceof City);
-	}
-	
+    private boolean isActualSelectionInstanceOfCity() {
+        return this.getActualSelection().isPresent() && (this.getActualSelection().get().getValue() instanceof City);
+    }
+
+    /** {@inheritDoc} **/
     @Override
     public void resetSelection() {
         this.selection.resetSelection();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public List<Player> getPlayerList() {
+        return this.gameCommands.getPlayerList();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public GameRules getGameRules() {
+        return this.gameCommands.getGameRules();
     }
 
 }

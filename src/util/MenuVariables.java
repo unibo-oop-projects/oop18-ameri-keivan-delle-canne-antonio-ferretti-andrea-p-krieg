@@ -37,12 +37,12 @@ public class MenuVariables {
     /**
      * WIDTH_DEFAULT is the default width of the window.
      */
-    protected static final double WIDTH_DEFAULT = SCREENSIZE.getWidth() / 1.2;
+    public static final double WIDTH_DEFAULT = SCREENSIZE.getWidth() / 1.2;
 
     /**
      * HEIGHT_DEFAULT is the default width of the window.
      */
-    protected static final double HEIGHT_DEFAULT = SCREENSIZE.getHeight() / 1.2;
+    public static final double HEIGHT_DEFAULT = SCREENSIZE.getHeight() / 1.2;
 
     /* Fonts */
     private static final int LOWER_FONT_REDUCER = 70;

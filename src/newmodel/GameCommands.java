@@ -3,6 +3,7 @@ package newmodel;
 import java.util.Optional;
 import java.util.Set;
 
+import model.GameRules;
 import model.SkillTreeCommands;
 import model.TurnManagementCommands;
 import model.map.ObservableGameMap;
@@ -86,7 +87,8 @@ public interface GameCommands extends ObservableGameMap, SkillTreeCommands, Turn
      * AMERI.
      * 
      * @param cityPosition the position of the city to verify.
-     * @return true if city's owner is the actual player and there isn't an unit over the city.
+     * @return true if city's owner is the actual player and there isn't an unit
+     *         over the city.
      */
     boolean canCityCreate(Coordinates cityPosition);
 

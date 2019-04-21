@@ -3,6 +3,7 @@ package application;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.util.Pair;
+import util.MenuVariables;
 import util.WindowLauncherUtils;
 
 /**
@@ -12,7 +13,7 @@ public class MainMenu extends Application {
 
     /**{@inheritDoc}**/@Override
     public void start(final Stage stage) throws Exception {
-        WindowLauncherUtils.mainMenu(new Pair<Double, Double> (stage.getHeight(), stage.getWidth()));
+        WindowLauncherUtils.mainMenu(new Pair<Double, Double>(MenuVariables.HEIGHT_DEFAULT, MenuVariables.WIDTH_DEFAULT));
     }
 
     /**
