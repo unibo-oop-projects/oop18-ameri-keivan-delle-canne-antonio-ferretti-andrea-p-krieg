@@ -19,7 +19,6 @@ import com.google.common.graph.MutableGraph;
 import javafx.util.Pair;
 import model.Cost;
 import model.GameRules;
-import model.LastAliveGameMode;
 import model.managers.TurnManager;
 import model.managers.TurnManagerImpl;
 import model.managers.ResourceManager;
@@ -66,6 +65,8 @@ public class GameCommandsImpl implements GameCommands {
 
     /**
      * the Game constructor.
+     * @param players
+     * @param rules
      */
     public GameCommandsImpl(final List<Player> players, final GameRules rules) {
         this(players, getDefaultGameMapGeneration(players, rules.getMapSize()),
@@ -93,6 +94,7 @@ public class GameCommandsImpl implements GameCommands {
 
     // ---------------------------map methods-----------------------
 
+    /** {@inheritDoc} **/
     @Override
     public Pair<Integer, Integer> getMapSize() {
         return this.map.getMapSize();

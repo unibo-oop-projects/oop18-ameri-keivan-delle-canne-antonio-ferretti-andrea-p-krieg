@@ -11,6 +11,9 @@ import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import util.Coordinates;
 
+/**
+ * A game map that can't be modified but can be read.
+ */
 public interface ObservableGameMap {
 
     /**

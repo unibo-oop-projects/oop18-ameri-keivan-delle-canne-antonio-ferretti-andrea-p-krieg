@@ -1,6 +1,7 @@
 package view;
 
 import java.util.Map;
+import java.util.Optional;
 
 import controller.MapController;
 import javafx.scene.layout.Border;
@@ -28,16 +29,7 @@ public class MapView implements SecondaryView {
     private GameMapBuilder gameMapToDraw; // this is a map builder generated at each refresh
     private boolean controllerSet;
     private boolean mapBuilt;
-
-    /**
-     * 
-     * @param controller the controller of the view
-     * 
-     * @param map        the base of the map, consisting only of the terrains, this
-     *                   part is permanent and won't be updated
-     */
-    public MapView() {
-    }
+    private Optional<GridPane> updatedView;
 
     /**
      * sets the controller for this view.
@@ -52,7 +44,8 @@ public class MapView implements SecondaryView {
         this.controllerSet = true;
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public void update() {
         if (!this.mapBuilt) {
             this.gameMapBuilderFactory = new GameMapBuilderFactoryFromBackground(this.controller.getTerrains());
@@ -73,20 +66,22 @@ public class MapView implements SecondaryView {
             }
 
         });
+        this.updatedView = Optional.empty();
     }
 
-    /**{@inheritDoc}**/@Override
+    /** {@inheritDoc} **/
+    @Override
     public Region get() {
-        GridPane grid = this.gameMapToDraw.build();
-        grid.setBorder(new Border(
-                new BorderStroke(Color.BLACK, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
-        grid.prefHeightProperty().bind(grid.heightProperty());
-        grid.prefWidthProperty().bind(grid.widthProperty());
-        grid.getChildren().forEach(c -> {
-            c.setOnMouseClicked(e -> this.controller
-                    .cellHit(new Coordinates(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
-        });
-        return grid;
+        if (!this.updatedView.isPresent()) {
+            this.updatedView = Optional.of(this.gameMapToDraw.build());
+            updatedView.get().setBorder(new Border(
+                    new BorderStroke(Color.BLACK, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
+            updatedView.get().getChildren().forEach(c -> {
+                c.setOnMouseClicked(e -> this.controller
+                        .cellHit(new Coordinates(GridPane.getColumnIndex(c), GridPane.getRowIndex(c))));
+            });
+        }
+        return this.updatedView.get();
     }
 
 }

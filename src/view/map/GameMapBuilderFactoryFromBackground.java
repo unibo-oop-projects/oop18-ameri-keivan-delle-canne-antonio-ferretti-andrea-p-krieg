@@ -17,6 +17,10 @@ public class GameMapBuilderFactoryFromBackground implements GameMapBuilderFactor
     private final ImageFactory imageFactory = new ImageFactoryWithCache();
     private final Map<Coordinates, Image> base;
 
+    /**
+     * 
+     * @param background the background of the map, this will be cached for better performance
+     */
     public GameMapBuilderFactoryFromBackground(final Map<Coordinates, String> background) {
         this.base = background.entrySet().stream()
                 .map(e -> new Pair<>(e.getKey(), this.imageFactory.getImageFromRelativePath(e.getValue())))

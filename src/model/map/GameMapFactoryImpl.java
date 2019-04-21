@@ -43,7 +43,8 @@ public class GameMapFactoryImpl implements GameMapFactory {
 
     /** {@inheritDoc} **/
     @Override
-    public ModifiableGameMap getEmptyMapFromBackground(final Map<Coordinates, Terrain> background, final Pair<Integer, Integer> size) {
+    public ModifiableGameMap getEmptyMapFromBackground(final Map<Coordinates, Terrain> background,
+            final Pair<Integer, Integer> size) {
         return new AbstractGameMap(size) {
 
             /** {@inheritDoc} **/
@@ -87,6 +88,9 @@ public class GameMapFactoryImpl implements GameMapFactory {
         return gameMapWithIslandsFromElements(size, players, terrains, structures, skillTreeManager);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public ModifiableGameMap gameMapWithIslandsFromElements(final Pair<Integer, Integer> size,
             final Set<Player> players, final List<Supplier<Terrain>> terrains,
@@ -117,7 +121,8 @@ public class GameMapFactoryImpl implements GameMapFactory {
                     final int maxStructures = 7;
                     final int minTerrains = maxStructures;
                     final int maxTerrains = minTerrains + 2;
-                    final int capitalsOnIsland = (players.size() / islandsEdges.size()) + players.size() % islandsEdges.size();
+                    final int capitalsOnIsland = (players.size() / islandsEdges.size())
+                            + players.size() % islandsEdges.size();
 //                    final int maxCapitalsOnIsland = minCapitalsOnIsland + 1;
 
                     int terrainsToGenerate = randomBetween(minTerrains, maxTerrains);
@@ -143,8 +148,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
 
                     // put capitals on the island
                     for (int k = 0; k < capitalsOnIsland && !capitals.isEmpty(); k++) {
-                        island.get(new Coordinates(
-                                (island.width() * ((1 + (k * 2))) / (capitalsOnIsland * 2)),
+                        island.get(new Coordinates((island.width() * ((1 + (k * 2))) / (capitalsOnIsland * 2)),
                                 island.height() / 2)).setStructure(capitals.remove(0));
                     }
 
@@ -174,7 +178,6 @@ public class GameMapFactoryImpl implements GameMapFactory {
         final int maxIslandWidth = 17;
         final int minIslandWidth = 15;
         final int minOffset = 3;
-        final int maxOffset = 4;
         // generate the islands with random dimension between max area and a min area,
         // considering a max total area wich has to be > than the sum of all the max
         // area
@@ -211,6 +214,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
         return new Pair<Rectangle<Case>, List<Pair<Coordinates, Coordinates>>>(background, islandsEdges);
     }
 
+    @SuppressWarnings("unchecked")
     private <X> List<Class<? extends X>> getClassesFromPackage(final Class<X> c, final String packageName) {
         try (ScanResult scan = new ClassGraph().enableAllInfo().whitelistPackages(packageName).scan()) {
             ClassInfoList classesOnly = scan.getClassesImplementing(c.getName()).getStandardClasses();
