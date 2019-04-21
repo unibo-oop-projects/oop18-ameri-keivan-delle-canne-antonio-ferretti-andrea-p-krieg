@@ -60,30 +60,29 @@ public interface GameCommands extends ObservableGameMap, SkillTreeCommands, Turn
     // ------------------------------------Creation---------------------------------
 
     /**
-     * AMERI.
+     * This method could be used to create an unit from a selected city.
      * 
-     * @param cityPosition the position of the city to create the unit to
-     * @param unit         to create
-     * 
-     * @throws IllegalArgumentException if canCreateUnitFromCity returns false
+     * @param cityPosition the position of the city where to create the unit;
+     * @param unit         is the unit to create.
      */
     void createUnitFromCity(Unit unit, Coordinates cityPosition);
 
     /**
-     * AMERI.
+     * This method could be used to verify if an unit can be create from a given
+     * city. It also verify that the player can't create more than one kind of
+     * Hero for each Hero type.
      * 
-     * @param unit         to create
+     * @param unit         is the unit to verify.
      * 
-     * @param cityPosition the position of the city to create the unit to
+     * @param cityPosition is the position of the city.
      * 
-     * @return true if is the turn of the player that own the selected things, if
-     *         the selected thing is a structure that can create and if there isn't
-     *         any unit over the structure.
+     * @return true if the unit can be created.
      */
     boolean canCreateUnitFromCity(Unit unit, Coordinates cityPosition);
 
     /**
-     * AMERI.
+     * This method could be used to verify if a city can create. A city can create
+     * if is the turn of its owner and there isn't someone over the city.
      * 
      * @param cityPosition the position of the city to verify.
      * @return true if city's owner is the actual player and there isn't an unit

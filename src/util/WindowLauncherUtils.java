@@ -24,11 +24,9 @@ import startmenu.controller.MainControllerImpl;
 import startmenu.model.ModelControllerImpl;
 import startmenu.view.ViewControllerImpl;
 import view.BottomSideMenuView;
-import view.BottomSideMenuView;
 import view.MainViewImpl;
 import view.MapView;
 import view.OverlayView;
-import view.SideMenuViewAbstract;
 import view.TopSideMenuView;
 
 public class WindowLauncherUtils {

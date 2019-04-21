@@ -10,8 +10,9 @@ import gameselectionmenu.controller.SelectionMenuController;
 public interface SelectionMenuView {
 
     /**
-     * 
+     * This method set the controller.
      * @param controller the controller of the view
+     * @throws IllegalStateException if the controller is already set.
      */
     void setController(SelectionMenuController controller);
 

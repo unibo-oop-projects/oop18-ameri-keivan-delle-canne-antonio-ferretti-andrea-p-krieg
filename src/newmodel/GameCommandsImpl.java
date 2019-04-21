@@ -4,8 +4,6 @@ import static util.AlgorithmsUtils.breadthFirstSearch;
 import static util.Coordinates.distance;
 import static util.Coordinates.getCoordinatesRange;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -13,6 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import com.google.common.graph.GraphBuilder;
 import com.google.common.graph.MutableGraph;
@@ -20,12 +19,12 @@ import com.google.common.graph.MutableGraph;
 import javafx.util.Pair;
 import model.Cost;
 import model.GameRules;
-import model.managers.TurnManager;
-import model.managers.TurnManagerImpl;
-import model.managers.ResourceManager;
+import model.LastAliveGameMode;
 import model.managers.BasicResourceManager;
 import model.managers.SkillTreeManager;
 import model.managers.SkillTreeManagerImpl;
+import model.managers.TurnManager;
+import model.managers.TurnManagerImpl;
 import model.map.GameMapFactoryImpl;
 import model.map.ModifiableGameMap;
 import model.objects.GameObject;
@@ -35,21 +34,21 @@ import model.objects.structures.OwnableStructure;
 import model.objects.structures.ResourceProducerScalable;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
+import model.objects.unit.GenericUnitType;
 import model.objects.unit.Unit;
-import model.objects.unit.UnitType;
 import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
-import model.player.skilltree.CapitalLevel;
-import model.player.skilltree.SkillTreeAttribute;
-import model.player.skilltree.UnitLevel;
-import model.player.skilltree.WoodGoldBoost;
 import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.races.SkeletonsRace;
 import model.resources.BasicResources;
 import model.resources.Resource;
+import model.skilltree.CapitalLevel;
+import model.skilltree.SkillTreeAttribute;
+import model.skilltree.UnitLevel;
+import model.skilltree.WoodGoldBoost;
 import util.Coordinates;
 import util.WindowLauncherUtils;
 
@@ -60,7 +59,7 @@ public class GameCommandsImpl implements GameCommands {
 
     private final GameRules rules;
     private final TurnManager turnManager;
-    private final ResourceManager resources;
+    private final BasicResourceManager resources;
     private final SkillTreeManager skillTreesManager;
     private final ModifiableGameMap map;
     private boolean firstTurn = true;
@@ -70,6 +69,29 @@ public class GameCommandsImpl implements GameCommands {
      * 
      * @param players
      * @param rules
+     */
+    public GameCommandsImpl() {
+        this.rules = LastAliveGameMode.getLastAliveGameMode();
+        final GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
+        // this.players = TODO will be retrieved from the selection menu
+        final List<Player> players = new LinkedList<>();
+        players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
+        players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
+        players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
+        players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
+        this.skillTreesManager = new SkillTreeManagerImpl(players);
+        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
+                this.skillTreesManager);
+        this.turnManager = new TurnManagerImpl(players);
+        this.resources = new BasicResourceManager(players, this.rules.getInitialValues());
+    }// TODO: ELIMINA
+
+    private static <X> List<X> defend(final List<X> list) {
+        return new LinkedList<X>(list);
+    }
+
+    /**
+     * the Game constructor.
      */
     public GameCommandsImpl(final List<Player> players, final GameRules rules) {
         this(players, getDefaultGameMapGeneration(players, rules.getMapSize()), rules);
@@ -181,9 +203,10 @@ public class GameCommandsImpl implements GameCommands {
     private int calculateDamage(final Coordinates damagerUnitPosition, final Coordinates damagedUnitPosition) {
         final Optional<Structure> structure = this.map.getStructure(damagedUnitPosition);
         int damage = this.map.getUnit(damagerUnitPosition).get().getStrength();
-        if (structure.isPresent() && structure.get() instanceof Capital && structure.get().getOwner().get()
-                .equals(this.map.getUnit(damagedUnitPosition).get().getOwner().get())) {
-            damage /= ((Capital) structure.get()).getDefenseBoost();
+        if (structure.isPresent() && structure.get() instanceof Capital
+                && getUnit(damagedUnitPosition).get().getOwner().isPresent() && structure.get().getOwner().isPresent()
+                && structure.get().getOwner().get().equals(getUnit(damagedUnitPosition).get().getOwner().get())) {
+            damage *= ((Capital) structure.get()).getEnemyAttackReduction();
         }
         return damage;
     }
@@ -301,7 +324,7 @@ public class GameCommandsImpl implements GameCommands {
                 listOfCoords.add(new Coordinates(i, j));
             }
         }
-        return listOfCoords; // TODO: COPIA DIFENSIVA DA FARE
+        return defend(listOfCoords);
     }
 
     private List<Unit> getAllPlayerUnit() {
@@ -314,7 +337,18 @@ public class GameCommandsImpl implements GameCommands {
                 }
             }
         });
-        return (unitList); // TODO: COPIA DIFENSIVA DA FARE
+        return unitList;
+    }
+
+    private List<Unit> getAllPlayerPassengers() {
+        return defend(getAllPlayerUnit().stream()
+                .filter(u -> u instanceof Vehicle && ((Vehicle) u).getPassenger().isPresent())
+                .map(u -> ((Vehicle) u).getPassenger().get()).collect(Collectors.toList()));
+    }
+
+    private List<Unit> getAllPlayerUnitAndPassenger() {
+        return defend(Stream.concat(getAllPlayerPassengers().stream(), getAllPlayerUnit().stream())
+                .collect(Collectors.toList()));
     }
 
     private Optional<Coordinates> getCurrentPlayerCapitalCoords() {
@@ -440,7 +474,11 @@ public class GameCommandsImpl implements GameCommands {
                 + "\nObjective: " + this.getCurrentPlayer().getObjective().getDescription();
     }
 
-    /** {@inheritDoc} **/
+    /**
+     * {@inheritDoc}
+     * 
+     * @throws IllegalArgumentException if canCreateUnitFromCity returns false.
+     **/
     @Override
     public void createUnitFromCity(final Unit unit, final Coordinates cityPosition) {
         if (canCreateUnitFromCity(unit, cityPosition)) {
@@ -454,30 +492,32 @@ public class GameCommandsImpl implements GameCommands {
     /** {@inheritDoc} **/
     @Override
     public boolean canCreateUnitFromCity(final Unit unit, final Coordinates cityPosition) {
-        if (unit.getUnitType().isPresent() && (unit.getUnitType().get().equals(UnitType.CloseHero)
-                || unit.getUnitType().get().equals(UnitType.DistanceHero))) {
-            if (getAllPlayerUnit().stream().anyMatch(u -> unit.getUnitType().equals(u.getUnitType()))) {
-                return false;
-            }
+        if (unit.getUnitType().getGenericUnitType().equals(GenericUnitType.HERO) && (getAllPlayerUnitAndPassenger()
+                .stream().anyMatch(u -> unit.getUnitType().equals(u.getUnitType())))) {
+            return false;
         }
         return verifyCost(unit.getCost());
     }
 
     /** {@inheritDoc} **/
     @Override
-    public boolean canCityCreate(final Coordinates cityPosition) {// TODO unire a can create unit
+    public boolean canCityCreate(final Coordinates cityPosition) {
         return !getUnit(cityPosition).isPresent() && getStructure(cityPosition).get().getOwner().isPresent()
                 && getStructure(cityPosition).get().getOwner().get().equals(this.getCurrentPlayer());
     }
 
-    /** {@inheritDoc} **/
+    /**
+     * {@inheritDoc}
+     * 
+     * @throws IllegalStateException if the player's Skilltree doesn't have
+     *                               UnitLevel attribute.
+     **/
     @Override
     public List<Unit> getPossibleUnit() {
         final List<SkillTreeAttribute> attributes = this.skillTreesManager.getAllPlayerAttributes(getCurrentPlayer());
         if (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().isPresent()) {
-            return new ArrayList<>(
-                    ((UnitLevel) (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().get()))
-                            .getPossibleUnit(getCurrentPlayer()));
+            return defend(((UnitLevel) (attributes.stream().filter(a -> a instanceof UnitLevel).findFirst().get()))
+                    .getPossibleUnit(getCurrentPlayer()));
         } else {
             throw new IllegalStateException();
         }
@@ -486,10 +526,14 @@ public class GameCommandsImpl implements GameCommands {
     /** {@inheritDoc} **/
     @Override
     public List<SkillTreeAttribute> getSkillTreeUpgradableAttribute() {
-        return new ArrayList<>(skillTreesManager.getUpgradeblePlayerAttributes(getCurrentPlayer()));
+        return defend((skillTreesManager.getUpgradeblePlayerAttributes(getCurrentPlayer())));
     }
 
-    /** {@inheritDoc} **/
+    /**
+     * {@inheritDoc}
+     * 
+     * @throws IllegalArgumentException if attribute can't be upgrade.
+     **/
     @Override
     public void upgradeAttribute(final SkillTreeAttribute attribute) {
         if (attribute.canUpgrade()) {

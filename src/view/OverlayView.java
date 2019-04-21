@@ -6,13 +6,13 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.text.Text;
-import util.MenuVariables;
+import util.MenuVariablesUtils;
 import javafx.scene.control.ButtonType;
 
 /**
  * The view responsible of creating alerts and other things to be showed.
  */
-public class OverlayView extends MenuVariables {
+public class OverlayView extends MenuVariablesUtils {
 
     private OverlayViewController controller;
 

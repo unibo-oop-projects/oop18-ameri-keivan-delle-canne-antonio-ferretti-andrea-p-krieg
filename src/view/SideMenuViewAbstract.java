@@ -1,7 +1,5 @@
 package view;
 
-import controller.BottomSideMenuController;
-import controller.SecondaryController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
@@ -13,9 +11,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import util.MenuVariables;
+import util.MenuVariablesUtils;
 
-public abstract class SideMenuViewAbstract extends MenuVariables implements SecondaryView {
+public abstract class SideMenuViewAbstract extends MenuVariablesUtils implements SecondaryView {
 
     protected static final int DIALOG_COLUMNS = 3;
     protected static final double GRID_CHILDREN_MARGIN = 30;
@@ -35,8 +33,6 @@ public abstract class SideMenuViewAbstract extends MenuVariables implements Seco
         this.menu.setSpacing(MENU_SPACING);
         this.menu.setAlignment(Pos.CENTER);
     }
-    
-
     
     protected void creationMenuDialog() {
         final Alert alert = new Alert(AlertType.NONE);

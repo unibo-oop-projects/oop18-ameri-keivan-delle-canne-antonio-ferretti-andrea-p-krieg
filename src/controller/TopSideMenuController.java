@@ -2,7 +2,7 @@ package controller;
 
 import java.util.List;
 
-import model.player.skilltree.SkillTreeAttribute;
+import model.skilltree.SkillTreeAttribute;
 import newmodel.GameCommandsUsingSelection;
 import view.OverlayView;
 import view.UpdatableView;

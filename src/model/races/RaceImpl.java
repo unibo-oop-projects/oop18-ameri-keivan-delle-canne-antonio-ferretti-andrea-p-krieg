@@ -11,7 +11,7 @@ import model.objects.unit.UnitType;
  * Classe generica per le razze. TODO aggiungere boost per la creazione e non
  * per lo sblocco.
  */
-public class RaceImpl implements Race {
+public abstract class RaceImpl implements Race {
 
 //FORSE LA CLASSE VA FATTA ASTRATTA CON IL METODO getBoost().
     private static final int STR_INDEX = 0;
@@ -19,9 +19,10 @@ public class RaceImpl implements Race {
     private static final int MOV_RANGE_INDEX = 2;
     private static final int ATT_RANGE_INDEX = 3;
     private static final int POSSIBLE_ATT_INDEX = 4;
+
+    private final Map<UnitType, List<Optional<Integer>>> unitStatsBoost;
+    private final Map<UnitType, Cost> unitCostBoost;
     private final String name;
-    private final Map<UnitType, List<Optional<Integer>>> boostMap;
-    private final Map<UnitType, Cost> boostCostMap;
 
     /**
      * La mappa dei boost associa ad ogni tipo di unità dei caratteristici boost
@@ -29,13 +30,14 @@ public class RaceImpl implements Race {
      * MovRangeBoost, AttRangeBoost, PossibleMovBoost, PossibleAttBoost)
      * 
      * @param name     race name.
-     * @param boostMap mappa dei boost.
+     * @param unitStatsBoost mappa dei boost.
+     * @param unitCostBoost 
      */
-    public RaceImpl(final String name, final Map<UnitType, List<Optional<Integer>>> boostMap,
-            final Map<UnitType, Cost> boostCostMap) {
+    public RaceImpl(final String name, final Map<UnitType, List<Optional<Integer>>> unitStatsBoost,
+            final Map<UnitType, Cost> unitCostBoost) {
         this.name = name;
-        this.boostMap = boostMap;
-        this.boostCostMap = boostCostMap;
+        this.unitStatsBoost = unitStatsBoost;
+        this.unitCostBoost = unitCostBoost;
     }
 
     /** {@inheritDoc} **/
@@ -45,7 +47,7 @@ public class RaceImpl implements Race {
     }
 
     private int getBoost(final UnitType unitType, final int index) {
-        return boostMap.get(unitType).get(index).isPresent() ? boostMap.get(unitType).get(index).get() : 0;
+        return unitStatsBoost.get(unitType).get(index).isPresent() ? unitStatsBoost.get(unitType).get(index).get() : 0;
     }
 
     /** {@inheritDoc} **/
@@ -81,7 +83,7 @@ public class RaceImpl implements Race {
     /** {@inheritDoc} **/
     @Override
     public Cost getCost(final UnitType unitType) {
-        return boostCostMap.get(unitType);
+        return unitCostBoost.get(unitType);
     }
 
 }

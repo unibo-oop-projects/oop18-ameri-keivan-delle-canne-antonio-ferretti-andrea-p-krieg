@@ -92,7 +92,7 @@ public class Test {
         map.setStructure(MINE_POSITION, new Mine());
         map.setStructure(CARPENTRY_POSITION, new Carpentry());
         map.setStructure(HARBOR_POSITION, new Harbor(new SkillTreeManagerImpl(players)));
-        map.setStructure(NEUTRAL_CITY_POSITION, new CityImpl());
+        map.setStructure(NEUTRAL_CITY_POSITION, new CityImpl(Optional.empty()));
 
         // set the capitals
         map.setStructure(this.capitals.get(players.get(0)), new Level1Capital(Optional.of(players.get(0))));

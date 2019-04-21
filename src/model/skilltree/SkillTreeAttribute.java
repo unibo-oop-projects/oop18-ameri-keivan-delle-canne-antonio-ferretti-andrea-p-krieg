@@ -1,4 +1,4 @@
-package model.player.skilltree;
+package model.skilltree;
 
 import model.Cost;
 

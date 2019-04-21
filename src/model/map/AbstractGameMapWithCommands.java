@@ -79,7 +79,7 @@ abstract class AbstractGameMapWithCommands extends AbstractGameMap implements Ga
         Optional<Structure> structure = super.getStructure(damagedUnitPosition);
         int damage = super.getUnit(damagerUnitPosition).get().getStrength();
         if (structure.isPresent() && structure.get() instanceof Capital) {
-            damage -= ((Capital) structure.get()).getDefenseBoost();
+            damage -= ((Capital) structure.get()).getEnemyAttackReduction();
         }
         return damage;
     }

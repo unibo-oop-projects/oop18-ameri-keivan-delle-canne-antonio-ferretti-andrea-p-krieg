@@ -6,12 +6,14 @@ import java.util.List;
 import java.util.Map;
 
 import model.player.Player;
-import model.player.skilltree.SkillTree;
-import model.player.skilltree.SkillTreeAttribute;
-import model.player.skilltree.SkillTreeImpl;
+import model.skilltree.SkillTree;
+import model.skilltree.SkillTreeAttribute;
+import model.skilltree.SkillTreeImpl;
 
 /**
- * .
+ * The SkillTreeManagerImpl is a class that implements SkillTreeManager. It has
+ * methods to get all the attributes of a Skilltree, to get the attributes that
+ * can be updated and to upgrade a certain attribute of a given Skilltree.
  *
  */
 public class SkillTreeManagerImpl implements SkillTreeManager {
@@ -24,21 +26,20 @@ public class SkillTreeManagerImpl implements SkillTreeManager {
      * @param players is a list of all players in the actual match.
      */
     public SkillTreeManagerImpl(final List<Player> players) {
-        //TODO: this.skilltrees = players.stream().collect(Collectors.toMap(p -> p, new SkillTreeImpl()));
         this.skilltrees = new HashMap<>();
         players.forEach(p -> {
             skilltrees.put(p, new SkillTreeImpl());
         });
     }
 
+    private static <X> List<X> defend(final List<X> list) {
+        return new LinkedList<X>(list);
+    }
+
     private void verifyPlayer(final Player player) {
         if (!skilltrees.containsKey(player)) {
             throw new IllegalStateException();
         }
-    }
-
-    private static <X> List<X> defend(final List<X> list) {
-        return new LinkedList<X>(list);
     }
 
     /** {@inheritDoc} **/
