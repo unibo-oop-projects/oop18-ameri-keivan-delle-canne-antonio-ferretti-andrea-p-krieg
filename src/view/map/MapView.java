@@ -1,9 +1,10 @@
-package view;
+package view.map;
 
 import java.util.Map;
 import java.util.Optional;
 
-import controller.MapController;
+import controller.map.MapController;
+import controller.map.VariableCasePart;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.BorderStrokeStyle;
@@ -13,10 +14,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import util.Coordinates;
-import view.map.GameMapBuilder;
-import view.map.GameMapBuilderFactory;
-import view.map.GameMapBuilderFactoryFromBackground;
-import view.map.VariableCasePart;
+import util.MapBuilder.GameMapBuilder;
+import util.MapBuilder.GameMapBuilderFactory;
+import view.SecondaryView;
 
 /**
  * the view of the map.
@@ -24,9 +24,10 @@ import view.map.VariableCasePart;
 public class MapView implements SecondaryView {
 
     private MapController controller;
-    private GameMapBuilderFactory gameMapBuilderFactory; // this factory produces map builders at each refresh always
-                                                         // starting from the already generated terrain
-    private GameMapBuilder gameMapToDraw; // this is a map builder generated at each refresh
+    private GameMapBuilderFactory<GridPane> gameMapBuilderFactory; // this factory produces map builders at each refresh
+                                                                   // always
+    // starting from the already generated terrain
+    private GameMapBuilder<GridPane> gameMapToDraw; // this is a map builder generated at each refresh
     private boolean controllerSet;
     private boolean mapBuilt;
     private Optional<GridPane> updatedView;
@@ -48,7 +49,8 @@ public class MapView implements SecondaryView {
     @Override
     public void update() {
         if (!this.mapBuilt) {
-            this.gameMapBuilderFactory = new GameMapBuilderFactoryFromBackground(this.controller.getTerrains());
+            this.gameMapBuilderFactory = new ViewMapBuilderFactoryFromBackground(this.controller.getTerrains(),
+                    this.controller.getMapSize());
             this.mapBuilt = true;
         }
         final Map<Coordinates, VariableCasePart> map = this.controller.getActualMapState();
@@ -69,9 +71,17 @@ public class MapView implements SecondaryView {
         this.updatedView = Optional.empty();
     }
 
-    /** {@inheritDoc} **/
+    /**
+     * {@inheritDoc}
+     * 
+     * @throws IllegalStateException if update() hasn't been called at least once
+     **/
     @Override
     public Region get() {
+        if (!this.mapBuilt) {
+            throw new IllegalStateException(
+                    "map needs to be built before being got, call update at least once before calling this method");
+        }
         if (!this.updatedView.isPresent()) {
             this.updatedView = Optional.of(this.gameMapToDraw.build());
             updatedView.get().setBorder(new Border(

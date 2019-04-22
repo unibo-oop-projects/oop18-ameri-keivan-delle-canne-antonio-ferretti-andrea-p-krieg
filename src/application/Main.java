@@ -6,10 +6,10 @@ import controller.BottomSideMenuController;
 import controller.BottomSideMenuControllerImpl;
 import controller.MainControllerObserver;
 import controller.MainControllerObserverImpl;
-import controller.MapController;
 import controller.OverlayViewController;
 import controller.OverlayViewControllerImpl;
 import controller.TopSideMenuController;
+import controller.map.MapControllerImpl;
 import controller.selection.SelectionController;
 import controller.selection.SelectionControllerImpl;
 import javafx.application.Application;
@@ -21,9 +21,9 @@ import newmodel.GameCommandsUsingSelectionImpl;
 import view.BottomSideMenuView;
 import view.BottomSideMenuView;
 import view.MainViewImpl;
-import view.MapView;
 import view.OverlayView;
 import view.TopSideMenuView;
+import view.map.MapView;
 
 /**
  * Class that starts the application.

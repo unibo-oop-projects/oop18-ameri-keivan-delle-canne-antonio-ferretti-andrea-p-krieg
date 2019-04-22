@@ -5,15 +5,15 @@ package controller;
  */
 public interface SecondaryController extends Updater {
 
-	/**
-	 * used to attach the observer.
-	 * 
-	 * @param observer
-	 */
-	void addObserver(Updater observer);
+    /**
+     * used to attach the observer.
+     * 
+     * @param observer the observer to add
+     */
+    void addObserver(Updater observer);
 
-	/**
-	 * notifies the observer
-	 */
-	void notifyObserver();
+    /**
+     * notifies the observer.
+     */
+    void notifyObserver();
 }

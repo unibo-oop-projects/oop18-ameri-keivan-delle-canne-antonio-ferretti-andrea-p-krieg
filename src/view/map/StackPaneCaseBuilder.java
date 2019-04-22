@@ -1,28 +1,24 @@
 package view.map;
 
-import java.util.Optional;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import util.ImageViewPane;
+import util.MapBuilder.AbstractCaseBuilder;
 import view.objects.ImageFactory;
-//TODO abstract class builder
+
 /**
  * package protected.
  */
-class StackPaneCaseBuilder implements CaseBuilder<StackPane> {
+class StackPaneCaseBuilder extends AbstractCaseBuilder<StackPane> {
     private final Image background;
-    private Optional<String> topLayerPath;
-    private Optional<String> bottomLayerPath;
-    private Optional<String> borderPath;
     private boolean built;
     private final ImageFactory imageFactory;
 
     StackPaneCaseBuilder(final Image backgroung, final ImageFactory imageFactory) {
-        this.bottomLayerPath = Optional.empty();
-        this.topLayerPath = Optional.empty();
-        this.borderPath = Optional.empty();
+        super();
         this.background = backgroung;
         this.imageFactory = imageFactory;
     }
@@ -39,21 +35,21 @@ class StackPaneCaseBuilder implements CaseBuilder<StackPane> {
         ImageViewPane background = new ImageViewPane(new ImageView(this.background));
         result.getChildren().add(background);
 
-        if (this.bottomLayerPath.isPresent()) {
+        if (super.getBottom().isPresent()) {
             ImageViewPane bottom = new ImageViewPane(
-                    new ImageView(imageFactory.getImageFromRelativePath(this.bottomLayerPath.get())));
+                    new ImageView(imageFactory.getImageFromRelativePath(super.getBottom().get())));
             result.getChildren().add(bottom);
         }
 
-        if (this.topLayerPath.isPresent()) {
+        if (super.getTop().isPresent()) {
             ImageViewPane top = new ImageViewPane(
-                    new ImageView(imageFactory.getImageFromRelativePath(this.topLayerPath.get())));
+                    new ImageView(imageFactory.getImageFromRelativePath(super.getTop().get())));
             result.getChildren().add(top);
         }
 
-        if (this.borderPath.isPresent()) {
+        if (super.getBorder().isPresent()) {
             ImageViewPane border = new ImageViewPane(
-                    new ImageView(imageFactory.getImageFromRelativePath(this.borderPath.get())));
+                    new ImageView(imageFactory.getImageFromRelativePath(super.getBorder().get())));
             result.getChildren().add(border);
         }
         result.getChildren().forEach(c -> {
@@ -61,27 +57,6 @@ class StackPaneCaseBuilder implements CaseBuilder<StackPane> {
             ((Region) c).prefWidthProperty().bind(result.widthProperty());
         });
         return result;
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public CaseBuilder<StackPane> setTop(final String topLayerPath) {
-        this.topLayerPath = Optional.of(topLayerPath);
-        return this;
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public CaseBuilder<StackPane> setBorder(final String border) {
-        this.borderPath = Optional.of(border);
-        return this;
-    }
-
-    /** {@inheritDoc} **/
-    @Override
-    public CaseBuilder<StackPane> setBottom(final String bottom) {
-        this.bottomLayerPath = Optional.of(bottom);
-        return this;
     }
 
 

@@ -72,7 +72,7 @@ public final class ModelToViewConverterUtils {
         return result.toString();
     }
 
-    static String modelSelectionToViewId(final Selection from) {
+    public static String modelSelectionToViewId(final Selection from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
         result.append(SELECTION_PATH);
         result.append(from.getId());

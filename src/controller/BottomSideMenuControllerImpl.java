@@ -11,7 +11,7 @@ import view.UpdatableView;
 /**
  * AMERI.
  */
-public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implements BottomSideMenuController {
+public class BottomSideMenuControllerImpl extends AbstractSecondaryController implements BottomSideMenuController {
 
 	private final GameCommandsUsingSelection model;
 

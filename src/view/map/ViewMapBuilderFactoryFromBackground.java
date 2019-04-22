@@ -4,8 +4,11 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import javafx.scene.image.Image;
+import javafx.scene.layout.GridPane;
 import javafx.util.Pair;
 import util.Coordinates;
+import util.MapBuilder.GameMapBuilder;
+import util.MapBuilder.GameMapBuilderFactory;
 import view.objects.ImageFactory;
 import view.objects.ImageFactoryWithCache;
 
@@ -13,23 +16,26 @@ import view.objects.ImageFactoryWithCache;
  * return builders of the view game map with the background already set. It's
  * useful since the background never changes.
  */
-public class GameMapBuilderFactoryFromBackground implements GameMapBuilderFactory {
+public class ViewMapBuilderFactoryFromBackground implements GameMapBuilderFactory<GridPane> {
     private final ImageFactory imageFactory = new ImageFactoryWithCache();
     private final Map<Coordinates, Image> base;
+    private final Pair<Integer, Integer> size;
 
     /**
      * 
      * @param background the background of the map, this will be cached for better performance
+     * @param size the size of the map
      */
-    public GameMapBuilderFactoryFromBackground(final Map<Coordinates, String> background) {
+    public ViewMapBuilderFactoryFromBackground(final Map<Coordinates, String> background, final Pair<Integer, Integer> size) {
         this.base = background.entrySet().stream()
                 .map(e -> new Pair<>(e.getKey(), this.imageFactory.getImageFromRelativePath(e.getValue())))
                 .collect(Collectors.toMap(Pair::getKey, Pair::getValue));
+        this.size = size;
 
     }
 
     /**{@inheritDoc}**/@Override
-    public GameMapBuilder get() {
-        return new GameMapBuilderImpl(this.base);
+    public GameMapBuilder<GridPane> get() {
+        return new ViewMapBuilder(this.base, this.size);
     }
 }
