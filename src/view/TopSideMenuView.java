@@ -115,7 +115,6 @@ public class TopSideMenuView extends SideMenuViewAbstract {
             button.setOnAction(e -> {
                 controller.upgradeAttribute(i);
                 alert.close();
-                creationMenuDialog();
             });
             if (!controller.canUpgradeAttribute(i)) {
                 button.setDisable(true);

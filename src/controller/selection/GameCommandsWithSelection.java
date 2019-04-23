@@ -114,7 +114,7 @@ public class GameCommandsWithSelection extends GameCommandsImpl implements Selec
         if (!this.getActualSelection().isPresent()) {
             return Optional.empty();
         } else {
-            Pair<Coordinates, GameObject> selection = this.actualSelection.get();
+            final Pair<Coordinates, GameObject> selection = this.actualSelection.get();
             if (selection.getKey().equals(cords)) {
                 return Optional.of(getGameObjectType(selection.getValue()));
             } else if (getGameObjectType(selection.getValue()).equals(GameObjectSelection.UNIT)) {

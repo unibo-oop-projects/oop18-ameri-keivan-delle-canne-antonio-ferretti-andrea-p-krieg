@@ -1,4 +1,4 @@
-package model.player.skilltree;
+package model.skilltree;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Modifier;
@@ -11,23 +11,19 @@ import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
 
 /**
- * skillTree, gestirà: unità creabili. boost risorse. incremento popolazione e
- * difesa della capitale. FORNIRE DOC DI CLASSGRAPH
+ * The SkillTreeImpl is a class that implements the SkillTree interface, so it
+ * implements methods for update or get the attributes SkillTreeAttribute. This
+ * class use some ClassGraph methods for manage the attributes.
  */
 public class SkillTreeImpl implements SkillTree {
 
-    private final List<SkillTreeAttribute> attributes; // TODO può essere meno pasante tenere questo campo, ma ci sono
-                                                       // ripetizioni.
+    private final List<SkillTreeAttribute> attributes;
 
     /**
-     * Constructor.
+     * SkillTreeImpl constructor.
      */
     public SkillTreeImpl() {
         this.attributes = getAttributes();
-    }
-
-    private static <X> List<X> defend(final List<X> list) {
-        return new LinkedList<X>(list);
     }
 
     private List<SkillTreeAttribute> getAttributes() {
@@ -48,6 +44,7 @@ public class SkillTreeImpl implements SkillTree {
                     e.printStackTrace();
                 }
             });
+
             return attributes;
         }
     }
@@ -55,14 +52,14 @@ public class SkillTreeImpl implements SkillTree {
     /** {@inheritDoc} **/
     @Override
     public List<SkillTreeAttribute> getAllAttributes() {
-        return defend(this.attributes);
+        return this.attributes;
     }
 
     /** {@inheritDoc} **/
     @Override
     public List<SkillTreeAttribute> getUpgradebleAttributes() {
-        return defend(this.attributes.stream().filter(attribute -> attribute.canUpgrade()).collect(Collectors.toList()));
-    }
+        return this.attributes.stream().filter(attribute -> attribute.canUpgrade()).collect(Collectors.toList());
+        }
 
     /** {@inheritDoc} **/
     @Override

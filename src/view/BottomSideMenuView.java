@@ -12,8 +12,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 
 /**
- * (DA TOGLIERE L?INTERFACCIA E IMPLEMENTARE SECONDARYVIEW) BottomSideMenuView
- * 
+ * The BottomSideMenuView is a class that extends SideMenuViewAbstract. It
+ * represent the view part of the side bottom menu. The BottomSideMenuView
+ * display information about the selected object.
  */
 public class BottomSideMenuView extends SideMenuViewAbstract {
 
@@ -23,6 +24,11 @@ public class BottomSideMenuView extends SideMenuViewAbstract {
     private boolean controllerSet;
     private BottomSideMenuController controller;
 
+    /**
+     * This method can be use to set the controller that is link with this view.
+     * 
+     * @param controller is the controller link with this view.
+     */
     public void setMenuController(final BottomSideMenuController controller) {
         if (this.controllerSet) {
             throw new IllegalStateException();
@@ -50,6 +56,7 @@ public class BottomSideMenuView extends SideMenuViewAbstract {
         menu.getChildren().addAll(textArea, action);
     }
 
+    /** {@inheritDoc} **/
     @Override
     protected GridPane dialogContent(final Alert alert) {
         final GridPane gridPane = new GridPane();

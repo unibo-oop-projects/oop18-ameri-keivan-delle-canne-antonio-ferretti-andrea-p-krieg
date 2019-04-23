@@ -1,5 +1,6 @@
 package model.objects.unit;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -11,22 +12,20 @@ import model.objects.abilities.Ability;
 import model.player.Player;
 
 /**
- * 
- * classe che rappresenta le unità del gioco.
- * 
- * DA RIGUARDARE: - i due campi Cost, ovvero unitCost e unlockUnitCost. Vedere
- * se estendere la classe cost come faccio in SkillTreeAttribute; - togliere il
- * fatto che un'unità può anche non avere un owner.
- * 
- * PER LA DOCUMENTAZIONE: - scrivere come funziona il movimento, ovvero il primo
- * movimento e eventualmente quello dopo l'attacco. - dire che il primo
- * movimento nel costruttore è settato a true perchè inizialmente non si deve
- * muovere. - spiagere il funzionamento di move(). - dire che quando si muove
- * dopo l'attacco, anche se potesse, non potrà più attaccare. - firstMovement lo
- * fa solo se non ha ancora attaccato.
+ * The UnitImpl class extends AbstractGameObject and implements Unit. It
+ * represent a GameObject that can be created, moved and that can fight with
+ * other unit. The units have particular attributes. Each unit has a name, an
+ * unit type, a strength, a hp, a movement range, an attack range, a cost, an
+ * unlock cost and some abilities. When a player create an unit, in this turn,
+ * the unit can't be move. Every unit can be move one time par turn, but there
+ * are some unit that can also do a second movement after an attack. If an unit
+ * attack before move, then i can't do its first movement. If an unit that can
+ * move after and that has more then one possible attack par turn, do an attack
+ * and then move, then it can't do the other attack. Could be some units that,
+ * after killing an enemy, move in enemy position.
  *
  */
-public class UnitImpl extends AbstractGameObject implements Unit {
+public abstract class UnitImpl extends AbstractGameObject implements Unit {
 
     private final String name;
     private final int strength;
@@ -40,7 +39,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     private boolean movedAfterAttack;
     private final boolean canMoveAfterAttack;
     private final boolean moveOnKill;
-    private final Optional<UnitType> unitType;
+    private final UnitType unitType;
     private final Cost unitCost;
     private final Cost unitUnlockCost;
     private final Set<Ability> abilities;
@@ -65,7 +64,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
      */
     public UnitImpl(final Optional<Player> owner, final String name, final int strength, final int initialHp,
             final int movementRange, final int attackRange, final int possibleAttack, final boolean canMoveAfterAttack,
-            final boolean moveOnKill, final Cost unitCost, final Cost unitUnlockCost, Optional<UnitType> unitType) {
+            final boolean moveOnKill, final Cost unitCost, final Cost unitUnlockCost, final UnitType unitType) {
         set(owner);
         this.name = name;
         this.strength = strength;
@@ -94,7 +93,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
 
     /** {@inheritDoc} **/
     @Override
-    public Optional<UnitType> getUnitType() {
+    public UnitType getUnitType() {
         return unitType;
     }
 
@@ -156,13 +155,17 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     /** {@inheritDoc} **/
     @Override
     public boolean canMove() {
-        return (!this.didFirstMovement && this.attackCount == 0) || (this.canMoveAfterAttack && !this.movedAfterAttack);
+        return (!this.didFirstMovement && this.attackCount == 0)
+                || (this.canMoveAfterAttack && !this.movedAfterAttack && this.attackCount != 0);
     }
 
     /** {@inheritDoc} **/
     @Override
     public void attack() {
         if (canAttack()) {
+            if (!this.didFirstMovement) {
+                this.didFirstMovement = true;
+            }
             this.attackCount++;
             if (this.canMoveAfterAttack) {
                 this.movedAfterAttack = false;
@@ -204,7 +207,7 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     /** {@inheritDoc} **/
     @Override
     public Set<Ability> getAbilities() {
-        return this.abilities;
+        return Collections.unmodifiableSet(this.abilities);
     }
 
     /** {@inheritDoc} **/
@@ -233,10 +236,9 @@ public class UnitImpl extends AbstractGameObject implements Unit {
     }
 
     private String isHero() {
-        return (unitType.isPresent()
-                && (unitType.get().equals(UnitType.CloseHero) || unitType.get().equals(UnitType.DistanceHero)))
-                        ? (unitType.get().equals(UnitType.CloseHero) ? " - Close Hero" : " - Distance Hero")
-                        : "";
+        return (unitType.getGenericUnitType().equals(GenericUnitType.HERO))
+                ? ((unitType.equals(UnitType.HERO_CLOSE_FIGHTER)) ? "\n(Close Hero)" : "\n(Distance Hero)")
+                : "";
     }
 
     /** {@inheritDoc} **/

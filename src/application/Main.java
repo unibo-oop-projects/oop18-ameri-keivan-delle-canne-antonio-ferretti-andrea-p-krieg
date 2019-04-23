@@ -1,26 +1,10 @@
 package application;
 
-import java.util.List;
-
-import controller.BottomSideMenuController;
-import controller.BottomSideMenuControllerImpl;
-import controller.MainControllerObserver;
-import controller.MainControllerObserverImpl;
 import controller.OverlayViewController;
 import controller.OverlayViewControllerImpl;
-import controller.TopSideMenuController;
-import controller.map.MapControllerImpl;
-import controller.selection.SelectionCommands;
-import controller.selection.GameCommandsWithSelection;
 import javafx.application.Application;
 import javafx.stage.Stage;
-import model.player.Player;
-import newmodel.GameCommandsImpl;
-import newmodel.GameCommandsUsingSelection;
-import newmodel.GameCommandsUsingSelectionImpl;
 import view.BottomSideMenuView;
-import view.BottomSideMenuView;
-import view.MainViewImpl;
 import view.OverlayView;
 import view.TopSideMenuView;
 import view.map.MapView;

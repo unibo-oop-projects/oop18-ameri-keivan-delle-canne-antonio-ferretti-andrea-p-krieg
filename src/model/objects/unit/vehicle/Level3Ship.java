@@ -1,25 +1,21 @@
 package model.objects.unit.vehicle;
 
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import model.CostImpl;
-import model.objects.abilities.BasicAbilities;
+import model.BasicCostImpl;
 import model.objects.abilities.Ability;
+import model.objects.abilities.BasicAbilities;
 import model.objects.unit.Unit;
-import model.objects.unit.UnitType;
-import model.resources.Resource;
-import model.resources.BasicResources;
 
 /**
- * The level2Ship, is a ship and it is similar to Level3Ship, but it has more
- * Strength.
+ * The Level3Ship extends ShipImpl class and represent the third level of ship.
+ * The Level3Ship, is a ship and it is similar to Level2Ship, but it has more
+ * strength.
  */
-public class Level3Ship extends VehicleImpl {
+public class Level3Ship extends ShipImpl {
 
     private static final String NAME = "Ship level 3";
     private static final int STRENGTH = 25;
@@ -39,14 +35,7 @@ public class Level3Ship extends VehicleImpl {
      */
     public Level3Ship(final Optional<Unit> passenger) {
         super(NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
-                new CostImpl(), new CostImpl(mapOfUnlockCost()), passenger, Arrays.asList(UnitType.values()));
-    }
-
-    private static Map<Resource, Integer> mapOfUnlockCost() {
-        final Map<Resource, Integer> map = new HashMap<>();
-        map.put(BasicResources.GOLD, UNLOCK_GOLD_COST);
-        map.put(BasicResources.WOOD, UNLOCK_WOOD_COST);
-        return map;
+                new BasicCostImpl(Optional.of(UNLOCK_GOLD_COST), Optional.of(UNLOCK_WOOD_COST), Optional.empty()), passenger);
     }
 
     /** {@inheritDoc} **/

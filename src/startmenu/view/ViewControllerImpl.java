@@ -21,12 +21,12 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 import startmenu.controller.MainController;
-import util.MenuVariables;
+import util.MenuVariablesUtils;
 
 /**
  * This is the view for the main menu.
  */
-public class ViewControllerImpl extends MenuVariables implements ViewController {
+public class ViewControllerImpl extends MenuVariablesUtils implements ViewController {
 
     private static final double SPACING = 15;
     private static final double HEIGHT_DIFFERENCE_MENU = 1.25;

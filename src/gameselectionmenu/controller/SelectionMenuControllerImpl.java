@@ -76,7 +76,7 @@ public class SelectionMenuControllerImpl implements SelectionMenuController {
 
     /** {@inheritDoc} **/
     @Override
-    public List<String> getRaceNameList() { //TODO: RIPETIZIONE DI UNMODIFIABLE?
+    public List<String> getRaceNameList() {
         return model.getRaceNameList();
     }
 

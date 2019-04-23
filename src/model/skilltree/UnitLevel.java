@@ -1,4 +1,4 @@
-package model.player.skilltree;
+package model.skilltree;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
@@ -11,8 +11,9 @@ import model.objects.unit.Unit;
 import model.player.Player;
 
 /**
- * unit level.
- *
+ * The UnitLevel class extends LevelAttribute with Unit as generic type. This
+ * class manage the unit level structure. If a user increase is unit level, he
+ * unlock new unit.
  */
 public class UnitLevel extends LevelAttribute<Unit> {
 
@@ -21,34 +22,19 @@ public class UnitLevel extends LevelAttribute<Unit> {
     private static final String CLASSES_IMPLEMENTING = "model.objects.unit.Unit";
     private static final String FILTER_START = "model.objects.unit.Level";
     private static final String FILTER_END = "Unit";
-    private static final int INITIAL_LEVEL = 1; // TODO da sistemare
+    private static final int INITIAL_LEVEL = 1;
 
     /**
-     * ShipLevel constructor.
+     * UnitLevel constructor.
      */
     public UnitLevel() {
         super(INITIAL_LEVEL, WHITELIST_PACKAGE, CLASSES_IMPLEMENTING, FILTER_START, FILTER_END);
     }
 
-    /**
-     * 
-     */
+    /** {@inheritDoc} **/
+    @Override
     protected Optional<Unit> getObject(final int level) {
         return getUnitWithOwner(level, Optional.empty());
-    }
-
-    private Optional<Unit> getUnitWithOwner(final int level, final Optional<Player> owner) {
-        try {
-            if (owner.isPresent()) {
-                return Optional.of((Unit) Class.forName(objectClasses.get(level)).getConstructor(Player.class)
-                        .newInstance(owner.get()));
-            } else {
-                return Optional.of((Unit) Class.forName(objectClasses.get(level)).getConstructor().newInstance());
-            }
-        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
-                | NoSuchMethodException | SecurityException | ClassNotFoundException | IndexOutOfBoundsException e) {
-            return Optional.empty();
-        }
     }
 
     /** {@inheritDoc} **/
@@ -65,11 +51,27 @@ public class UnitLevel extends LevelAttribute<Unit> {
     }
 
     /**
+     * This method can be use to get the list of all possible unit that a owner can create.
+     * @param player is the player that own the SkillTree.
      * @return all possible unit that the player can create.
      */
     public List<Unit> getPossibleUnit(final Player player) {
-        return IntStream.range(0, currentValue+1).mapToObj(i -> getUnitWithOwner(i, Optional.of(player)).get())
+        return IntStream.range(0, getCurrentValue() + 1).mapToObj(i -> getUnitWithOwner(i, Optional.of(player)).get())
                 .collect(Collectors.toList());
+    }
+
+    private Optional<Unit> getUnitWithOwner(final int level, final Optional<Player> owner) {
+        try {
+            if (owner.isPresent()) {
+                return Optional.of((Unit) Class.forName(getObjectClasses().get(level)).getConstructor(Player.class)
+                        .newInstance(owner.get()));
+            } else {
+                return Optional.of((Unit) Class.forName(getObjectClasses().get(level)).getConstructor().newInstance());
+            }
+        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
+                | NoSuchMethodException | SecurityException | ClassNotFoundException | IndexOutOfBoundsException e) {
+            return Optional.empty();
+        }
     }
 
 }

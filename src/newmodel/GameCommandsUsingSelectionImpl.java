@@ -15,7 +15,7 @@ import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
-import model.player.skilltree.SkillTreeAttribute;
+import model.skilltree.SkillTreeAttribute;
 import util.Coordinates;
 
 /**

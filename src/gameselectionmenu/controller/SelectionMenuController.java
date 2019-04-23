@@ -20,6 +20,7 @@ public interface SelectionMenuController {
      * 
      * @param height is the height of the game window.
      * @param width  is the width of the game window.
+     * @throws IllegalStateException the method throws the exception if the game can't be start.
      */
     void startGame(double height, double width);
 

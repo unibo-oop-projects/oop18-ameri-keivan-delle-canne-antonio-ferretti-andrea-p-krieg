@@ -4,74 +4,67 @@ import model.Cost;
 import model.objects.unit.UnitType;
 
 /**
- * interfaccia delle razze. ogni razza ha un nome e può: - creare le proprie
- * particolari unità - ha dei propri boost delle risorse in base a quanto è
- * potenziato lo skill tree ( VERRA' IMPLEMENTATO QUANDO AVREMO LE RISORSE )
+ * The Race interface represent a race. A race assigns unique types of boosts to
+ * the type. The boosts will then be applied to a player's unit of a specific
+ * race. Boosts are foreseen that concern attack, hp, range of movement, range
+ * of attack, possible attacks and cost of creating a unit
  */
 
 public interface Race {
 
     /**
-     * get the race's name.
+     * This method could be used for get the race's name.
      * 
      * @return race's name.
      */
     String getRaceName();
 
     /**
-     * VEDI SE SERVE !!! comunque la tribù vuole nel costruttore un proprietario per
-     * poi creare unità. non so se serve tornare il proprietario. ritorna il
-     * giocatore che ha scelto questa tribù.
+     * This method could be used for get the strength boost of a specific UnitType.
      * 
-     * @return il giocatore;
-     */
-    // Player getPlayer();
-
-    /**
-     * ritorna il boost della forza in base alla razza.
-     * 
-     * @param unitType tipo di unità.
-     * @return il boost.
+     * @param unitType is the unit's type.
+     * @return the strenght boost.
      */
     int getStrBoost(UnitType unitType);
 
     /**
-     * ritorna il boost della vita in base alla razza.
+     * This method could be used for get the hp boost of a specific UnitType.
      * 
-     * @param unitType tipo di unità.
-     * @return il boost.
+     * @param unitType is the unit's type.
+     * @return the hp boost.
      */
     int getHpBoost(UnitType unitType);
 
     /**
-     * ritorna il boost della movement range in base alla razza.
+     * This method could be used for get the movement range boost of a specific UnitType.
      * 
-     * @param unitType tipo di unità.
-     * @return il boost.
+     * @param unitType is the unit's type.
+     * @return the movement range boost.
      */
     int getMovRangeBoost(UnitType unitType);
 
     /**
-     * ritorna il boost dell'attack range in base alla razza.
+     * This method could be used for get the attack range boost of a specific UnitType.
      * 
-     * @param unitType tipo di unità.
-     * @return il boost.
+     * @param unitType is the unit's type.
+     * @return the attack range boost.
      */
     int getAttRangeBoost(UnitType unitType);
 
     /**
-     * ritorna il boost dei possibili attacchi a turno in base alla razza.
+     * This method could be used for get the possible attack boost of a specific UnitType.
      * 
-     * @param unitType tipo di unità.
-     * @return il boost.
+     * @param unitType is the unit's type.
+     * @return the possible attack boost.
      */
     int getPossibleAttBoost(UnitType unitType);
-    
+
     /**
+     * This method could be used for get the creation cost boost of a specific UnitType.
      * 
-     * @param unitType
-     * @return
+     * @param unitType is the unit's type.
+     * @return the creation cost boost.
      */
-    Cost getCost(UnitType unitType);
+    Cost getCostBoost(UnitType unitType);
 
 }
