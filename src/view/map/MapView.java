@@ -49,7 +49,7 @@ public class MapView implements SecondaryView {
     @Override
     public void update() {
         if (!this.mapBuilt) {
-            this.gameMapBuilderFactory = new ViewMapBuilderFactoryFromBackground(this.controller.getTerrains(),
+            this.gameMapBuilderFactory = new ViewMapBuilderWithCacheFactoryFromBackground(this.controller.getTerrains(),
                     this.controller.getMapSize());
             this.mapBuilt = true;
         }

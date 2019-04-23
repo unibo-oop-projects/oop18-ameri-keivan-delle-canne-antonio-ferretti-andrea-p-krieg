@@ -1,4 +1,4 @@
-package view.objects;
+package util;
 
 import javafx.scene.image.Image;
 

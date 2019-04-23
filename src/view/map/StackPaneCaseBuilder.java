@@ -5,9 +5,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import util.ImageFactory;
 import util.ImageViewPane;
 import util.MapBuilder.AbstractCaseBuilder;
-import view.objects.ImageFactory;
 
 /**
  * package protected.
@@ -17,6 +17,11 @@ class StackPaneCaseBuilder extends AbstractCaseBuilder<StackPane> {
     private boolean built;
     private final ImageFactory imageFactory;
 
+    /**
+     * 
+     * @param backgroung the already generated background image, to improve performance.
+     * @param imageFactory took in input to delegate the image creation, for example to improve performance cache can be used by the factory.
+     */
     StackPaneCaseBuilder(final Image backgroung, final ImageFactory imageFactory) {
         super();
         this.background = backgroung;

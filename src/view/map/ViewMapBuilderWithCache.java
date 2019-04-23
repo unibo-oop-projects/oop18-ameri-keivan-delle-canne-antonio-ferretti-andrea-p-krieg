@@ -7,19 +7,19 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.util.Pair;
 import util.Coordinates;
+import util.ImageFactory;
+import util.ImageFactoryWithCache;
 import util.MapBuilder.AbstractGameMapBuilderUsingCaseBuilders;
-import view.objects.ImageFactory;
-import view.objects.ImageFactoryWithCache;
 
 /**
  * package protected.
  */
-class ViewMapBuilder extends AbstractGameMapBuilderUsingCaseBuilders<GridPane, StackPane> {
+class ViewMapBuilderWithCache extends AbstractGameMapBuilderUsingCaseBuilders<GridPane, StackPane> {
 
     private boolean built;
     private static final ImageFactory IMAGE_FACTORY = new ImageFactoryWithCache();
 
-    ViewMapBuilder(final Map<Coordinates, Image> base, final Pair<Integer, Integer> size) {
+    ViewMapBuilderWithCache(final Map<Coordinates, Image> base, final Pair<Integer, Integer> size) {
         super(size, (Coordinates cords) -> new StackPaneCaseBuilder(base.get(cords), IMAGE_FACTORY));
     }
 

@@ -200,5 +200,7 @@ public class SelectionControllerImpl implements SelectionController {
     public void resetSelection() {
         this.actualSelection = Optional.empty();
     }
+    
+    
 
 }
