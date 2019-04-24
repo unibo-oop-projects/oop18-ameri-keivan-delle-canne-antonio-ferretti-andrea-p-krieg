@@ -6,7 +6,7 @@ import java.util.List;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.util.Pair;
-import model.OwnCitiesGameMode;
+import model.gamerules.OwnCitiesGameMode;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.ElvesRace;

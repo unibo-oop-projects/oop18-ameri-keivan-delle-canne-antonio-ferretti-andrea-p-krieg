@@ -1,6 +1,7 @@
-package model;
+package model.gamerules;
 
 import javafx.util.Pair;
+import model.objective.Objective;
 
 /**
  * Establish the Rules for the Game in order to set up the map.

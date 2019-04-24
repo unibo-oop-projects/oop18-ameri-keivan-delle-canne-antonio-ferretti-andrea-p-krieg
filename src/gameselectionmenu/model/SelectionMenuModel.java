@@ -2,7 +2,7 @@ package gameselectionmenu.model;
 
 import java.util.List;
 
-import model.GameRules;
+import model.gamerules.GameRules;
 import model.player.Player;
 
 /**

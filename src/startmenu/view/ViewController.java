@@ -26,7 +26,7 @@ public interface ViewController {
     void newGame();
 
     /**
-     * Opens the Panel where choose the Game Mode
+     * Opens the Panel where choose the Game Mode.
      */
     void chooseGameMode();
 

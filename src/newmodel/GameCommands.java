@@ -3,9 +3,9 @@ package newmodel;
 import java.util.Optional;
 import java.util.Set;
 
-import model.GameRules;
 import model.SkillTreeCommands;
 import model.TurnManagementCommands;
+import model.gamerules.GameRules;
 import model.map.ObservableGameMap;
 import model.objects.unit.Unit;
 import util.Coordinates;

@@ -18,8 +18,8 @@ import com.google.common.graph.MutableGraph;
 
 import javafx.util.Pair;
 import model.Cost;
-import model.GameRules;
-import model.LastAliveGameMode;
+import model.gamerules.GameRules;
+import model.gamerules.LastAliveGameMode;
 import model.managers.BasicResourceManager;
 import model.managers.SkillTreeManager;
 import model.managers.SkillTreeManagerImpl;
@@ -50,7 +50,6 @@ import model.skilltree.SkillTreeAttribute;
 import model.skilltree.UnitLevel;
 import model.skilltree.WoodGoldBoost;
 import util.Coordinates;
-import util.WindowLauncherUtils;
 
 /**
  * an implementation of GameCommands.

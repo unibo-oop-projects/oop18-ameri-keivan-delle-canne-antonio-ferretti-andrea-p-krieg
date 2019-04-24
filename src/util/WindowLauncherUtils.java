@@ -15,7 +15,7 @@ import gameselectionmenu.controller.SelectionMenuControllerImpl;
 import gameselectionmenu.model.SelectionMenuModelImpl;
 import gameselectionmenu.view.SelectionMenuViewImpl;
 import javafx.util.Pair;
-import model.GameRules;
+import model.gamerules.GameRules;
 import model.player.Player;
 import newmodel.GameCommandsUsingSelection;
 import newmodel.GameCommandsUsingSelectionImpl;
@@ -24,6 +24,7 @@ import startmenu.controller.MainControllerImpl;
 import startmenu.model.ModelControllerImpl;
 import startmenu.view.ViewControllerImpl;
 import view.BottomSideMenuView;
+import view.MainView;
 import view.MainViewImpl;
 import view.MapView;
 import view.OverlayView;
@@ -51,8 +52,9 @@ public class WindowLauncherUtils {
         final MapView mapView = new MapView();
         final OverlayViewController overlayViewController = new OverlayViewControllerImpl();
         overlayView.setController(overlayViewController);
+        final MainView mainView = new MainViewImpl(screenDimension, topSideMenuView, bottomSideMenuView, mapView);
         final TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model,
-                overlayView);
+                overlayView, mainView);
         topSideMenuView.setMenuController(topSideMenuController);
         final BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView,
                 model);
@@ -60,8 +62,7 @@ public class WindowLauncherUtils {
         final MapController mapController = new MapController(mapView, model);
         mapView.setController(mapController);
 
-        final MainControllerObserver main = new MainControllerObserverImpl(
-                new MainViewImpl(screenDimension, topSideMenuView, bottomSideMenuView, mapView));
+        final MainControllerObserver main = new MainControllerObserverImpl(mainView);
         main.addController(mapController);
         main.addController(topSideMenuController);
         main.addController(bottomSideMenuController);

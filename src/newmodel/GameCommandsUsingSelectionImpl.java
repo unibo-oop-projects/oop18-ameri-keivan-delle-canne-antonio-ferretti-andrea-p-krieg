@@ -9,7 +9,7 @@ import controller.selection.Selection;
 import controller.selection.SelectionController;
 import controller.selection.SelectionControllerImpl;
 import javafx.util.Pair;
-import model.GameRules;
+import model.gamerules.GameRules;
 import model.objects.GameObject;
 import model.objects.structures.City;
 import model.objects.structures.Structure;

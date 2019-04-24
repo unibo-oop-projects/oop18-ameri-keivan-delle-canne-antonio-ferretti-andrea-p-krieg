@@ -8,8 +8,8 @@ import java.util.List;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import model.GameRules;
-import model.LastAliveGameMode;
+import model.gamerules.GameRules;
+import model.gamerules.LastAliveGameMode;
 
 /**
  * Handles the communications by the controller.
@@ -30,8 +30,8 @@ public class ModelControllerImpl implements ModelController {
     private List<GameRules> getGameRules() {
         final List<GameRules> gameRules = new LinkedList<>();
         try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model").scan()) {
-            ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.GameRules");
-            List<String> widgetClassNames = widgetClasses.getNames();
+            final ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.GameRules");
+            final List<String> widgetClassNames = widgetClasses.getNames();
 
             widgetClassNames.forEach(i -> {
                 try {

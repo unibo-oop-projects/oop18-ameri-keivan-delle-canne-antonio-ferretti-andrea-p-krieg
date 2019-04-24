@@ -4,6 +4,7 @@ import java.util.List;
 
 import model.skilltree.SkillTreeAttribute;
 import newmodel.GameCommandsUsingSelection;
+import view.MainView;
 import view.OverlayView;
 import view.UpdatableView;
 
@@ -14,6 +15,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
 
     private final GameCommandsUsingSelection model;
     private final OverlayView overlayView;
+    private final MainView mainView;
 
     /**
      * @param view  the view related to this controller
@@ -21,12 +23,15 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      * @param model the model of the game
      * 
      * @param overlayView the overlay view
+     * 
+     * @param main the global view
      */
     public TopSideMenuController(final UpdatableView view, final GameCommandsUsingSelection model,
-            final OverlayView overlayView) {
+            final OverlayView overlayView, final MainView main) {
         super(view);
         this.model = model;
         this.overlayView = overlayView;
+        this.mainView = main;
     }
 
     /**
@@ -48,7 +53,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
      */
     public void endGame() {
         this.overlayView.endGameDialog(getPlayerName());
-        System.exit(0);
+        this.mainView.exit();
     }
 
     /**
@@ -120,7 +125,7 @@ public class TopSideMenuController extends SecondaryControllerImpl {
     /** {@inheritDoc} **/
     @Override
     public void notifyObserver() {
-        if (!this.model.getWinnerPlayer().isPresent()) {
+        if (this.model.getWinnerPlayer().isPresent()) {
             this.endGame();
         } else {
             this.model.nextTurn();

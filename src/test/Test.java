@@ -10,8 +10,8 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 
 import javafx.util.Pair;
-import model.GameRules;
-import model.LastAliveGameMode;
+import model.gamerules.GameRules;
+import model.gamerules.LastAliveGameMode;
 import model.managers.SkillTreeManagerImpl;
 import model.map.GameMapFactoryImpl;
 import model.map.ModifiableGameMap;
