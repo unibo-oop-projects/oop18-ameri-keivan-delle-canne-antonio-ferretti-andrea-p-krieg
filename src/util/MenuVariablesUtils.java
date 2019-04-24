@@ -29,12 +29,12 @@ public final class MenuVariablesUtils {
     /**
      * WIDTH_MIN is the minimum width that the window can assume.
      */
-    public static final double WIDTH_MIN = SCREENSIZE.getWidth() / 1.65;
+    public static final double WIDTH_MIN = SCREENSIZE.getWidth() / 2;
 
     /**
      * HEIGHT_MIN is the minimum width that the window can assume.
      */
-    public static final double HEIGHT_MIN = SCREENSIZE.getHeight() / 1.60;
+    public static final double HEIGHT_MIN = SCREENSIZE.getHeight() / 2.1;
 
     /**
      * WIDTH_DEFAULT is the default width of the window.
