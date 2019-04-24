@@ -1,6 +1,5 @@
 package view;
 
-import java.awt.Toolkit;
 import java.util.stream.IntStream;
 
 import controller.TopSideMenuController;
@@ -13,8 +12,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import util.MenuVariablesUtils;
 
 /**
@@ -24,14 +21,6 @@ public class TopSideMenuView extends SideMenuViewAbstract {
 
     private static final String TURN_BUTTON = "End turn";
     private static final String SKILLTREE_BUTTON = "Skilltree";
-    private static final String EXIT_GAME_BUTTON = "Exit";
-    private static final int DIALOG_COLUMNS = 3;
-    private static final int FONT_REDUCER = 70;
-    private static final Font FONT = Font.font("", FontWeight.BOLD,
-            Toolkit.getDefaultToolkit().getScreenSize().getHeight() / FONT_REDUCER);
-    private static final double GRID_CHILDREN_MARGIN = 30;
-    private static final double GRID_PADDING = 25;
-    private static final double MENU_SPACING = 8;
     private static final double MULTIPLIER_PER_FONT = 3;
 
     private static final String GRID_BUTTON_TEXT = "Unlock";
@@ -48,12 +37,9 @@ public class TopSideMenuView extends SideMenuViewAbstract {
         final HBox buttonsHBox = new HBox();
         final Button skillTree = new Button(SKILLTREE_BUTTON);
         final Button turn = new Button(TURN_BUTTON);
-        final Button exit = new Button(EXIT_GAME_BUTTON);
         final TextArea info = new TextArea();
 
-        info.setFont(FONT);
         turn.setOnAction(e -> this.controller.notifyObserver());
-        exit.setOnAction(e -> this.controller.exitGame());
         skillTree.setOnAction(e -> creationMenuDialog());
         info.setFont(MenuVariablesUtils.LOWER_FONT);
         info.setEditable(false);
@@ -61,10 +47,9 @@ public class TopSideMenuView extends SideMenuViewAbstract {
         info.prefHeightProperty().bind(getMenu().heightProperty());
         info.prefWidthProperty().bind(getMenu().widthProperty());
         turn.setFocusTraversable(false);
-        exit.setFocusTraversable(false);
         skillTree.setFocusTraversable(false);
 
-        buttonsHBox.getChildren().addAll(skillTree, turn, exit);
+        buttonsHBox.getChildren().addAll(skillTree, turn);
         buttonsHBox.setSpacing(MENU_SPACING);
         buttonsHBox.setAlignment(Pos.CENTER);
         getMenu().getChildren().clear();
@@ -91,7 +76,7 @@ public class TopSideMenuView extends SideMenuViewAbstract {
         }
         this.controller = controller;
         this.controllerSet = true;
-        getMenu().setMaxHeight(calculateMaxHeight() * FONT.getSize() * MULTIPLIER_PER_FONT);
+        getMenu().setMaxHeight(calculateMaxHeight() * MenuVariablesUtils.LOWER_FONT.getSize() * MULTIPLIER_PER_FONT);
     }
 
     /** {@inheritDoc} **/

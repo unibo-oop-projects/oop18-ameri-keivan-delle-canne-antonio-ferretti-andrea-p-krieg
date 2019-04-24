@@ -3,7 +3,7 @@ package startmenu.controller;
 import java.util.List;
 
 import javafx.util.Pair;
-import model.GameRules;
+import model.gamerules.GameRules;
 import startmenu.model.ModelController;
 import startmenu.view.ViewController;
 import util.WindowLauncherUtils;

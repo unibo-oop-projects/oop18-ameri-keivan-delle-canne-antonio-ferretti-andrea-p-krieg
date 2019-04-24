@@ -1,15 +1,16 @@
-package model;
+package model.objective;
 
 import java.util.Optional;
 
 import model.map.ObservableGameMap;
+import model.objects.structures.Capital;
 import model.objects.structures.City;
 import model.objects.structures.Structure;
 import model.player.Player;
 import util.Coordinates;
 
 /**
- * The objective of conquering and holding 5 cities simultaneously.
+ * The objective of conquering and holding 8 cities simultaneously.
  */
 public class CitiesOwnedObjective extends AbstractObjective {
 
@@ -17,7 +18,7 @@ public class CitiesOwnedObjective extends AbstractObjective {
     private static final String DESCRIPTION = "Own 8 cities";
 
     /**
-     * Initiate the class.
+     * Initialize the class.
      */
     public CitiesOwnedObjective() {
         super(DESCRIPTION);
@@ -30,7 +31,8 @@ public class CitiesOwnedObjective extends AbstractObjective {
         for (int i = 0; i < actualGameMap.getMapSize().getKey(); i++) {
             for (int j = 0; j < actualGameMap.getMapSize().getValue(); j++) {
                 final Optional<Structure> structure = actualGameMap.getStructure(new Coordinates(i, j));
-                if (structure.isPresent() && structure.get() instanceof City && structure.get().getOwner().isPresent()) {
+                if (structure.isPresent() && structure.get() instanceof City && !(structure.get() instanceof Capital)
+                        && structure.get().getOwner().isPresent() && structure.get().getOwner().get().equals(player)) {
                     cities++;
                 }
             }

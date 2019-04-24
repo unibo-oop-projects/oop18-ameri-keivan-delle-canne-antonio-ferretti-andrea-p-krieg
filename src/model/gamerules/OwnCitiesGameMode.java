@@ -1,16 +1,17 @@
-package model;
+package model.gamerules;
 
 import javafx.util.Pair;
+import model.objective.CitiesOwnedObjective;
+import model.objective.Objective;
 
 /**
- * The default game mode that is: each player starts from his own capital with
- * one soldier and wins if he's the only player left on the map.
+ * Game Mode that ends with a number of cities owned by a Player.
  */
-public class LastAliveGameMode implements GameRules {
+public class OwnCitiesGameMode implements GameRules {
 
-    private static final String DESCRIPTION = "Last Alive";
-    private static final String LONG_DESCRIPTION = "The last Player surviving wins the game";
-    private static final LastAliveGameMode SINGLETON = new LastAliveGameMode();
+    private static final String DESCRIPTION = "Own Cities";
+    private static final String LONG_DESCRIPTION = "The first Player that can hold 8 cities simultaneously wins";
+    private static final OwnCitiesGameMode SINGLETON = new OwnCitiesGameMode();
 
     private static final int INITIAL_VALUES = 250;
 
@@ -19,7 +20,7 @@ public class LastAliveGameMode implements GameRules {
     /**
      * @return the singleton
      */
-    public static LastAliveGameMode getLastAliveGameMode() {
+    public static OwnCitiesGameMode getOwnCitiesGameMode() {
         return SINGLETON;
     }
 
@@ -32,7 +33,7 @@ public class LastAliveGameMode implements GameRules {
     /** {@inheritDoc} **/
     @Override
     public Objective generateObjective() {
-        return new LastStandingObjective();
+        return new CitiesOwnedObjective();
     }
 
     /** {@inheritDoc} **/
@@ -41,7 +42,7 @@ public class LastAliveGameMode implements GameRules {
         return INITIAL_VALUES;
     }
 
-    /** @inheritDoc} **/
+    /** @{inheritDoc} **/
     @Override
     public String getDescription() {
         return DESCRIPTION + "\n" + LONG_DESCRIPTION;

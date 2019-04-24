@@ -1,6 +1,6 @@
 package model.player;
 
-import model.Objective;
+import model.objective.Objective;
 import model.races.Race;
 
 /**
@@ -16,13 +16,13 @@ public class PlayerImpl implements Player {
     /**
      * Initialize the player with its informations.
      * 
-     * @param name          the name of the player
+     * @param name      the name of the player
      * 
-     * @param id            the unique identifier of the player
+     * @param id        the unique identifier of the player
      * 
-     * @param race          the race of the player
+     * @param race      the race of the player
      * 
-     * @param objective     the objective of the player
+     * @param objective the objective of the player
      * 
      */
     public PlayerImpl(final String name, final int id, final Race race, final Objective objective) {
@@ -53,8 +53,7 @@ public class PlayerImpl implements Player {
     /** {@inheritDoc} **/
     @Override
     public Objective getObjective() {
-        final Objective returnObjective = this.objective;
-        return returnObjective;
+        return this.objective;
     }
 
     /**

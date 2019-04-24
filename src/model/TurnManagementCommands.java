@@ -17,10 +17,16 @@ public interface TurnManagementCommands {
      * @return the winner player if any
      */
     Optional<Player> getWinnerPlayer();
-    
+
     // ------------------------------------------------------------------------------
 
+    /**
+     * @return the current player
+     */
     Player getCurrentPlayer();
 
+    /**
+     * @return a string representation of the player
+     */
     String getPlayerInfo();
 }

@@ -1,6 +1,8 @@
-package model;
+package model.gamerules;
 
 import javafx.util.Pair;
+import model.objective.LastStandingObjective;
+import model.objective.Objective;
 
 /**
  * A game mode in which each player starts with much more resources than normal.

@@ -4,6 +4,8 @@ import java.util.List;
 
 import controller.selection.GameCommandsUsingSelection;
 import model.skilltree.SkillTreeAttribute;
+import view.MainView;
+import view.OverlayView;
 import view.UpdatableView;
 
 /**
@@ -12,20 +14,24 @@ import view.UpdatableView;
 public class TopSideMenuController extends AbstractSecondaryController {
 
     private final GameCommandsUsingSelection model;
-    private final OverlayViewController overlayViewController;
+    private final OverlayView overlayView;
+    private final MainView mainView;
 
     /**
-     * @param view  the view related to this controller
+     * @param view        the view related to this controller
      * 
-     * @param model the model of the game
+     * @param model       the model of the game
      * 
-     * @param cont  the controller of the overlay view
+     * @param overlayView the overlay view
+     * 
+     * @param main        the global view
      */
     public TopSideMenuController(final UpdatableView view, final GameCommandsUsingSelection model,
-            final OverlayViewController cont) {
+            final OverlayView overlayView, final MainView main) {
         super(view);
         this.model = model;
-        this.overlayViewController = cont;
+        this.overlayView = overlayView;
+        this.mainView = main;
     }
 
     /**
@@ -46,14 +52,8 @@ public class TopSideMenuController extends AbstractSecondaryController {
      * Tells the OverlayViewController to show the dialog pane for the winner.
      */
     public void endGame() {
-        this.overlayViewController.callEndGameDialog(this.model.getCurrentPlayer());
-    }
-
-    /**
-     * Resets the game and starts from the first menu back again.
-     */
-    public void exitGame() {
-        
+        this.overlayView.endGameDialog(getPlayerName());
+        this.mainView.exit();
     }
 
     /**
@@ -125,8 +125,12 @@ public class TopSideMenuController extends AbstractSecondaryController {
     /** {@inheritDoc} **/
     @Override
     public void notifyObserver() {
-        this.model.nextTurn();
-        super.notifyObserver();
+        if (this.model.getWinnerPlayer().isPresent()) {
+            this.endGame();
+        } else {
+            this.model.nextTurn();
+            super.notifyObserver();
+        }
     }
 
     private SkillTreeAttribute getSkillTreeAttribute(final int index) {

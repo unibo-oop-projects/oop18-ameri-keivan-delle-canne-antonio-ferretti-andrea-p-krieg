@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
-import model.GameRules;
+import model.gamerules.GameRules;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.Race;

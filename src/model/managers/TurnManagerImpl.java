@@ -33,7 +33,7 @@ public class TurnManagerImpl implements TurnManager {
      * 
      * @param player the player to check victory
      * 
-     * @param map the map to be checked
+     * @param map    the map to be checked
      * 
      * @return whether the player won the game
      */
@@ -65,8 +65,7 @@ public class TurnManagerImpl implements TurnManager {
     /** {@inheritDoc} **/
     @Override
     public Player getTurnPlayer() {
-        final Player returnPlayer = this.actualTurnPlayer;
-        return returnPlayer;
+        return this.actualTurnPlayer;
     }
 
     /** {@inheritDoc} **/
@@ -79,6 +78,12 @@ public class TurnManagerImpl implements TurnManager {
                 break;
             }
         }
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public String toString() {
+        return "TurnManager, current player: " + this.actualTurnPlayer.toString();
     }
 
 }

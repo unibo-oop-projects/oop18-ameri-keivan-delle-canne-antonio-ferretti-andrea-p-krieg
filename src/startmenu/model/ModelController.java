@@ -2,7 +2,7 @@ package startmenu.model;
 
 import java.util.List;
 
-import model.GameRules;
+import model.gamerules.GameRules;
 
 /**
  * The model that handles the action on relative communications from the

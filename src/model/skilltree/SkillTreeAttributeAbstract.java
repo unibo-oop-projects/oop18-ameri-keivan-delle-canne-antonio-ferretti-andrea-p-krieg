@@ -45,9 +45,15 @@ public abstract class SkillTreeAttributeAbstract implements SkillTreeAttribute {
     public abstract Cost getCost();
 
     /**
+<<<<<<< HEAD
+     * if it is not possible to upgrade the attribute, it throw an Exception.
+     * 
+     * @throws IllegalStateException
+=======
      * This method can be use for verify if isn't possible to upgrade the attribute.
      * 
      * @throws IllegalStateException if the attribute can't be upgrade.
+>>>>>>> aa591cf50dca86a64e7984c950d30b6ff019a4d2
      */
     protected void verify() {
         if (!canUpgrade()) {

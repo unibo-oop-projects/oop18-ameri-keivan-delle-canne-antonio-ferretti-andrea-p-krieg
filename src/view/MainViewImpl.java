@@ -14,7 +14,7 @@ import util.MenuVariablesUtils;
  * at each update, updates the user interface according to the actual state of
  * the view elements.
  */
-public class MainViewImpl implements MainView  {
+public class MainViewImpl implements MainView {
 
     private static final double REDUCTION_OF_SIDE_MENU = 5;
 
@@ -30,13 +30,13 @@ public class MainViewImpl implements MainView  {
     // tutorial scroll pane
 
     /**
-     * @param screenDimension    the screen dimension
+     * @param screenDimension the screen dimension
      * 
-     * @param upLeft   the top side menu
+     * @param upLeft          the top side menu
      * 
-     * @param downLeft the down side menu
+     * @param downLeft        the down side menu
      * 
-     * @param center   the center of the stage (the map)
+     * @param center          the center of the stage (the map)
      */
     public MainViewImpl(final Pair<Double, Double> screenDimension, final ViewElement upLeft,
             final ViewElement downLeft, final ViewElement center) {
@@ -77,7 +77,7 @@ public class MainViewImpl implements MainView  {
         this.stage.show();
     }
 
-    private void updateSide() {// TODO da sistemare, usare un pane adeguato
+    private void updateSide() {
         final VBox top = (VBox) this.topLeft.get();
         final VBox bottom = (VBox) this.bottomLeft.get();
 
@@ -100,7 +100,7 @@ public class MainViewImpl implements MainView  {
 
     private void updateCenter() {
         final Region center = this.center.get();
-        AnchorPane anchoras = new AnchorPane();
+        final AnchorPane anchoras = new AnchorPane();
         AnchorPane.setBottomAnchor(center, 0.0);
         AnchorPane.setLeftAnchor(center, 0.0);
         AnchorPane.setRightAnchor(center, 0.0);
@@ -108,6 +108,12 @@ public class MainViewImpl implements MainView  {
         anchoras.getChildren().add(center);
 
         this.root.setCenter(anchoras);
+    }
+
+    /** @{inheritDoc} **/
+    @Override
+    public void exit() {
+        stage.close();
     }
 
 }

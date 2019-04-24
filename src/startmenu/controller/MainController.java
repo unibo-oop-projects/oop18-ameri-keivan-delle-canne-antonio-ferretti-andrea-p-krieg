@@ -2,7 +2,7 @@ package startmenu.controller;
 
 import java.util.List;
 
-import model.GameRules;
+import model.gamerules.GameRules;
 
 /**
  * Handles the interactions between the user's choice and the GUI response.

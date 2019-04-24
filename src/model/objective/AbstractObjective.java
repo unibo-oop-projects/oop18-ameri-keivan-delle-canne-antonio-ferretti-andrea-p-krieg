@@ -1,20 +1,20 @@
-package model;
+package model.objective;
 
 import model.map.ObservableGameMap;
 import model.player.Player;
 
 /**
- * Models each Objective that has a description and a check of.
+ * Models an objective.
  */
 public abstract class AbstractObjective implements Objective {
 
     private final String description;
 
     /**
-     * @param description the description of this Objective
+     * @param desc the description of this objective
      */
-    public AbstractObjective(final String description) {
-        this.description = description;
+    public AbstractObjective(final String desc) {
+        this.description = desc;
     }
 
     /** {@inheritDoc} **/
@@ -26,11 +26,5 @@ public abstract class AbstractObjective implements Objective {
     /** {@inheritDoc} **/
     @Override
     public abstract boolean isCompleted(ObservableGameMap actualGameMap, Player player);
-
-    /** {@inheritDoc} **/
-    @Override
-    public String toString() {
-        return this.getDescription();
-    }
 
 }

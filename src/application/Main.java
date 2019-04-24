@@ -1,13 +1,18 @@
 package application;
 
-import controller.OverlayViewController;
-import controller.OverlayViewControllerImpl;
+import java.util.LinkedList;
+import java.util.List;
+
 import javafx.application.Application;
 import javafx.stage.Stage;
-import view.BottomSideMenuView;
-import view.OverlayView;
-import view.TopSideMenuView;
-import view.map.MapView;
+import javafx.util.Pair;
+import model.gamerules.OwnCitiesGameMode;
+import model.player.Player;
+import model.player.PlayerImpl;
+import model.races.ElvesRace;
+import model.races.HumansRace;
+import util.MenuVariablesUtils;
+import util.WindowLauncherUtils;
 
 /**
  * Class that starts the application.
@@ -15,34 +20,11 @@ import view.map.MapView;
 public class Main extends Application {
 
     /**{@inheritDoc}**/@Override
-    public void start(final Stage primaryStage) throws Exception {
-//        final MainController mainC = new MainControllerImpl(
-//                new ViewControllerImpl(primaryStage, new ImageFactoryWithCache()), new GameCommandsUsingSelectionImpl());
-//        mainC.startGame();
-//        GameCommandsUsingSelection model = new GameCommandsUsingSelectionImpl();
-        TopSideMenuView topSideMenuView = new TopSideMenuView();
-        BottomSideMenuView bottomSideMenuView = new BottomSideMenuView();
-        OverlayView overlayView = new OverlayView();
-        MapView mapView = new MapView();
-
-        OverlayViewController overlayViewController = new OverlayViewControllerImpl(overlayView);
-//        TopSideMenuController topSideMenuController = new TopSideMenuController(topSideMenuView, model, overlayViewController);
-//        topSideMenuView.setMenuController(topSideMenuController);
-//        BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView, model);
-//        bottomSideMenuView.setMenuController(bottomSideMenuController);
-//        MapController mapController = new MapController(mapView, model);
-//        mapView.setController(mapController);
-
-//        final MainControllerObserver main = new MainControllerObserverImpl(
-//                new MainViewImpl(primaryStage.geth, topSideMenuView, bottomSideMenuView, mapView));
-//        main.addController(mapController);
-//        main.addController(topSideMenuController);
-//        main.addController(bottomSideMenuController);
-//        topSideMenuController.addObserver(main);
-//        bottomSideMenuController.addObserver(main);
-//        mapController.addObserver(main);
-//        model.nextTurn();
-//        main.update();
+    public void start(final Stage stage) throws Exception {
+        final List<Player> players = new LinkedList<>();
+        players.add(new PlayerImpl("Andrea", 1, new HumansRace(), OwnCitiesGameMode.getOwnCitiesGameMode().generateObjective()));
+        players.add(new PlayerImpl("Franco", 2, new ElvesRace(), OwnCitiesGameMode.getOwnCitiesGameMode().generateObjective()));
+        WindowLauncherUtils.gameWithSideMenu(new Pair<Double, Double>(MenuVariablesUtils.HEIGHT_DEFAULT, MenuVariablesUtils.WIDTH_DEFAULT), players, OwnCitiesGameMode.getOwnCitiesGameMode());
     }
 
     /**

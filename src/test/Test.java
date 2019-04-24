@@ -12,8 +12,8 @@ import java.util.stream.IntStream;
 import javafx.util.Pair;
 import model.GameCommands;
 import model.GameCommandsImpl;
-import model.GameRules;
-import model.LastAliveGameMode;
+import model.gamerules.GameRules;
+import model.gamerules.LastAliveGameMode;
 import model.managers.SkillTreeManagerImpl;
 import model.map.GameMapFactoryImpl;
 import model.map.ModifiableGameMap;
@@ -22,14 +22,12 @@ import model.objects.structures.CityImpl;
 import model.objects.structures.Harbor;
 import model.objects.structures.Level1Capital;
 import model.objects.structures.Mine;
-import model.objects.structures.ResourceProducer;
 import model.objects.structures.VehicleProducer;
 import model.objects.terrains.BasicTerrain;
 import model.objects.terrains.MountainTerrain;
 import model.objects.terrains.Terrain;
 import model.objects.terrains.WaterTerrain;
 import model.objects.unit.Unit;
-import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.ElvesRace;
@@ -201,7 +199,7 @@ public class Test {
 //        assertTrue(game.getResources().get(((ResourceProducer)game.getStructure(MINE_POSITION).get()).getResource()).getQuantity());
         // TODO check resources also for player 2, upgrade some skills, conquer players,
         // check that conquered
-        //test the decent of the unit from a vehicle
+        // test the decent of the unit from a vehicle
         // players units are removed and structures pass to conqueror, end the game and
         // check for winner
     }

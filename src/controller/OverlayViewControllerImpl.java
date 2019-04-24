@@ -1,26 +1,22 @@
 package controller;
 
-import model.player.Player;
-import view.OverlayView;
-
+/**
+ * The logics of the overlay view.
+ */
 public class OverlayViewControllerImpl implements OverlayViewController {
 
-    private final OverlayView view;
     private String textToBeShowed;
 
-    public OverlayViewControllerImpl(final OverlayView view) {
-        this.view = view;
-    }
-    
+    /** {@inheritDoc} **/
     @Override
     public String getText() {
         return this.textToBeShowed;
     }
 
+    /** {@inheritDoc} **/
     @Override
-    public void callEndGameDialog(final Player player) {
-        this.textToBeShowed = "CONGRATULATIONS\nPlayer " + player.getName() + " won!";
-        this.view.endGameDialog();
+    public void setEndGameDialog(final String playerName) {
+        this.textToBeShowed = "CONGRATULATIONS\nPlayer " + playerName + " won!";
     }
 
 }
