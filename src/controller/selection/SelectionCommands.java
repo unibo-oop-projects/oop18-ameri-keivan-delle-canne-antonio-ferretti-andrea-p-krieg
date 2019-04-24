@@ -9,7 +9,7 @@ import util.Coordinates;
 /**
  * handles a type of input based on selecting the cells on the map.
  */
-public interface SelectionController {
+public interface SelectionCommands {
 
     /**
      * selects an object on a cell in according to the previous selection.
@@ -31,7 +31,8 @@ public interface SelectionController {
     Optional<Pair<Coordinates, GameObject>> getActualSelection();
 
     /**
-     * selects the chosen object in the specified position.
+     * selects the chosen object in the specified position regardless of the actual
+     * selection.
      * 
      * @param cords     the position to select
      * @param selection the object to select

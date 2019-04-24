@@ -2,7 +2,6 @@ package model.map;
 
 import model.objects.terrains.Terrain;
 
-//maybe do with flyweight (cache)
 /**
  *package protected.
  */

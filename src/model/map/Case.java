@@ -42,6 +42,7 @@ interface Case {
 
     /**
      * Removes the structure associated with the terrain.
+     * @throws IllegalStateException if there is no structure on the case
      */
     void removeStructure();
 

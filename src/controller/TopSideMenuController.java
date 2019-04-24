@@ -11,7 +11,7 @@ import view.UpdatableView;
 /**
  * The controller of the top side of the side menu.
  */
-public class TopSideMenuController extends SecondaryControllerImpl {
+public class TopSideMenuController extends AbstractSecondaryController {
 
     private final GameCommandsUsingSelection model;
     private final OverlayView overlayView;

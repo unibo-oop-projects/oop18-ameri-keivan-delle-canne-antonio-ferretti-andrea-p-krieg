@@ -1,19 +1,19 @@
 package newmodel;
 
-import controller.selection.SelectionController;
+import controller.selection.SelectionCommands;
 import model.SkillTreeCommands;
 import model.TurnManagementCommands;
 import model.map.ObservableGameMap;
 import model.objects.unit.Unit;
 
 /**
- * maschera i comandi di game commands con la selezione.
+ * Enables to play the game using selection commands, masking other "unsafe"
+ * commands. It does so combining selection commands and basic commands.
  */
-public interface GameCommandsUsingSelection
-        extends SelectionController, ObservableGameMap, SkillTreeCommands, TurnManagementCommands {
+public interface GameCommandsUsingSelection extends SelectionCommands, ObservableGameMap, SkillTreeCommands, TurnManagementCommands {
 
     /**
-     * AMERI. This method creare the unit and set it to the map.
+     * AMERI. This method cretes the unit and set it to the map.
      * 
      * @param unit to create
      * 

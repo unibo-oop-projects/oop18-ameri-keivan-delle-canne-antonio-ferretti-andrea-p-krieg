@@ -14,7 +14,7 @@ import util.MenuVariablesUtils;
  * at each update, updates the user interface according to the actual state of
  * the view elements.
  */
-public class MainViewImpl extends MenuVariablesUtils implements MainView {
+public class MainViewImpl implements MainView {
 
     private static final double REDUCTION_OF_SIDE_MENU = 5;
 
@@ -46,8 +46,8 @@ public class MainViewImpl extends MenuVariablesUtils implements MainView {
         this.stage = new Stage();
         this.stage.setHeight(screenDimension.getKey());
         this.stage.setWidth(screenDimension.getValue());
-        this.stage.setMinHeight(HEIGHT_MIN);
-        this.stage.setMinWidth(WIDTH_MIN);
+        this.stage.setMinHeight(MenuVariablesUtils.HEIGHT_MIN);
+        this.stage.setMinWidth(MenuVariablesUtils.WIDTH_MIN);
         this.center = center;
         this.topLeft = upLeft;
         this.bottomLeft = downLeft;
@@ -65,7 +65,7 @@ public class MainViewImpl extends MenuVariablesUtils implements MainView {
         anchor.getChildren().add(root);
         updateSide();
 
-        stage.getIcons().add(new Image(MENU_ICON));
+        stage.getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
         this.stage.setScene(scene);
     }
 

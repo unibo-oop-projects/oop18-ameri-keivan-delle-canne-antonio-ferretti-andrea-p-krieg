@@ -1,4 +1,4 @@
-package view.map;
+package controller.map;
 
 import java.util.Optional;
 

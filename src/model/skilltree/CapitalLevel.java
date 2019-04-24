@@ -8,7 +8,9 @@ import model.objects.structures.Capital;
 import model.player.Player;
 
 /**
- * .
+ * The CapitalLevel class extends LevelAttribute with Capital as generic type.
+ * This class manage the capital level structure. A player can increase the
+ * level of his capital.
  */
 public class CapitalLevel extends LevelAttribute<Capital> {
 
@@ -21,8 +23,6 @@ public class CapitalLevel extends LevelAttribute<Capital> {
 
     /**
      * UnitLevel constructor.
-     * 
-     * @param owner of the skillTree;
      */
     public CapitalLevel() {
         super(INITIAL_LEVEL, WHITELIST_PACKAGE, CLASSES_IMPLEMENTING, FILTER_START, FILTER_END);
@@ -34,20 +34,10 @@ public class CapitalLevel extends LevelAttribute<Capital> {
         return getCapitalWithOwner(level, Optional.empty());
     }
 
-    private Optional<Capital> getCapitalWithOwner(final int level, final Optional<Player> owner) {
-        try {
-            return Optional.of(
-                    (Capital) Class.forName(objectClasses.get(level)).getConstructor(Optional.class).newInstance(owner));
-        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
-                | NoSuchMethodException | SecurityException | ClassNotFoundException | IndexOutOfBoundsException e) {
-            return Optional.empty();
-        }
-    }
-
     /** {@inheritDoc} **/
     @Override
     public String getAttributeName() {
-        return ATTRIBUTE_NAME + "level " + (currentValue+2) + " capital";
+        return ATTRIBUTE_NAME + "level " + (getCurrentValue() + 2) + " capital";
     }
 
     /** {@inheritDoc} **/
@@ -57,10 +47,22 @@ public class CapitalLevel extends LevelAttribute<Capital> {
     }
 
     /**
-     * @return all possible unit that the player can create.
+     * This method can be use to get the capital of the actual level.
+     * @param owner is the owner of the SkillTree that has this attribute.
+     * @return the actual level capital.
      */
     public Capital getActualCapital(final Player owner) {
-        return getCapitalWithOwner(currentValue, Optional.of(owner)).get();
+        return getCapitalWithOwner(getCurrentValue(), Optional.of(owner)).get();
+    }
+
+    private Optional<Capital> getCapitalWithOwner(final int level, final Optional<Player> owner) {
+        try {
+            return Optional.of((Capital) Class.forName(getObjectClasses().get(level)).getConstructor(Optional.class)
+                    .newInstance(owner));
+        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
+                | NoSuchMethodException | SecurityException | ClassNotFoundException | IndexOutOfBoundsException e) {
+            return Optional.empty();
+        }
     }
 
 }

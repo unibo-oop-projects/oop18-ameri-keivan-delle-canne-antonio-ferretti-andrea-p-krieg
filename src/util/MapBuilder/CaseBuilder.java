@@ -1,6 +1,5 @@
-package view.map;
+package util.MapBuilder;
 
-//TODO implement variable case part and case
 /**
  * Describes the variable part of the case of the view, which includes
  * everything but the terrain(the background). This part of the case is the one

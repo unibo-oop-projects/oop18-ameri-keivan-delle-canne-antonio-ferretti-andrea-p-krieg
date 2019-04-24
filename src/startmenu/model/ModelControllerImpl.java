@@ -29,8 +29,8 @@ public class ModelControllerImpl implements ModelController {
      */
     private List<GameRules> getGameRules() {
         final List<GameRules> gameRules = new LinkedList<>();
-        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model").scan()) {
-            final ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.GameRules");
+        try (ScanResult scanResult = new ClassGraph().enableAllInfo().whitelistPackages("model.gamerules").scan()) {
+            final ClassInfoList widgetClasses = scanResult.getClassesImplementing("model.gamerules.GameRules");
             final List<String> widgetClassNames = widgetClasses.getNames();
 
             widgetClassNames.forEach(i -> {

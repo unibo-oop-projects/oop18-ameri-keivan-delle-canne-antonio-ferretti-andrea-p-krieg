@@ -11,8 +11,10 @@ import model.Cost;
 import model.objects.unit.UnitType;
 
 /**
- * Skeletons Race.
- *
+ * The SkeletonsRace is a class that extends RaceImpl. It represent the
+ * skeletons race. It has units from the low hp statistics but with low price.
+ * However, distance units will have high strength, while close units will have
+ * less strength.
  */
 public class SkeletonsRace extends RaceImpl {
 
@@ -55,9 +57,10 @@ public class SkeletonsRace extends RaceImpl {
     }
 
     /**
-     * order: STR, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT.
+     * This method is used to create the stats boost map. The order for the boost
+     * is: strength boost, hp, movement range, attack range, possible attacks.
      * 
-     * @return boostMap.
+     * @return boostMap the stats boost map.
      */
     private static Map<UnitType, List<Optional<Integer>>> getBoostMap() {
         final Map<UnitType, List<Optional<Integer>>> boostMap = new HashMap<>();
@@ -69,8 +72,9 @@ public class SkeletonsRace extends RaceImpl {
                 Optional.of(NORMAL_CLOSE_FIGHTER_HP), Optional.empty(), Optional.empty(), Optional.empty()));
         boostMap.put(UnitType.DISTANCE_NORMAL, Arrays.asList(Optional.of(NORMAL_DISTANCE_FIGHTER_STR), Optional.empty(),
                 Optional.empty(), Optional.empty(), Optional.empty()));
-        boostMap.put(UnitType.HERO_CLOSE_FIGHTER, Arrays.asList(Optional.of(HERO_CLOSE_FIGHTER_STR), Optional.of(HERO_CLOSE_FIGHTER_HP),
-                Optional.empty(), Optional.empty(), Optional.of(HERO_CLOSE_FIGHTER_POSS_ATT)));
+        boostMap.put(UnitType.HERO_CLOSE_FIGHTER,
+                Arrays.asList(Optional.of(HERO_CLOSE_FIGHTER_STR), Optional.of(HERO_CLOSE_FIGHTER_HP), Optional.empty(),
+                        Optional.empty(), Optional.of(HERO_CLOSE_FIGHTER_POSS_ATT)));
         boostMap.put(UnitType.HERO_DISTANCE_FIGHTER,
                 Arrays.asList(Optional.of(HERO_DISTANCE_FIGHTER_STR), Optional.of(HERO_DISTANCE_FIGHTER_HP),
                         Optional.of(HERO_DISTANCE_FIGHTER_MOV_RANGE), Optional.empty(), Optional.empty()));
@@ -87,10 +91,10 @@ public class SkeletonsRace extends RaceImpl {
                 Optional.of(NORMAL_CLOSE_FIGHTER_WOOD), Optional.of(NORMAL_CLOSE_FIGHTER_POP)));
         costMap.put(UnitType.DISTANCE_NORMAL,
                 new BasicCostImpl(Optional.of(NORMAL_DISTANCE_FIGHTER_GOLD), Optional.empty(), Optional.empty()));
-        costMap.put(UnitType.HERO_CLOSE_FIGHTER,
-                new BasicCostImpl(Optional.of(HERO_CLOSE_FIGHTER_GOLD), Optional.of(HERO_CLOSE_FIGHTER_WOOD), Optional.empty()));
-        costMap.put(UnitType.HERO_DISTANCE_FIGHTER,
-                new BasicCostImpl(Optional.of(HERO_DISTANCE_FIGHTER_GOLD), Optional.of(HERO_DISTANCE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.HERO_CLOSE_FIGHTER, new BasicCostImpl(Optional.of(HERO_CLOSE_FIGHTER_GOLD),
+                Optional.of(HERO_CLOSE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.HERO_DISTANCE_FIGHTER, new BasicCostImpl(Optional.of(HERO_DISTANCE_FIGHTER_GOLD),
+                Optional.of(HERO_DISTANCE_FIGHTER_WOOD), Optional.empty()));
         return costMap;
     }
 

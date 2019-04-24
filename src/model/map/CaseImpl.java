@@ -69,6 +69,9 @@ class CaseImpl implements Case {
     /** {@inheritDoc} **/
     @Override
     public void removeStructure() {
+        if (!getUnit().isPresent()) {
+            throw new IllegalStateException("can't remove a structure if it isn't o the case");
+        }
         this.structure = Optional.empty();
     }
 
@@ -122,6 +125,9 @@ class CaseImpl implements Case {
     /** {@inheritDoc} **/
     @Override
     public void removeUnit() {
+        if (!getUnit().isPresent()) {
+            throw new IllegalStateException("can't remove a structure if it isn't o the case");
+        }
         this.unit = Optional.empty();
     }
 

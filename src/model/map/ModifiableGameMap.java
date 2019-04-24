@@ -39,17 +39,15 @@ public interface ModifiableGameMap extends ObservableGameMap {
     boolean canStep(Coordinates cords, Unit unit);
 
     /**
-     * when stepping on a case, the unit conquers any structure on it if present and
+     * Make the unit step on a case.
+     * When stepping on a case, the unit conquers any structure on it if present and
      * steps on a vehicle if a vehicle producer is there.
      * 
      * @param cords the cords of the case in which the structure has to be conquered
      * 
      * @param unit  to set on the case
      * 
-     * 
-     * @throws IllegalStateException    if the case is already occupied by another
-     *                                  Unit
-     * @throws IllegalArgumentException if the Unit can't step on the case
+     * @throws IllegalArgumentException if the Unit can't step on the case or the case is already occupied by another Unit
      */
     void setUnit(Coordinates cords, Unit unit);
 
@@ -57,7 +55,7 @@ public interface ModifiableGameMap extends ObservableGameMap {
      * removes the unit from the case in position cords.
      * 
      * @param cords the cords of the case in which to remove the unit
-     * @throws IllegalStateException if there is no Unit in the case
+     * @throws IllegalArgument  Exception if there is no Unit in the case
      */
     void removeUnit(Coordinates cords);
 

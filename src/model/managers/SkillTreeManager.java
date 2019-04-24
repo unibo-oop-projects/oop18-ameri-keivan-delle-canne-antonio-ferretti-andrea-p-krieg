@@ -39,7 +39,6 @@ public interface SkillTreeManager {
      * 
      * @param player    player who owns a Skilltree.
      * @param attribute is the SkillTreeAttribute of the player's Skilltree.
-     * @throws IllegalStateExe
      */
     void upgradePlayerAttribute(Player player, SkillTreeAttribute attribute);
 

@@ -1,29 +1,32 @@
 package controller.selection;
 
+import java.util.List;
 import java.util.Optional;
 
 import javafx.util.Pair;
+import model.gamerules.GameRules;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
-import newmodel.GameCommands;
+import model.player.Player;
+import newmodel.GameCommandsImpl;
 import util.Coordinates;
 
 /**
- * an implementation for the SelectionController interface. {@inheritDoc}
+ * adds selection commands to the GameCommands.
  */
-public class SelectionControllerImpl implements SelectionController {
+public class GameCommandsWithSelection extends GameCommandsImpl implements SelectionCommands {
 
     private Optional<Pair<Coordinates, GameObject>> actualSelection = Optional.empty();
-    private final GameCommands model;
 
     /**
      * 
-     * @param model where the selection acts
+     * @param players the players of the game
+     * @param rules   the rules to be used
      */
-    public SelectionControllerImpl(final GameCommands model) {
-        this.model = model;
+    public GameCommandsWithSelection(final List<Player> players, final GameRules rules) {
+        super(players, rules);
     }
 
     /**
@@ -42,11 +45,11 @@ public class SelectionControllerImpl implements SelectionController {
                 BasicUnitActionSelection action = (BasicUnitActionSelection) selection;
                 switch (action) {
                 case MOVEMENT:
-                    this.model.moveUnit(this.actualSelection.get().getKey(), cords);
+                    super.moveUnit(this.actualSelection.get().getKey(), cords);
                     updateUnitSelection(cords, (Unit) this.actualSelection.get().getValue());
                     break;
                 case ATTACK:
-                    Optional<Coordinates> battleResult = this.model.makeUnitFight(this.actualSelection.get().getKey(),
+                    Optional<Coordinates> battleResult = super.makeUnitFight(this.actualSelection.get().getKey(),
                             cords);
                     if (!battleResult.isPresent()) {
                         this.actualSelection = Optional.empty();
@@ -66,9 +69,9 @@ public class SelectionControllerImpl implements SelectionController {
     // selects the object under the actually selected one, if the actual one is a
     // terrain(the bottom layer), actual selection is set to empty
     private void selectNext(final Coordinates cords) {
-        Optional<Unit> newUnit = this.model.getUnit(cords);
-        Optional<Structure> newStruct = this.model.getStructure(cords);
-        Terrain newTerrain = this.model.getTerrain(cords);
+        Optional<Unit> newUnit = super.getUnit(cords);
+        Optional<Structure> newStruct = super.getStructure(cords);
+        Terrain newTerrain = super.getTerrain(cords);
         if (!this.actualSelection.isPresent() || !this.actualSelection.get().getKey().equals(cords)) {
             setActualSelection(cords,
                     newUnit.isPresent() ? newUnit.get() : (newStruct.isPresent() ? newStruct.get() : newTerrain));
@@ -77,14 +80,14 @@ public class SelectionControllerImpl implements SelectionController {
             if (actualGo instanceof Terrain) {
                 this.actualSelection = Optional.empty();
             } else if (actualGo instanceof Structure) {
-                setActualSelection(cords, this.model.getTerrain(cords));
+                setActualSelection(cords, super.getTerrain(cords));
             } else if (actualGo instanceof Unit) {
 //                if (actualGo instanceof Vehicle) { //enables the unit on the vehicle to be selected
 //                    setActualSelection(cords, ((Vehicle) actualGo).getPassenger());
 //                } else {
                 setActualSelection(cords,
-                        this.model.getStructure(cords).isPresent() ? this.model.getStructure(cords).get()
-                                : this.model.getTerrain(cords));
+                        super.getStructure(cords).isPresent() ? super.getStructure(cords).get()
+                                : super.getTerrain(cords));
 //                }
             }
         }
@@ -96,10 +99,10 @@ public class SelectionControllerImpl implements SelectionController {
         if (!this.actualSelection.isPresent() || !(this.actualSelection.get().getValue() instanceof Unit)) {
             throw new IllegalStateException();
         }
-        if (this.model.getValidUnitMovements(cords).isEmpty() && this.model.getValidUnitAttacks(cords).isEmpty()) {
+        if (super.getValidUnitMovements(cords).isEmpty() && super.getValidUnitAttacks(cords).isEmpty()) {
             this.actualSelection = Optional.empty();
         } else {
-            setActualSelection(cords, this.model.getUnit(cords).get());
+            setActualSelection(cords, super.getUnit(cords).get());
         }
     }
 
@@ -115,9 +118,9 @@ public class SelectionControllerImpl implements SelectionController {
             if (selection.getKey().equals(cords)) {
                 return Optional.of(getGameObjectType(selection.getValue()));
             } else if (getGameObjectType(selection.getValue()).equals(GameObjectSelection.UNIT)) {
-                if (this.model.getValidUnitAttacks(selection.getKey()).contains(cords)) {
+                if (super.getValidUnitAttacks(selection.getKey()).contains(cords)) {
                     return Optional.of(BasicUnitActionSelection.ATTACK);
-                } else if (this.model.getValidUnitMovements(selection.getKey()).contains(cords)) {
+                } else if (super.getValidUnitMovements(selection.getKey()).contains(cords)) {
                     return Optional.of(BasicUnitActionSelection.MOVEMENT);
                 }
             }
@@ -143,13 +146,13 @@ public class SelectionControllerImpl implements SelectionController {
         }
         switch (selection) {
         case UNIT:
-            setActualSelection(cords, this.model.getUnit(cords).get());
+            setActualSelection(cords, super.getUnit(cords).get());
             break;
         case STRUCTURE:
-            setActualSelection(cords, this.model.getStructure(cords).get());
+            setActualSelection(cords, super.getStructure(cords).get());
             break;
         case TERRAIN:
-            setActualSelection(cords, this.model.getTerrain(cords));
+            setActualSelection(cords, super.getTerrain(cords));
             break;
 
         default:
@@ -176,12 +179,12 @@ public class SelectionControllerImpl implements SelectionController {
     private boolean isValidSelection(final Coordinates cords, final GameObjectSelection selection) {
         switch (selection) {
         case UNIT:
-            if (this.model.getUnit(cords).isPresent()) {
+            if (super.getUnit(cords).isPresent()) {
                 return true;
             }
             break;
         case STRUCTURE:
-            if (this.model.getStructure(cords).isPresent()) {
+            if (super.getStructure(cords).isPresent()) {
                 return true;
             }
             break;

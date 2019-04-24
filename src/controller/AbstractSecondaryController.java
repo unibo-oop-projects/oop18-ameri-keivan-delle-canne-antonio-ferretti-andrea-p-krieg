@@ -10,7 +10,7 @@ import view.UpdatableView;
  * notified by it. When the view notifies it, all of the observers are notified,
  * then one of them eventually calls the update.
  */
-public abstract class SecondaryControllerImpl implements SecondaryController {
+public abstract class AbstractSecondaryController implements SecondaryController {
 
     private final List<Updater> observers;
     private final UpdatableView view;
@@ -18,7 +18,7 @@ public abstract class SecondaryControllerImpl implements SecondaryController {
     /**
      * @param view  the view for this controller
      */
-    public SecondaryControllerImpl(final UpdatableView view) {
+    public AbstractSecondaryController(final UpdatableView view) {
         this.observers = new ArrayList<>();
         this.view = view;
     }

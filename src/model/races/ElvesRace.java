@@ -11,8 +11,10 @@ import model.Cost;
 import model.objects.unit.UnitType;
 
 /**
- * Elves race.
- *
+ * The ElvesRace is a class that extends RaceImpl. It represent the elves race.
+ * They will have units that cost a little more than the average. The close
+ * units will have high hp, while the distance units will have a greater
+ * attack range.
  */
 public class ElvesRace extends RaceImpl {
 
@@ -57,9 +59,10 @@ public class ElvesRace extends RaceImpl {
     }
 
     /**
-     * order: STR, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT.
+     * This method is used to create the stats boost map. The order for the boost
+     * is: strength boost, hp, movement range, attack range, possible attacks.
      * 
-     * @return boostMap.
+     * @return boostMap the stats boost map.
      */
     private static Map<UnitType, List<Optional<Integer>>> getStatsBoostMap() {
         final Map<UnitType, List<Optional<Integer>>> boostMap = new HashMap<>();
@@ -68,8 +71,8 @@ public class ElvesRace extends RaceImpl {
         boostMap.put(UnitType.DISTANCE_BASIC,
                 Arrays.asList(Optional.of(BASIC_DISTANCE_FIGHTER_STR), Optional.of(BASIC_DISTANCE_FIGHTER_HP),
                         Optional.empty(), Optional.of(BASIC_DISTANCE_FIGHTER_ATT_RANGE), Optional.empty()));
-        boostMap.put(UnitType.CLOSE_NORMAL, Arrays.asList(Optional.of(NORMAL_CLOSE_FIGHTER_STR), Optional.of(NORMAL_CLOSE_FIGHTER_HP),
-                Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.CLOSE_NORMAL, Arrays.asList(Optional.of(NORMAL_CLOSE_FIGHTER_STR),
+                Optional.of(NORMAL_CLOSE_FIGHTER_HP), Optional.empty(), Optional.empty(), Optional.empty()));
         boostMap.put(UnitType.DISTANCE_NORMAL, Arrays.asList(Optional.of(NORMAL_DISTANCE_FIGHTER_STR), Optional.empty(),
                 Optional.empty(), Optional.of(NORMAL_DISTANCE_FIGHTER_ATT_RANGE), Optional.empty()));
         boostMap.put(UnitType.HERO_CLOSE_FIGHTER,
@@ -93,8 +96,8 @@ public class ElvesRace extends RaceImpl {
                 Optional.of(NORMAL_DISTANCE_FIGHTER_WOOD), Optional.empty()));
         costMap.put(UnitType.HERO_CLOSE_FIGHTER, new BasicCostImpl(Optional.of(HERO_CLOSE_FIGHTER_GOLD),
                 Optional.of(HERO_CLOSE_FIGHTER_WOOD), Optional.empty()));
-        costMap.put(UnitType.HERO_DISTANCE_FIGHTER, new BasicCostImpl(Optional.empty(),
-                Optional.of(HERO_DISTANCE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.HERO_DISTANCE_FIGHTER,
+                new BasicCostImpl(Optional.empty(), Optional.of(HERO_DISTANCE_FIGHTER_WOOD), Optional.empty()));
         return costMap;
     }
 }
