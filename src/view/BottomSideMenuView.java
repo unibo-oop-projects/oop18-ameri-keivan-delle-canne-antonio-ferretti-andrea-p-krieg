@@ -10,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
+import util.MenuVariablesUtils;
 
 /**
  * The BottomSideMenuView is a class that extends SideMenuViewAbstract. It
@@ -40,7 +41,7 @@ public class BottomSideMenuView extends SideMenuViewAbstract {
     /** {@inheritDoc} **/
     @Override
     public void update() {
-        menu.getChildren().clear();
+        getMenu().getChildren().clear();
         final TextArea textArea = new TextArea(controller.getActualSelectionName());
         final Button action = new Button(ACTION_BUTTON_TEXT);
         action.setVisible(false);
@@ -48,12 +49,11 @@ public class BottomSideMenuView extends SideMenuViewAbstract {
             action.setVisible(true);
             action.setOnAction(e -> creationMenuDialog());
         }
-        textArea.setFont(LOWER_FONT);
+        textArea.setFont(MenuVariablesUtils.LOWER_FONT);
         textArea.setEditable(false);
-        textArea.setMouseTransparent(true);
         textArea.setFocusTraversable(false);
         action.setFocusTraversable(false);
-        menu.getChildren().addAll(textArea, action);
+        getMenu().getChildren().addAll(textArea, action);
     }
 
     /** {@inheritDoc} **/
@@ -65,7 +65,7 @@ public class BottomSideMenuView extends SideMenuViewAbstract {
         IntStream.range(0, controller.getNumberOfPossibleUnit()).forEach(i -> {
             final Label nameLabel = new Label(controller.getUnitName(i));
             final Label costLabel = new Label(controller.getUnitCostToString(i));
-            nameLabel.setFont(LOWER_FONT);
+            nameLabel.setFont(MenuVariablesUtils.LOWER_FONT);
             nameLabel.setTextFill(Color.BLACK);
             final Button button = new Button(GRID_BUTTON_TEXT);
             button.setOnAction(e -> {

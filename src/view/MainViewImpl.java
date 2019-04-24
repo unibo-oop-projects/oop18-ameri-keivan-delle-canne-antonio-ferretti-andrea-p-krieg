@@ -1,13 +1,11 @@
 package view;
 
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 import util.MenuVariablesUtils;
@@ -16,7 +14,7 @@ import util.MenuVariablesUtils;
  * at each update, updates the user interface according to the actual state of
  * the view elements.
  */
-public class MainViewImpl extends MenuVariablesUtils implements MainView  {
+public class MainViewImpl implements MainView  {
 
     private static final double REDUCTION_OF_SIDE_MENU = 5;
 
@@ -48,13 +46,13 @@ public class MainViewImpl extends MenuVariablesUtils implements MainView  {
         this.stage = new Stage();
         this.stage.setHeight(screenDimension.getKey());
         this.stage.setWidth(screenDimension.getValue());
-        this.stage.setMinHeight(HEIGHT_MIN);
-        this.stage.setMinWidth(WIDTH_MIN);
+        this.stage.setMinHeight(MenuVariablesUtils.HEIGHT_MIN);
+        this.stage.setMinWidth(MenuVariablesUtils.WIDTH_MIN);
         this.center = center;
         this.topLeft = upLeft;
         this.bottomLeft = downLeft;
 
-        Scene scene = new Scene(anchor);
+        final Scene scene = new Scene(anchor);
         anchor.prefHeightProperty().bind(scene.heightProperty());
         anchor.prefWidthProperty().bind(scene.widthProperty());
         root.prefHeightProperty().bind(anchor.heightProperty());
@@ -67,7 +65,7 @@ public class MainViewImpl extends MenuVariablesUtils implements MainView  {
         anchor.getChildren().add(root);
         updateSide();
 
-        stage.getIcons().add(new Image(MENU_ICON));
+        stage.getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
         this.stage.setScene(scene);
     }
 

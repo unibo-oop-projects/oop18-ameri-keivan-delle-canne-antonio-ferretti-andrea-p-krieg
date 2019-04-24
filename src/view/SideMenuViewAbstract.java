@@ -3,9 +3,9 @@ package view;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
@@ -18,7 +18,7 @@ import util.MenuVariablesUtils;
  * implements SecondaryView. This class represent a game side menu.
  *
  */
-public abstract class SideMenuViewAbstract extends MenuVariablesUtils implements SecondaryView {
+public abstract class SideMenuViewAbstract implements SecondaryView {
 
     /**
      * DIALOG_COLUMNS is a variable that indicate the number of columns in the
@@ -40,7 +40,7 @@ public abstract class SideMenuViewAbstract extends MenuVariablesUtils implements
     private static final double MENU_PADDING = 8;
     private static final String DIALOG_NAME = "Menu";
 
-    protected final VBox menu;
+    private final VBox menu;
 
     /**
      * SideMenuViewAbstract constructor.
@@ -72,7 +72,7 @@ public abstract class SideMenuViewAbstract extends MenuVariablesUtils implements
         alert.setHeaderText(null);
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
         dialogPane.setContent(dialogContent(alert));
-        ((Stage) alert.getDialogPane().getScene().getWindow()).getIcons().add(new Image(MENU_ICON));
+        ((Stage) alert.getDialogPane().getScene().getWindow()).getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
         alert.showAndWait();
     }
 
@@ -83,5 +83,13 @@ public abstract class SideMenuViewAbstract extends MenuVariablesUtils implements
      * @return the menu with the content.
      */
     protected abstract GridPane dialogContent(Alert alert);
+
+    /**
+     * This method can be use to take the menu.
+     * @return the menu.
+     */
+    protected VBox getMenu() {
+        return this.menu;
+    }
 
 }
