@@ -24,12 +24,13 @@ import util.MenuVariablesUtils;
 
 /**
  * SelectionMenuViewImpl is a class that implements the interface
- * SelectionMenuView. This class represents the graphical part of the
- * player selection menu.
+ * SelectionMenuView. This class represents the graphical part of the player
+ * selection menu.
  */
-public class SelectionMenuViewImpl extends MenuVariablesUtils implements SelectionMenuView {
+public class SelectionMenuViewImpl implements SelectionMenuView {
 
-    private static final String BACKGROUND = "menu" + SEPARATOR + "start" + SEPARATOR + "background.png";
+    private static final String BACKGROUND = "menu" + MenuVariablesUtils.SEPARATOR + "start"
+            + MenuVariablesUtils.SEPARATOR + "background.png";
     private static final String START_GAME = "Start Game";
     private static final String SELECTION_FIRST_TEXT = "Player name: ";
     private static final String SELECTION_SECOND_TEXT = "Select race: ";
@@ -60,12 +61,12 @@ public class SelectionMenuViewImpl extends MenuVariablesUtils implements Selecti
         this.stage = new Stage();
         this.stage.setHeight(screenDimension.getKey());
         this.stage.setWidth(screenDimension.getValue());
-        this.stage.setMinHeight(HEIGHT_MIN);
-        this.stage.setMinWidth(WIDTH_MIN);
+        this.stage.setMinHeight(MenuVariablesUtils.HEIGHT_MIN);
+        this.stage.setMinWidth(MenuVariablesUtils.WIDTH_MIN);
         this.controllerSet = false;
         this.startGame = new Button(START_GAME);
         this.playersBox = new HBox(SPACING);
-        stage.getIcons().add(new Image(MENU_ICON));
+        stage.getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
     }
 
     /** {@inheritDoc} **/
@@ -115,8 +116,8 @@ public class SelectionMenuViewImpl extends MenuVariablesUtils implements Selecti
         // create label
         final Label firstLabel = new Label(SLIDER_FIRST_TEXT);
         final Label secondLabel = new Label(SLIDER_SECOND_TEXT + controller.getCurrentPlayers());
-        firstLabel.setFont(MEDIUM_FONT);
-        secondLabel.setFont(MEDIUM_FONT);
+        firstLabel.setFont(MenuVariablesUtils.MEDIUM_FONT);
+        secondLabel.setFont(MenuVariablesUtils.MEDIUM_FONT);
 
         // set the color of the texts
         firstLabel.setTextFill(Color.BLACK);
@@ -132,7 +133,7 @@ public class SelectionMenuViewImpl extends MenuVariablesUtils implements Selecti
         slider.setSnapToTicks(true); // without intermediate values
         slider.setMajorTickUnit(1);
         slider.setMinorTickCount(0);
-        slider.setMaxWidth(WIDTH_DEFAULT / SLIDER_WIDTH_REDUCER);
+        slider.setMaxWidth(MenuVariablesUtils.WIDTH_DEFAULT / SLIDER_WIDTH_REDUCER);
 
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
             secondLabel.setText(SLIDER_SECOND_TEXT + Math.round(newVal.doubleValue()));
@@ -153,16 +154,16 @@ public class SelectionMenuViewImpl extends MenuVariablesUtils implements Selecti
         final Label secondLabel = new Label(SELECTION_SECOND_TEXT);
         final Button button = new Button(PLAYER_BOX_BUTTON_TEXT);
 
-        firstLabel.setFont(LOWER_FONT);
-        secondLabel.setFont(LOWER_FONT);
-        button.setFont(LOWER_FONT);
+        firstLabel.setFont(MenuVariablesUtils.LOWER_FONT);
+        secondLabel.setFont(MenuVariablesUtils.LOWER_FONT);
+        button.setFont(MenuVariablesUtils.LOWER_FONT);
         // set the color of the texts
         firstLabel.setTextFill(Color.BLACK);
         secondLabel.setTextFill(Color.BLACK);
         button.setTextFill(Color.BLACK);
 
         final TextField textField = new TextField();
-        textField.setMaxWidth(WIDTH_DEFAULT / TEXTFIELD_WIDTH_REDUCER);
+        textField.setMaxWidth(MenuVariablesUtils.WIDTH_DEFAULT / TEXTFIELD_WIDTH_REDUCER);
         final ComboBox<String> comboBox = new ComboBox<>();
         comboBox.getItems().addAll(controller.getRaceNameList());
         button.setOnAction(e -> {

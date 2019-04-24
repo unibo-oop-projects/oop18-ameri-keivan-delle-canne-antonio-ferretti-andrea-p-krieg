@@ -65,7 +65,7 @@ public class PlayerImpl implements Player {
     }
 
     /**
-     * @param other the player to be compared
+     * @param other the player to be compared.
      * 
      * @return whether this player is the same of the one passed
      */

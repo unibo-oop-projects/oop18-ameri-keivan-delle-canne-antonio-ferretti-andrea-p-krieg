@@ -25,7 +25,7 @@ import model.player.Player;
  * after killing an enemy, move in enemy position.
  *
  */
-public abstract class UnitImpl extends AbstractGameObject implements Unit {
+public class UnitImpl extends AbstractGameObject implements Unit {
 
     private final String name;
     private final int strength;

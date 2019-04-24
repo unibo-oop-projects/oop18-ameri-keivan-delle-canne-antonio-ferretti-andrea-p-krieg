@@ -15,6 +15,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import util.MenuVariablesUtils;
 
 /**
  * The graphical part of the top side of the side menu.
@@ -54,12 +55,11 @@ public class TopSideMenuView extends SideMenuViewAbstract {
         turn.setOnAction(e -> this.controller.notifyObserver());
         exit.setOnAction(e -> this.controller.exitGame());
         skillTree.setOnAction(e -> creationMenuDialog());
-        info.setFont(LOWER_FONT);
+        info.setFont(MenuVariablesUtils.LOWER_FONT);
         info.setEditable(false);
-        info.setMouseTransparent(true);
         info.setFocusTraversable(false);
-        info.prefHeightProperty().bind(this.menu.heightProperty());
-        info.prefWidthProperty().bind(this.menu.widthProperty());
+        info.prefHeightProperty().bind(getMenu().heightProperty());
+        info.prefWidthProperty().bind(getMenu().widthProperty());
         turn.setFocusTraversable(false);
         exit.setFocusTraversable(false);
         skillTree.setFocusTraversable(false);
@@ -67,8 +67,8 @@ public class TopSideMenuView extends SideMenuViewAbstract {
         buttonsHBox.getChildren().addAll(skillTree, turn, exit);
         buttonsHBox.setSpacing(MENU_SPACING);
         buttonsHBox.setAlignment(Pos.CENTER);
-        this.menu.getChildren().clear();
-        this.menu.getChildren().addAll(info, buttonsHBox);
+        getMenu().getChildren().clear();
+        getMenu().getChildren().addAll(info, buttonsHBox);
         info.setText(this.controller.getPlayerInfo());
     }
 
@@ -91,7 +91,7 @@ public class TopSideMenuView extends SideMenuViewAbstract {
         }
         this.controller = controller;
         this.controllerSet = true;
-        this.menu.setMaxHeight(calculateMaxHeight() * FONT.getSize() * MULTIPLIER_PER_FONT);
+        getMenu().setMaxHeight(calculateMaxHeight() * FONT.getSize() * MULTIPLIER_PER_FONT);
     }
 
     /** {@inheritDoc} **/
@@ -109,7 +109,7 @@ public class TopSideMenuView extends SideMenuViewAbstract {
         IntStream.range(0, controller.getSkillTreeUpgradableAttributesSize()).forEach(i -> {
             final Label nameLabel = new Label(controller.getAttributeName(i));
             final Label costLabel = new Label(controller.getAttributeCostToString(i));
-            nameLabel.setFont(LOWER_FONT);
+            nameLabel.setFont(MenuVariablesUtils.LOWER_FONT);
             nameLabel.setTextFill(Color.BLACK);
             final Button button = new Button(GRID_BUTTON_TEXT);
             button.setOnAction(e -> {

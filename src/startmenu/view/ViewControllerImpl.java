@@ -26,7 +26,7 @@ import util.MenuVariablesUtils;
 /**
  * This is the view for the main menu.
  */
-public class ViewControllerImpl extends MenuVariablesUtils implements ViewController {
+public class ViewControllerImpl implements ViewController {
 
     private static final double SPACING = 15;
     private static final double HEIGHT_DIFFERENCE_MENU = 1.25;
@@ -44,10 +44,10 @@ public class ViewControllerImpl extends MenuVariablesUtils implements ViewContro
         this.stage = new Stage();
         this.stage.setHeight(screenDimension.getKey());
         this.stage.setWidth(screenDimension.getValue());
-        this.stage.setMinHeight(HEIGHT_MIN);
-        this.stage.setMinWidth(WIDTH_MIN);
+        this.stage.setMinHeight(MenuVariablesUtils.HEIGHT_MIN);
+        this.stage.setMinWidth(MenuVariablesUtils.WIDTH_MIN);
         this.stage.centerOnScreen();
-        stage.getIcons().add(new Image(MENU_ICON));
+        stage.getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
     }
 
     /** {@inheritDoc} **/
@@ -63,7 +63,8 @@ public class ViewControllerImpl extends MenuVariablesUtils implements ViewContro
     private Parent createContent() {
         final Pane root = new Pane();
         root.setPrefSize(stage.getWidth(), stage.getHeight());
-        final ImageView bg = new ImageView("menu" + SEPARATOR + "main" + SEPARATOR + "start_background.jpg");
+        final ImageView bg = new ImageView(
+                "menu" + MenuVariablesUtils.SEPARATOR + "main" + MenuVariablesUtils.SEPARATOR + "start_background.jpg");
         bg.fitHeightProperty().bind(root.heightProperty());
         bg.fitWidthProperty().bind(root.widthProperty());
 
@@ -107,7 +108,7 @@ public class ViewControllerImpl extends MenuVariablesUtils implements ViewContro
             setAlignment(Pos.CENTER);
 
             text = new Text(name);
-            text.setFont(GREATER_FONT);
+            text.setFont(MenuVariablesUtils.GREATER_FONT);
 
             getChildren().add(text);
         }
@@ -172,7 +173,7 @@ public class ViewControllerImpl extends MenuVariablesUtils implements ViewContro
         final DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
         dialogPane.setContent(gameModeDialogContent(alert));
-        ((Stage) dialogPane.getScene().getWindow()).getIcons().add(new Image(MENU_ICON));
+        ((Stage) dialogPane.getScene().getWindow()).getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
         alert.showAndWait();
     }
 
@@ -183,7 +184,7 @@ public class ViewControllerImpl extends MenuVariablesUtils implements ViewContro
         main.getGameModes().forEach(mode -> {
             final int col = this.main.getGameModes().indexOf(mode);
             final Label text = new Label(mode.getDescription());
-            text.setFont(MEDIUM_FONT);
+            text.setFont(MenuVariablesUtils.MEDIUM_FONT);
             final Button button = new Button("Choose");
             button.setOnAction(e -> {
                 this.main.setGameMode(col);
@@ -201,8 +202,8 @@ public class ViewControllerImpl extends MenuVariablesUtils implements ViewContro
         final Scene credScene;
         final Pane cred = new Pane();
 
-        final ImageView creditsImage = new ImageView(
-                "menu" + SEPARATOR + "main" + SEPARATOR + "credits_background.jpg");
+        final ImageView creditsImage = new ImageView("menu" + MenuVariablesUtils.SEPARATOR + "main"
+                + MenuVariablesUtils.SEPARATOR + "credits_background.jpg");
 
         cred.getChildren().add(creditsImage);
 
