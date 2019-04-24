@@ -10,7 +10,7 @@ import view.UpdatableView;
  * implements BottomSideMenuController. It represent the implementation of the
  * controller part of the bottom side menu.
  */
-public class BottomSideMenuControllerImpl extends SecondaryControllerImpl implements BottomSideMenuController {
+public class BottomSideMenuControllerImpl extends AbstractSecondaryController implements BottomSideMenuController {
 
     private final GameCommandsUsingSelection model;
 

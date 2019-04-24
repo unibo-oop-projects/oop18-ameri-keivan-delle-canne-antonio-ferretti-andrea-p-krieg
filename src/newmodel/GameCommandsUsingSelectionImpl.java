@@ -6,8 +6,7 @@ import java.util.Optional;
 
 import controller.selection.GameObjectSelection;
 import controller.selection.Selection;
-import controller.selection.SelectionController;
-import controller.selection.SelectionControllerImpl;
+import controller.selection.GameCommandsWithSelection;
 import javafx.util.Pair;
 import model.GameRules;
 import model.objects.GameObject;
@@ -24,41 +23,39 @@ import util.Coordinates;
  */
 public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelection {
 
-    private final GameCommands gameCommands;
-    private final SelectionController selection;
+    private final GameCommandsWithSelection gameCommands;
 
     /**
      * 
-     * @param players
-     * @param gameMode
+     * @param players the playing players
+     * @param gameMode the game mode to play
      */
     public GameCommandsUsingSelectionImpl(final List<Player> players, final GameRules gameMode) {
-        this.gameCommands = new GameCommandsImpl(players, gameMode);
-        this.selection = new SelectionControllerImpl(gameCommands);
+        this.gameCommands = new GameCommandsWithSelection(players, gameMode);
     }
 
     /** {@inheritDoc} **/
     @Override
     public void selectPosition(final Coordinates cords) {
-        this.selection.selectPosition(cords);
+        this.gameCommands.selectPosition(cords);
     }
 
     /** {@inheritDoc} **/
     @Override
     public Optional<Selection> getCaseSelection(final Coordinates cords) {
-        return this.selection.getCaseSelection(cords);
+        return this.gameCommands.getCaseSelection(cords);
     }
 
     /** {@inheritDoc} **/
     @Override
     public Optional<Pair<Coordinates, GameObject>> getActualSelection() {
-        return this.selection.getActualSelection();
+        return this.gameCommands.getActualSelection();
     }
 
     /** {@inheritDoc} **/
     @Override
     public void select(final Coordinates cords, final GameObjectSelection selection) {
-        this.selection.select(cords, selection);
+        this.gameCommands.select(cords, selection);
     }
 
     /** {@inheritDoc} **/
@@ -170,7 +167,7 @@ public class GameCommandsUsingSelectionImpl implements GameCommandsUsingSelectio
     /** {@inheritDoc} **/
     @Override
     public void resetSelection() {
-        this.selection.resetSelection();
+        this.gameCommands.resetSelection();
     }
 
 }

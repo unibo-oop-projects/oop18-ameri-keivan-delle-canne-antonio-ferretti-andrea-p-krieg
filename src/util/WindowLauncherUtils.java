@@ -6,10 +6,10 @@ import controller.BottomSideMenuController;
 import controller.BottomSideMenuControllerImpl;
 import controller.MainControllerObserver;
 import controller.MainControllerObserverImpl;
-import controller.MapController;
 import controller.OverlayViewController;
 import controller.OverlayViewControllerImpl;
 import controller.TopSideMenuController;
+import controller.map.MapControllerImpl;
 import gameselectionmenu.controller.SelectionMenuController;
 import gameselectionmenu.controller.SelectionMenuControllerImpl;
 import gameselectionmenu.model.SelectionMenuModelImpl;
@@ -25,9 +25,9 @@ import startmenu.model.ModelControllerImpl;
 import startmenu.view.ViewControllerImpl;
 import view.BottomSideMenuView;
 import view.MainViewImpl;
-import view.MapView;
 import view.OverlayView;
 import view.TopSideMenuView;
+import view.map.MapView;
 
 public class WindowLauncherUtils {
 
@@ -56,7 +56,7 @@ public class WindowLauncherUtils {
         final BottomSideMenuController bottomSideMenuController = new BottomSideMenuControllerImpl(bottomSideMenuView,
                 model);
         bottomSideMenuView.setMenuController(bottomSideMenuController);
-        final MapController mapController = new MapController(mapView, model);
+        final MapControllerImpl mapController = new MapControllerImpl(mapView, model);
         mapView.setController(mapController);
 
         final MainControllerObserver main = new MainControllerObserverImpl(

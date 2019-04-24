@@ -65,7 +65,7 @@ public abstract class AbstractGameMap implements ModifiableGameMap {
     /** {@inheritDoc} **/
     @Override
     public void setStructure(final Coordinates cords, final Structure structure) {
-        this.map.get(cords).setStructure(structure);
+        runIllegalSateToIllegalArgument(() -> this.map.get(cords).setStructure(structure));
     }
 
     /** {@inheritDoc} **/
@@ -77,20 +77,19 @@ public abstract class AbstractGameMap implements ModifiableGameMap {
     /** {@inheritDoc} **/
     @Override
     public void removeStructure(final Coordinates cords) {
-        this.map.get(cords).removeStructure();
+        runIllegalSateToIllegalArgument(() -> this.map.get(cords).removeStructure());
     }
 
     /** {@inheritDoc} **/
     @Override
-
     public void setUnit(final Coordinates cords, final Unit unit) {
-        this.map.get(cords).setUnit(unit);
+        runIllegalSateToIllegalArgument(() -> this.map.get(cords).setUnit(unit));
     }
 
     /** {@inheritDoc} **/
     @Override
     public void removeUnit(final Coordinates cords) {
-        this.map.get(cords).removeUnit();
+        runIllegalSateToIllegalArgument(() -> this.map.get(cords).removeUnit());
     }
 
     /** {@inheritDoc} **/
@@ -118,5 +117,13 @@ public abstract class AbstractGameMap implements ModifiableGameMap {
     @Override
     public String toString() {
         return this.toMap().toString();
+    }
+
+    private void runIllegalSateToIllegalArgument(final Runnable action) {
+        try {
+            action.run();
+        } catch (IllegalStateException e) {
+            throw new IllegalArgumentException(e.getMessage());
+        }
     }
 }
