@@ -16,8 +16,9 @@ import util.Coordinates;
 
 /**
  * the abstract class for the game map.
+ * package protected.
  */
-public abstract class AbstractGameMap implements ModifiableGameMap {
+abstract class AbstractGameMap implements ModifiableGameMap {
     private final Map<Coordinates, Case> map;
     private final Pair<Integer, Integer> size;
 
@@ -26,7 +27,7 @@ public abstract class AbstractGameMap implements ModifiableGameMap {
      * 
      * @param size the size of the map will be size*size
      */
-    public AbstractGameMap(final Pair<Integer, Integer> size) {
+    AbstractGameMap(final Pair<Integer, Integer> size) {
         this.size = size;
         this.map = generateGameMap();
     }

@@ -10,6 +10,8 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 
 import javafx.util.Pair;
+import model.GameCommands;
+import model.GameCommandsImpl;
 import model.GameRules;
 import model.LastAliveGameMode;
 import model.managers.SkillTreeManagerImpl;
@@ -33,8 +35,6 @@ import model.player.PlayerImpl;
 import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
-import newmodel.GameCommands;
-import newmodel.GameCommandsImpl;
 import util.Coordinates;
 import util.Rectangle;
 import util.RectangleImpl;

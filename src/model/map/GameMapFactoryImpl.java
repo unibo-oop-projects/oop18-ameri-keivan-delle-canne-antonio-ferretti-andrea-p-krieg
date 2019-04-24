@@ -177,7 +177,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
         final int minIslandHeight = 6;
         final int maxIslandWidth = 17;
         final int minIslandWidth = 15;
-        final int minOffset = 3;
+        final int offset = 3;
         // generate the islands with random dimension between max area and a min area,
         // considering a max total area wich has to be > than the sum of all the max
         // area
@@ -187,9 +187,9 @@ public class GameMapFactoryImpl implements GameMapFactory {
         // calculate random point in one of the new square, generate island to fit in
         final Rectangle<Case> background = zoneFactory.getFromElement(h, w,
                 (p) -> caseFactory.getEmptyCase(new WaterTerrain()));
-        for (int i = 2; i < background.width() - (minIslandWidth + 1); i += minOffset) {
+        for (int i = 2; i < background.width() - (minIslandWidth + 1); i += offset) {
             int topWidth = 0;
-            for (int j = 2; j < background.height() - (minIslandHeight + 1); j += minOffset) {
+            for (int j = 2; j < background.height() - (minIslandHeight + 1); j += offset) {
                 // set the island position
                 int remainingWidth = background.width() - i - 2;
                 int remainingHeight = background.height() - j - 2;

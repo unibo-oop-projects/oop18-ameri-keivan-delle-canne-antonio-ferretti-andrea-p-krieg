@@ -2,8 +2,8 @@ package controller;
 
 import java.util.List;
 
+import controller.selection.GameCommandsUsingSelection;
 import model.skilltree.SkillTreeAttribute;
-import newmodel.GameCommandsUsingSelection;
 import view.UpdatableView;
 
 /**

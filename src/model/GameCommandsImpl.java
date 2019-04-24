@@ -1,4 +1,4 @@
-package newmodel;
+package model;
 
 import static util.AlgorithmsUtils.breadthFirstSearch;
 import static util.Coordinates.distance;
@@ -17,9 +17,6 @@ import com.google.common.graph.GraphBuilder;
 import com.google.common.graph.MutableGraph;
 
 import javafx.util.Pair;
-import model.Cost;
-import model.GameRules;
-import model.LastAliveGameMode;
 import model.managers.BasicResourceManager;
 import model.managers.SkillTreeManager;
 import model.managers.SkillTreeManagerImpl;
@@ -38,11 +35,6 @@ import model.objects.unit.GenericUnitType;
 import model.objects.unit.Unit;
 import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
-import model.player.PlayerImpl;
-import model.races.ElvesRace;
-import model.races.HumansRace;
-import model.races.OrcsRace;
-import model.races.SkeletonsRace;
 import model.resources.BasicResources;
 import model.resources.Resource;
 import model.skilltree.CapitalLevel;
