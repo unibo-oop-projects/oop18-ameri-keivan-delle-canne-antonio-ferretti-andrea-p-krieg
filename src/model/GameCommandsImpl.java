@@ -74,10 +74,8 @@ public class GameCommandsImpl implements GameCommands {
      */
     public GameCommandsImpl(final List<Player> players, final ModifiableGameMap map, final GameRules rules) {
         this.rules = rules;
-        final GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         this.skillTreesManager = new SkillTreeManagerImpl(players);
-        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
-                this.skillTreesManager);
+        this.map = map;
         this.turnManager = new TurnManagerImpl(players);
         this.resources = new BasicResourceManager(players, this.rules.getInitialValues());
     }
