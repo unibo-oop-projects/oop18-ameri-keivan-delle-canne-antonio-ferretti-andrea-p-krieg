@@ -4,9 +4,9 @@ import java.util.List;
 
 import javafx.util.Pair;
 import model.skilltree.SkillTreeAttribute;
-import newmodel.GameCommandsUsingSelection;
 import util.MenuVariablesUtils;
 import util.WindowLauncherUtils;
+import controller.selection.GameCommandsUsingSelection;
 import view.MainView;
 import view.OverlayView;
 import view.UpdatableView;

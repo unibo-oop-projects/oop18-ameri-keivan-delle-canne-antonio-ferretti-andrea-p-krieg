@@ -37,6 +37,13 @@ public class CityImpl extends AbstractGameObject implements City {
             setOwner(player.get());
         }
     }
+    /**
+     * CityImpl empty constructor.
+     * Builds a neutral city.
+     */
+    public CityImpl() {
+        this(Optional.empty());
+    }
 
     /** {@inheritDoc} **/
     @Override

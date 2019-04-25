@@ -1,11 +1,8 @@
-package newmodel;
+package model;
 
 import java.util.Optional;
 import java.util.Set;
 
-import model.SkillTreeCommands;
-import model.TurnManagementCommands;
-import model.gamerules.GameRules;
 import model.map.ObservableGameMap;
 import model.objects.unit.Unit;
 import model.player.Player;

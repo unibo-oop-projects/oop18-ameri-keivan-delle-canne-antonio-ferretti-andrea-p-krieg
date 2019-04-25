@@ -1,6 +1,5 @@
-package newmodel;
+package controller.selection;
 
-import controller.selection.SelectionCommands;
 import model.SkillTreeCommands;
 import model.TurnManagementCommands;
 import model.map.ObservableGameMap;

@@ -1,12 +1,9 @@
-package newmodel;
+package controller.selection;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import controller.selection.GameObjectSelection;
-import controller.selection.Selection;
-import controller.selection.GameCommandsWithSelection;
 import javafx.util.Pair;
 import model.gamerules.GameRules;
 import model.objects.GameObject;

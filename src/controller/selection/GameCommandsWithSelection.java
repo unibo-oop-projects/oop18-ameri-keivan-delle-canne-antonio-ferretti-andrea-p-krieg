@@ -4,13 +4,13 @@ import java.util.List;
 import java.util.Optional;
 
 import javafx.util.Pair;
+import model.GameCommandsImpl;
 import model.gamerules.GameRules;
 import model.objects.GameObject;
 import model.objects.structures.Structure;
 import model.objects.terrains.Terrain;
 import model.objects.unit.Unit;
 import model.player.Player;
-import newmodel.GameCommandsImpl;
 import util.Coordinates;
 
 /**
@@ -85,9 +85,8 @@ public class GameCommandsWithSelection extends GameCommandsImpl implements Selec
 //                if (actualGo instanceof Vehicle) { //enables the unit on the vehicle to be selected
 //                    setActualSelection(cords, ((Vehicle) actualGo).getPassenger());
 //                } else {
-                setActualSelection(cords,
-                        super.getStructure(cords).isPresent() ? super.getStructure(cords).get()
-                                : super.getTerrain(cords));
+                setActualSelection(cords, super.getStructure(cords).isPresent() ? super.getStructure(cords).get()
+                        : super.getTerrain(cords));
 //                }
             }
         }

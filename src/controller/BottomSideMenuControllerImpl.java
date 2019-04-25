@@ -1,8 +1,9 @@
 package controller;
 
 import java.util.List;
+
+import controller.selection.GameCommandsUsingSelection;
 import model.objects.unit.Unit;
-import newmodel.GameCommandsUsingSelection;
 import view.UpdatableView;
 
 /**
