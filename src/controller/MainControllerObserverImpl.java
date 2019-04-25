@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import view.MainView;
 
+/**
+ * MainControllerObserverImpl that implements the MainControllerObserver interface.
+ *
+ */
 public class MainControllerObserverImpl implements MainControllerObserver {
 
     private MainView mainView;

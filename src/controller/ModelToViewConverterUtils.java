@@ -25,12 +25,12 @@ public final class ModelToViewConverterUtils {
 
     // info about the directory containing the sprites and the sprites file
     // extension
-    private static final String SPRITES_PATH = "sprites" + System.getProperty("file.separator");
+    private static final String SEPARATOR = "file.separator";
+    private static final String SPRITES_PATH = "sprites" + System.getProperty(SEPARATOR);
     private static final String SPRITES_EXTENSION = ".png";
-    private static final String MENU_PATH = "menu" + System.getProperty("file.separator");
-    private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty("file.separator");
-    private static final String SELECTION_PATH = "selection" + System.getProperty("file.separator");
-    private static final int GAME_OBJECT_INTERFACE_POSITION = 0;
+    private static final String MENU_PATH = "menu" + System.getProperty(SEPARATOR);
+    private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty(SEPARATOR);
+    private static final String SELECTION_PATH = "selection" + System.getProperty(SEPARATOR);
 
     private ModelToViewConverterUtils() {
     }
@@ -42,8 +42,11 @@ public final class ModelToViewConverterUtils {
         return result.toString();
     }
 
-    // AMERI: resa estendibile e funzionante per ogni game object. Problema con
-    // classi come Unit che estendono e non implementano interfaccie direttamente
+    /**
+     * This method can be used to take the id in string form.
+     * @param from is the GameObject.
+     * @return the id to string
+     */
     public static String modelObjectToViewId(final GameObject from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
         if (from instanceof Terrain) {
@@ -72,6 +75,11 @@ public final class ModelToViewConverterUtils {
         return result.toString();
     }
 
+    /**
+     * This method can be used to take the id in string form.
+     * @param from is the Selection.
+     * @return the id to string
+     */
     public static String modelSelectionToViewId(final Selection from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
         result.append(SELECTION_PATH);
