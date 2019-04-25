@@ -27,10 +27,11 @@ import model.objects.terrains.Terrain;
 import model.objects.terrains.WaterTerrain;
 import model.player.Player;
 import util.Coordinates;
-import util.Rectangle;
-import util.RectangleFactory;
-import util.RectangleFactoryImpl;
-import util.RectangleImpl;
+import util.rectangle.Rectangle;
+import util.rectangle.RectangleFactory;
+import util.rectangle.RectangleFactoryImpl;
+import util.rectangle.RectangleImpl;
+
 import static java.lang.Math.min;
 import static java.lang.Math.max;
 import static util.Coordinates.sum;

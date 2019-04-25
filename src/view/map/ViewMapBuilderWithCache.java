@@ -7,9 +7,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.util.Pair;
 import util.Coordinates;
-import util.ImageFactory;
-import util.ImageFactoryWithCache;
 import util.MapBuilder.AbstractGameMapBuilderUsingCaseBuilders;
+import util.image.ImageFactory;
+import util.image.ImageFactoryWithCache;
 
 /**
  * package protected.

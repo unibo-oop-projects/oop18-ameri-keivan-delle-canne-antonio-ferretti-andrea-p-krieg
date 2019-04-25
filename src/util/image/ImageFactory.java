@@ -1,4 +1,4 @@
-package util;
+package util.image;
 
 import javafx.scene.image.Image;
 

@@ -1,6 +1,8 @@
-package util;
+package util.rectangle;
 
 import java.util.function.Function;
+
+import util.Coordinates;
 
 public class RectangleFactoryImpl<X> implements RectangleFactory<X> {
     /**{@inheritDoc}**/@Override

@@ -1,4 +1,4 @@
-package util;
+package util.image;
 
 /*
  * Copyright (c) 2012, Oracle and/or its affiliates. All rights reserved.
@@ -21,18 +21,33 @@ public class ImageViewPane extends Region {
 
     private ObjectProperty<ImageView> imageViewProperty = new SimpleObjectProperty<ImageView>();
 
+    /**
+     * 
+     * @return see source website
+     */
     public ObjectProperty<ImageView> imageViewProperty() {
         return imageViewProperty;
     }
 
+    /**
+     * 
+     * @return see source website
+     */
     public ImageView getImageView() {
         return imageViewProperty.get();
     }
 
+    /**
+     * 
+     * @param imageView see source website
+     */
     public void setImageView(final ImageView imageView) {
         this.imageViewProperty.set(imageView);
     }
 
+    /**
+     * see source website.
+     */
     public ImageViewPane() {
         this(new ImageView());
     }
@@ -49,6 +64,10 @@ public class ImageViewPane extends Region {
         super.layoutChildren();
     }
 
+    /**
+     * 
+     * @param imageView see source website
+     */
     public ImageViewPane(final ImageView imageView) {
         imageViewProperty.addListener(new ChangeListener<ImageView>() {
 

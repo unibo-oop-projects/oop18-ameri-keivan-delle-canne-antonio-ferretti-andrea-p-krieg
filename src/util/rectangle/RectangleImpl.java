@@ -1,8 +1,10 @@
-package util;
+package util.rectangle;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
+
+import util.Coordinates;
 
 /**
  * 

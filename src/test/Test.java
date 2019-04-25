@@ -35,8 +35,8 @@ import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.resources.BasicResources;
 import util.Coordinates;
-import util.Rectangle;
-import util.RectangleImpl;
+import util.rectangle.Rectangle;
+import util.rectangle.RectangleImpl;
 
 /**
  * Class for testing.
@@ -111,7 +111,6 @@ public class Test {
         // first turn
         assertEquals(game.getCurrentPlayer(), players.get(0));
         assertFalse(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), P2_POSITION));
-        assertTrue(game.getUnit(P1_POSITION).isPresent());
         IntStream.range(0, players.size()).forEach(p -> { // creating the first unit for each player
             final Player actual = players.get(p);
             assertEquals(game.getCurrentPlayer(), actual);

@@ -1,6 +1,8 @@
-package util;
+package util.rectangle;
 
 import java.util.Map;
+
+import util.Coordinates;
 
 /**
  * this is a square with in it generic elements instead of points, it's a grid
