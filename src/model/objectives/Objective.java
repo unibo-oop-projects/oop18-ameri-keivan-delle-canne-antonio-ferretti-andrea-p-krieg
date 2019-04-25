@@ -1,4 +1,4 @@
-package model.objective;
+package model.objectives;
 
 import model.map.ObservableGameMap;
 import model.player.Player;

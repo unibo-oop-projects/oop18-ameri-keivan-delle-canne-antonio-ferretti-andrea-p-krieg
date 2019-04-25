@@ -2,8 +2,11 @@ package controller;
 
 import java.util.List;
 
+import javafx.util.Pair;
 import model.skilltree.SkillTreeAttribute;
 import newmodel.GameCommandsUsingSelection;
+import util.MenuVariablesUtils;
+import util.WindowLauncherUtils;
 import view.MainView;
 import view.OverlayView;
 import view.UpdatableView;
@@ -18,13 +21,13 @@ public class TopSideMenuController extends AbstractSecondaryController {
     private final MainView mainView;
 
     /**
-     * @param view  the view related to this controller
+     * @param view        the view related to this controller
      * 
-     * @param model the model of the game
+     * @param model       the model of the game
      * 
      * @param overlayView the overlay view
      * 
-     * @param main the global view
+     * @param main        the global view
      */
     public TopSideMenuController(final UpdatableView view, final GameCommandsUsingSelection model,
             final OverlayView overlayView, final MainView main) {
@@ -54,6 +57,14 @@ public class TopSideMenuController extends AbstractSecondaryController {
     public void endGame() {
         this.overlayView.endGameDialog(getPlayerName());
         this.mainView.exit();
+    }
+
+    /**
+     * Resets the game starting from the first menu back again.
+     */
+    public void exit() {
+        this.mainView.exit();
+        WindowLauncherUtils.mainMenu(new Pair<Double, Double>(MenuVariablesUtils.HEIGHT_DEFAULT, MenuVariablesUtils.WIDTH_DEFAULT));
     }
 
     /**

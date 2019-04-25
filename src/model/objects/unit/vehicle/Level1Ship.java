@@ -6,8 +6,8 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.BasicCostImpl;
-import model.objects.abilities.Ability;
-import model.objects.abilities.BasicAbilities;
+import model.abilities.Ability;
+import model.abilities.BasicAbilities;
 import model.objects.unit.Unit;
 
 /**

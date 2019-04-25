@@ -8,6 +8,8 @@ import model.TurnManagementCommands;
 import model.gamerules.GameRules;
 import model.map.ObservableGameMap;
 import model.objects.unit.Unit;
+import model.player.Player;
+import model.resources.Resource;
 import util.Coordinates;
 
 /**
@@ -69,8 +71,8 @@ public interface GameCommands extends ObservableGameMap, SkillTreeCommands, Turn
 
     /**
      * This method could be used to verify if an unit can be create from a given
-     * city. It also verify that the player can't create more than one kind of
-     * Hero for each Hero type.
+     * city. It also verify that the player can't create more than one kind of Hero
+     * for each Hero type.
      * 
      * @param unit         is the unit to verify.
      * 
@@ -89,5 +91,14 @@ public interface GameCommands extends ObservableGameMap, SkillTreeCommands, Turn
      *         over the city.
      */
     boolean canCityCreate(Coordinates cityPosition);
+
+    /**
+     * @param player   the player owning the resources
+     * 
+     * @param resource the resource to be checked
+     * 
+     * @return the quantity of this resource for the player
+     */
+    int getResourceQuantityForPlayer(Player player, Resource resource);
 
 }

@@ -3,8 +3,8 @@ package model.objects.unit;
 import java.util.Set;
 
 import model.Cost;
+import model.abilities.Ability;
 import model.objects.GameObject;
-import model.objects.abilities.Ability;
 
 /**
  * The Unit interface represent an unit. A unit is a GameObject that could be

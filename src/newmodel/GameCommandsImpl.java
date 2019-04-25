@@ -65,35 +65,6 @@ public class GameCommandsImpl implements GameCommands {
 
     /**
      * the Game constructor.
-<<<<<<< HEAD
-     * 
-     * @param players
-     * @param rules
-     */
-    public GameCommandsImpl() {
-        this.rules = LastAliveGameMode.getLastAliveGameMode();
-        final GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
-        // this.players = TODO will be retrieved from the selection menu
-        final List<Player> players = new LinkedList<>();
-        players.add(new PlayerImpl("Andrea", 1, new HumansRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("Kekko", 2, new OrcsRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("Antonio", 3, new ElvesRace(), this.rules.generateObjective()));
-        players.add(new PlayerImpl("ScarligaMerluz", 4, new SkeletonsRace(), this.rules.generateObjective()));
-        this.skillTreesManager = new SkillTreeManagerImpl(players);
-        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
-                this.skillTreesManager);
-        this.turnManager = new TurnManagerImpl(players);
-        this.resources = new BasicResourceManager(players, this.rules.getInitialValues());
-    }// TODO: ELIMINA
-
-    private static <X> List<X> defend(final List<X> list) {
-        return new LinkedList<X>(list);
-    }
-
-    /**
-     * the Game constructor.
-=======
->>>>>>> aa591cf50dca86a64e7984c950d30b6ff019a4d2
      */
     public GameCommandsImpl(final List<Player> players, final GameRules rules) {
         this(players, getDefaultGameMapGeneration(players, rules.getMapSize()), rules);
@@ -593,6 +564,12 @@ public class GameCommandsImpl implements GameCommands {
                         || (!(e.getKey().getName().equals("Population")) && this.resources
                                 .getPlayerResourceMap(this.getCurrentPlayer()).get(e.getKey()) >= e.getValue()))
                 .collect(Collectors.toList()).size() == cost.getCost().get().size()));
+    }
+
+    /** @{inheritDoc} **/
+    @Override
+    public int getResourceQuantityForPlayer(final Player player, final Resource resource) {
+        return this.resources.getPlayerResourceMap(player).get(resource);
     }
 
 }

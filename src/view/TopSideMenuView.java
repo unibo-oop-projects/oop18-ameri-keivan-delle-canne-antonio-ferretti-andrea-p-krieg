@@ -6,7 +6,9 @@ import controller.TopSideMenuController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.GridPane;
@@ -21,6 +23,7 @@ public class TopSideMenuView extends SideMenuViewAbstract {
 
     private static final String TURN_BUTTON = "End turn";
     private static final String SKILLTREE_BUTTON = "Skilltree";
+    private static final String EXIT_BUTTON = "Exit";
     private static final double MULTIPLIER_PER_FONT = 3;
 
     private static final String GRID_BUTTON_TEXT = "Unlock";
@@ -37,10 +40,12 @@ public class TopSideMenuView extends SideMenuViewAbstract {
         final HBox buttonsHBox = new HBox();
         final Button skillTree = new Button(SKILLTREE_BUTTON);
         final Button turn = new Button(TURN_BUTTON);
+        final Button exit = new Button(EXIT_BUTTON);
         final TextArea info = new TextArea();
 
         turn.setOnAction(e -> this.controller.notifyObserver());
         skillTree.setOnAction(e -> creationMenuDialog());
+        exit.setOnAction(e -> this.exit());
         info.setFont(MenuVariablesUtils.LOWER_FONT);
         info.setEditable(false);
         info.setFocusTraversable(false);
@@ -48,8 +53,9 @@ public class TopSideMenuView extends SideMenuViewAbstract {
         info.prefWidthProperty().bind(getMenu().widthProperty());
         turn.setFocusTraversable(false);
         skillTree.setFocusTraversable(false);
+        exit.setFocusTraversable(false);
 
-        buttonsHBox.getChildren().addAll(skillTree, turn);
+        buttonsHBox.getChildren().addAll(skillTree, turn, exit);
         buttonsHBox.setSpacing(MENU_SPACING);
         buttonsHBox.setAlignment(Pos.CENTER);
         getMenu().getChildren().clear();
@@ -83,6 +89,19 @@ public class TopSideMenuView extends SideMenuViewAbstract {
     @Override
     public void update() {
         this.draw();
+    }
+
+    /**
+     * The exit button that asks for confirm.
+     */
+    public void exit() {
+        final Alert alert = new Alert(AlertType.CONFIRMATION);
+        alert.setTitle("Confirm");
+        alert.setHeaderText("");
+        alert.setContentText("Are you sure?");
+        if (alert.showAndWait().get().equals(ButtonType.OK)) {
+            this.controller.exit();
+        }
     }
 
     /** {@inheritDoc} **/

@@ -1,4 +1,4 @@
-package model.objective;
+package model.objectives;
 
 import java.util.Optional;
 

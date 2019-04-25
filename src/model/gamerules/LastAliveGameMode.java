@@ -1,8 +1,8 @@
 package model.gamerules;
 
 import javafx.util.Pair;
-import model.objective.LastStandingObjective;
-import model.objective.Objective;
+import model.objectives.LastStandingObjective;
+import model.objectives.Objective;
 
 /**
  * The default game mode that is: each player starts from his own capital with

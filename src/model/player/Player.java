@@ -1,6 +1,6 @@
 package model.player;
 
-import model.objective.Objective;
+import model.objectives.Objective;
 import model.races.Race;
 
 /**
