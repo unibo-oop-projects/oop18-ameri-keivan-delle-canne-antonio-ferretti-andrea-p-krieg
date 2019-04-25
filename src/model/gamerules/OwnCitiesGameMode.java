@@ -1,8 +1,8 @@
 package model.gamerules;
 
 import javafx.util.Pair;
-import model.objective.CitiesOwnedObjective;
-import model.objective.Objective;
+import model.objectives.CitiesOwnedObjective;
+import model.objectives.Objective;
 
 /**
  * Game Mode that ends with a number of cities owned by a Player.

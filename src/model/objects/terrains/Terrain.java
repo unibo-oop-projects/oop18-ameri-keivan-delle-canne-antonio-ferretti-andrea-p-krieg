@@ -2,8 +2,8 @@ package model.objects.terrains;
 
 import java.util.Set;
 
+import model.abilities.Ability;
 import model.objects.GameObject;
-import model.objects.abilities.Ability;
 
 /**
  * A terrain can have on it a structure or nothing. In some terrains structures

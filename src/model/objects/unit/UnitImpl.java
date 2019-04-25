@@ -6,9 +6,9 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.Cost;
+import model.abilities.Ability;
+import model.abilities.BasicAbilities;
 import model.objects.AbstractGameObject;
-import model.objects.abilities.BasicAbilities;
-import model.objects.abilities.Ability;
 import model.player.Player;
 
 /**

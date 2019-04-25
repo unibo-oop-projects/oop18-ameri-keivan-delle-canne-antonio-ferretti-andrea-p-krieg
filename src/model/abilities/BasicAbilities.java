@@ -1,4 +1,4 @@
-package model.objects.abilities;
+package model.abilities;
 
 /**
  * Abilities grants a bonus to the Unit that gets them.

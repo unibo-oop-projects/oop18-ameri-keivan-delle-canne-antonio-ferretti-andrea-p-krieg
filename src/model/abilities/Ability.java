@@ -1,4 +1,4 @@
-package model.objects.abilities;
+package model.abilities;
 
 /**
  * Models an exclusive skill for a Unit.

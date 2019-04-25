@@ -33,6 +33,7 @@ import model.player.PlayerImpl;
 import model.races.ElvesRace;
 import model.races.HumansRace;
 import model.races.OrcsRace;
+import model.resources.BasicResources;
 import util.Coordinates;
 import util.Rectangle;
 import util.RectangleImpl;
@@ -56,6 +57,7 @@ public class Test {
             P3_POSITION.getY() - 2);
     private static final Coordinates NEUTRAL_CITY_POSITION = new Coordinates(MAP_SIZE.getKey() / 2,
             MAP_SIZE.getValue() / 2);
+    private static final int INITIAL_VALUES = 250;
 
     private GameCommands game;
     private List<Player> players;
@@ -111,10 +113,16 @@ public class Test {
         assertFalse(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), P2_POSITION));
         assertTrue(game.getUnit(P1_POSITION).isPresent());
         IntStream.range(0, players.size()).forEach(p -> { // creating the first unit for each player
-            Player actual = players.get(p);
+            final Player actual = players.get(p);
             assertEquals(game.getCurrentPlayer(), actual);
             assertTrue(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), this.capitals.get(actual)));
             game.createUnitFromCity(game.getPossibleUnit().get(0), this.capitals.get(actual));
+            assertSame(game.getResourceQuantityForPlayer(actual, BasicResources.GOLD),
+                    INITIAL_VALUES - game.getPossibleUnit().get(0).getCost().getCost().get().get(BasicResources.GOLD));
+            assertSame(game.getResourceQuantityForPlayer(actual, BasicResources.WOOD),
+                    INITIAL_VALUES - game.getPossibleUnit().get(0).getCost().getCost().get().get(BasicResources.WOOD));
+            assertSame(game.getResourceQuantityForPlayer(actual, BasicResources.POPULATION),
+                    0 + game.getPossibleUnit().get(0).getCost().getCost().get().get(BasicResources.POPULATION));
             assertFalse(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), this.capitals.get(actual)));
             assertTrue(game.getValidUnitAttacks(this.capitals.get(actual)).isEmpty());
             assertTrue(game.getValidUnitMovements(this.capitals.get(actual)).isEmpty());
@@ -131,13 +139,28 @@ public class Test {
         } catch (IllegalArgumentException e) {
             assertFalse(e.getMessage().isEmpty());
         }
+        // making each unit move close to their nearest structure in order to check
+        // conquer next turns
+        assertFalse(game.getValidUnitMovements(P1_POSITION).contains(MINE_POSITION));
+        assertFalse(game.getValidUnitMovements(P2_POSITION).contains(CARPENTRY_POSITION));
+        assertFalse(game.getValidUnitMovements(P3_POSITION).contains(MOUNTAIN_POSITION));
+        game.moveUnit(P1_POSITION, new Coordinates(P1_POSITION.getX() + 1, P1_POSITION.getY() + 1)); // move it to 4,4
+                                                                                                     // (mine is 5,5)
+        game.nextTurn();
+        game.moveUnit(P2_POSITION, new Coordinates(P2_POSITION.getX() - 1, P1_POSITION.getY() - 1)); // move it to 8,14
+                                                                                                     // (carpentry is
+                                                                                                     // 7,13)
+        game.nextTurn();
+        game.moveUnit(P3_POSITION, new Coordinates(P3_POSITION.getX() - 1, P3_POSITION.getY() + 1)); // move it to 8,4
+                                                                                                     // (mountain is
+                                                                                                     // 7,5)
+        game.nextTurn();
+        assertEquals(game.getCurrentPlayer(), players.get(0));
         // moving to mine position and testing it's not yet conquered
         assertTrue(game.getValidUnitMovements(P1_POSITION).contains(MINE_POSITION));
         assertFalse(game.getStructure(MINE_POSITION).get().getOwner().isPresent());
         game.moveUnit(P1_POSITION, MINE_POSITION);
         assertFalse(game.getStructure(MINE_POSITION).get().getOwner().isPresent());
-        assertTrue(game.getStructure(MINE_POSITION).get().getOwner().get()
-                .equals(game.getUnit(MINE_POSITION).get().getOwner().get()));
         assertTrue(game.canCreateUnitFromCity(game.getPossibleUnit().get(0), P1_POSITION));
         game.createUnitFromCity(game.getPossibleUnit().get(0), P1_POSITION);
         game.nextTurn();

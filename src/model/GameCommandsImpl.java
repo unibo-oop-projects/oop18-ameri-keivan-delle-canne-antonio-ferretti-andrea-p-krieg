@@ -559,4 +559,10 @@ public class GameCommandsImpl implements GameCommands {
                 .collect(Collectors.toList()).size() == cost.getCost().get().size()));
     }
 
+    /** @{inheritDoc} **/
+    @Override
+    public int getResourceQuantityForPlayer(final Player player, final Resource resource) {
+        return this.resources.getPlayerResourceMap(player).get(resource);
+    }
+
 }
