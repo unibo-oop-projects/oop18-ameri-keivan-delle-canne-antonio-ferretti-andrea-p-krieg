@@ -4,12 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 import view.MainView;
 
+/**
+ * 
+ *Implementation of the interface MainCOtnrollerObserver.
+ */
 public class MainControllerObserverImpl implements MainControllerObserver {
 
     private MainView mainView;
     private final List<SecondaryController> secondaryControllers;
 
-    public MainControllerObserverImpl(MainView mainView) {
+    /**
+     * 
+     * @param mainView the main view to be updated after each SecondaryCOntrollerUpdate
+     */
+    public MainControllerObserverImpl(final MainView mainView) {
         this.secondaryControllers = new ArrayList<>();
         this.mainView = mainView;
     }
@@ -21,7 +29,7 @@ public class MainControllerObserverImpl implements MainControllerObserver {
     }
 
     /**{@inheritDoc}**/@Override
-    public void addController(SecondaryController controller) {
+    public void addController(final SecondaryController controller) {
         this.secondaryControllers.add(controller);
     }
 

@@ -118,7 +118,7 @@ public class TopSideMenuController extends AbstractSecondaryController {
      */
     public void upgradeAttribute(final int index) {
         model.upgradeAttribute(getSkillTreeAttribute(index));
-        super.notifyObserver(); // TODO: NOTIFICA SOLO AL PRIMO ACQUISTO
+        super.notifyObserver();
     }
 
     /**
