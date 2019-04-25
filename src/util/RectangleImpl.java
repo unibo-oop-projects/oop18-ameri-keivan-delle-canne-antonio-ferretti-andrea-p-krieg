@@ -4,13 +4,24 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+/**
+ * 
+ *An implementation of Rectangle interface.
+ * @param <X> the type of the element of the rectangle
+ */
 public class RectangleImpl<X> implements Rectangle<X> {
 
     private final Map<Coordinates, X> grid;
     private final int height;
     private final int width;
 
-    public RectangleImpl(int height, int width, Function<Coordinates, X> base) {
+    /**
+     * 
+     * @param height the height of the rectangle
+     * @param width the width of the rectangle
+     * @param base the function to set the rectangle cases
+     */
+    public RectangleImpl(final int height, final int width, final Function<Coordinates, X> base) {
         this.grid = new HashMap<>();
         this.height = height;
         this.width = width;
@@ -22,7 +33,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
         }
     }
 
-    private boolean coordiantesOutOfRange(Coordinates position) {
+    private boolean coordiantesOutOfRange(final Coordinates position) {
         if (position.getX() >= width || position.getX() < 0 || position.getY() >= height || position.getY() < 0) {
             return true;
         }
@@ -30,7 +41,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
     }
 
     /**{@inheritDoc}**/@Override
-    public X get(Coordinates position) {
+    public X get(final Coordinates position) {
         if (coordiantesOutOfRange(position)) {
             throw new IllegalArgumentException();
         }
