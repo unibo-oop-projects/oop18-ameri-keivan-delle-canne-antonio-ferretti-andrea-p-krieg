@@ -57,11 +57,11 @@ public class GameCommandsImpl implements GameCommands {
     private boolean firstTurn = true;
 
     /**
-     * the Game constructor.
+     * the Game constructor with random map.
      * 
-     * @param players the players for the game
+     * @param players the players of the game
      * 
-     * @param rules   the rules for the game
+     * @param rules the rules of the game
      */
     public GameCommandsImpl(final List<Player> players, final GameRules rules) {
         this(players, getDefaultGameMapGeneration(players, rules.getMapSize()), rules);
@@ -74,6 +74,7 @@ public class GameCommandsImpl implements GameCommands {
     }
 
     /**
+<<<<<<< HEAD
      * the Game constructor.
      * 
      * @param players the players for the game
@@ -82,6 +83,13 @@ public class GameCommandsImpl implements GameCommands {
      * 
      * @param rules   the rules for the game
      * 
+=======
+     * the Game constructor with passed map.
+     * 
+     * @param players the players of the game
+     * @param map the map of the game
+     * @param rules the rules of the game
+>>>>>>> 31c9c75e7691a0643e8ba3fba3eb872a71fe674b
      */
     public GameCommandsImpl(final List<Player> players, final ModifiableGameMap map, final GameRules rules) {
         this.rules = rules;

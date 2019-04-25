@@ -1,12 +1,14 @@
-package util;
+package util.rectangle;
 
 import java.util.Map;
 
+import util.Coordinates;
+
 /**
- * this is a square with in it generic elements instead of points, it's a grid
- * on which each coordinate an associated value.
+ * This is a rectangle with in it generic elements instead of points, it's a grid
+ * on which each coordinate has an associated value.
  * 
- * @param <X> the type of the element of the rectangle
+ * @param <X> the type of the elements of the rectangle
  */
 public interface Rectangle<X> {
     /**

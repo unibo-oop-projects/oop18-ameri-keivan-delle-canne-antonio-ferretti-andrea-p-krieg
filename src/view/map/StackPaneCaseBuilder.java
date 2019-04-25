@@ -5,9 +5,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
-import util.ImageFactory;
-import util.ImageViewPane;
 import util.MapBuilder.AbstractCaseBuilder;
+import util.image.ImageFactory;
+import util.image.ImageViewPane;
 
 /**
  * package protected.

@@ -30,7 +30,6 @@ public final class ModelToViewConverterUtils {
     private static final String MENU_PATH = "menu" + System.getProperty("file.separator");
     private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty("file.separator");
     private static final String SELECTION_PATH = "selection" + System.getProperty("file.separator");
-    private static final int GAME_OBJECT_INTERFACE_POSITION = 0;
 
     private ModelToViewConverterUtils() {
     }
@@ -42,8 +41,11 @@ public final class ModelToViewConverterUtils {
         return result.toString();
     }
 
-    // AMERI: resa estendibile e funzionante per ogni game object. Problema con
-    // classi come Unit che estendono e non implementano interfaccie direttamente
+    /**
+     * 
+     * @param from the GameObject to convert in string for the view
+     * @return the string to be passed to the view
+     */
     public static String modelObjectToViewId(final GameObject from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
         if (from instanceof Terrain) {
@@ -61,10 +63,6 @@ public final class ModelToViewConverterUtils {
                 result.append(getSpacedFromCamelCase(Structure.class.getSimpleName()));
             }
         }
-//        else {
-//            result.append(getSpacedFromCamelCase(
-//                    from.getClass().getInterfaces()[GAME_OBJECT_INTERFACE_POSITION].getSimpleName()));
-//        }
         result.append(System.getProperty("file.separator"));
         result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
         result.append(SPRITES_EXTENSION);
@@ -72,6 +70,11 @@ public final class ModelToViewConverterUtils {
         return result.toString();
     }
 
+    /**
+     * 
+     * @param from the GameObject to convert in string for the view
+     * @return the string to be passed to the view
+     */
     public static String modelSelectionToViewId(final Selection from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
         result.append(SELECTION_PATH);
@@ -79,8 +82,6 @@ public final class ModelToViewConverterUtils {
         result.append(SPRITES_EXTENSION);
         return result.toString();
     }
-
-    // static String modelObjectToDescription(GameObject);
 
     /**
      * @param camelCase CamelCase

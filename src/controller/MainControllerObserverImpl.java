@@ -5,7 +5,7 @@ import java.util.List;
 import view.MainView;
 
 /**
- * The controller that updates every controller linked.
+ *Implementation of the interface MainCOtnrollerObserver.
  */
 public class MainControllerObserverImpl implements MainControllerObserver {
 
@@ -13,7 +13,7 @@ public class MainControllerObserverImpl implements MainControllerObserver {
     private final List<SecondaryController> secondaryControllers;
 
     /**
-     * @param mainView the main view
+     * @param mainView the main view to be updated after each SecondaryCOntrollerUpdate
      */
     public MainControllerObserverImpl(final MainView mainView) {
         this.secondaryControllers = new ArrayList<>();

@@ -36,8 +36,8 @@ import model.races.HumansRace;
 import model.races.OrcsRace;
 import model.resources.BasicResources;
 import util.Coordinates;
-import util.Rectangle;
-import util.RectangleImpl;
+import util.rectangle.Rectangle;
+import util.rectangle.RectangleImpl;
 
 /**
  * Class for testing.

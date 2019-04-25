@@ -1,8 +1,10 @@
-package util;
+package util.rectangle;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
+
+import util.Coordinates;
 
 /**
  * 
@@ -19,7 +21,7 @@ public class RectangleImpl<X> implements Rectangle<X> {
      * 
      * @param height the height of the rectangle
      * @param width the width of the rectangle
-     * @param base the function to set the rectangle cases
+     * @param base the function that defines the element that will be put in each position of the rectangle
      */
     public RectangleImpl(final int height, final int width, final Function<Coordinates, X> base) {
         this.grid = new HashMap<>();
