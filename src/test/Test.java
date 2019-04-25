@@ -51,7 +51,7 @@ public class Test {
     private static final Coordinates MINE_POSITION = new Coordinates(P1_POSITION.getX() + 2, P1_POSITION.getY() + 2);
     private static final Coordinates CARPENTRY_POSITION = new Coordinates(P2_POSITION.getX() - 2,
             P2_POSITION.getY() - 2);
-    private static final Coordinates HARBOR_POSITION = new Coordinates(P2_POSITION.getX() + 1, P2_POSITION.getY() + 1);
+    private static final Coordinates HARBOR_POSITION = new Coordinates(P2_POSITION.getX() + 2, P2_POSITION.getY() + 1);
     private static final Coordinates MOUNTAIN_POSITION = new Coordinates(P3_POSITION.getX() + 2,
             P3_POSITION.getY() - 2);
     private static final Coordinates NEUTRAL_CITY_POSITION = new Coordinates(MAP_SIZE.getKey() / 2,
@@ -81,11 +81,13 @@ public class Test {
         Rectangle<Terrain> bg = new RectangleImpl<Terrain>(MAP_SIZE.getValue(), MAP_SIZE.getKey(),
                 (p) -> new WaterTerrain());
         bg.setSubrectangle(new Coordinates(2, 2),
-                new RectangleImpl<Terrain>(MAP_SIZE.getValue() - 2, MAP_SIZE.getKey() - 2, (p) -> new BasicTerrain()));
+                new RectangleImpl<Terrain>(MAP_SIZE.getValue() - 4, MAP_SIZE.getKey() - 4, (p) -> new BasicTerrain()));
+        System.out.println(bg.toMap().toString());
         Map<Coordinates, Terrain> base = bg.toMap();
         base.put(MOUNTAIN_POSITION, new MountainTerrain());
 
         final ModifiableGameMap map = new GameMapFactoryImpl().getEmptyMapFromBackground(base, MAP_SIZE);
+        System.out.println(map.toMap().toString());
         // set the structures
         map.setStructure(MINE_POSITION, new Mine());
         map.setStructure(CARPENTRY_POSITION, new Carpentry());

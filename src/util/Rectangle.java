@@ -4,43 +4,60 @@ import java.util.Map;
 
 /**
  * this is a square with in it generic elements instead of points, it's a grid
- * on which each coordiante an associated value.
+ * on which each coordinate an associated value.
  * 
- * @param <X> the type of elements in the square
+ * @param <X> the type of the element of the rectangle
  */
 public interface Rectangle<X> {
     /**
      * 
-     * @param position
+     * @param position the position of the element to get
      * @return the element with the specified coordinates
      * @throws IllegalArgumentException if the position is out of range
      */
-    public X get(Coordinates position);
+    X get(Coordinates position);
 
     /**
      * 
-     * @param position
-     * @param element
+     * @param position the position in which to set the element
+     * @param element  the element to set
      * @throws IllegalArgumentException if the position is out of bound
      */
-    public void set(Coordinates position, X element);
+    void set(Coordinates position, X element);
 
     /**
-     * 
+     * @param edgePosition the position of the up left corner of the subrectangle in
+     *                     the rectangle
+     * @param subrectangle the subrectangle to set on the rectangle
      * @throws IllegalArgumentException if the subrectangle doesn't fit in the
      *                                  passed position
      */
-    public void setSubrectangle(Coordinates edgePosition, Rectangle<X> subrectangle);
+    void setSubrectangle(Coordinates edgePosition, Rectangle<X> subrectangle);
+
+    /**
+     * @param width  the width of the subrectangle to return
+     * @param height the height of the subrectangle to return
+     * @param edge   the position of the up left corner
+     * @return the subrectangle in the specified position
+     * @throws IllegalArgumentException if the edges are out of bound
+     */
+    Rectangle<X> getSubrectangle(Coordinates edge, int height, int width);
 
     /**
      * 
-     * @throws IllegalArgumentException if the edges are out of bound
+     * @return the height of the rectangle
      */
-    public Rectangle<X> getSubrectangle(Coordinates edge, int height, int width);
+    int height();
 
-    public int height();
+    /**
+     * 
+     * @return the width of the rectangle
+     */
+    int width();
 
-    public int width();
-
-    public Map<Coordinates, X> toMap();
+    /**
+     * 
+     * @return the map transposition of the rectangle
+     */
+    Map<Coordinates, X> toMap();
 }

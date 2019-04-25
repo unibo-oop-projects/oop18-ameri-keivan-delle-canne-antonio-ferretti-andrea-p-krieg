@@ -50,7 +50,7 @@ public class GameMapFactoryImpl implements GameMapFactory {
             /** {@inheritDoc} **/
             @Override
             protected Map<Coordinates, Case> generateGameMap() {
-                return new RectangleImpl<Case>(size.getKey(), size.getValue(), (p) -> new CaseImpl(background.get(p)))
+                return new RectangleImpl<Case>(size.getValue(), size.getKey(), (p) -> new CaseImpl(background.get(p)))
                         .toMap();
             }
         };
