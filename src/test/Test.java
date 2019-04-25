@@ -22,12 +22,14 @@ import model.objects.structures.CityImpl;
 import model.objects.structures.Harbor;
 import model.objects.structures.Level1Capital;
 import model.objects.structures.Mine;
-import model.objects.structures.VehicleProducer;
+import model.objects.structures.OwnableStructure;
+import model.objects.structures.ResourceProducer;
 import model.objects.terrains.BasicTerrain;
 import model.objects.terrains.MountainTerrain;
 import model.objects.terrains.Terrain;
 import model.objects.terrains.WaterTerrain;
 import model.objects.unit.Unit;
+import model.objects.unit.vehicle.Vehicle;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.races.HumansRace;
@@ -48,7 +50,7 @@ public class Test {
     private static final Coordinates P2_POSITION = new Coordinates(4, 2);
     private static final Coordinates MINE_POSITION = new Coordinates(2, 3);
     private static final Coordinates CARPENTRY_POSITION = new Coordinates(4, 3);
-    private static final Coordinates HARBOR_POSITION = new Coordinates(3, 1);
+    private static final Coordinates HARBOR_POSITION = new Coordinates(4, 1);
     private static final Coordinates MOUNTAIN_POSITION = new Coordinates(3, 3);
     private static final Coordinates NEUTRAL_CITY_POSITION = new Coordinates(3, 2);
     private static final int INITIAL_VALUES = 250;
@@ -129,7 +131,6 @@ public class Test {
         assertEquals(game.getCurrentPlayer(), players.get(0));
         // moving to mine position and testing it's not yet conquered
         assertTrue(game.getValidUnitMovements(P1_POSITION).contains(MINE_POSITION));
-        System.out.println(game.getStructure(MINE_POSITION));
         assertFalse(game.getStructure(MINE_POSITION).get().getOwner().isPresent());
         game.moveUnit(P1_POSITION, MINE_POSITION);
         assertFalse(game.getStructure(MINE_POSITION).get().getOwner().isPresent());
@@ -152,7 +153,7 @@ public class Test {
                 .equals(game.getUnit(MINE_POSITION).get().getOwner().get()));
         // going to conquer players
         game.moveUnit(P1_POSITION, NEUTRAL_CITY_POSITION);
-        // ......one unit for each part
+        assertFalse(game.getStructure(NEUTRAL_CITY_POSITION).get().getOwner().isPresent());
         game.nextTurn();
         // p2
         assertEquals(game.getCurrentPlayer(), players.get(1));
@@ -162,21 +163,89 @@ public class Test {
                 .equals(game.getUnit(CARPENTRY_POSITION).get().getOwner().get()));
         // testing harbor functioning
         assertTrue(game.getValidUnitMovements(P2_POSITION).contains(HARBOR_POSITION));
-        final Unit oldUnit = game.getUnit(P2_POSITION).get();
         game.moveUnit(P2_POSITION, HARBOR_POSITION);
-        assertEquals(game.getUnit(HARBOR_POSITION),
-                ((VehicleProducer) game.getStructure(HARBOR_POSITION).get()).getVehicle(oldUnit).getPassenger().get());
+        assertTrue(game.getUnit(HARBOR_POSITION).get() instanceof Vehicle);
         // going to conquer players
-        // ......with the unit that conquered the carpentry
+        final int previousGold = game.getResourceQuantityForPlayer(players.get(0), BasicResources.GOLD);
+        final int previousWood = game.getResourceQuantityForPlayer(players.get(1), BasicResources.WOOD);
         game.nextTurn();
         // p1
-        assertEquals(game.getCurrentPlayer(), players.get(2));
-        // checking that gold has been produced, upgrading the skilltree
-//        assertTrue(game.getResources().get(((ResourceProducer)game.getStructure(MINE_POSITION).get()).getResource()).getQuantity());
-        // TODO check resources also for player 2, upgrade some skills, conquer players,
-        // check that conquered
+        assertEquals(game.getStructure(NEUTRAL_CITY_POSITION).get().getOwner().get(), game.getCurrentPlayer());
+        // checking that gold has been produced
+        assertEquals(previousGold + ((ResourceProducer) game.getStructure(MINE_POSITION).get()).getQuantity(),
+                game.getResourceQuantityForPlayer(game.getCurrentPlayer(),
+                        ((ResourceProducer) game.getStructure(MINE_POSITION).get()).getResource()));
+        // checking that the unit can't climb the mountain
+        assertFalse(game.getValidUnitMovements(NEUTRAL_CITY_POSITION).contains(MOUNTAIN_POSITION));
+        game.nextTurn();
+        // p2
+        // checking that wood has been produced
+        assertEquals(previousWood + ((ResourceProducer) game.getStructure(CARPENTRY_POSITION).get()).getQuantity(),
+                game.getResourceQuantityForPlayer(game.getCurrentPlayer(),
+                        ((ResourceProducer) game.getStructure(CARPENTRY_POSITION).get()).getResource()));
+        game.moveUnit(CARPENTRY_POSITION,
+                new Coordinates(CARPENTRY_POSITION.getX() - 1, CARPENTRY_POSITION.getY() + 1));
+        game.nextTurn();
+        // p1
+        // checking that the unit can't go in water
+        assertFalse(game.getValidUnitMovements(NEUTRAL_CITY_POSITION)
+                .contains(new Coordinates(NEUTRAL_CITY_POSITION.getX(), NEUTRAL_CITY_POSITION.getY() - 1)));
+        // checking fight and that the unit moved after killing the other one
+        assertTrue(game
+                .makeUnitFight(MINE_POSITION,
+                        new Coordinates(CARPENTRY_POSITION.getX() - 1, CARPENTRY_POSITION.getY() + 1))
+                .get().equals(new Coordinates(CARPENTRY_POSITION.getX() - 1, CARPENTRY_POSITION.getY() + 1)));
+        game.nextTurn();
+        // p2
         // test the decent of the unit from a vehicle
-        // players units are removed and structures pass to conqueror, end the game and
-        // check for winner
+        game.moveUnit(HARBOR_POSITION, P2_POSITION);
+        assertTrue(game.getUnit(P2_POSITION).get() instanceof Unit);
+        assertFalse(game.getUnit(P2_POSITION).get().canMove());
+        game.nextTurn();
+        // p1
+        assertFalse(game.getUnit(CARPENTRY_POSITION).isPresent());
+        // making the unit conquer the carpentry of the other player
+        game.moveUnit(new Coordinates(CARPENTRY_POSITION.getX() - 1, CARPENTRY_POSITION.getY() + 1), CARPENTRY_POSITION);
+        assertFalse(game.getStructure(CARPENTRY_POSITION).get().getOwner().get().equals(game.getCurrentPlayer()));
+        assertTrue(((OwnableStructure) game.getStructure(CARPENTRY_POSITION).get()).getConqueror().get().equals(game.getCurrentPlayer()));
+        game.nextTurn();
+        // p2
+        // make the unit go away so that the other can conquer its capital
+        game.moveUnit(P2_POSITION, new Coordinates(P2_POSITION.getX() + 1, P2_POSITION.getY()));
+        game.nextTurn();
+        // p1
+        assertTrue(game.getStructure(CARPENTRY_POSITION).get().getOwner().get().equals(game.getCurrentPlayer()));
+        // waiting 2 turns to produce in order to check skilltree improvement
+        game.nextTurn();
+        // p2
+        game.nextTurn();
+        // p1
+        game.nextTurn();
+        // p2
+        game.nextTurn();
+        // p1
+        // upgrading the attribute to produce more resources of 25%
+        final int beforeUpgradeWoodProduction = ((ResourceProducer) game.getStructure(CARPENTRY_POSITION).get()).getQuantity();
+        game.getSkillTreeUpgradableAttribute().get(game.getSkillTreeUpgradableAttribute().size() - 1).upgrade();
+        game.nextTurn();
+        // p2
+        game.nextTurn();
+        // p1
+        // checking that the quantity is increased
+        assertTrue(beforeUpgradeWoodProduction < ((ResourceProducer) game.getStructure(CARPENTRY_POSITION).get()).getQuantity());
+        // conquering the capital of the second player
+        game.moveUnit(CARPENTRY_POSITION, P2_POSITION);
+        assertFalse(game.getStructure(P2_POSITION).get().getOwner().get().equals(players.get(0)));
+        assertTrue(((OwnableStructure) game.getStructure(P2_POSITION).get()).getConqueror().get().equals(game.getCurrentPlayer()));
+        game.nextTurn();
+        // p2
+        game.nextTurn();
+        // p1
+        // checking that the conquer happened (capital become neutral)
+        assertFalse(game.getStructure(P2_POSITION).get().getOwner().isPresent());
+        // checking that the other player's unit disappeared
+        assertFalse(game.getUnit(new Coordinates(P2_POSITION.getX() + 1, P2_POSITION.getY())).isPresent());
+        // checking that the first player won
+        assertTrue(game.getWinnerPlayer().get().equals(players.get(0)));
     }
 }

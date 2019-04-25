@@ -58,6 +58,10 @@ public class GameCommandsImpl implements GameCommands {
 
     /**
      * the Game constructor.
+     * 
+     * @param players the players for the game
+     * 
+     * @param rules   the rules for the game
      */
     public GameCommandsImpl(final List<Player> players, final GameRules rules) {
         this(players, getDefaultGameMapGeneration(players, rules.getMapSize()), rules);
@@ -71,13 +75,18 @@ public class GameCommandsImpl implements GameCommands {
 
     /**
      * the Game constructor.
+     * 
+     * @param players the players for the game
+     * 
+     * @param map the map of the game
+     * 
+     * @param rules   the rules for the game
+     * 
      */
     public GameCommandsImpl(final List<Player> players, final ModifiableGameMap map, final GameRules rules) {
         this.rules = rules;
-        final GameMapFactoryImpl mapFactory = new GameMapFactoryImpl();
         this.skillTreesManager = new SkillTreeManagerImpl(players);
-        this.map = mapFactory.gameMapWithIslands(this.rules.getMapSize(), new HashSet<>(players),
-                this.skillTreesManager);
+        this.map = map;
         this.turnManager = new TurnManagerImpl(players);
         this.resources = new BasicResourceManager(players, this.rules.getInitialValues());
     }
