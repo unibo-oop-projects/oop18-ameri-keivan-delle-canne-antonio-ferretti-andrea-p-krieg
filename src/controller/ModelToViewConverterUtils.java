@@ -43,9 +43,15 @@ public final class ModelToViewConverterUtils {
     }
 
     /**
+<<<<<<< HEAD
      * This method can be used to take the id in string form.
      * @param from is the GameObject.
      * @return the id to string
+=======
+     * 
+     * @param from the GameObject to convert in string for the view
+     * @return the string to be passed to the view
+>>>>>>> 581e898fbf295d463f624d5cc2f2d3b7256c88d9
      */
     public static String modelObjectToViewId(final GameObject from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
@@ -64,10 +70,6 @@ public final class ModelToViewConverterUtils {
                 result.append(getSpacedFromCamelCase(Structure.class.getSimpleName()));
             }
         }
-//        else {
-//            result.append(getSpacedFromCamelCase(
-//                    from.getClass().getInterfaces()[GAME_OBJECT_INTERFACE_POSITION].getSimpleName()));
-//        }
         result.append(System.getProperty("file.separator"));
         result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
         result.append(SPRITES_EXTENSION);
@@ -76,9 +78,15 @@ public final class ModelToViewConverterUtils {
     }
 
     /**
+<<<<<<< HEAD
      * This method can be used to take the id in string form.
      * @param from is the Selection.
      * @return the id to string
+=======
+     * 
+     * @param from the GameObject to convert in string for the view
+     * @return the string to be passed to the view
+>>>>>>> 581e898fbf295d463f624d5cc2f2d3b7256c88d9
      */
     public static String modelSelectionToViewId(final Selection from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
@@ -87,8 +95,6 @@ public final class ModelToViewConverterUtils {
         result.append(SPRITES_EXTENSION);
         return result.toString();
     }
-
-    // static String modelObjectToDescription(GameObject);
 
     /**
      * @param camelCase CamelCase
