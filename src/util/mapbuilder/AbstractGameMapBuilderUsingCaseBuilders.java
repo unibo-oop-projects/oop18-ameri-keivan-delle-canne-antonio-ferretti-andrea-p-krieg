@@ -1,4 +1,4 @@
-package util.MapBuilder;
+package util.mapbuilder;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,7 +30,7 @@ public abstract class AbstractGameMapBuilderUsingCaseBuilders<X, Y> implements G
         this.size = size;
         for (int i = 0; i < this.size.getKey(); i++) {
             for (int j = 0; j < this.size.getValue(); j++) {
-                Coordinates cords = new Coordinates(i, j);
+                final Coordinates cords = new Coordinates(i, j);
                 this.map.put(cords, caseBuilderGenerator.apply(cords));
             }
         }

@@ -14,8 +14,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import util.Coordinates;
-import util.MapBuilder.GameMapBuilder;
-import util.MapBuilder.GameMapBuilderFactory;
+import util.mapbuilder.GameMapBuilder;
+import util.mapbuilder.GameMapBuilderFactory;
 import view.SecondaryView;
 
 /**
@@ -56,7 +56,7 @@ public class MapView implements SecondaryView {
         final Map<Coordinates, VariableCasePart> map = this.controller.getActualMapState();
         this.gameMapToDraw = this.gameMapBuilderFactory.get();
         map.entrySet().stream().forEach(e -> {
-            VariableCasePart varCase = e.getValue();
+            final VariableCasePart varCase = e.getValue();
             if (varCase.getBottom().isPresent()) {
                 this.gameMapToDraw.setBottom(e.getKey(), varCase.getBottom().get());
             }

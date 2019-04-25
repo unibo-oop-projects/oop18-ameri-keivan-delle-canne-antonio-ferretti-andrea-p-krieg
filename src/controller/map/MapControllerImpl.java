@@ -13,8 +13,8 @@ import controller.selection.GameCommandsUsingSelection;
 import controller.selection.Selection;
 import javafx.util.Pair;
 import util.Coordinates;
-import util.MapBuilder.GameMapBuilder;
-import util.MapBuilder.GameMapBuilderFactory;
+import util.mapbuilder.GameMapBuilder;
+import util.mapbuilder.GameMapBuilderFactory;
 import view.UpdatableView;
 
 /**
@@ -41,10 +41,10 @@ public class MapControllerImpl extends AbstractSecondaryController implements Ma
      */
     @Override
     public Map<Coordinates, String> getTerrains() {
-        Map<Coordinates, String> mapBase = new HashMap<>();
+        final Map<Coordinates, String> mapBase = new HashMap<>();
         for (int i = 0; i < this.model.getMapSize().getKey(); i++) {
             for (int j = 0; j < this.model.getMapSize().getValue(); j++) {
-                Coordinates cords = new Coordinates(i, j);
+                final Coordinates cords = new Coordinates(i, j);
                 mapBase.put(cords, modelObjectToViewId(this.model.getTerrain(cords)));
             }
         }
@@ -56,10 +56,10 @@ public class MapControllerImpl extends AbstractSecondaryController implements Ma
      */
     @Override
     public Map<Coordinates, VariableCasePart> getActualMapState() {
-        GameMapBuilder<Map<Coordinates, VariableCasePart>> mapBuilder = this.gameMapBuilderFactory.get();
+        final GameMapBuilder<Map<Coordinates, VariableCasePart>> mapBuilder = this.gameMapBuilderFactory.get();
         for (int i = 0; i < this.model.getMapSize().getKey(); i++) {
             for (int j = 0; j < this.model.getMapSize().getValue(); j++) {
-                Coordinates cords = new Coordinates(i, j);
+                final Coordinates cords = new Coordinates(i, j);
                 final Optional<Unit> unit = this.model.getUnit(cords);
                 final Optional<Structure> structure = this.model.getStructure(cords);
                 final Optional<Selection> selection = this.model.getCaseSelection(cords);

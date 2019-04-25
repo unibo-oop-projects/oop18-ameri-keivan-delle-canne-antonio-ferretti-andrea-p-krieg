@@ -7,9 +7,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.util.Pair;
 import util.Coordinates;
-import util.MapBuilder.AbstractGameMapBuilderUsingCaseBuilders;
 import util.image.ImageFactory;
 import util.image.ImageFactoryWithCache;
+import util.mapbuilder.AbstractGameMapBuilderUsingCaseBuilders;
 
 /**
  * package protected.
@@ -30,13 +30,13 @@ class ViewMapBuilderWithCache extends AbstractGameMapBuilderUsingCaseBuilders<Gr
             throw new IllegalStateException("build method can't be called twice");
         }
         this.built = true;
-        GridPane result = new GridPane();
+        final GridPane result = new GridPane();
         for (int i = 0; i < super.getSize().getKey(); i++) {
             for (int j = 0; j < super.getSize().getValue(); j++) {
                 final int x = i;
                 final int y = j;
-                Coordinates cords = new Coordinates(x, y);
-                StackPane cell = super.getMap().get(cords).build();
+                final Coordinates cords = new Coordinates(x, y);
+                final StackPane cell = super.getMap().get(cords).build();
                 cell.prefWidthProperty().bind(result.widthProperty().divide(super.getSize().getKey()));
                 cell.prefHeightProperty().bind(result.heightProperty().divide(super.getSize().getValue()));
                 result.add(cell, x, y);

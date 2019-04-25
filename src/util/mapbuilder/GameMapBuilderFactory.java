@@ -1,4 +1,4 @@
-package util.MapBuilder;
+package util.mapbuilder;
 
 /**
  *a factory of game map builders for the view.

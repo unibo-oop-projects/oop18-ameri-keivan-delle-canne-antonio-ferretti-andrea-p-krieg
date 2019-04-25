@@ -1,4 +1,4 @@
-package util.MapBuilder;
+package util.mapbuilder;
 
 import util.Coordinates;
 

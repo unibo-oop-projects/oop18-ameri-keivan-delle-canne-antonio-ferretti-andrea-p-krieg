@@ -64,7 +64,7 @@ public class Coordinates {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        Coordinates other = (Coordinates) obj;
+        final Coordinates other = (Coordinates) obj;
         if (x != other.x) {
             return false;
         }

@@ -2,7 +2,7 @@ package controller.map;
 
 import java.util.Optional;
 
-import util.MapBuilder.AbstractCaseBuilder;
+import util.mapbuilder.AbstractCaseBuilder;
 
 /**
  * 

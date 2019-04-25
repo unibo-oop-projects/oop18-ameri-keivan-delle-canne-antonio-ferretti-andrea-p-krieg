@@ -1,4 +1,4 @@
-package util.MapBuilder;
+package util.mapbuilder;
 
 /**
  * Describes the variable part of the case of the view, which includes

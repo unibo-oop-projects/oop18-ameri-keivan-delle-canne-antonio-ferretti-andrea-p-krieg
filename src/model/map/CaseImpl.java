@@ -94,7 +94,7 @@ class CaseImpl implements Case {
                     this.unit = Optional.of(((VehicleProducer) this.structure.get()).getVehicle(unit));
                 }
             } else if (this.structure.get() instanceof OwnableStructure) {
-                OwnableStructure oStructure = ((OwnableStructure) this.structure.get());
+                final OwnableStructure oStructure = ((OwnableStructure) this.structure.get());
                 if (!this.structure.get().getOwner().isPresent()
                         || !this.structure.get().getOwner().equals(unit.getOwner())) {
                     oStructure.initiateConquer(unit.getOwner().get());

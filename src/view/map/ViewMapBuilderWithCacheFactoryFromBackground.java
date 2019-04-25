@@ -7,10 +7,10 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.util.Pair;
 import util.Coordinates;
-import util.MapBuilder.GameMapBuilder;
-import util.MapBuilder.GameMapBuilderFactory;
 import util.image.ImageFactory;
 import util.image.ImageFactoryWithCache;
+import util.mapbuilder.GameMapBuilder;
+import util.mapbuilder.GameMapBuilderFactory;
 
 /**
  * return builders of the view game map with the background already set. It's

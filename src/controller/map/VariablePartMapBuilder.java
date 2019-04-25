@@ -5,8 +5,8 @@ import java.util.Map;
 
 import javafx.util.Pair;
 import util.Coordinates;
-import util.MapBuilder.AbstractGameMapBuilderUsingCaseBuilders;
-import util.MapBuilder.CaseBuilder;
+import util.mapbuilder.AbstractGameMapBuilderUsingCaseBuilders;
+import util.mapbuilder.CaseBuilder;
 
 /**
  * builds only the variable part of the map. package protected.
@@ -27,7 +27,7 @@ class VariablePartMapBuilder
         final Map<Coordinates, VariableCasePart> result = new HashMap<>();
         for (int i = 0; i < super.getSize().getKey(); i++) {
             for (int j = 0; j < super.getSize().getValue(); j++) {
-                Coordinates cords = new Coordinates(i, j);
+                final Coordinates cords = new Coordinates(i, j);
                 result.put(cords, mapToBuild.get(cords).build());
             }
         }

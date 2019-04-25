@@ -97,7 +97,7 @@ abstract class AbstractGameMap implements ModifiableGameMap {
     @Override
     public Map<Coordinates, List<GameObject>> toMap() {
         return this.map.entrySet().stream().flatMap(e -> {
-            List<Pair<Coordinates, GameObject>> result = new ArrayList<>();
+            final List<Pair<Coordinates, GameObject>> result = new ArrayList<>();
             result.add(new Pair<Coordinates, GameObject>(e.getKey(), e.getValue().getTerrain()));
             if (e.getValue().getStructure().isPresent()) {
                 result.add(new Pair<Coordinates, GameObject>(e.getKey(), e.getValue().getStructure().get()));

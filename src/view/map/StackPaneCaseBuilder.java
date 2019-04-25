@@ -5,9 +5,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
-import util.MapBuilder.AbstractCaseBuilder;
 import util.image.ImageFactory;
 import util.image.ImageViewPane;
+import util.mapbuilder.AbstractCaseBuilder;
 
 /**
  * package protected.
@@ -35,25 +35,25 @@ class StackPaneCaseBuilder extends AbstractCaseBuilder<StackPane> {
             throw new IllegalStateException();
         }
         this.built = true;
-        StackPane result = new StackPane();
+        final StackPane result = new StackPane();
 
-        ImageViewPane background = new ImageViewPane(new ImageView(this.background));
+        final ImageViewPane background = new ImageViewPane(new ImageView(this.background));
         result.getChildren().add(background);
 
         if (super.getBottom().isPresent()) {
-            ImageViewPane bottom = new ImageViewPane(
+            final ImageViewPane bottom = new ImageViewPane(
                     new ImageView(imageFactory.getImageFromRelativePath(super.getBottom().get())));
             result.getChildren().add(bottom);
         }
 
         if (super.getTop().isPresent()) {
-            ImageViewPane top = new ImageViewPane(
+            final ImageViewPane top = new ImageViewPane(
                     new ImageView(imageFactory.getImageFromRelativePath(super.getTop().get())));
             result.getChildren().add(top);
         }
 
         if (super.getBorder().isPresent()) {
-            ImageViewPane border = new ImageViewPane(
+            final ImageViewPane border = new ImageViewPane(
                     new ImageView(imageFactory.getImageFromRelativePath(super.getBorder().get())));
             result.getChildren().add(border);
         }

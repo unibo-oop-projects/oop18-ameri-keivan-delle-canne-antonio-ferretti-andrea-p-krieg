@@ -25,9 +25,7 @@ public class MainViewImpl implements MainView {
 
     private final BorderPane root;
     private final VBox side;
-    private final AnchorPane anchor;
-    // TODO provare senza anchor interne e fare mappa con scroll pane, cercare
-    // tutorial scroll pane
+
 
     /**
      * @param screenDimension the screen dimension
@@ -40,7 +38,7 @@ public class MainViewImpl implements MainView {
      */
     public MainViewImpl(final Pair<Double, Double> screenDimension, final ViewElement upLeft,
             final ViewElement downLeft, final ViewElement center) {
-        this.anchor = new AnchorPane();
+        final AnchorPane anchor = new AnchorPane();
         this.root = new BorderPane();
         this.side = new VBox();
         this.stage = new Stage();
