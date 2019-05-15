@@ -29,8 +29,7 @@ import util.MenuVariablesUtils;
  */
 public class SelectionMenuViewImpl implements SelectionMenuView {
 
-    private static final String BACKGROUND = "menu" + MenuVariablesUtils.SEPARATOR + "start"
-            + MenuVariablesUtils.SEPARATOR + "background.png";
+    private static final String BACKGROUND = "/menu/start/background.png";
     private static final String START_GAME = "Start Game";
     private static final String SELECTION_FIRST_TEXT = "Player name: ";
     private static final String SELECTION_SECOND_TEXT = "Select race: ";
@@ -66,7 +65,7 @@ public class SelectionMenuViewImpl implements SelectionMenuView {
         this.controllerSet = false;
         this.startGame = new Button(START_GAME);
         this.playersBox = new HBox(SPACING);
-        stage.getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
+        stage.getIcons().add(new Image(this.getClass().getResourceAsStream(MenuVariablesUtils.MENU_ICON)));
     }
 
     /** {@inheritDoc} **/
@@ -92,7 +91,7 @@ public class SelectionMenuViewImpl implements SelectionMenuView {
     private Parent createContent() {
         final BorderPane rootPane = new BorderPane();
         rootPane.setPrefSize(stage.getWidth(), stage.getHeight());
-        final ImageView bg = new ImageView(BACKGROUND);
+        final ImageView bg = new ImageView(new Image(this.getClass().getResourceAsStream(BACKGROUND)));
         bg.fitHeightProperty().bind(rootPane.heightProperty());
         bg.fitWidthProperty().bind(rootPane.widthProperty());
         this.startGame.setOnAction(e -> {

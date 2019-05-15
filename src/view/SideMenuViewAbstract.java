@@ -72,7 +72,7 @@ public abstract class SideMenuViewAbstract implements SecondaryView {
         alert.setHeaderText(null);
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
         dialogPane.setContent(dialogContent(alert));
-        ((Stage) alert.getDialogPane().getScene().getWindow()).getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
+        ((Stage) alert.getDialogPane().getScene().getWindow()).getIcons().add(new Image(this.getClass().getResourceAsStream(MenuVariablesUtils.MENU_ICON)));
         alert.showAndWait();
     }
 

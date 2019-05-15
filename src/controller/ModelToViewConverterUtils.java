@@ -25,12 +25,12 @@ public final class ModelToViewConverterUtils {
 
     // info about the directory containing the sprites and the sprites file
     // extension
-    private static final String SEPARATOR = "file.separator";
-    private static final String SPRITES_PATH = "sprites" + System.getProperty(SEPARATOR);
+    private static final String URL_SEPARATOR = "/";
+    private static final String SPRITES_PATH = "/sprites/";
     private static final String SPRITES_EXTENSION = ".png";
-    private static final String MENU_PATH = "menu" + System.getProperty(SEPARATOR);
-    private static final String MAIN_MENU_PATH = MENU_PATH + "main" + System.getProperty(SEPARATOR);
-    private static final String SELECTION_PATH = "selection" + System.getProperty(SEPARATOR);
+    private static final String MENU_PATH = "/menu/";
+    private static final String MAIN_MENU_PATH = MENU_PATH + "main/";
+    private static final String SELECTION_PATH = "selection/";
 
     private ModelToViewConverterUtils() {
     }
@@ -43,15 +43,9 @@ public final class ModelToViewConverterUtils {
     }
 
     /**
-<<<<<<< HEAD
      * This method can be used to take the id in string form.
      * @param from is the GameObject.
      * @return the id to string
-=======
-     * 
-     * @param from the GameObject to convert in string for the view
-     * @return the string to be passed to the view
->>>>>>> 581e898fbf295d463f624d5cc2f2d3b7256c88d9
      */
     public static String modelObjectToViewId(final GameObject from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);
@@ -63,14 +57,14 @@ public final class ModelToViewConverterUtils {
             } else {
                 result.append("neutral");
             }
-            result.append(System.getProperty("file.separator"));
+            result.append(URL_SEPARATOR);
             if (from instanceof Unit) {
                 result.append(getSpacedFromCamelCase(Unit.class.getSimpleName()));
             } else if (from instanceof Structure) {
                 result.append(getSpacedFromCamelCase(Structure.class.getSimpleName()));
             }
         }
-        result.append(System.getProperty("file.separator"));
+        result.append(URL_SEPARATOR);
         result.append(getSpacedFromCamelCase(from.getClass().getSimpleName()));
         result.append(SPRITES_EXTENSION);
 
@@ -78,15 +72,9 @@ public final class ModelToViewConverterUtils {
     }
 
     /**
-<<<<<<< HEAD
      * This method can be used to take the id in string form.
      * @param from is the Selection.
      * @return the id to string
-=======
-     * 
-     * @param from the GameObject to convert in string for the view
-     * @return the string to be passed to the view
->>>>>>> 581e898fbf295d463f624d5cc2f2d3b7256c88d9
      */
     public static String modelSelectionToViewId(final Selection from) {
         final StringBuilder result = new StringBuilder(SPRITES_PATH);

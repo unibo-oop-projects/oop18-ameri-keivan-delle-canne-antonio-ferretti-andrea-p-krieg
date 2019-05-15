@@ -63,7 +63,7 @@ public class MainViewImpl implements MainView {
         anchor.getChildren().add(root);
         updateSide();
 
-        stage.getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
+        stage.getIcons().add(new Image(this.getClass().getResourceAsStream(MenuVariablesUtils.MENU_ICON)));
         this.stage.setScene(scene);
     }
 

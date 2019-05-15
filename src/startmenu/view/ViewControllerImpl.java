@@ -47,7 +47,7 @@ public class ViewControllerImpl implements ViewController {
         this.stage.setMinHeight(MenuVariablesUtils.HEIGHT_MIN);
         this.stage.setMinWidth(MenuVariablesUtils.WIDTH_MIN);
         this.stage.centerOnScreen();
-        stage.getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
+        stage.getIcons().add(new Image(this.getClass().getResourceAsStream(MenuVariablesUtils.MENU_ICON)));
     }
 
     /** {@inheritDoc} **/
@@ -63,8 +63,7 @@ public class ViewControllerImpl implements ViewController {
     private Parent createContent() {
         final Pane root = new Pane();
         root.setPrefSize(stage.getWidth(), stage.getHeight());
-        final ImageView bg = new ImageView(
-                "menu" + MenuVariablesUtils.SEPARATOR + "main" + MenuVariablesUtils.SEPARATOR + "start_background.jpg");
+        final ImageView bg = new ImageView(new Image(this.getClass().getResourceAsStream("/menu/main/start_background.jpg")));
         bg.fitHeightProperty().bind(root.heightProperty());
         bg.fitWidthProperty().bind(root.widthProperty());
 
@@ -173,7 +172,7 @@ public class ViewControllerImpl implements ViewController {
         final DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getButtonTypes().add(ButtonType.CANCEL);
         dialogPane.setContent(gameModeDialogContent(alert));
-        ((Stage) dialogPane.getScene().getWindow()).getIcons().add(new Image(MenuVariablesUtils.MENU_ICON));
+        ((Stage) dialogPane.getScene().getWindow()).getIcons().add(new Image(this.getClass().getResourceAsStream(MenuVariablesUtils.MENU_ICON)));
         alert.showAndWait();
     }
 
@@ -202,9 +201,7 @@ public class ViewControllerImpl implements ViewController {
         final Scene credScene;
         final Pane cred = new Pane();
 
-        final ImageView creditsImage = new ImageView("menu" + MenuVariablesUtils.SEPARATOR + "main"
-                + MenuVariablesUtils.SEPARATOR + "credits_background.jpg");
-
+        final ImageView creditsImage = new ImageView(new Image(this.getClass().getResourceAsStream("/menu/main/credits_background.jpg")));
         cred.getChildren().add(creditsImage);
 
         credScene = new Scene(cred);

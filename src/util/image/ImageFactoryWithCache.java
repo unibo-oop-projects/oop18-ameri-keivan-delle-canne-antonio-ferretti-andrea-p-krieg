@@ -27,7 +27,7 @@ public class ImageFactoryWithCache implements ImageFactory {
     }
 
     private Image createImage(final String path) {
-        return new Image(ClassLoader.getSystemResource(path).toString());
+        return new Image(this.getClass().getResourceAsStream(path));
     }
 
 }

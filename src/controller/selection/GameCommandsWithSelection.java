@@ -65,7 +65,7 @@ public class GameCommandsWithSelection extends GameCommandsImpl implements Selec
             }
         }
     }
-    
+
     private void selectNext(final Coordinates cords) {
         final Optional<Unit> newUnit = super.getUnit(cords);
         final Optional<Structure> newStruct = super.getStructure(cords);

@@ -18,9 +18,9 @@ public final class MenuVariablesUtils {
     public static final String SEPARATOR = System.getProperty("file.separator");
 
     /**
-     * MENU_ICON is the path of the game icon.
+     * MENU_ICON is the game icon path.
      */
-    public static final String MENU_ICON = "menu" + SEPARATOR + "window_icon.png";
+    public static final String MENU_ICON = "/menu/window_icon.png";
 
     /* Screen size */
 
