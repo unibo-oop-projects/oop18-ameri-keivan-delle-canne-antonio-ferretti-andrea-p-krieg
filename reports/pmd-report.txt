@@ -1,0 +1,74 @@
+src/controller/ModelToViewConverterUtils.java:38:	Use explicit scoping instead of the default package private level
+src/controller/ModelToViewConverterUtils.java:38:	Use explicit scoping instead of the default package private level
+src/controller/ModelToViewConverterUtils.java:91:	Use explicit scoping instead of the default package private level
+src/controller/ModelToViewConverterUtils.java:91:	Use explicit scoping instead of the default package private level
+src/controller/ModelToViewConverterUtils.java:92:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/controller/ModelToViewConverterUtils.java:92:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/controller/selection/BasicUnitActionSelection.java:17:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/controller/selection/BasicUnitActionSelection.java:17:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/controller/selection/GameCommandsWithSelection.java:72:	Local variable 'newTerrain' could be declared final
+src/controller/selection/GameCommandsWithSelection.java:72:	Local variable 'newTerrain' could be declared final
+src/controller/selection/GameCommandsWithSelection.java:93:	Avoid unused method parameters such as 'unit'.
+src/controller/selection/GameCommandsWithSelection.java:93:	Avoid unused method parameters such as 'unit'.
+src/controller/selection/GameObjectSelection.java:16:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/controller/selection/GameObjectSelection.java:16:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/model/GameCommandsImpl.java:52:	Perhaps 'rules' could be replaced by a local variable.
+src/model/GameCommandsImpl.java:52:	Perhaps 'rules' could be replaced by a local variable.
+src/model/map/CaseImpl.java:37:	Avoid unnecessary if..then..else statements when returning booleans
+src/model/map/CaseImpl.java:37:	Avoid unnecessary if..then..else statements when returning booleans
+src/model/map/GameMapFactoryImpl.java:38:	An empty statement (semicolon) not part of a loop
+src/model/map/GameMapFactoryImpl.java:38:	An empty statement (semicolon) not part of a loop
+src/model/map/GameMapFactoryImpl.java:65:	Local variable 'terrainClasses' could be declared final
+src/model/map/GameMapFactoryImpl.java:65:	Local variable 'terrainClasses' could be declared final
+src/model/map/GameMapFactoryImpl.java:69:	Local variable 'structureClasses' could be declared final
+src/model/map/GameMapFactoryImpl.java:69:	Local variable 'structureClasses' could be declared final
+src/model/map/GameMapFactoryImpl.java:73:	Local variable 'structures' could be declared final
+src/model/map/GameMapFactoryImpl.java:73:	Local variable 'structures' could be declared final
+src/model/map/GameMapFactoryImpl.java:81:	Local variable 'terrains' could be declared final
+src/model/map/GameMapFactoryImpl.java:81:	Local variable 'terrains' could be declared final
+src/model/map/GameMapFactoryImpl.java:119:	Local variable 'size' could be declared final
+src/model/map/GameMapFactoryImpl.java:119:	Local variable 'size' could be declared final
+src/model/map/GameMapFactoryImpl.java:129:	Local variable 'terrainsToGenerate' could be declared final
+src/model/map/GameMapFactoryImpl.java:129:	Local variable 'terrainsToGenerate' could be declared final
+src/model/map/GameMapFactoryImpl.java:133:	Local variable 'dockPositions' could be declared final
+src/model/map/GameMapFactoryImpl.java:133:	Local variable 'dockPositions' could be declared final
+src/model/map/GameMapFactoryImpl.java:195:	Local variable 'remainingWidth' could be declared final
+src/model/map/GameMapFactoryImpl.java:195:	Local variable 'remainingWidth' could be declared final
+src/model/map/GameMapFactoryImpl.java:196:	Local variable 'remainingHeight' could be declared final
+src/model/map/GameMapFactoryImpl.java:196:	Local variable 'remainingHeight' could be declared final
+src/model/map/GameMapFactoryImpl.java:197:	Local variable 'height' could be declared final
+src/model/map/GameMapFactoryImpl.java:197:	Local variable 'height' could be declared final
+src/model/map/GameMapFactoryImpl.java:198:	Local variable 'width' could be declared final
+src/model/map/GameMapFactoryImpl.java:198:	Local variable 'width' could be declared final
+src/model/map/GameMapFactoryImpl.java:203:	Local variable 'island' could be declared final
+src/model/map/GameMapFactoryImpl.java:203:	Local variable 'island' could be declared final
+src/model/map/GameMapFactoryImpl.java:221:	Local variable 'classesOnly' could be declared final
+src/model/map/GameMapFactoryImpl.java:221:	Local variable 'classesOnly' could be declared final
+src/model/map/GameMapFactoryImpl.java:242:	Local variable 'caseFactory' could be declared final
+src/model/map/GameMapFactoryImpl.java:242:	Local variable 'caseFactory' could be declared final
+src/model/map/GameMapFactoryImpl.java:253:	Local variable 'rand' could be declared final
+src/model/map/GameMapFactoryImpl.java:253:	Local variable 'rand' could be declared final
+src/util/AlgorithmsUtils.java:39:	Substitute calls to size() == 0 (or size() != 0, size() > 0, size() < 1) with calls to isEmpty()
+src/util/AlgorithmsUtils.java:39:	Substitute calls to size() == 0 (or size() != 0, size() > 0, size() < 1) with calls to isEmpty()
+src/util/Coordinates.java:71:	Avoid unnecessary if..then..else statements when returning booleans
+src/util/Coordinates.java:71:	Avoid unnecessary if..then..else statements when returning booleans
+src/util/WindowLauncherUtils.java:33:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/util/WindowLauncherUtils.java:33:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/util/image/ImageViewPane.java:22:	Field imageViewProperty has the same name as a method
+src/util/image/ImageViewPane.java:22:	Field imageViewProperty has the same name as a method
+src/util/image/ImageViewPane.java:22:	Private field 'imageViewProperty' could be made final; it is only initialized in the declaration or constructor.
+src/util/image/ImageViewPane.java:22:	Private field 'imageViewProperty' could be made final; it is only initialized in the declaration or constructor.
+src/util/image/ImageViewPane.java:58:	Local variable 'imageView' could be declared final
+src/util/image/ImageViewPane.java:58:	Local variable 'imageView' could be declared final
+src/util/rectangle/RectangleImpl.java:17:	Field height has the same name as a method
+src/util/rectangle/RectangleImpl.java:17:	Field height has the same name as a method
+src/util/rectangle/RectangleImpl.java:18:	Field width has the same name as a method
+src/util/rectangle/RectangleImpl.java:18:	Field width has the same name as a method
+src/util/rectangle/RectangleImpl.java:32:	Local variable 'cords' could be declared final
+src/util/rectangle/RectangleImpl.java:32:	Local variable 'cords' could be declared final
+src/util/rectangle/RectangleImpl.java:39:	Avoid unnecessary if..then..else statements when returning booleans
+src/util/rectangle/RectangleImpl.java:39:	Avoid unnecessary if..then..else statements when returning booleans
+src/util/rectangle/RectangleImpl.java:88:	Local variable 'result' could be declared final
+src/util/rectangle/RectangleImpl.java:88:	Local variable 'result' could be declared final
+src/util/rectangle/RectangleImpl.java:91:	Local variable 'cords' could be declared final
+src/util/rectangle/RectangleImpl.java:91:	Local variable 'cords' could be declared final

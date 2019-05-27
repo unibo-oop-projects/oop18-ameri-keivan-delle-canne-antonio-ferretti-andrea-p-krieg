@@ -1,0 +1,426 @@
+Found a 17 line (153 tokens) duplication in the following files: 
+Starting at line 36 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level3Unit.java
+Starting at line 37 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level4Unit.java
+Starting at line 37 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level5Unit.java
+Starting at line 37 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level6Unit.java
+Starting at line 37 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level7Unit.java
+
+    public Level3Unit(final Player owner) {
+        super(Optional.of(owner), NAME, STRENGTH + owner.getRace().getStrBoost(TYPE),
+                HP + owner.getRace().getHpBoost(TYPE), MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
+                ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
+                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
+                new BasicCostImpl(Optional.of(GOLD_COST), Optional.of(WOOD_COST), Optional.of(POPULATION_COST))
+                        .mergeBasicCost(owner.getRace().getCostBoost(TYPE)),
+                new BasicCostImpl(Optional.of(UNLOCK_GOLD_COST), Optional.of(UNLOCK_WOOD_COST), Optional.empty()),
+                TYPE);
+    }
+
+    /**
+     * Constructor.
+     * It's use to create an neutral unit. A neutral unit has basic
+     * attributes and it doesn't have an unlock cost.
+     */
+    public Level3Unit() {
+=====================================================================
+Found a 10 line (135 tokens) duplication in the following files: 
+Starting at line 87 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/ElvesRace.java
+Starting at line 84 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/SkeletonsRace.java
+
+    private static Map<UnitType, Cost> getCostBoostMap() {
+        final Map<UnitType, Cost> costMap = new HashMap<>();
+        costMap.put(UnitType.CLOSE_BASIC, new BasicCostImpl(Optional.of(BASIC_CLOSE_FIGHTER_GOLD),
+                Optional.of(BASIC_CLOSE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.DISTANCE_BASIC, new BasicCostImpl(Optional.of(BASIC_DISTANCE_FIGHTER_GOLD),
+                Optional.of(BASIC_DISTANCE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.CLOSE_NORMAL, new BasicCostImpl(Optional.of(NORMAL_CLOSE_FIGHTER_GOLD),
+                Optional.of(NORMAL_CLOSE_FIGHTER_WOOD), Optional.of(NORMAL_CLOSE_FIGHTER_POP)));
+        costMap.put(UnitType.DISTANCE_NORMAL, new BasicCostImpl(Optional.of(NORMAL_DISTANCE_FIGHTER_GOLD),
+                Optional.of(NORMAL_DISTANCE_FIGHTER_WOOD), Optional.empty()));
+=====================================================================
+Found a 16 line (134 tokens) duplication in the following files: 
+Starting at line 35 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level1Unit.java
+Starting at line 35 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level2Unit.java
+
+    public Level1Unit(final Player owner) {
+        super(Optional.of(owner), NAME, STRENGTH + owner.getRace().getStrBoost(TYPE),
+                HP + owner.getRace().getHpBoost(TYPE), MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
+                ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
+                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
+                new BasicCostImpl(Optional.of(GOLD_COST), Optional.of(WOOD_COST), Optional.of(POPULATION_COST))
+                        .mergeBasicCost(owner.getRace().getCostBoost(TYPE)),
+                new BasicCostImpl(), TYPE);
+    }
+
+    /**
+     * Constructor.
+     * It's use to create an neutral unit. A neutral unit has basic
+     * attributes and it doesn't have an unlock cost.
+     */
+    public Level1Unit() {
+=====================================================================
+Found a 8 line (128 tokens) duplication in the following files: 
+Starting at line 35 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level1Unit.java
+Starting at line 35 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level2Unit.java
+Starting at line 36 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level3Unit.java
+Starting at line 37 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level4Unit.java
+Starting at line 37 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level5Unit.java
+Starting at line 37 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level6Unit.java
+Starting at line 37 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level7Unit.java
+
+    public Level1Unit(final Player owner) {
+        super(Optional.of(owner), NAME, STRENGTH + owner.getRace().getStrBoost(TYPE),
+                HP + owner.getRace().getHpBoost(TYPE), MOV_RANGE + owner.getRace().getMovRangeBoost(TYPE),
+                ATT_RANGE + owner.getRace().getAttRangeBoost(TYPE),
+                POSSIBLE_ATT + owner.getRace().getPossibleAttBoost(TYPE), CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
+                new BasicCostImpl(Optional.of(GOLD_COST), Optional.of(WOOD_COST), Optional.of(POPULATION_COST))
+                        .mergeBasicCost(owner.getRace().getCostBoost(TYPE)),
+                new BasicCostImpl(), TYPE);
+=====================================================================
+Found a 6 line (105 tokens) duplication in the following files: 
+Starting at line 278 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/GameCommandsImpl.java
+Starting at line 349 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/GameCommandsImpl.java
+
+        for (int i = 0; i < map.getMapSize().getKey(); i++) {
+            for (int j = 0; j < map.getMapSize().getValue(); j++) {
+                final Coordinates coords = new Coordinates(i, j);
+                if (map.getStructure(coords).isPresent()) {
+                    final Structure struct = map.getStructure(coords).get();
+                    if (struct.getOwner().isPresent() && struct.getOwner().get().equals(this.getCurrentPlayer())) {
+=====================================================================
+Found a 7 line (103 tokens) duplication in the following files: 
+Starting at line 67 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/ElvesRace.java
+Starting at line 65 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/SkeletonsRace.java
+
+    private static Map<UnitType, List<Optional<Integer>>> getStatsBoostMap() {
+        final Map<UnitType, List<Optional<Integer>>> boostMap = new HashMap<>();
+        boostMap.put(UnitType.CLOSE_BASIC, Arrays.asList(Optional.of(BASIC_CLOSE_FIGHTER_STR),
+                Optional.of(BASIC_CLOSE_FIGHTER_HP), Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.DISTANCE_BASIC,
+                Arrays.asList(Optional.of(BASIC_DISTANCE_FIGHTER_STR), Optional.of(BASIC_DISTANCE_FIGHTER_HP),
+                        Optional.empty(), Optional.of(BASIC_DISTANCE_FIGHTER_ATT_RANGE), Optional.empty()));
+=====================================================================
+Found a 11 line (102 tokens) duplication in the following files: 
+Starting at line 92 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/OrcsRace.java
+Starting at line 91 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/SkeletonsRace.java
+
+                Optional.of(NORMAL_CLOSE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.DISTANCE_NORMAL,
+                new BasicCostImpl(Optional.of(NORMAL_DISTANCE_FIGHTER_GOLD), Optional.empty(), Optional.empty()));
+        costMap.put(UnitType.HERO_CLOSE_FIGHTER, new BasicCostImpl(Optional.of(HERO_CLOSE_FIGHTER_GOLD),
+                Optional.of(HERO_CLOSE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.HERO_DISTANCE_FIGHTER, new BasicCostImpl(Optional.of(HERO_DISTANCE_FIGHTER_GOLD),
+                Optional.of(HERO_DISTANCE_FIGHTER_WOOD), Optional.empty()));
+        return costMap;
+    }
+
+}
+=====================================================================
+Found a 7 line (94 tokens) duplication in the following files: 
+Starting at line 66 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/OrcsRace.java
+Starting at line 68 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/SkeletonsRace.java
+
+        boostMap.put(UnitType.CLOSE_BASIC, Arrays.asList(Optional.of(BASIC_CLOSE_FIGHTER_STR), Optional.empty(),
+                Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.DISTANCE_BASIC, Arrays.asList(Optional.of(BASIC_DISTANCE_FIGHTER_STR),
+                Optional.of(BASIC_DISTANCE_FIGHTER_HP), Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.CLOSE_NORMAL,
+                Arrays.asList(Optional.of(NORMAL_CLOSE_FIGHTER_STR), Optional.of(NORMAL_CLOSE_FIGHTER_HP),
+                        Optional.of(NORMAL_CLOSE_FIGHTER_MOVE_RANGE), Optional.empty(), Optional.empty()));
+=====================================================================
+Found a 14 line (93 tokens) duplication in the following files: 
+Starting at line 75 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/view/BottomSideMenuView.java
+Starting at line 123 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/view/TopSideMenuView.java
+
+            if (!controller.hasEnoughResourcesToCreate(i)) {
+                button.setDisable(true);
+            }
+            gridPane.add(nameLabel, 0, i);
+            gridPane.add(costLabel, 1, i);
+            gridPane.add(button, 2, i);
+        });
+        gridPane.getChildren().forEach(
+                child -> GridPane.setMargin(child, new Insets(0, GRID_CHILDREN_MARGIN, 0, GRID_CHILDREN_MARGIN)));
+        gridPane.setPadding(new Insets(GRID_PADDING, GRID_PADDING, GRID_PADDING, GRID_PADDING));
+        return gridPane;
+    }
+
+}
+=====================================================================
+Found a 5 line (87 tokens) duplication in the following files: 
+Starting at line 73 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/ElvesRace.java
+Starting at line 70 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/SkeletonsRace.java
+
+                        Optional.empty(), Optional.of(BASIC_DISTANCE_FIGHTER_ATT_RANGE), Optional.empty()));
+        boostMap.put(UnitType.CLOSE_NORMAL, Arrays.asList(Optional.of(NORMAL_CLOSE_FIGHTER_STR),
+                Optional.of(NORMAL_CLOSE_FIGHTER_HP), Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.DISTANCE_NORMAL, Arrays.asList(Optional.of(NORMAL_DISTANCE_FIGHTER_STR), Optional.empty(),
+                Optional.empty(), Optional.of(NORMAL_DISTANCE_FIGHTER_ATT_RANGE), Optional.empty()));
+=====================================================================
+Found a 12 line (83 tokens) duplication in the following files: 
+Starting at line 36 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/vehicle/Level2Ship.java
+Starting at line 36 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/vehicle/Level3Ship.java
+
+    public Level2Ship(final Optional<Unit> passenger) {
+        super(NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK, MOVE_ON_KILL,
+                new BasicCostImpl(Optional.of(UNLOCK_GOLD_COST), Optional.of(UNLOCK_WOOD_COST), Optional.empty()), passenger);
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public Set<Ability> getAbilities() {
+        return new HashSet<Ability>(Arrays.asList(BasicAbilities.WALKONWATER));
+    }
+
+}
+=====================================================================
+Found a 7 line (81 tokens) duplication in the following files: 
+Starting at line 198 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/GameCommandsImpl.java
+Starting at line 221 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/GameCommandsImpl.java
+
+    public Set<Coordinates> getValidUnitAttacks(final Coordinates unitCords) {
+        if (!this.map.getUnit(unitCords).isPresent()) {
+            throw new IllegalArgumentException();
+        }
+        final Unit unit = this.map.getUnit(unitCords).get();
+        if (!unit.getOwner().isPresent() || !unit.getOwner().get().equals(this.getCurrentPlayer())
+                || !unit.canAttack()) {
+=====================================================================
+Found a 35 line (80 tokens) duplication in the following files: 
+Starting at line 23 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/gamerules/BigStartGameMode.java
+Starting at line 24 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/gamerules/LastAliveGameMode.java
+
+    public static BigStartGameMode getBigStartGameMode() {
+        return SINGLETON;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public Pair<Integer, Integer> getMapSize() {
+        return this.mapSize;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public Objective generateObjective() {
+        return new LastStandingObjective();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public int getInitialValues() {
+        return INITIAL_VALUES;
+    }
+
+    /** @inheritDoc} **/
+    @Override
+    public String getDescription() {
+        return DESCRIPTION + "\n" + LONG_DESCRIPTION;
+    }
+
+    /** @{inheritDoc} **/
+    @Override
+    public String toString() {
+        return this.getDescription();
+    }
+
+}
+=====================================================================
+Found a 19 line (69 tokens) duplication in the following files: 
+Starting at line 31 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/structures/Carpentry.java
+Starting at line 31 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/structures/Mine.java
+
+        this.left = this.total;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public int produce(final double modifier) {
+        super.checkOwner();
+        produced = (int) (PRODUCED_VALUE * modifier);
+        return produced;
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public int getQuantity() {
+        if (this.left - this.produced < 0) {
+            this.produced = this.left;
+            this.left = 0;
+            return this.produced;
+        }
+=====================================================================
+Found a 5 line (68 tokens) duplication in the following files: 
+Starting at line 90 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/ElvesRace.java
+Starting at line 88 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/OrcsRace.java
+Starting at line 87 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/SkeletonsRace.java
+
+                Optional.of(BASIC_CLOSE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.DISTANCE_BASIC, new BasicCostImpl(Optional.of(BASIC_DISTANCE_FIGHTER_GOLD),
+                Optional.of(BASIC_DISTANCE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.CLOSE_NORMAL, new BasicCostImpl(Optional.of(NORMAL_CLOSE_FIGHTER_GOLD),
+                Optional.of(NORMAL_CLOSE_FIGHTER_WOOD), Optional.of(NORMAL_CLOSE_FIGHTER_POP)));
+=====================================================================
+Found a 7 line (65 tokens) duplication in the following files: 
+Starting at line 59 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/gameselectionmenu/view/SelectionMenuViewImpl.java
+Starting at line 43 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/startmenu/view/ViewControllerImpl.java
+
+    public SelectionMenuViewImpl(final Pair<Double, Double> screenDimension) {
+        this.stage = new Stage();
+        this.stage.setHeight(screenDimension.getKey());
+        this.stage.setWidth(screenDimension.getValue());
+        this.stage.setMinHeight(MenuVariablesUtils.HEIGHT_MIN);
+        this.stage.setMinWidth(MenuVariablesUtils.WIDTH_MIN);
+        this.controllerSet = false;
+=====================================================================
+Found a 13 line (64 tokens) duplication in the following files: 
+Starting at line 58 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/ElvesRace.java
+Starting at line 55 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/OrcsRace.java
+
+        super("Elves", getStatsBoostMap(), getCostBoostMap());
+    }
+
+    /**
+     * This method is used to create the stats boost map. The order for the boost
+     * is: strength boost, hp, movement range, attack range, possible attacks.
+     * 
+     * @return boostMap the stats boost map.
+     */
+    private static Map<UnitType, List<Optional<Integer>>> getStatsBoostMap() {
+        final Map<UnitType, List<Optional<Integer>>> boostMap = new HashMap<>();
+        boostMap.put(UnitType.CLOSE_BASIC, Arrays.asList(Optional.of(BASIC_CLOSE_FIGHTER_STR),
+                Optional.of(BASIC_CLOSE_FIGHTER_HP), Optional.empty(), Optional.empty(), Optional.empty()));
+=====================================================================
+Found a 4 line (63 tokens) duplication in the following files: 
+Starting at line 230 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/map/GameMapFactoryImpl.java
+Starting at line 243 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/map/GameMapFactoryImpl.java
+
+            Stream.generate(
+                    () -> new Coordinates(randomBetween(0, island.width() - 1), randomBetween(0, island.height() - 1)))
+                    .distinct().filter(c -> !island.get(c).getStructure().isPresent())
+                    .filter(c -> structureSupplier.get().canBeBuilt(island.get(c).getTerrain()))
+=====================================================================
+Found a 12 line (63 tokens) duplication in the following files: 
+Starting at line 58 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/ElvesRace.java
+Starting at line 41 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/HumansRace.java
+
+        super("Elves", getStatsBoostMap(), getCostBoostMap());
+    }
+
+    /**
+     * This method is used to create the stats boost map. The order for the boost
+     * is: strength boost, hp, movement range, attack range, possible attacks.
+     * 
+     * @return boostMap the stats boost map.
+     */
+    private static Map<UnitType, List<Optional<Integer>>> getStatsBoostMap() {
+        final Map<UnitType, List<Optional<Integer>>> boostMap = new HashMap<>();
+        boostMap.put(UnitType.CLOSE_BASIC, Arrays.asList(Optional.of(BASIC_CLOSE_FIGHTER_STR),
+=====================================================================
+Found a 8 line (60 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level3Unit.java
+Starting at line 53 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level4Unit.java
+Starting at line 53 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level5Unit.java
+Starting at line 53 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level6Unit.java
+Starting at line 52 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/unit/Level7Unit.java
+
+    public Level3Unit() {
+        super(Optional.empty(), NAME, STRENGTH, HP, MOV_RANGE, ATT_RANGE, POSSIBLE_ATT, CAN_MOVE_AFTER_ATTACK,
+                MOVE_ON_KILL, new BasicCostImpl(),
+                new BasicCostImpl(Optional.of(UNLOCK_GOLD_COST), Optional.of(UNLOCK_WOOD_COST), Optional.empty()),
+                TYPE);
+    }
+
+}
+=====================================================================
+Found a 4 line (59 tokens) duplication in the following files: 
+Starting at line 44 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/controller/map/MapControllerImpl.java
+Starting at line 59 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/controller/map/MapControllerImpl.java
+
+        final Map<Coordinates, String> mapBase = new HashMap<>();
+        for (int i = 0; i < this.model.getMapSize().getKey(); i++) {
+            for (int j = 0; j < this.model.getMapSize().getValue(); j++) {
+                final Coordinates cords = new Coordinates(i, j);
+=====================================================================
+Found a 12 line (57 tokens) duplication in the following files: 
+Starting at line 41 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/HumansRace.java
+Starting at line 55 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/OrcsRace.java
+
+        super("Humans", getStatsBoostMap(), getCostBoostMap());
+    }
+
+    /**
+     * This method is used to create the stats boost map. The order for the boost
+     * is: strength boost, hp, movement range, attack range, possible attacks.
+     * 
+     * @return boostMap the stats boost map.
+     */
+    private static Map<UnitType, List<Optional<Integer>>> getStatsBoostMap() {
+        final Map<UnitType, List<Optional<Integer>>> boostMap = new HashMap<>();
+        boostMap.put(UnitType.CLOSE_BASIC, Arrays.asList(Optional.empty(), Optional.of(BASIC_CLOSE_FIGHTER_HP),
+=====================================================================
+Found a 16 line (56 tokens) duplication in the following files: 
+Starting at line 60 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/structures/AbstractResourceProducer.java
+Starting at line 73 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/objects/structures/CityImpl.java
+
+    @Override
+    public void initiateConquer(final Player player) {
+        this.conqueror = Optional.of(player);
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public void endConquer() {
+        this.conqueror = Optional.empty();
+    }
+
+    /** {@inheritDoc} **/
+    @Override
+    public Optional<Player> getConqueror() {
+        return this.conqueror;
+    }
+=====================================================================
+Found a 4 line (55 tokens) duplication in the following files: 
+Starting at line 70 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/ElvesRace.java
+Starting at line 66 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/OrcsRace.java
+
+                Optional.of(BASIC_CLOSE_FIGHTER_HP), Optional.empty(), Optional.empty(), Optional.empty()));
+        boostMap.put(UnitType.DISTANCE_BASIC,
+                Arrays.asList(Optional.of(BASIC_DISTANCE_FIGHTER_STR), Optional.of(BASIC_DISTANCE_FIGHTER_HP),
+                        Optional.empty(), Optional.of(BASIC_DISTANCE_FIGHTER_ATT_RANGE), Optional.empty()));
+=====================================================================
+Found a 6 line (54 tokens) duplication in the following files: 
+Starting at line 60 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/gameselectionmenu/view/SelectionMenuViewImpl.java
+Starting at line 44 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/startmenu/view/ViewControllerImpl.java
+Starting at line 44 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/view/MainViewImpl.java
+
+        this.stage = new Stage();
+        this.stage.setHeight(screenDimension.getKey());
+        this.stage.setWidth(screenDimension.getValue());
+        this.stage.setMinHeight(MenuVariablesUtils.HEIGHT_MIN);
+        this.stage.setMinWidth(MenuVariablesUtils.WIDTH_MIN);
+        this.controllerSet = false;
+=====================================================================
+Found a 5 line (54 tokens) duplication in the following files: 
+Starting at line 96 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/ElvesRace.java
+Starting at line 94 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/OrcsRace.java
+Starting at line 93 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/SkeletonsRace.java
+
+                Optional.of(NORMAL_DISTANCE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.HERO_CLOSE_FIGHTER, new BasicCostImpl(Optional.of(HERO_CLOSE_FIGHTER_GOLD),
+                Optional.of(HERO_CLOSE_FIGHTER_WOOD), Optional.empty()));
+        costMap.put(UnitType.HERO_DISTANCE_FIGHTER,
+                new BasicCostImpl(Optional.empty(), Optional.of(HERO_DISTANCE_FIGHTER_WOOD), Optional.empty()));
+=====================================================================
+Found a 8 line (53 tokens) duplication in the following files: 
+Starting at line 81 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/OrcsRace.java
+Starting at line 80 of /home/danysk/git/oop18-ameri-keivan-delle-canne-antonio-ferretti-andrea-p-krieg/src/model/races/SkeletonsRace.java
+
+                        Optional.empty(), Optional.empty(), Optional.of(HERO_DISTANCE_FIGHTER_POSS_ATT)));
+        return boostMap;
+    }
+
+    private static Map<UnitType, Cost> getBoostCostMap() {
+        final Map<UnitType, Cost> costMap = new HashMap<>();
+        costMap.put(UnitType.CLOSE_BASIC,
+                new BasicCostImpl(Optional.of(BASIC_CLOSE_FIGHTER_GOLD), Optional.empty(), Optional.empty()));
